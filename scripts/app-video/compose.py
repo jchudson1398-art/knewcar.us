@@ -26,10 +26,12 @@ NARROW = "../intro-video/BarlowCondensed-Black.woff"
 MINT = np.array([196, 255, 236], np.float32)
 AMBER = np.array([255, 205, 120], np.float32)
 
+# Step 1 uses onboarding stills from public/img/app, given as (name, seconds on screen), because the recording
+# starts after onboarding.
 # Each step: the short caption (the list on a wide screen), the longer two-line caption (under the phone on a phone
 # screen), then stretches of the recording as (from second, to second, seconds on screen). About 20 seconds in all.
 STEPS = [
-    ("Set your monthly budget", ["Set your monthly budget", "and how you want to pay"], [(1.3, 4.5, 3.6)]),
+    ("Set your budget", ["Set your budget, down payment,", "trade-in and credit range"], [("budget", 1.5), ("credit", 1.1), (1.6, 4.4, 2.0)]),   # onboarding, then the settings panel from the recording
     ("Browse cars with current offers", ["Browse cars that fit,", "with current offers and savings"], [(6.0, 16.0, 2.2), (16.0, 17.6, 1.8)]),
     ("See what is behind each payment", ["See the rate, rebates and", "incentives behind each payment"], [(19.3, 23.2, 4.0)]),
     ("Swipe through your matches", ["Swipe through", "your best matches"], [(24.0, 41.4, 4.0)]),
@@ -41,17 +43,21 @@ TAIL = 1.2                                      # the last screen holds this lon
 SIDE = 1080
 X0, Y0 = (0, 360) if PHONE else (420, 0)
 def stage():
-    sq = np.asarray(Image.open("src/studio-amber.png").convert("RGB").resize((SIDE, SIDE), Image.LANCZOS)).astype(np.float32)
+    src = Image.open("src/studio-amber.png").convert("RGB")
     canvas = np.zeros((H, W, 3), np.float32)
-    canvas[Y0:Y0 + SIDE, X0:X0 + SIDE] = sq
     if PHONE:
+        sq = np.asarray(src.resize((SIDE, SIDE), Image.LANCZOS)).astype(np.float32)
+        canvas[Y0:Y0 + SIDE, X0:X0 + SIDE] = sq
         top, bottom = sq[:6].mean(axis=0), sq[-6:].mean(axis=0)
         canvas[:Y0] = top[None] * np.linspace(0.45, 1.0, Y0)[:, None, None]
         canvas[Y0 + SIDE:] = bottom[None] * np.linspace(1.0, 0.3, H - Y0 - SIDE)[:, None, None]
     else:
+        big, x0, yoff = 1620, 300, 173             # picture size on screen, its left edge, rows trimmed off the top
+        sq = np.asarray(src.resize((big, big), Image.BICUBIC)).astype(np.float32)[yoff:yoff + H]
+        canvas[:, x0:x0 + big] = sq
         left, right = sq[:, :6].mean(axis=1), sq[:, -6:].mean(axis=1)
-        canvas[:, :X0] = left[:, None] * np.linspace(0.5, 1.0, X0)[None, :, None]
-        canvas[:, X0 + SIDE:] = right[:, None] * np.linspace(1.0, 0.5, W - X0 - SIDE)[None, :, None]
+        canvas[:, :x0] = left[:, None] * np.linspace(0.6, 1.0, x0)[None, :, None]
+        canvas[:, x0 + big:] = right[:, None] * np.linspace(1.0, 0.6, W - x0 - big)[None, :, None]
     return canvas
 STAGE = stage()
 
@@ -66,7 +72,7 @@ def white(f, a): return f + (255 - f) * a[..., None]
 # ---- where things go
 if PHONE:
     DEV = (366, 440, 714, 1140)
-    CAP_TOP, CAP_H = 1196, 140               # the caption strip under the phone                 # the phone: left, top, right, bottom
+    CAP_TOP, CAP_H = 1192, 150               # the caption strip under the phone                 # the phone: left, top, right, bottom
     STAR_C, STAR_R = (540, 820), 450
     CAP_Y = None
 else:
@@ -124,10 +130,10 @@ SW, SH = DEV[2] - DEV[0] - 2 * BEZEL, DEV[3] - DEV[1] - 2 * BEZEL
 _cache = {}
 def screen_at(sec):
     """The recording's frame at this second, fitted to the phone's screen (full width, cropped evenly top and bottom)."""
-    n = int(round(sec * SRC_FPS)) + 1
+    n = sec if isinstance(sec, str) else int(round(sec * SRC_FPS)) + 1
     if n not in _cache:
         if len(_cache) > 40: _cache.clear()
-        im = Image.open(f"rec/{n:05d}.jpg").convert("RGB")
+        im = Image.open(f"../../public/img/app/{n}.webp" if isinstance(n, str) else f"rec/{n:05d}.jpg").convert("RGB")
         im = im.resize((SW, round(im.height * SW / im.width)), Image.LANCZOS)
         off = max(0, (im.height - SH) // 2)
         _cache[n] = np.asarray(im.crop((0, off, SW, off + SH))).astype(np.float32)
@@ -139,13 +145,14 @@ _t = 0.0
 STEP_START = []
 for _k, (_, _, parts) in enumerate(STEPS):
     STEP_START.append(_t)
-    for a, b, dur in parts:
+    for part in parts:
+        a, b, dur = part if len(part) == 3 else (part[0], None, part[1])
         TIMELINE.append((_t, _t + dur, a, b, _k)); _t += dur
 LENGTH = _t + TAIL
 N = int(LENGTH * FPS)
 def where(t):
     for t0, t1, a, b, k in TIMELINE:
-        if t < t1: return a + (b - a) * (t - t0) / (t1 - t0), k
+        if t < t1: return (a if b is None else a + (b - a) * (t - t0) / (t1 - t0)), k
     return TIMELINE[-1][3], TIMELINE[-1][4]
 
 # ---- captions: on a wide screen a list to the right with the current step lit; on a phone a bold two-line caption under the phone that slides to the next
@@ -158,7 +165,7 @@ def captions():
             on = Image.new("L", (W, CAP_H), 0)
             for n, l in enumerate(long): ImageDraw.Draw(on).text((W / 2, 58 + n * 60), l, font=f, fill=255, anchor="ms")
         else:
-            y = 388 + k * 84
+            y = 334 + k * 80
             for layer, fill in ((on, 255), (off, 105)):
                 d = ImageDraw.Draw(layer)
                 d.text((1236, y), f"{k + 1}", font=ImageFont.truetype(INTER, 40), fill=fill, anchor="ls")
@@ -175,12 +182,10 @@ def captions():
     else: ImageDraw.Draw(note).text(((DEV[0] + DEV[2]) / 2, DEV[3] + 34), "Example screens", font=ImageFont.truetype(INTER_M, 18), fill=150, anchor="ms")
     return out, arr(note)
 CAPS, NOTE = captions()
-def list_card():
-    im = Image.new("L", (W, H), 0)
-    if PHONE: ImageDraw.Draw(im).rounded_rectangle((70, CAP_TOP - 16, W - 70, CAP_TOP + CAP_H + 6), radius=26, fill=255)
-    else: ImageDraw.Draw(im).rounded_rectangle((1196, 322, 1840, 800), radius=22, fill=255)
-    return arr(im.filter(ImageFilter.GaussianBlur(1.2)))
-LIST_CARD = list_card()
+def soft(a, r):
+    return np.asarray(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))).astype(np.float32) / 255
+if PHONE: CAP_SHADOW = [np.clip(soft(on, 14) * 1.8, 0, 1) for on, _ in CAPS]
+else: LIST_SHADOW = np.clip(soft(sum(on for on, _ in CAPS), 16) * 1.8, 0, 1)
 
 def compose(i):
     t = i / FPS
@@ -197,8 +202,7 @@ def compose(i):
     f = f * (1 - s) + shot * s
     f = white(f, EDGE * 0.35)
     f = white(f, NOTE * 0.9)
-    c = (LIST_CARD * 0.78 * ramp(t, 0.2, 0.6))[..., None]
-    f = f * (1 - c) + np.array([4, 16, 12], np.float32) * c
+    if not PHONE: f = f * (1 - 0.6 * LIST_SHADOW[..., None])
     for n, (on, off) in enumerate(CAPS):
         w = 1.0 if n == k else 0.0
         if PHONE:
@@ -213,9 +217,10 @@ def compose(i):
                 q = q * q * (3 - 2 * q); shift, alpha = -q * DIST, 1 - q
             if shift is not None and alpha > 0:
                 y = int(round(CAP_TOP + shift))
-                lo, hi = max(CAP_TOP - 14, y), min(CAP_TOP + CAP_H + 4, y + CAP_H)     # stays inside the card
+                lo, hi = max(CAP_TOP - 20, y), min(CAP_TOP + CAP_H + 24, y + CAP_H)   # stays in its own band
                 if hi > lo:
                     a = on[lo - y:hi - y] * alpha
+                    f[lo:hi] = f[lo:hi] * (1 - 0.6 * alpha * CAP_SHADOW[n][lo - y:hi - y, :, None])
                     f[lo:hi] = f[lo:hi] + (255 - f[lo:hi]) * a[..., None]
         else: f = white(f, on * w + off * (1 - w))
     return np.clip(f, 0, 255).astype(np.uint8)
