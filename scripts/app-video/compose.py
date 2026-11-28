@@ -8,7 +8,7 @@ all lettering are drawn here.
 DRAFT: until Jacob's screen recording of the app arrives, the phone shows the app screenshots the site already has
 (public/img/app), one per step. STEPS below is the only thing that changes when the recording is dropped in.
 
-usage: python3 compose.py wide|phone out.jpg preview        (run from scripts/app-video)"""
+usage: python3 compose.py wide|phone out.mp4 [preview]        (run from scripts/app-video)"""
 import math, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -54,7 +54,7 @@ def white(f, a): return f + (255 - f) * a[..., None]
 
 # ---- where things go
 if PHONE:
-    DEV = (330, 560, 750, 1420)                 # the phone: left, top, right, bottom
+    DEV = (336, 560, 744, 1396)                 # the phone: left, top, right, bottom
     STAR_C, STAR_R = (540, 1000), 470
     CAP_Y = None
 else:
@@ -126,7 +126,7 @@ def captions():
         on, off = Image.new("L", (W, H), 0), Image.new("L", (W, H), 0)
         if PHONE:
             f = ImageFont.truetype(INTER_B, 40)
-            ImageDraw.Draw(on).text((W / 2, 1486), text, font=f, fill=255, anchor="ms")
+            ImageDraw.Draw(on).text((W / 2, 1520), text, font=f, fill=255, anchor="ms")
         else:
             y = 400 + k * 96
             for layer, fill in ((on, 255), (off, 105)):
@@ -141,10 +141,15 @@ def captions():
                 for n, l in enumerate(lines): d.text((1290, y - 2 + n * 38), l, font=f, fill=fill, anchor="ls")
         out.append((arr(on), arr(off)))
     note = Image.new("L", (W, H), 0)
-    if PHONE: ImageDraw.Draw(note).text((W / 2, DEV[1] - 18), "EXAMPLE SCREENS", font=ImageFont.truetype(INTER_B, 20), fill=150, anchor="ms")
-    else: ImageDraw.Draw(note).text(((DEV[0] + DEV[2]) / 2, DEV[3] + 34), "EXAMPLE SCREENS", font=ImageFont.truetype(INTER_B, 16), fill=150, anchor="ms")
+    if PHONE: ImageDraw.Draw(note).text((W / 2, DEV[3] + 40), "Example screens", font=ImageFont.truetype(INTER_M, 24), fill=150, anchor="ms")
+    else: ImageDraw.Draw(note).text(((DEV[0] + DEV[2]) / 2, DEV[3] + 34), "Example screens", font=ImageFont.truetype(INTER_M, 18), fill=150, anchor="ms")
     return out, arr(note)
 CAPS, NOTE = captions()
+def list_card():
+    im = Image.new("L", (W, H), 0)
+    if not PHONE: ImageDraw.Draw(im).rounded_rectangle((1196, 330, 1840, 760), radius=22, fill=255)
+    return arr(im.filter(ImageFilter.GaussianBlur(1.2)))
+LIST_CARD = list_card()
 
 STEP_T = 2.0
 LENGTH = STEP_T * len(STEPS) + 0.8
@@ -153,7 +158,7 @@ N = int(LENGTH * FPS)
 def compose(i):
     t = i / FPS
     f = STAGE.copy()
-    f = tint(f, STAR * 0.55 * ramp(t, 0.0, 0.8), AMBER)
+    f = tint(f, STAR * 0.32 * ramp(t, 0.0, 0.8), AMBER)
     f = f * (1 - 0.45 * SHADOW[..., None])
     f = tint(f, WORDS * ramp(t, 0.0, 0.4), MINT)
     pos = min(t / STEP_T, len(STEPS) - 1e-3)
@@ -166,16 +171,25 @@ def compose(i):
     f = f * (1 - s) + shot * s
     f = white(f, EDGE * 0.35)
     f = white(f, NOTE * 0.9)
+    c = (LIST_CARD * 0.78 * ramp(t, 0.2, 0.6))[..., None]
+    f = f * (1 - c) + np.array([4, 16, 12], np.float32) * c
     for n, (on, off) in enumerate(CAPS):
         w = 1.0 if n == k else 0.0
         if PHONE: f = white(f, on * w)
         else: f = white(f, on * w + off * (1 - w) * (1.0 if n <= k + 3 else 0))
     return np.clip(f, 0, 255).astype(np.uint8)
 
-picks = [int((k + 0.5) * STEP_T * FPS) for k in range(len(STEPS))]
-tiles = [Image.fromarray(compose(i)) for i in (picks if PHONE else picks[1:3])]
-tw = 432 if PHONE else 960
-th = tw * H // W
-sheet = Image.new("RGB", (tw * len(tiles), th))
-for n, tl in enumerate(tiles): sheet.paste(tl.resize((tw, th)), (n * tw, 0))
-sheet.save(out_path, quality=90)
+if preview:
+    picks = [int((k + 0.5) * STEP_T * FPS) for k in range(len(STEPS))]
+    tiles = [Image.fromarray(compose(i)) for i in (picks if PHONE else picks[1:3])]
+    tw = 432 if PHONE else 960
+    th = tw * H // W
+    sheet = Image.new("RGB", (tw * len(tiles), th))
+    for n, tl in enumerate(tiles): sheet.paste(tl.resize((tw, th)), (n * tw, 0))
+    sheet.save(out_path, quality=90)
+else:
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                           "-c:v", "libx264", "-crf", "22", "-preset", "medium", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out_path], stdin=subprocess.PIPE)
+    for i in range(N): ff.stdin.write(compose(i).tobytes())
+    ff.stdin.close(); ff.wait()
+    print("wrote", out_path, f"{LENGTH:.1f}s")
