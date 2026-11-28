@@ -11,7 +11,7 @@ Nothing is typed in by hand. Run this again whenever the RAV4's MSRP, the destin
 Texas, Florida and California are shown (Jacob's choice, 2026-11-28). Texas and Florida have no county chosen, so
 they are state tax and state fees only. California is shown for Los Angeles County at the county's combined rate from
 the state's own rate table, because the statewide 7.25% alone understates what most Californians pay; the tax line
-names the county and the note says cities may differ. The sales tax line is yellow so it stands out.
+note says cities may differ. Its state tax and its county tax are on separate lines, the county line in yellow.
 
 On a wide screen the car sits to the left and the headline and a large receipt fill the right, so this slide does
 not look like slide 2 (car in the middle, words around it). On a phone the receipt is on the floor in front of the car.
@@ -33,9 +33,13 @@ MINT = np.array([196, 255, 236], np.float32)
 
 DATA = json.loads(subprocess.run(["node", "scripts/cost-video/numbers.mjs", "TX", "FL", "CA"], cwd="../..", capture_output=True, text=True, check=True).stdout)
 STATES = DATA["states"]
-# A state shown for one county says so on its tax line, and its note explains what the county rate covers.
-def tax_label(s):
-    return f"Sales tax, {s['county']} County" if s["county"] else "Sales tax"
+# The tax rows between the price and the fees. Most states have one. A state shown for one county has two: the state
+# tax, then the county's own tax on a line of its own, in yellow (Jacob, 2026-11-28).
+def tax_rows(s):
+    if not s["county"]: return [("Sales tax", s["tax"], False)]
+    (_, state_amt, _), (_, local_amt, _) = s["taxLines"]
+    assert state_amt + local_amt == s["tax"]
+    return [("State sales tax", state_amt, False), (f"{s['county']} County tax", local_amt, True)]
 def note(s):
     return "County rate outside city limits. Cities and local fees may differ." if s["county"] else "Local taxes and fees not included."
 YELLOW = np.array([255, 196, 92], np.float32)                           # the site's warm accent, for the tax line
@@ -105,16 +109,17 @@ def headline():
     return lit(im, 20, 0.35)
 HEAD = headline()
 
+# ROWS holds the price row and the fees row; the tax row or rows are spaced evenly between them.
 # ---- the receipt. Fixed parts (the card, most labels, the price) are drawn once; the state's name, its tax label
 # and its three figures are drawn per state.
 if PHONE:
-    BOX = (110, 1052, 970, 1316)          # left, top, right, bottom of the card
-    ROWS, TOTAL_Y, NOTE_Y = [1132, 1172, 1212], 1264, 1300
+    BOX = (110, 1040, 970, 1340)          # left, top, right, bottom of the card
+    ROWS, TOTAL_Y, NOTE_Y = [1114, None, 1240], 1296, 1326
     F_LABEL, F_AMT, F_TOTAL, F_NOTE = ImageFont.truetype(INTER_M, 34), ImageFont.truetype(INTER_B, 36), ImageFont.truetype(INTER, 46), ImageFont.truetype(INTER_M, 22)
     PAD, RULE = 34, 16
 else:
-    BOX = (RX0, 386, RX1, 850)
-    ROWS, TOTAL_Y, NOTE_Y = [590, 642, 694], 782, 826
+    BOX = (RX0, 386, RX1, 872)
+    ROWS, TOTAL_Y, NOTE_Y = [580, None, 726], 808, 848
     F_LABEL, F_AMT, F_TOTAL, F_NOTE = ImageFont.truetype(INTER_M, 31), ImageFont.truetype(INTER_B, 33), ImageFont.truetype(INTER, 54), ImageFont.truetype(INTER_M, 19)
     PAD, RULE = 36, 22
 
@@ -143,7 +148,7 @@ def fixed_text():
     d = ImageDraw.Draw(head)
     if PHONE:
         spaced(d, (W / 2, 520), DATA["vehicle"].upper(), ImageFont.truetype(INTER_B, 28), 8, 220)
-        spaced(d, ((BOX[0] + BOX[2]) / 2, BOX[1] + 40), "EXAMPLE ESTIMATE", ImageFont.truetype(INTER_B, 24), 9, 190)
+        spaced(d, ((BOX[0] + BOX[2]) / 2, BOX[1] + 36), "EXAMPLE ESTIMATE", ImageFont.truetype(INTER_B, 22), 9, 190)
     else:
         d.text((BOX[2] - PAD, 452), "EXAMPLE ESTIMATE", font=ImageFont.truetype(INTER_B, 19), fill=190, anchor="rs")
         d.text((BOX[0] + PAD, 522), DATA["vehicle"], font=ImageFont.truetype(INTER_M, 25), fill=210, anchor="ls")
@@ -155,17 +160,20 @@ def state_text(s):
     d = ImageDraw.Draw(name)
     if PHONE: d.text((W / 2, 642), s["name"].upper(), font=ImageFont.truetype(INTER, 112), fill=255, anchor="ms")
     else: d.text((BOX[0] + PAD, 478), s["name"].upper(), font=ImageFont.truetype(INTER, 70), fill=255, anchor="ls")
-    tax = Image.new("L", (W, H), 0)
-    d = ImageDraw.Draw(tax)
-    d.text((BOX[0] + PAD, ROWS[1]), tax_label(s), font=F_LABEL, fill=235, anchor="ls")
-    d.text((BOX[2] - PAD, ROWS[1]), money(s["tax"]), font=F_AMT, fill=255, anchor="rs")
+    plain, yellow = Image.new("L", (W, H), 0), Image.new("L", (W, H), 0)
+    rows = tax_rows(s)
+    for n, (label, cents, hot) in enumerate(rows):
+        y = ROWS[0] + (ROWS[2] - ROWS[0]) * (n + 1) / (len(rows) + 1)
+        d = ImageDraw.Draw(yellow if hot else plain)
+        d.text((BOX[0] + PAD, y), label, font=F_LABEL, fill=255 if hot else 200, anchor="ls")
+        d.text((BOX[2] - PAD, y), money(cents), font=F_AMT, fill=255, anchor="rs")
     fees = Image.new("L", (W, H), 0)
     ImageDraw.Draw(fees).text((BOX[2] - PAD, ROWS[2]), money(s["fees"]), font=F_AMT, fill=255, anchor="rs")
     total = Image.new("L", (W, H), 0)
     ImageDraw.Draw(total).text((BOX[2] - PAD, TOTAL_Y), money(s["total"]), font=F_TOTAL, fill=255, anchor="rs")
     foot = Image.new("L", (W, H), 0)
     ImageDraw.Draw(foot).text((BOX[0] + PAD, NOTE_Y), note(s), font=F_NOTE, fill=150, anchor="ls")
-    return lit(name, 16, 0.3), [arr(tax), arr(fees), arr(foot)], lit(total, 12, 0.25)
+    return lit(name, 16, 0.3), [arr(plain), arr(fees), arr(foot), arr(yellow)], lit(total, 12, 0.25)
 PER_STATE = [state_text(s) for s in STATES]
 
 # ---- timing: the receipt writes itself for the first state, then the state changes twice
@@ -197,8 +205,9 @@ def compose(i):
         if k < len(PER_STATE) - 1: w *= 1 - ramp(pos, k + 0.05, k + 0.45)
         if w <= 0: continue
         f = mint(f, name_a * w * ramp(t, 0.2, 0.6))
-        ta = (rows[0] * w * ramp(t, ROW_IN[1], ROW_IN[1] + 0.3))[..., None]
-        f = f * (1 - ta) + YELLOW * ta                                   # the tax line, in yellow
+        f = white(f, rows[0] * w * ramp(t, ROW_IN[1], ROW_IN[1] + 0.3))
+        ta = (rows[3] * w * ramp(t, ROW_IN[1], ROW_IN[1] + 0.3))[..., None]
+        f = f * (1 - ta) + YELLOW * ta                                   # the county's own tax line, in yellow
         f = white(f, rows[2] * w * ramp(t, ROW_IN[3], ROW_IN[3] + 0.3))
         f = white(f, rows[1] * w * ramp(t, ROW_IN[2], ROW_IN[2] + 0.3))
         f = mint(f, total_a * w * ramp(t, ROW_IN[3], ROW_IN[3] + 0.3))
