@@ -5,8 +5,10 @@ The studio picture in src/ is Jacob's (2026-11-28), made with an image tool: an 
 square, so the wall, ceiling and floor are extended here to fill a wide screen or a phone. The phone, the star and
 all lettering are drawn here.
 
-DRAFT: until Jacob's screen recording of the app arrives, the phone shows the app screenshots the site already has
-(public/img/app), one per step. STEPS below is the only thing that changes when the recording is dropped in.
+The phone shows Jacob's own screen recording of the app (2026-11-28, src/app-recording.mp4, 56 seconds), cut down
+to five steps. Each step plays a stretch of the recording at its own speed: quick through the scrolling, slower on
+the screens worth reading. STEPS below holds the cut points. Before running, unpack the recording's frames:
+    mkdir -p rec && ffmpeg -i src/app-recording.mp4 -q:v 3 rec/%05d.jpg
 
 usage: python3 compose.py wide|phone out.mp4 [preview]        (run from scripts/app-video)"""
 import math, subprocess, sys
@@ -24,8 +26,17 @@ NARROW = "../intro-video/BarlowCondensed-Black.woff"
 MINT = np.array([196, 255, 236], np.float32)
 AMBER = np.array([255, 205, 120], np.float32)
 
-STEPS = [("budget", "Set your budget"), ("browse", "Browse cars that fit, with current offers"),
-         ("detail", "See incentives, rebates and special rates"), ("compare", "Compare your favorites side by side")]
+# Each step: the short caption (the list on a wide screen), the longer two-line caption (under the phone on a phone
+# screen), then stretches of the recording as (from second, to second, seconds on screen). About 20 seconds in all.
+STEPS = [
+    ("Set your monthly budget", ["Set your monthly budget", "and how you want to pay"], [(1.3, 4.5, 3.6)]),
+    ("Browse cars with current offers", ["Browse cars that fit,", "with current offers and savings"], [(6.0, 16.0, 2.2), (16.0, 17.6, 1.8)]),
+    ("See what is behind each payment", ["See the rate, rebates and", "incentives behind each payment"], [(19.3, 23.2, 4.0)]),
+    ("Swipe through your matches", ["Swipe through", "your best matches"], [(24.0, 41.4, 4.0)]),
+    ("Save your favorites", ["Save your favorites", "and come back anytime"], [(42.2, 46.6, 3.2)]),
+]
+SRC_FPS = 30
+TAIL = 1.2                                      # the last screen holds this long at the end
 
 SIDE = 1080
 X0, Y0 = (0, 360) if PHONE else (420, 0)
@@ -54,8 +65,9 @@ def white(f, a): return f + (255 - f) * a[..., None]
 
 # ---- where things go
 if PHONE:
-    DEV = (336, 560, 744, 1396)                 # the phone: left, top, right, bottom
-    STAR_C, STAR_R = (540, 1000), 470
+    DEV = (366, 440, 714, 1140)
+    CAP_TOP, CAP_H = 1196, 140               # the caption strip under the phone                 # the phone: left, top, right, bottom
+    STAR_C, STAR_R = (540, 820), 450
     CAP_Y = None
 else:
     DEV = (792, 236, 1128, 924)
@@ -79,7 +91,7 @@ def words():
     im = Image.new("L", (W, H), 0)
     d = ImageDraw.Draw(im)
     if PHONE:
-        for text, base, tall in (("LIVE IN TEXAS?", 330, 150), ("GET THE APP.", 496, 126)):
+        for text, base, tall in (("LIVE IN TEXAS?", 286, 116), ("GET THE APP.", 400, 90)):
             size = 250
             while ImageFont.truetype(NARROW, size).getlength(text) > (900 if base < 400 else 760): size -= 2
             font = ImageFont.truetype(NARROW, size)
@@ -109,26 +121,44 @@ def device_layers():
 BODY, EDGE, SCREEN, SHADOW = device_layers()
 SW, SH = DEV[2] - DEV[0] - 2 * BEZEL, DEV[3] - DEV[1] - 2 * BEZEL
 
-def screen_image(name):
-    """An app screen fitted to the phone's screen: full width, top of the screenshot."""
-    im = Image.open(f"../../public/img/app/{name}.webp").convert("RGB")
-    im = im.resize((SW, round(im.height * SW / im.width)), Image.LANCZOS).crop((0, 0, SW, SH))
-    full = np.zeros((H, W, 3), np.float32)
-    a = np.asarray(im).astype(np.float32)
-    full[DEV[1] + BEZEL:DEV[1] + BEZEL + a.shape[0], DEV[0] + BEZEL:DEV[0] + BEZEL + SW] = a
-    return full
-SCREENS = [screen_image(n) for n, _ in STEPS]
+_cache = {}
+def screen_at(sec):
+    """The recording's frame at this second, fitted to the phone's screen (full width, cropped evenly top and bottom)."""
+    n = int(round(sec * SRC_FPS)) + 1
+    if n not in _cache:
+        if len(_cache) > 40: _cache.clear()
+        im = Image.open(f"rec/{n:05d}.jpg").convert("RGB")
+        im = im.resize((SW, round(im.height * SW / im.width)), Image.LANCZOS)
+        off = max(0, (im.height - SH) // 2)
+        _cache[n] = np.asarray(im.crop((0, off, SW, off + SH))).astype(np.float32)
+    return _cache[n]
 
-# ---- captions: on a wide screen a list to the right with the current step lit; on a phone one line under the phone
+# The timeline: for every moment of the clip, which step is showing and which second of the recording.
+TIMELINE = []                                   # (clip start, clip end, recording from, recording to, step)
+_t = 0.0
+STEP_START = []
+for _k, (_, _, parts) in enumerate(STEPS):
+    STEP_START.append(_t)
+    for a, b, dur in parts:
+        TIMELINE.append((_t, _t + dur, a, b, _k)); _t += dur
+LENGTH = _t + TAIL
+N = int(LENGTH * FPS)
+def where(t):
+    for t0, t1, a, b, k in TIMELINE:
+        if t < t1: return a + (b - a) * (t - t0) / (t1 - t0), k
+    return TIMELINE[-1][3], TIMELINE[-1][4]
+
+# ---- captions: on a wide screen a list to the right with the current step lit; on a phone a bold two-line caption under the phone that slides to the next
 def captions():
     out = []
-    for k, (_, text) in enumerate(STEPS):
+    for k, (text, long, _) in enumerate(STEPS):
         on, off = Image.new("L", (W, H), 0), Image.new("L", (W, H), 0)
         if PHONE:
-            f = ImageFont.truetype(INTER_B, 40)
-            ImageDraw.Draw(on).text((W / 2, 1520), text, font=f, fill=255, anchor="ms")
+            f = ImageFont.truetype(INTER, 50)           # bold, two lines, on a strip that slides (see compose)
+            on = Image.new("L", (W, CAP_H), 0)
+            for n, l in enumerate(long): ImageDraw.Draw(on).text((W / 2, 58 + n * 60), l, font=f, fill=255, anchor="ms")
         else:
-            y = 400 + k * 96
+            y = 388 + k * 84
             for layer, fill in ((on, 255), (off, 105)):
                 d = ImageDraw.Draw(layer)
                 d.text((1236, y), f"{k + 1}", font=ImageFont.truetype(INTER, 40), fill=fill, anchor="ls")
@@ -141,19 +171,16 @@ def captions():
                 for n, l in enumerate(lines): d.text((1290, y - 2 + n * 38), l, font=f, fill=fill, anchor="ls")
         out.append((arr(on), arr(off)))
     note = Image.new("L", (W, H), 0)
-    if PHONE: ImageDraw.Draw(note).text((W / 2, DEV[3] + 40), "Example screens", font=ImageFont.truetype(INTER_M, 24), fill=150, anchor="ms")
+    if PHONE: ImageDraw.Draw(note).text((W / 2, DEV[3] + 30), "Example screens", font=ImageFont.truetype(INTER_M, 22), fill=150, anchor="ms")
     else: ImageDraw.Draw(note).text(((DEV[0] + DEV[2]) / 2, DEV[3] + 34), "Example screens", font=ImageFont.truetype(INTER_M, 18), fill=150, anchor="ms")
     return out, arr(note)
 CAPS, NOTE = captions()
 def list_card():
     im = Image.new("L", (W, H), 0)
-    if not PHONE: ImageDraw.Draw(im).rounded_rectangle((1196, 330, 1840, 760), radius=22, fill=255)
+    if PHONE: ImageDraw.Draw(im).rounded_rectangle((70, CAP_TOP - 16, W - 70, CAP_TOP + CAP_H + 6), radius=26, fill=255)
+    else: ImageDraw.Draw(im).rounded_rectangle((1196, 322, 1840, 800), radius=22, fill=255)
     return arr(im.filter(ImageFilter.GaussianBlur(1.2)))
 LIST_CARD = list_card()
-
-STEP_T = 2.0
-LENGTH = STEP_T * len(STEPS) + 0.8
-N = int(LENGTH * FPS)
 
 def compose(i):
     t = i / FPS
@@ -161,10 +188,9 @@ def compose(i):
     f = tint(f, STAR * 0.32 * ramp(t, 0.0, 0.8), AMBER)
     f = f * (1 - 0.45 * SHADOW[..., None])
     f = tint(f, WORDS * ramp(t, 0.0, 0.4), MINT)
-    pos = min(t / STEP_T, len(STEPS) - 1e-3)
-    k = int(pos); frac = pos - k
-    shot = SCREENS[k]
-    if k + 1 < len(SCREENS) and frac > 0.85: shot = shot + (SCREENS[k + 1] - shot) * ((frac - 0.85) / 0.15)
+    sec, k = where(t)
+    shot = np.zeros((H, W, 3), np.float32)
+    shot[DEV[1] + BEZEL:DEV[1] + BEZEL + SH, DEV[0] + BEZEL:DEV[0] + BEZEL + SW] = screen_at(sec)
     b = BODY[..., None]
     f = f * (1 - b) + np.array([10, 12, 12], np.float32) * b
     s = SCREEN[..., None]
@@ -175,13 +201,30 @@ def compose(i):
     f = f * (1 - c) + np.array([4, 16, 12], np.float32) * c
     for n, (on, off) in enumerate(CAPS):
         w = 1.0 if n == k else 0.0
-        if PHONE: f = white(f, on * w)
-        else: f = white(f, on * w + off * (1 - w) * (1.0 if n <= k + 3 else 0))
+        if PHONE:
+            # the caption slides up and away as the next one slides up into place
+            SLIDE, DIST = 0.4, 70
+            shift, alpha = None, 0.0
+            if n == k:
+                q = ramp(t, STEP_START[k], STEP_START[k] + SLIDE) if k > 0 else ramp(t, 0.2, 0.6)
+                q = q * q * (3 - 2 * q); shift, alpha = (1 - q) * DIST, q
+            elif n == k - 1:
+                q = ramp(t, STEP_START[k], STEP_START[k] + SLIDE)
+                q = q * q * (3 - 2 * q); shift, alpha = -q * DIST, 1 - q
+            if shift is not None and alpha > 0:
+                y = int(round(CAP_TOP + shift))
+                lo, hi = max(CAP_TOP - 14, y), min(CAP_TOP + CAP_H + 4, y + CAP_H)     # stays inside the card
+                if hi > lo:
+                    a = on[lo - y:hi - y] * alpha
+                    f[lo:hi] = f[lo:hi] + (255 - f[lo:hi]) * a[..., None]
+        else: f = white(f, on * w + off * (1 - w))
     return np.clip(f, 0, 255).astype(np.uint8)
 
 if preview:
-    picks = [int((k + 0.5) * STEP_T * FPS) for k in range(len(STEPS))]
-    tiles = [Image.fromarray(compose(i)) for i in (picks if PHONE else picks[1:3])]
+    mids = {}
+    for t0, t1, a, b, k in TIMELINE: mids[k] = int((t0 + t1) / 2 * FPS)
+    picks = [mids[k] for k in sorted(mids)]
+    tiles = [Image.fromarray(compose(i)) for i in (picks if PHONE else [picks[1], picks[2]])]
     tw = 432 if PHONE else 960
     th = tw * H // W
     sheet = Image.new("RGB", (tw * len(tiles), th))
@@ -189,7 +232,12 @@ if preview:
     sheet.save(out_path, quality=90)
 else:
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                           "-c:v", "libx264", "-crf", "22", "-preset", "medium", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out_path], stdin=subprocess.PIPE)
-    for i in range(N): ff.stdin.write(compose(i).tobytes())
+                           "-c:v", "libx264", "-crf", "22", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out_path], stdin=subprocess.PIPE)
+    last = None
+    for i in range(N):
+        last = compose(i)
+        ff.stdin.write(last.tobytes())
     ff.stdin.close(); ff.wait()
+    Image.fromarray(last).save(out_path.replace(".mp4", "-end.jpg"), quality=88)
+    Image.fromarray(compose(int(1.2 * FPS))).save(out_path.replace(".mp4", "-start.jpg"), quality=85)
     print("wrote", out_path, f"{LENGTH:.1f}s")
