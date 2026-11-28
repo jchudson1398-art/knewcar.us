@@ -8,7 +8,9 @@ all lettering are drawn here.
 The phone shows Jacob's own screen recording of the app (2026-11-28, src/app-recording.mp4, 56 seconds), cut down
 to five steps. Each step plays a stretch of the recording at its own speed: quick through the scrolling, slower on
 the screens worth reading. STEPS below holds the cut points. Before running, unpack the recording's frames:
-    mkdir -p rec && ffmpeg -i src/app-recording.mp4 -q:v 3 rec/%05d.jpg
+    mkdir -p rec rec-onboarding
+    ffmpeg -i src/app-recording.mp4 -q:v 3 rec/%05d.jpg
+    ffmpeg -i src/onboarding-recording.mp4 -q:v 3 rec-onboarding/%05d.jpg
 
 usage: python3 compose.py wide|phone out.mp4 [preview]        (run from scripts/app-video)"""
 import math, subprocess, sys
@@ -26,16 +28,17 @@ NARROW = "../intro-video/BarlowCondensed-Black.woff"
 MINT = np.array([196, 255, 236], np.float32)
 AMBER = np.array([255, 205, 120], np.float32)
 
-# Step 1 uses onboarding stills from public/img/app, given as (name, seconds on screen), because the recording
-# starts after onboarding.
+# A stretch from the onboarding recording is given as ("onb", from second, to second, seconds on screen).
 # Each step: the short caption (the list on a wide screen), the longer two-line caption (under the phone on a phone
 # screen), then stretches of the recording as (from second, to second, seconds on screen). About 20 seconds in all.
 STEPS = [
-    ("Set your budget", ["Set your budget, down payment,", "trade-in and credit range"], [("budget", 1.5), ("credit", 1.1), (1.6, 4.4, 2.0)]),   # onboarding, then the settings panel from the recording
-    ("Browse cars with current offers", ["Browse cars that fit,", "with current offers and savings"], [(6.0, 16.0, 2.2), (16.0, 17.6, 1.8)]),
-    ("See what is behind each payment", ["See the rate, rebates and", "incentives behind each payment"], [(19.3, 23.2, 4.0)]),
-    ("Swipe through your matches", ["Swipe through", "your best matches"], [(24.0, 41.4, 4.0)]),
-    ("Save your favorites", ["Save your favorites", "and come back anytime"], [(42.2, 46.6, 3.2)]),
+    # Step 1 is Jacob's onboarding recording (2026-11-28): budget, down payment, trade-in, credit. No account screen.
+    ("Set your budget", ["Set your budget, down payment,", "trade-in and credit range"],
+     [("onb", 0.4, 8.4, 1.7), ("onb", 9.2, 12.7, 1.3), ("onb", 14.2, 16.4, 0.7), ("onb", 17.0, 21.6, 0.9), ("onb", 30.3, 33.0, 0.8), ("onb", 34.2, 40.4, 1.4)]),
+    ("Browse cars with current offers", ["Browse cars that fit,", "with current offers and savings"], [(6.0, 16.0, 1.9), (16.0, 17.6, 1.5)]),
+    ("See what is behind each payment", ["See the rate, rebates and", "incentives behind each payment"], [(19.3, 23.2, 3.4)]),
+    ("Swipe through your matches", ["Swipe through", "your best matches"], [(24.0, 41.4, 3.0)]),
+    ("Save your favorites", ["Save your favorites", "and come back anytime"], [(42.2, 46.6, 2.8)]),
 ]
 SRC_FPS = 30
 TAIL = 1.2                                      # the last screen holds this long at the end
@@ -128,12 +131,13 @@ BODY, EDGE, SCREEN, SHADOW = device_layers()
 SW, SH = DEV[2] - DEV[0] - 2 * BEZEL, DEV[3] - DEV[1] - 2 * BEZEL
 
 _cache = {}
-def screen_at(sec):
-    """The recording's frame at this second, fitted to the phone's screen (full width, cropped evenly top and bottom)."""
-    n = sec if isinstance(sec, str) else int(round(sec * SRC_FPS)) + 1
+FRAMES = {"app": "rec", "onb": "rec-onboarding"}       # where each recording's frames are unpacked
+def screen_at(src, sec):
+    """A recording's frame at this second, fitted to the phone's screen (full width, cropped evenly top and bottom)."""
+    n = (src, int(round(sec * SRC_FPS)) + 1)
     if n not in _cache:
         if len(_cache) > 40: _cache.clear()
-        im = Image.open(f"../../public/img/app/{n}.webp" if isinstance(n, str) else f"rec/{n:05d}.jpg").convert("RGB")
+        im = Image.open(f"{FRAMES[src]}/{n[1]:05d}.jpg").convert("RGB")
         im = im.resize((SW, round(im.height * SW / im.width)), Image.LANCZOS)
         off = max(0, (im.height - SH) // 2)
         _cache[n] = np.asarray(im.crop((0, off, SW, off + SH))).astype(np.float32)
@@ -146,14 +150,14 @@ STEP_START = []
 for _k, (_, _, parts) in enumerate(STEPS):
     STEP_START.append(_t)
     for part in parts:
-        a, b, dur = part if len(part) == 3 else (part[0], None, part[1])
-        TIMELINE.append((_t, _t + dur, a, b, _k)); _t += dur
+        src, a, b, dur = part if len(part) == 4 else ("app",) + tuple(part)
+        TIMELINE.append((_t, _t + dur, src, a, b, _k)); _t += dur
 LENGTH = _t + TAIL
 N = int(LENGTH * FPS)
 def where(t):
-    for t0, t1, a, b, k in TIMELINE:
-        if t < t1: return (a if b is None else a + (b - a) * (t - t0) / (t1 - t0)), k
-    return TIMELINE[-1][3], TIMELINE[-1][4]
+    for t0, t1, src, a, b, k in TIMELINE:
+        if t < t1: return src, a + (b - a) * (t - t0) / (t1 - t0), k
+    return TIMELINE[-1][2], TIMELINE[-1][4], TIMELINE[-1][5]
 
 # ---- captions: on a wide screen a list to the right with the current step lit; on a phone a bold two-line caption under the phone that slides to the next
 def captions():
@@ -193,9 +197,9 @@ def compose(i):
     f = tint(f, STAR * 0.32 * ramp(t, 0.0, 0.8), AMBER)
     f = f * (1 - 0.45 * SHADOW[..., None])
     f = tint(f, WORDS * ramp(t, 0.0, 0.4), MINT)
-    sec, k = where(t)
+    src, sec, k = where(t)
     shot = np.zeros((H, W, 3), np.float32)
-    shot[DEV[1] + BEZEL:DEV[1] + BEZEL + SH, DEV[0] + BEZEL:DEV[0] + BEZEL + SW] = screen_at(sec)
+    shot[DEV[1] + BEZEL:DEV[1] + BEZEL + SH, DEV[0] + BEZEL:DEV[0] + BEZEL + SW] = screen_at(src, sec)
     b = BODY[..., None]
     f = f * (1 - b) + np.array([10, 12, 12], np.float32) * b
     s = SCREEN[..., None]
@@ -227,7 +231,7 @@ def compose(i):
 
 if preview:
     mids = {}
-    for t0, t1, a, b, k in TIMELINE: mids[k] = int((t0 + t1) / 2 * FPS)
+    for t0, t1, _s, a, b, k in TIMELINE: mids[k] = int((t0 + t1) / 2 * FPS)
     picks = [mids[k] for k in sorted(mids)]
     tiles = [Image.fromarray(compose(i)) for i in (picks if PHONE else [picks[1], picks[2]])]
     tw = 432 if PHONE else 960
