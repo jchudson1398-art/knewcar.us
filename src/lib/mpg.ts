@@ -9,8 +9,13 @@ export interface Sticker {
   city?: number | null; highway?: number | null; combined?: number | null;
   rangeMiles?: number | null; mpge?: number | null; cityMpge?: number | null; highwayMpge?: number | null;
   electricRangeMiles?: number | null;
+  source?: string;
 }
-const D = data as unknown as { models: Record<string, { years: number[]; versions: Sticker[] }>; configs: Record<string, Sticker> };
+/** A model the EPA file does not list: the manufacturer's own EPA estimates, or Jacob's "Est." figures. */
+export interface Extra { source?: string; sourceUrl?: string; note?: string; estimate?: { name: string; parts: [string, string][] }[] }
+const D = data as unknown as { models: Record<string, { years?: number[]; versions?: Sticker[] } & Extra>; configs: Record<string, Sticker> };
+/** Where a model's numbers come from, when not the EPA file. */
+export const extraFor = (key: string): Extra | null => (D.models[key] && !D.models[key].years ? D.models[key] : null);
 
 /** The credit line fueleconomy.gov asks for. */
 export const EPA_CREDIT = "Courtesy of FuelEconomy.gov, U.S. Dept. of Energy.";
@@ -31,6 +36,7 @@ export function stickerParts(s: Sticker): [string, string][] {
     return out;
   }
   if (s.kind === "plugIn" && s.electricRangeMiles) out.push(["Electric", `${s.electricRangeMiles} mi`]);
+  if (s.kind === "plugIn" && s.mpge) out.push(["Combined", `${s.mpge} MPGe`]);
   if (s.city) out.push(["City", `${s.city} MPG`]);
   if (s.highway) out.push(["Highway", `${s.highway} MPG`]);
   if (s.combined) out.push(["Combined", `${s.combined} MPG`]);
@@ -41,5 +47,6 @@ export function stickerParts(s: Sticker): [string, string][] {
 export function stickerLine(s: Sticker): string {
   if (s.kind === "electric") return [s.rangeMiles && `${s.rangeMiles} mi range`, s.mpge && `${s.mpge} MPGe`].filter(Boolean).join(" / ");
   const mpg = [s.city && `${s.city} city`, s.highway && `${s.highway} hwy`, s.combined && `${s.combined} combined`].filter(Boolean).join(" / ");
+  if (s.kind === "plugIn" && !mpg) return [s.electricRangeMiles && `${s.electricRangeMiles} mi electric`, s.mpge && `${s.mpge} MPGe`].filter(Boolean).join(" / ");
   return s.kind === "plugIn" && s.electricRangeMiles ? `${s.electricRangeMiles} mi electric, then ${mpg} MPG` : `${mpg} MPG`;
 }

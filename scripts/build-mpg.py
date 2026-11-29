@@ -147,6 +147,28 @@ for car in sorted(catalog, key=lambda c: c["key"]):
             by_config[f'{x["key"]}|{x["year"]}|{x["trim"]}|{x["drive"] or ""}|{x["body"] or ""}'] = s; exact += 1
     report.append(f"{car['key']} ({exact} configurations with one exact rating): " + "; ".join(f"{v['name']} {v.get('combined') or v.get('rangeMiles')}" for v in versions))
 
+# ---- Models the EPA file does not list (checklist item 12): the manufacturer's own EPA estimates, or Jacob's
+# "Est." figures. Kept in scripts/epa/not-in-epa-file.json and marked with their kind and source.
+extra = json.load(open("scripts/epa/not-in-epa-file.json"))["models"]
+for key, e in extra.items():
+    assert key in {c["key"] for c in catalog}, f"{key} is not a model on the site"
+    assert key not in out, f"{key} already has EPA data; remove it from not-in-epa-file.json"
+    if e["kind"] == "estimate":
+        out[key] = {"estimate": e["lines"]}
+        missing.remove(key); continue
+    versions = [{"kind": "plugIn", "name": v["name"], "combined": v.get("combined"), "mpge": v.get("mpge"),
+                 "electricRangeMiles": v.get("electricRangeMiles")} for v in e["versions"]]
+    out[key] = {"versions": versions, "source": e["source"], "sourceUrl": e["sourceUrl"], "note": e["note"]}
+    missing.remove(key)
+    for x in configs:
+        if x["key"] != key: continue
+        fits = [v for v in e["versions"] if (not v["trims"] or x["trim"] in v["trims"]) and v.get("year", x["year"]) == x["year"]]
+        if len(fits) == 1:
+            v = fits[0]
+            by_config[f'{x["key"]}|{x["year"]}|{x["trim"]}|{x["drive"] or ""}|{x["body"] or ""}'] = {
+                "kind": "plugIn", "combined": v.get("combined"), "mpge": v.get("mpge"), "electricRangeMiles": v.get("electricRangeMiles"), "source": e["source"]}
+    report.append(f"{key} (from {e['source']}, not the EPA file): " + "; ".join(v["name"] for v in e["versions"]))
+
 json.dump({"models": out, "configs": by_config}, open("src/data/mpg.json", "w"), separators=(",", ":"), sort_keys=True)
 open("scripts/epa/match-report.txt", "w").write(
     "EPA versions matched to each model (EPA version name, then combined MPG, or range in miles for electric).\n\n" + "\n".join(report) +

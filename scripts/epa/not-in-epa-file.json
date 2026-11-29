@@ -1,0 +1,74 @@
+{
+  "_about": "Fuel economy for models the EPA file does not list (checklist item 12, 2026-11-29). Two kinds, never mixed with EPA data: 'manufacturer' entries are the manufacturer's own published EPA estimates, quoted in docs/research/2026-11-29-plug-in-hybrid-manufacturer-ratings.md; 'estimate' entries are Jacob's decision of 2026-11-29 ('For the ones not rated, let's do a simple est. for estimated', after being told they are owner reports, not official) and come from the Google search he sent (docs/research/2026-11-29-jacob-mpg-search/), which summarised owner reports on Reddit, Facebook and dealer sites. They are shown labelled 'Est.' and never sent to the app's database.",
+  "models": {
+    "toyota-rav4-plug-in-hybrid": {
+      "kind": "manufacturer",
+      "source": "Toyota",
+      "sourceUrl": "https://www.toyota.com/rav4pluginhybrid/2026/",
+      "note": "Toyota's EPA estimates for 2026. Electric range is given for the SE.",
+      "versions": [
+        { "name": "SE", "trims": ["SE"], "combined": 40, "mpge": 101, "electricRangeMiles": 54 },
+        { "name": "XSE", "trims": ["XSE"], "combined": 40, "mpge": 96 },
+        { "name": "Woodland", "trims": ["Woodland"], "combined": 37, "mpge": 94 },
+        { "name": "GR SPORT", "trims": ["GR SPORT"], "combined": 36, "mpge": 86 }
+      ]
+    },
+    "toyota-prius-plug-in-hybrid": {
+      "kind": "manufacturer",
+      "source": "Toyota",
+      "sourceUrl": "https://www.toyota.com/priuspluginhybrid/2026/ and https://www.toyota.com/vehicles/priuspluginhybrid/2027",
+      "note": "Toyota's EPA estimates. Electric range is given for the 2027 SE. Toyota's 2027 page lists the SE at 52 MPG combined in its trim list and 51 in its text; the trim list is used.",
+      "versions": [
+        { "name": "2026 SE", "year": 2026, "trims": ["SE"], "combined": 52, "mpge": 128 },
+        { "name": "2026 XSE, XSE Premium", "year": 2026, "trims": ["XSE", "XSE Premium"], "combined": 48, "mpge": 114 },
+        { "name": "2027 SE", "year": 2027, "trims": ["SE"], "combined": 52, "mpge": 128, "electricRangeMiles": 44 },
+        { "name": "2027 XSE, XSE Premium, Nightshade", "year": 2027, "trims": ["XSE", "XSE Premium", "Nightshade"], "combined": 47, "mpge": 114 }
+      ]
+    },
+    "nissan-rogue-plug-in-hybrid": {
+      "kind": "manufacturer",
+      "source": "Nissan",
+      "sourceUrl": "https://www.nissanusa.com/vehicles/crossovers-suvs/rogue-plug-in-hybrid.html",
+      "note": "Nissan's EPA estimates for 2026. Nissan does not state the MPG on gas alone.",
+      "versions": [
+        { "name": "Rogue Plug-in Hybrid", "trims": [], "mpge": 64, "electricRangeMiles": 38 }
+      ]
+    },
+    "chevrolet-silverado-2500-hd": {
+      "kind": "estimate",
+      "lines": [
+        { "name": "6.6L gas V8, unloaded", "parts": [["Combined", "12-13 MPG"], ["Highway", "16-17 MPG"]] },
+        { "name": "6.6L Duramax diesel, unloaded", "parts": [["Highway", "17-20 MPG"]] }
+      ]
+    },
+    "chevrolet-silverado-3500-hd": {
+      "kind": "estimate",
+      "lines": [
+        { "name": "6.6L gas V8, unloaded", "parts": [["Combined", "12-13 MPG"], ["Highway", "16-17 MPG"]] },
+        { "name": "6.6L Duramax diesel, unloaded", "parts": [["Highway", "17-20 MPG"]] }
+      ]
+    },
+    "ford-super-duty": {
+      "kind": "estimate",
+      "lines": [
+        { "name": "6.8L or 7.3L gas V8, unloaded", "parts": [["Combined", "low to mid teens MPG"]] },
+        { "name": "6.7L Power Stroke diesel, unloaded", "parts": [["Highway", "18-22 MPG"]] }
+      ]
+    },
+    "chevrolet-express-cargo": {
+      "kind": "estimate",
+      "lines": [ { "name": "Unloaded", "parts": [["Combined", "13-15 MPG"]] } ]
+    },
+    "chevrolet-express-passenger": {
+      "kind": "estimate",
+      "lines": [ { "name": "Unloaded", "parts": [["Combined", "13-15 MPG"]] } ]
+    },
+    "ford-transit": {
+      "kind": "estimate",
+      "lines": [
+        { "name": "Cargo van, 3.5L V6", "parts": [["City", "14-15 MPG"], ["Highway", "18-19 MPG"]] },
+        { "name": "15-seat passenger van", "parts": [["City", "12-13 MPG"], ["Highway", "16-17 MPG"]] }
+      ]
+    }
+  }
+}

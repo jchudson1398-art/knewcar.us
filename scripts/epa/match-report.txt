@@ -136,5 +136,8 @@ volkswagen-jetta (4 configurations with one exact rating): Jetta FWD 34; Jetta S
 volkswagen-jetta-gli (1 configurations with one exact rating): GLI FWD 29
 volkswagen-taos (4 configurations with one exact rating): Taos 4motion 28; Taos FWD 30
 volkswagen-tiguan (4 configurations with one exact rating): Tiguan 4motion 25; Tiguan FWD 28; Tiguan S FWD 29; Tiguan SEL 4Motion 25
+toyota-rav4-plug-in-hybrid (from Toyota, not the EPA file): SE; XSE; Woodland; GR SPORT
+toyota-prius-plug-in-hybrid (from Toyota, not the EPA file): 2026 SE; 2026 XSE, XSE Premium; 2027 SE; 2027 XSE, XSE Premium, Nightshade
+nissan-rogue-plug-in-hybrid (from Nissan, not the EPA file): Rogue Plug-in Hybrid
 
-No EPA record found (no MPG shown): chevrolet-express-cargo, chevrolet-express-passenger, chevrolet-silverado-2500-hd, chevrolet-silverado-3500-hd, ford-super-duty, ford-transit, nissan-rogue-plug-in-hybrid, toyota-prius-plug-in-hybrid, toyota-rav4-plug-in-hybrid
+No EPA record found (no MPG shown): 

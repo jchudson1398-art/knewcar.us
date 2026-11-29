@@ -1,7 +1,7 @@
 // "About this model": a short description written only from facts the site holds for the model (checklist item 4,
 // 2026-11-29). Nothing is opinion and nothing is guessed: a fact the site does not have is left out of the sentence.
 import { CONFIGS, money, type Car } from "./catalog";
-import { epaVersions, stickerLine } from "./mpg";
+import { epaVersions, extraFor, stickerLine } from "./mpg";
 
 const article = (w: string) => (/^[aeiou]|^suv/i.test(w) ? "an" : "a");
 const list = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} or ${xs[xs.length - 1]}`);
@@ -38,7 +38,8 @@ export function aboutModel(car: Car): string[] {
   // Fuel economy: one rating is given as the sticker; several are left to the list on the page, never a range.
   const v = epaVersions(car.key);
   const distinct = [...new Set(v.map((s) => stickerLine(s)))];
-  if (distinct.length === 1) out.push(`The EPA rates it at ${distinct[0].replace(" / ", ", ").replace(" / ", " and ")}.`);
-  else if (distinct.length > 1) out.push(`The EPA's rating for each version is listed below.`);
+  if (distinct.length === 1) out.push(`${extraFor(car.key)?.source ? `${extraFor(car.key)!.source} rates it` : "The EPA rates it"} at ${distinct[0].replace(" / ", ", ").replace(" / ", " and ")}.`);
+  else if (distinct.length > 1) out.push(extraFor(car.key)?.source ? `${extraFor(car.key)!.source}'s EPA estimate for each version is listed below.` : `The EPA's rating for each version is listed below.`);
+  else if (extraFor(car.key)?.estimate) out.push(`The EPA does not rate it; estimated fuel economy is listed below.`);
   return out;
 }
