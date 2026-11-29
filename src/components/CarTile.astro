@@ -1,6 +1,8 @@
 ---
 // One card in the grid. With a configuration it shows that exact build (trim, year, drivetrain, body) with its own
-// photo and MSRP; with a trim, that trim; with neither, the model and its lowest verified MSRP. Either way it opens the model's page with every trim. No payments or offers.
+// photo and MSRP; with a trim, that trim; with neither, the model and its lowest verified MSRP. No payments or offers.
+// Clicking a model card opens the model's page. Clicking a configuration card flips it over to show that build's
+// details, with a link on the back to the model's page (Jacob, 2026-11-29). Without JavaScript every card is a link.
 import { carImage, carName, carSearchText, carUrl, money, priceLabel, trimImage, type Car, type Config } from "../lib/catalog";
 interface Props { car: Car; trim?: Car["trims"][number]; config?: Config; eager?: boolean; hide?: boolean }
 const { car, trim, config, eager = false, hide = false } = Astro.props;
@@ -20,16 +22,30 @@ const text = config ? `${carSearchText(car)} ${config.year} ${config.trim} ${con
 // Configuration photos come in two sizes; sharp screens and phones pick the larger one.
 const srcset = config ? `/img/cfg/${config.img}.webp 560w, /img/cfg/${config.img}-lg.webp 1040w` : undefined;
 const image = config ? `/img/cfg/${config.img}.webp` : trim ? trimImage(car, trim) : carImage(car);
+// The back of a configuration card: only facts the site already holds for that build and its model.
+const range = car.msrpFrom && car.msrpTo ? (car.msrpFrom === car.msrpTo ? money(car.msrpFrom) : `${money(car.msrpFrom)} to ${money(car.msrpTo)}`) : null;
+const facts: [string, string][] = config
+  ? ([
+      ["MSRP", config.msrp ? money(config.msrp) : "In the app"],
+      ["Drivetrain", config.drive ?? ""],
+      ["Body", config.body ?? ""],
+      ["Type", car.type ?? ""],
+      ["Fuel", fuel ?? ""],
+      [`All ${car.model}`, range ? `${range} MSRP` : ""],
+    ] as [string, string][]).filter(([, v]) => v)
+  : [];
 ---
 
-<article class="tile" data-tile hidden={hide} data-kind={config ? "config" : trim ? "trim" : "model"} data-make={car.make} data-text={text} data-type={car.type ?? ""} data-fuel={fuel ?? ""} data-drive={config?.drive ?? ""} data-price={price ?? ""} data-name-sort={`${car.make} ${car.model} ${9999 - year} ${sub}`}>
-  <a class="frame" href={carUrl(car)} aria-label={`${full}: see every configuration`}>
+<article class={config ? "tile flips" : "tile"} data-tile hidden={hide} data-kind={config ? "config" : trim ? "trim" : "model"} data-make={car.make} data-text={text} data-type={car.type ?? ""} data-fuel={fuel ?? ""} data-drive={config?.drive ?? ""} data-price={price ?? ""} data-name-sort={`${car.make} ${car.model} ${9999 - year} ${sub}`}>
+  <div class="faces">
+  <div class="face front">
+  <a class="frame" href={carUrl(car)} data-flip={config ? "" : undefined} aria-label={config ? `${full}: show details` : `${full}: see every configuration`}>
     <img src={image} srcset={srcset} sizes={srcset ? "(max-width: 420px) 100vw, (max-width: 720px) 50vw, 390px" : undefined} alt={full} width="560" height="420" loading={eager ? "eager" : "lazy"} decoding="async" />
     {fuel && <span class="fuel">{fuel}</span>}
   </a>
   <div class="info">
     <div class="row">
-      <h3><a href={carUrl(car)}>{title}</a></h3>
+      <h3><a href={carUrl(car)} data-flip={config ? "" : undefined}>{title}</a></h3>
       <button type="button" class="save" data-save={car.key} aria-pressed="false" aria-label={`Save ${carName(car)}`}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg></button>
     </div>
     <p class="sub">{sub}</p>
@@ -38,10 +54,71 @@ const image = config ? `/img/cfg/${config.img}.webp` : trim ? trimImage(car, tri
       <button type="button" class="cmp" data-compare={car.key} data-compare-short aria-pressed="false">Compare</button>
     </div>
   </div>
+  </div>
+  {config && (
+    <div class="face back" aria-hidden="true" inert>
+      <div class="back-head">
+        <p class="b-title">{title}</p>
+        <p class="b-sub">{sub}</p>
+      </div>
+      <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <p class="b-note">MSRP is the manufacturer's price, without destination.</p>
+      <div class="b-actions">
+        <a class="b-link" href={carUrl(car)}>All {car.configs} {car.model} configurations <span aria-hidden="true">→</span></a>
+        <button type="button" class="b-back" data-unflip aria-label={`Back to the photo of ${full}`}>Back</button>
+      </div>
+    </div>
+  )}
+  </div>
 </article>
 
+<script>
+  // Configuration cards turn over when the photo or the name is clicked, and turn back with "Back" or Escape.
+  // Only one card is turned over at a time.
+  const turn = (tile: HTMLElement, on: boolean) => {
+    tile.classList.toggle("flipped", on);
+    const front = tile.querySelector<HTMLElement>(".front")!, back = tile.querySelector<HTMLElement>(".back")!;
+    front.toggleAttribute("inert", on); front.setAttribute("aria-hidden", String(on));
+    back.toggleAttribute("inert", !on); back.setAttribute("aria-hidden", String(!on));
+    (on ? back.querySelector<HTMLElement>(".b-back") : front.querySelector<HTMLElement>("[data-flip]"))?.focus({ preventScroll: true });
+  };
+  document.addEventListener("click", (e) => {
+    const el = e.target as HTMLElement;
+    const flip = el.closest<HTMLElement>("[data-flip]");
+    if (flip && !(e as MouseEvent).metaKey && !(e as MouseEvent).ctrlKey) {
+      e.preventDefault();
+      document.querySelectorAll<HTMLElement>(".tile.flipped").forEach((t) => turn(t, false));
+      turn(flip.closest<HTMLElement>(".tile")!, true);
+      return;
+    }
+    const back = el.closest<HTMLElement>("[data-unflip]");
+    if (back) turn(back.closest<HTMLElement>(".tile")!, false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    document.querySelectorAll<HTMLElement>(".tile.flipped").forEach((t) => turn(t, false));
+  });
+</script>
+
 <style>
-  .tile { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .tile { min-width: 0; }
+  .faces { display: grid; perspective: 1400px; }
+  .face { grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .55s cubic-bezier(.4, 0, .2, 1); }
+  .front { display: flex; flex-direction: column; gap: 8px; }
+  .back { transform: rotateY(180deg); display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 12px; border-radius: 12px; background: #0b221c; border: 1px solid rgba(92, 235, 196, 0.45); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); overflow: hidden; }
+  .tile.flipped .front { transform: rotateY(-180deg); }
+  .tile.flipped .back { transform: rotateY(0deg); }
+  .b-title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+  .b-sub { margin: 0; font-size: 13px; color: var(--sub); }
+  .back dl { margin: 2px 0 0; display: grid; gap: 3px; }
+  .back dl div { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; border-bottom: 1px solid rgba(160, 230, 205, 0.1); padding-bottom: 3px; }
+  .back dt { color: var(--sub); }
+  .back dd { margin: 0; font-weight: 700; text-align: right; }
+  .b-note { margin: 0; font-size: 11px; color: var(--sub); }
+  .b-actions { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .b-link { font-size: 13px; font-weight: 700; color: var(--mint); }
+  .b-back { flex: none; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(160, 230, 205, 0.35); background: none; color: var(--text); font: 600 13px var(--font); cursor: pointer; }
+  .b-back:hover { border-color: var(--mint); color: var(--mint); }
   .tile[hidden] { display: none; }
   .frame { position: relative; display: block; border-radius: 12px; overflow: hidden; background: #0b221c; border: 1px solid rgba(160, 230, 205, 0.12); transition: border-color .2s ease, box-shadow .2s ease; }
   .frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 58%; transition: transform .5s ease; }
@@ -62,5 +139,5 @@ const image = config ? `/img/cfg/${config.img}.webp` : trim ? trimImage(car, tri
   .cmp { min-height: 44px; margin: -4px 0; padding: 0 0 0 8px; font: 600 12px var(--font); color: var(--sub); gap: 5px; white-space: nowrap; }
   .cmp::before { content: "\21C6"; font-size: 13px; }
   .cmp[aria-pressed="true"] { color: var(--mint); }
-  @media (prefers-reduced-motion: reduce) { .frame, .frame img { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .frame, .frame img, .face { transition: none; } }
 </style>
