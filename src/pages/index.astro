@@ -108,12 +108,16 @@ const steps = [
   <section class="section app" id="app">
     <div class="wrap app-grid" data-slider>
       <div class="app-copy">
+        <!-- Both headlines sit in the same spot, so the section is always as tall as the longer one and nothing
+             below them moves when the slider passes step 4. -->
+        <div class="copies">
         <div class="copy-a" data-copy="a">
           <h2>Live in Texas? <span class="mint">Get the app</span> and explore all your options based on <span class="grad">YOUR situation.</span></h2>
         </div>
         <div class="copy-b" data-copy="b" hidden>
           <h2>Browse <span class="mint">offers, incentives, special rates and rebates</span> before making your final decision.</h2>
           <p class="afford">Find options you may not have thought you could afford.</p>
+        </div>
         </div>
         <ol class="steps">
           {steps.map((s, i) => (
@@ -272,8 +276,9 @@ const steps = [
   /* App slider */
   .app-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
   .app-copy h2 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.08; }
-  .app-copy [hidden] { display: none; }
-  .copy-a, .copy-b { min-height: 190px; }
+  .copies { display: grid; }
+  .copy-a, .copy-b { grid-area: 1 / 1; }
+  .app-copy .copies > [hidden] { display: block; visibility: hidden; }
   .afford { color: var(--mint); font-weight: 600; font-size: 19px; margin: 12px 0 0; }
   .steps { list-style: none; margin: 18px 0 22px; padding: 0; display: grid; gap: 4px; }
   .steps button {
