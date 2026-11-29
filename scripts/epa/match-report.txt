@@ -1,140 +1,140 @@
-EPA versions matched to each model (year, EPA model name, type, drive, combined MPG or MPGe).
+EPA versions matched to each model (EPA version name, then combined MPG, or range in miles for electric).
 
-chevrolet-blazer: 2026 Blazer AWD (gas, All-Wheel Drive) 21 comb; 2026 Blazer AWD (gas, All-Wheel Drive) 24 comb; 2026 Blazer FWD (gas, Front-Wheel Drive) 22 comb; 2026 Blazer FWD (gas, Front-Wheel Drive) 25 comb
-chevrolet-blazer-ev: 2026 Blazer EV AWD (EV, All-Wheel Drive) 94 comb; 2026 Blazer EV AWD SS (EV, All-Wheel Drive) 85 comb; 2026 Blazer EV FWD (EV, Front-Wheel Drive) 104 comb; 2026 Blazer EV FWD 22 inch tire (EV, Front-Wheel Drive) 95 comb; 2027 Blazer EV AWD (EV, All-Wheel Drive) 94 comb; 2027 Blazer EV AWD SS (EV, All-Wheel Drive) 85 comb; 2027 Blazer EV FWD (EV, Front-Wheel Drive) 104 comb; 2027 Blazer EV FWD 22 inch tire (EV, Front-Wheel Drive) 95 comb
-chevrolet-bolt: 2027 BOLT (EV, Front-Wheel Drive) 120 comb
-chevrolet-colorado: 2026 Colorado 2WD (gas, Rear-Wheel Drive) 21 comb; 2026 Colorado 4WD (gas, 4-Wheel Drive) 19 comb; 2026 Colorado Mud Terrain Tires 4WD (gas, 4-Wheel Drive) 18 comb; 2026 Colorado ZR2 4WD (gas, 4-Wheel Drive) 17 comb; 2026 Colorado ZR2 Bison 4WD (gas, 4-Wheel Drive) 16 comb
-chevrolet-corvette-grand-sport: 2027 Corvette Grand Sport (gas, Rear-Wheel Drive) 17 comb
-chevrolet-corvette-stingray: 2026 Corvette (gas, Rear-Wheel Drive) 19 comb; 2027 Corvette (gas, Rear-Wheel Drive) 18 comb
-chevrolet-equinox: 2026 Equinox AWD (gas, All-Wheel Drive) 26 comb; 2026 Equinox FWD (gas, Front-Wheel Drive) 27 comb; 2027 Equinox AWD (gas, All-Wheel Drive) 26 comb; 2027 Equinox FWD (gas, Front-Wheel Drive) 27 comb
-chevrolet-equinox-ev: 2026 Equinox EV AWD (11 kW Charger) (EV, All-Wheel Drive) 103 comb; 2026 Equinox EV AWD (19 kW Charger) (EV, All-Wheel Drive) 96 comb; 2026 Equinox EV FWD (EV, Front-Wheel Drive) 108 comb; 2027 Equinox EV AWD (EV, All-Wheel Drive) 103 comb; 2027 Equinox EV FWD (EV, Front-Wheel Drive) 108 comb
-chevrolet-silverado-1500: 2026 Silverado (with Sport Mode) 2WD (gas, Rear-Wheel Drive) 18 comb; 2026 Silverado (with Sport Mode) 2WD (gas, Rear-Wheel Drive) 19 comb; 2026 Silverado (with Sport Mode) 4WD (Diesel, 4-Wheel Drive) 24 comb; 2026 Silverado (with Sport Mode) 4WD (gas, 4-Wheel Drive) 17 comb; 2026 Silverado (with Sport Mode) 4WD M6 (gas, 4-Wheel Drive) 18 comb; 2026 Silverado 2WD (Diesel, Rear-Wheel Drive) 25 comb; 2026 Silverado 2WD (gas, Rear-Wheel Drive) 17 comb; 2026 Silverado 2WD (gas, Rear-Wheel Drive) 20 comb; 2026 Silverado 4WD  (Flex Fuel) (FFV, 4-Wheel Drive) 17 comb; 2026 Silverado 4WD (Diesel, 4-Wheel Drive) 23 comb; 2026 Silverado 4WD (gas, 4-Wheel Drive) 17 comb; 2026 Silverado 4WD 4M (gas, 4-Wheel Drive) 19 comb; 2026 Silverado 4WD ZR2 (Sport/Off Road) (Diesel, 4-Wheel Drive) 21 comb; 2026 Silverado 4WD ZR2 (gas, 4-Wheel Drive) 15 comb; 2026 Silverado Mud Terrain Tires (Sport Mode) 4WD (gas, 4-Wheel Drive) 16 comb; 2026 Silverado Mud Terrain Tires (with Sport Mode) 4WD (gas, 4-Wheel Drive) 17 comb; 2026 Silverado Mud Terrain Tires 4WD (Diesel, 4-Wheel Drive) 23 comb; 2026 Silverado Mud Terrain Tires 4WD (Sport/off road) (Diesel, 4-Wheel Drive) 23 comb; 2026 Silverado Mud Terrain Tires 4WD (gas, 4-Wheel Drive) 15 comb; 2026 Silverado Mud Terrain Tires 4WD (gas, 4-Wheel Drive) 16 comb; 2026 Silverado Mud Terrain Tires 4WD 4M (gas, 4-Wheel Drive) 17 comb; 2026 Silverado Mud Terrain Tires 4WD FFV (FFV, 4-Wheel Drive) 17 comb
-chevrolet-silverado-ev: 2026 Silverado EV Ext Range (11kW Charger) (EV, 4-Wheel Drive) 68 comb; 2026 Silverado EV Ext Range (19kW Charger) (EV, 4-Wheel Drive) 64 comb; 2026 Silverado EV Ext Range WT (EV, 4-Wheel Drive) 70 comb; 2026 Silverado EV Max Range WT (19kW Charger) (EV, 4-Wheel Drive) 68 comb; 2026 Silverado EV Std Range (11kW Charger) (EV, 4-Wheel Drive) 67 comb; 2026 Silverado EV Std Range WT (11kW Charger) (EV, 4-Wheel Drive) 68 comb
-chevrolet-suburban: 2026 Suburban 2WD (Diesel, Rear-Wheel Drive) 23 comb; 2026 Suburban 2WD (gas, Rear-Wheel Drive) 16 comb; 2026 Suburban 2WD (gas, Rear-Wheel Drive) 17 comb; 2026 Suburban 4WD (Diesel, 4-Wheel Drive) 22 comb; 2026 Suburban 4WD (gas, 4-Wheel Drive) 16 comb; 2027 Suburban 2WD (Diesel, Rear-Wheel Drive) 23 comb; 2027 Suburban 2WD (gas, Rear-Wheel Drive) 16 comb; 2027 Suburban 2WD (gas, Rear-Wheel Drive) 17 comb; 2027 Suburban 4WD (Diesel, 4-Wheel Drive) 22 comb; 2027 Suburban 4WD (gas, 4-Wheel Drive) 16 comb
-chevrolet-tahoe: 2026 Tahoe 2WD (Diesel, Rear-Wheel Drive) 24 comb; 2026 Tahoe 2WD (gas, Rear-Wheel Drive) 17 comb; 2026 Tahoe 4WD (Diesel, 4-Wheel Drive) 22 comb; 2026 Tahoe 4WD (gas, 4-Wheel Drive) 16 comb; 2026 Tahoe 4WD (gas, 4-Wheel Drive) 17 comb; 2027 Tahoe 2WD (Diesel, Rear-Wheel Drive) 24 comb; 2027 Tahoe 2WD (gas, Rear-Wheel Drive) 17 comb; 2027 Tahoe 4WD (Diesel, 4-Wheel Drive) 22 comb; 2027 Tahoe 4WD (gas, 4-Wheel Drive) 16 comb; 2027 Tahoe 4WD (gas, 4-Wheel Drive) 17 comb
-chevrolet-trailblazer: 2026 Trailblazer AWD (gas, All-Wheel Drive) 27 comb; 2026 Trailblazer FWD (gas, Front-Wheel Drive) 31 comb; 2026 Trailblazer FWD FFV (FFV, Front-Wheel Drive) 30 comb
-chevrolet-traverse: 2026 Traverse AWD (gas, All-Wheel Drive) 21 comb; 2026 Traverse FWD (gas, Front-Wheel Drive) 22 comb; 2027 Traverse AWD (gas, All-Wheel Drive) 21 comb; 2027 Traverse FWD (gas, Front-Wheel Drive) 22 comb
-chevrolet-trax: 2026 Trax (gas, Front-Wheel Drive) 29 comb; 2026 Trax FFV (FFV, Front-Wheel Drive) 30 comb
-ford-bronco: 2026 Bronco 4WD (gas, Part-time 4-Wheel Drive) 17 comb; 2026 Bronco 4WD (gas, Part-time 4-Wheel Drive) 19 comb; 2026 Bronco 4WD (gas, Part-time 4-Wheel Drive) 20 comb; 2026 Bronco Badlands 4WD (gas, Part-time 4-Wheel Drive) 17 comb; 2026 Bronco Badlands 4WD (gas, Part-time 4-Wheel Drive) 18 comb; 2026 Bronco Outer Banks 4WD (gas, Part-time 4-Wheel Drive) 20 comb; 2026 Bronco Raptor 4WD (gas, Part-time 4-Wheel Drive) 15 comb; 2026 Bronco Sasquatch 4WD (gas, Part-time 4-Wheel Drive) 18 comb
-ford-bronco-sport: 2026 Bronco Sport 4WD (gas, 4-Wheel Drive) 23 comb; 2026 Bronco Sport 4WD (gas, Part-time 4-Wheel Drive) 27 comb; 2026 Bronco Sport Sasquatch 4WD (gas, 4-Wheel Drive) 24 comb
-ford-expedition: 2026 Expedition 2WD (gas, Rear-Wheel Drive) 19 comb; 2026 Expedition 4WD (gas, Part-time 4-Wheel Drive) 18 comb; 2027 Expedition 2WD (gas, Rear-Wheel Drive) 18 comb; 2027 Expedition 4WD (gas, Part-time 4-Wheel Drive) 18 comb
-ford-explorer: 2026 Explorer AWD (gas, Part-time 4-Wheel Drive) 20 comb; 2026 Explorer AWD (gas, Part-time 4-Wheel Drive) 23 comb; 2026 Explorer RWD (gas, Rear-Wheel Drive) 21 comb; 2026 Explorer RWD (gas, Rear-Wheel Drive) 24 comb; 2026 Explorer Tremor AWD (gas, Part-time 4-Wheel Drive) 19 comb; 2026 Explorer Tremor AWD (gas, Part-time 4-Wheel Drive) 21 comb; 2027 Explorer AWD (gas, Part-time 4-Wheel Drive) 20 comb; 2027 Explorer AWD (gas, Part-time 4-Wheel Drive) 23 comb; 2027 Explorer RWD (gas, Rear-Wheel Drive) 20 comb; 2027 Explorer RWD (gas, Rear-Wheel Drive) 21 comb; 2027 Explorer RWD (gas, Rear-Wheel Drive) 23 comb; 2027 Explorer Tremor AWD (gas, Part-time 4-Wheel Drive) 19 comb; 2027 Explorer Tremor AWD (gas, Part-time 4-Wheel Drive) 20 comb
-ford-f-150: 2026 F150 Pickup 2WD (gas, Rear-Wheel Drive) 19 comb; 2026 F150 Pickup 2WD (gas, Rear-Wheel Drive) 20 comb; 2026 F150 Pickup 2WD (gas, Rear-Wheel Drive) 21 comb; 2026 F150 Pickup 2WD HEV (Hybrid, Rear-Wheel Drive) 24 comb; 2026 F150 Pickup 4WD (gas, Part-time 4-Wheel Drive) 19 comb; 2026 F150 Pickup 4WD (gas, Part-time 4-Wheel Drive) 20 comb; 2026 F150 Pickup 4WD HEV (Hybrid, Part-time 4-Wheel Drive) 23 comb; 2026 F150 Pickup Tremor 4WD (gas, Part-time 4-Wheel Drive) 17 comb; 2026 F150 Pickup Tremor 4WD (gas, Part-time 4-Wheel Drive) 18 comb; 2026 F150 RAPTOR 4WD (gas, Part-time 4-Wheel Drive) 16 comb
-ford-maverick: 2026 Maverick AWD (gas, Part-time 4-Wheel Drive) 25 comb; 2026 Maverick FWD (gas, Front-Wheel Drive) 26 comb; 2026 Maverick HEV AWD (Hybrid, Part-time 4-Wheel Drive) 37 comb; 2026 Maverick HEV FWD (Hybrid, Front-Wheel Drive) 38 comb; 2026 Maverick Lariat HEV AWD (Hybrid, Part-time 4-Wheel Drive) 36 comb; 2026 Maverick Lobo AWD (gas, 4-Wheel Drive) 24 comb; 2026 Maverick Tremor AWD (gas, 4-Wheel Drive) 23 comb
-ford-mustang: 2026 Mustang (gas, Rear-Wheel Drive) 18 comb; 2026 Mustang (gas, Rear-Wheel Drive) 19 comb; 2026 Mustang (gas, Rear-Wheel Drive) 26 comb; 2026 Mustang Dark Horse (gas, Rear-Wheel Drive) 17 comb; 2026 Mustang Dark Horse SC (gas, Rear-Wheel Drive) 14 comb; 2026 Mustang Performance Package (gas, Rear-Wheel Drive) 25 comb
-ford-mustang-mach-e: 2026 Mustang Mach-E AWD (EV, All-Wheel Drive) 100 comb; 2026 Mustang Mach-E AWD Extended (EV, All-Wheel Drive) 104 comb; 2026 Mustang Mach-E GT (EV, All-Wheel Drive) 90 comb; 2026 Mustang Mach-E RWD (EV, Rear-Wheel Drive) 107 comb; 2026 Mustang Mach-E RWD Extended (EV, Rear-Wheel Drive) 110 comb; 2026 Mustang Mach-E Rally (EV, All-Wheel Drive) 84 comb
-ford-ranger: 2026 Ranger 2WD (gas, Rear-Wheel Drive) 23 comb; 2026 Ranger 4WD (gas, Part-time 4-Wheel Drive) 20 comb; 2026 Ranger 4WD (gas, Part-time 4-Wheel Drive) 21 comb; 2026 Ranger RAPTOR 4WD (gas, Part-time 4-Wheel Drive) 17 comb
-honda-accord: 2026 Accord (gas, Front-Wheel Drive) 32 comb; 2026 Accord Hybrid (Hybrid, Front-Wheel Drive) 48 comb; 2026 Accord Hybrid Sport/Touring (Hybrid, Front-Wheel Drive) 44 comb; 2026 Accord SE (gas, Front-Wheel Drive) 31 comb
-honda-civic: 2026 Civic 4Dr (Hybrid, Front-Wheel Drive) 49 comb; 2026 Civic 4Dr (gas, Front-Wheel Drive) 31 comb; 2026 Civic 4Dr (gas, Front-Wheel Drive) 34 comb; 2026 Civic 4Dr (gas, Front-Wheel Drive) 36 comb; 2026 Civic 5Dr (Hybrid, Front-Wheel Drive) 48 comb; 2026 Civic 5Dr (gas, Front-Wheel Drive) 24 comb; 2026 Civic 5Dr (gas, Front-Wheel Drive) 34 comb
-honda-cr-v: 2026 CR-V AWD (Hybrid, All-Wheel Drive) 37 comb; 2026 CR-V AWD (gas, All-Wheel Drive) 29 comb; 2026 CR-V AWD TrailSport (Hybrid, All-Wheel Drive) 35 comb; 2026 CR-V FWD (Hybrid, Front-Wheel Drive) 40 comb; 2026 CR-V FWD (gas, Front-Wheel Drive) 30 comb; 2026 CR-V e-FCEV (eFCV, Front-Wheel Drive) 39 comb; 2027 CR-V AWD (Hybrid, All-Wheel Drive) 37 comb; 2027 CR-V AWD (gas, All-Wheel Drive) 29 comb; 2027 CR-V AWD TrailSport (Hybrid, All-Wheel Drive) 35 comb; 2027 CR-V FWD (Hybrid, Front-Wheel Drive) 40 comb; 2027 CR-V FWD (gas, Front-Wheel Drive) 30 comb
-honda-hr-v: 2027 HR-V AWD (gas, All-Wheel Drive) 27 comb; 2027 HR-V FWD (gas, Front-Wheel Drive) 28 comb
-honda-odyssey: 2026 Odyssey (gas, Front-Wheel Drive) 22 comb; 2027 Odyssey (gas, Front-Wheel Drive) 22 comb
-honda-passport: 2026 Passport AWD (gas, All-Wheel Drive) 21 comb; 2026 Passport AWD Trailsport (gas, All-Wheel Drive) 20 comb; 2027 Passport AWD (gas, All-Wheel Drive) 21 comb; 2027 Passport AWD Trailsport (gas, All-Wheel Drive) 20 comb
-honda-pilot: 2026 Pilot AWD (gas, All-Wheel Drive) 21 comb; 2026 Pilot AWD Touring/Elite/Black (gas, All-Wheel Drive) 21 comb; 2026 Pilot AWD TrailSport (gas, All-Wheel Drive) 20 comb; 2026 Pilot FWD (gas, Front-Wheel Drive) 22 comb
-honda-prelude: 2027 Prelude (Hybrid, Front-Wheel Drive) 44 comb
-honda-prologue: 2026 Prologue AWD Elite (EV, All-Wheel Drive) 95 comb; 2026 Prologue AWD Touring (EV, All-Wheel Drive) 99 comb; 2026 Prologue FWD (EV, Front-Wheel Drive) 104 comb
-honda-ridgeline: 2026 Ridgeline AWD (gas, All-Wheel Drive) 21 comb; 2026 Ridgeline AWD TrailSport (gas, All-Wheel Drive) 20 comb
-hyundai-elantra: 2026 Elantra (gas, Front-Wheel Drive) 31 comb; 2026 Elantra non-ISG (gas, Front-Wheel Drive) 34 comb; 2026 Elantra w/Stop-Start (gas, Front-Wheel Drive) 35 comb
-hyundai-elantra-hybrid: 2026 Elantra Hybrid (Hybrid, Front-Wheel Drive) 50 comb; 2026 Elantra Hybrid Blue (Hybrid, Front-Wheel Drive) 54 comb
-hyundai-ioniq-5: 2027 Ioniq 5 AWD (19inch Wheels) (EV, All-Wheel Drive) 106 comb; 2027 Ioniq 5 AWD (20inch Wheels) (EV, All-Wheel Drive) 98 comb; 2027 Ioniq 5 AWD XRT (EV, All-Wheel Drive) 94 comb; 2027 Ioniq 5 RWD (EV, Rear-Wheel Drive) 114 comb; 2027 Ioniq 5 Standard range (EV, Rear-Wheel Drive) 115 comb
-hyundai-ioniq-5-n: 2026 Ioniq 5 N (EV, All-Wheel Drive) 78 comb
-hyundai-ioniq-9: 2026 Ioniq 9 AWD (EV, All-Wheel Drive) 88 comb; 2026 Ioniq 9 AWD Performance (EV, All-Wheel Drive) 85 comb; 2026 Ioniq 9 RWD (EV, Rear-Wheel Drive) 92 comb
-hyundai-kona: 2026 Kona AWD (gas, All-Wheel Drive) 27 comb; 2026 Kona AWD SX2 1.6T 8AT AWD (gas, All-Wheel Drive) 26 comb; 2026 Kona AWD w/Stop-Start (gas, All-Wheel Drive) 28 comb; 2026 Kona FWD (gas, Front-Wheel Drive) 31 comb; 2026 Kona FWD SX2 1.6T 8AT FWD (gas, Front-Wheel Drive) 28 comb; 2026 Kona FWD w/Stop-Start (gas, Front-Wheel Drive) 31 comb; 2027 Kona AWD (gas, All-Wheel Drive) 26 comb; 2027 Kona AWD (gas, All-Wheel Drive) 27 comb; 2027 Kona FWD (gas, Front-Wheel Drive) 28 comb; 2027 Kona FWD (gas, Front-Wheel Drive) 31 comb
-hyundai-palisade: 2026 Palisade AWD (gas, All-Wheel Drive) 20 comb; 2026 Palisade FWD (gas, Front-Wheel Drive) 21 comb; 2026 Palisade XRT Pro (gas, All-Wheel Drive) 19 comb; 2027 Palisade AWD (gas, All-Wheel Drive) 20 comb; 2027 Palisade FWD (gas, Front-Wheel Drive) 22 comb; 2027 Palisade XRT Pro (gas, All-Wheel Drive) 19 comb
-hyundai-palisade-hybrid: 2026 Palisade Hybrid AWD (Hybrid, All-Wheel Drive) 29 comb; 2026 Palisade Hybrid FWD (Hybrid, Front-Wheel Drive) 31 comb; 2026 Palisade Hybrid FWD Blue (Hybrid, Front-Wheel Drive) 34 comb; 2027 Palisade Hybrid AWD (Hybrid, All-Wheel Drive) 30 comb; 2027 Palisade Hybrid FWD (Hybrid, Front-Wheel Drive) 31 comb; 2027 Palisade Hybrid FWD Blue (Hybrid, Front-Wheel Drive) 34 comb
-hyundai-santa-cruz: 2026 Santa Cruz AWD NX4 OB 2.5 AWD 8AT (gas, All-Wheel Drive) 24 comb; 2026 Santa Cruz AWD NX4 OB 2.5T AWD 8AT (gas, All-Wheel Drive) 20 comb; 2026 Santa Cruz FWD (gas, Front-Wheel Drive) 25 comb; 2026 Santa Cruz XRT AWD (gas, All-Wheel Drive) 20 comb
-hyundai-santa-fe: 2026 Santa Fe AWD (gas, All-Wheel Drive) 23 comb; 2026 Santa Fe AWD XRT (gas, All-Wheel Drive) 21 comb; 2026 Santa Fe FWD (gas, Front-Wheel Drive) 24 comb; 2027 Santa Fe AWD (gas, All-Wheel Drive) 23 comb; 2027 Santa Fe AWD XRT (gas, All-Wheel Drive) 21 comb; 2027 Santa Fe FWD (gas, Front-Wheel Drive) 24 comb
-hyundai-santa-fe-hybrid: 2026 Santa Fe Hybrid AWD (Hybrid, All-Wheel Drive) 34 comb; 2026 Santa Fe Hybrid FWD (Hybrid, Front-Wheel Drive) 36 comb; 2027 Santa Fe Hybrid AWD (Hybrid, All-Wheel Drive) 35 comb; 2027 Santa Fe Hybrid FWD (Hybrid, Front-Wheel Drive) 36 comb
-hyundai-tucson: 2026 Tucson AWD (gas, All-Wheel Drive) 26 comb; 2026 Tucson FWD (gas, Front-Wheel Drive) 28 comb
-hyundai-tucson-hybrid: 2026 Tucson Hybrid (Hybrid, All-Wheel Drive) 36 comb; 2026 Tucson Hybrid (Hybrid, Front-Wheel Drive) 38 comb; 2026 Tucson Hybrid Blue (Hybrid, All-Wheel Drive) 38 comb
-hyundai-tucson-plug-in-hybrid: 2026 Tucson Plug-in Hybrid (Plug-in Hybrid, All-Wheel Drive) 35 comb
-hyundai-venue: 2026 Venue (gas, Front-Wheel Drive) 31 comb
-jeep-cherokee: 2026 Cherokee AWD (Hybrid, All-Wheel Drive) 37 comb
-jeep-compass: 2026 Compass 4WD (gas, All-Wheel Drive) 26 comb
-jeep-gladiator: 2026 Gladiator 4WD (gas, 4-Wheel Drive) 19 comb; 2027 Gladiator 4WD (gas, 4-Wheel Drive) 18 comb; 2027 Gladiator 4WD (gas, 4-Wheel Drive) 19 comb
-jeep-grand-cherokee: 2026 Grand Cherokee 2WD (gas, Rear-Wheel Drive) 22 comb; 2026 Grand Cherokee 2WD (gas, Rear-Wheel Drive) 23 comb; 2026 Grand Cherokee 4WD (gas, 4-Wheel Drive) 22 comb; 2026 Grand Cherokee 4WD (gas, All-Wheel Drive) 22 comb; 2026 Grand Cherokee L 2WD (gas, Rear-Wheel Drive) 21 comb; 2026 Grand Cherokee L 2WD (gas, Rear-Wheel Drive) 23 comb; 2026 Grand Cherokee L 4WD (gas, 4-Wheel Drive) 22 comb; 2026 Grand Cherokee L 4WD (gas, All-Wheel Drive) 21 comb; 2027 Grand Cherokee 2WD (gas, Rear-Wheel Drive) 22 comb; 2027 Grand Cherokee 2WD (gas, Rear-Wheel Drive) 23 comb; 2027 Grand Cherokee 4WD (gas, All-Wheel Drive) 22 comb; 2027 Grand Cherokee L 2WD (gas, Rear-Wheel Drive) 21 comb; 2027 Grand Cherokee L 2WD (gas, Rear-Wheel Drive) 23 comb; 2027 Grand Cherokee L 4WD (gas, All-Wheel Drive) 21 comb; 2027 Grand Cherokee L 4WD (gas, All-Wheel Drive) 22 comb
-jeep-grand-wagoneer: 2026 Grand Wagoneer 2WD (gas, Rear-Wheel Drive) 19 comb; 2026 Grand Wagoneer 4WD (gas, All-Wheel Drive) 19 comb; 2026 Grand Wagoneer L 2WD (gas, Rear-Wheel Drive) 19 comb; 2026 Grand Wagoneer L 4WD (gas, All-Wheel Drive) 18 comb; 2027 Grand Wagoneer 2WD (gas, Rear-Wheel Drive) 19 comb; 2027 Grand Wagoneer 4WD (gas, All-Wheel Drive) 18 comb; 2027 Grand Wagoneer L 2WD (gas, Rear-Wheel Drive) 19 comb; 2027 Grand Wagoneer L 4WD (gas, All-Wheel Drive) 18 comb
-jeep-jeep-recon: 2026 Recon MOAB 4WD (EV, All-Wheel Drive) 71 comb
-jeep-wrangler: 2026 Wrangler 2dr 4WD (gas, 4-Wheel Drive) 19 comb; 2026 Wrangler 2dr 4WD (gas, 4-Wheel Drive) 21 comb; 2026 Wrangler 4dr 4WD (gas, 4-Wheel Drive) 14 comb; 2026 Wrangler 4dr 4WD (gas, 4-Wheel Drive) 19 comb; 2026 Wrangler 4dr 4WD (gas, 4-Wheel Drive) 20 comb; 2026 Wrangler 4dr 4WD (gas, 4-Wheel Drive) 21 comb; 2027 Wrangler 2dr 4WD (gas, 4-Wheel Drive) 18 comb; 2027 Wrangler 2dr 4WD (gas, 4-Wheel Drive) 19 comb; 2027 Wrangler 2dr 4WD (gas, 4-Wheel Drive) 21 comb; 2027 Wrangler 4dr 4WD (gas, 4-Wheel Drive) 14 comb; 2027 Wrangler 4dr 4WD (gas, 4-Wheel Drive) 18 comb; 2027 Wrangler 4dr 4WD (gas, 4-Wheel Drive) 19 comb; 2027 Wrangler 4dr 4WD (gas, 4-Wheel Drive) 21 comb
-kia-carnival-mpv: 2027 Carnival (gas, Front-Wheel Drive) 21 comb
-kia-carnival-mpv-hybrid: 2027 Carnival Hybrid (Hybrid, Front-Wheel Drive) 33 comb
-kia-ev3: 2027 EV3 Long Range AWD (EV, All-Wheel Drive) 103 comb; 2027 EV3 Long Range FWD (EV, Front-Wheel Drive) 117 comb; 2027 EV3 Long Range GT AWD (EV, All-Wheel Drive) 103 comb; 2027 EV3 Standard Range FWD (EV, Front-Wheel Drive) 115 comb
-kia-ev6: 2026 EV6 AWD GT (EV, All-Wheel Drive) 83 comb; 2026 EV6 Long Range AWD (19 inch Wheels) (EV, All-Wheel Drive) 106 comb; 2026 EV6 Long Range AWD (20 inch Wheels) (EV, All-Wheel Drive) 97 comb; 2026 EV6 Long Range RWD (EV, Rear-Wheel Drive) 114 comb; 2026 EV6 Standard Range RWD (EV, Rear-Wheel Drive) 115 comb
-kia-ev9: 2026 EV9 GT (EV, All-Wheel Drive) 78 comb; 2026 EV9 Long Range AWD (EV, All-Wheel Drive) 84 comb; 2026 EV9 Long Range AWD GT-Line (EV, All-Wheel Drive) 82 comb; 2026 EV9 Long Range RWD (EV, Rear-Wheel Drive) 89 comb; 2026 EV9 Standard Range RWD (EV, Rear-Wheel Drive) 88 comb
-kia-k4: 2026 K4 (gas, Front-Wheel Drive) 28 comb; 2026 K4 4DR w/ DMS (gas, Front-Wheel Drive) 33 comb; 2026 K4 without DMS (gas, Front-Wheel Drive) 33 comb
-kia-k4-hatchback: 2026 K4 Hatchback (gas, Front-Wheel Drive) 28 comb; 2026 K4 Hatchback (gas, Front-Wheel Drive) 30 comb
-kia-k5: 2027 K5 (gas, Front-Wheel Drive) 27 comb; 2027 K5 (gas, Front-Wheel Drive) 29 comb; 2027 K5 AWD (gas, All-Wheel Drive) 27 comb; 2027 K5 w/Stop-Start (gas, Front-Wheel Drive) 30 comb
-kia-niro: 2027 Niro (Hybrid, Front-Wheel Drive) 50 comb
-kia-niro-ev: 2026 Niro Electric (EV, Front-Wheel Drive) 113 comb
-kia-seltos: 2027 Seltos AWD (gas, All-Wheel Drive) 26 comb; 2027 Seltos AWD (gas, All-Wheel Drive) 28 comb; 2027 Seltos FWD (gas, Front-Wheel Drive) 30 comb; 2027 Seltos Hybrid AWD (Hybrid, All-Wheel Drive) 40 comb; 2027 Seltos Hybrid FWD (Hybrid, Front-Wheel Drive) 43 comb
-kia-sorento: 2026 Sorento AWD (gas, All-Wheel Drive) 23 comb; 2026 Sorento AWD (gas, All-Wheel Drive) 25 comb; 2026 Sorento FWD (gas, Front-Wheel Drive) 23 comb; 2026 Sorento FWD (gas, Front-Wheel Drive) 26 comb
-kia-sorento-hybrid: 2026 Sorento Hybrid AWD (Hybrid, All-Wheel Drive) 34 comb; 2026 Sorento Hybrid FWD (Hybrid, Front-Wheel Drive) 37 comb
-kia-sorento-plug-in-hybrid: 2026 Sorento Plug-in Hybrid (Plug-in Hybrid, All-Wheel Drive) 33 comb
-kia-sportage: 2027 Sportage AWD (gas, All-Wheel Drive) 26 comb; 2027 Sportage FWD (gas, Front-Wheel Drive) 28 comb; 2027 Sportage X-pro (gas, All-Wheel Drive) 24 comb
-kia-sportage-hybrid: 2027 Sportage Hybrid AWD (Hybrid, All-Wheel Drive) 35 comb; 2027 Sportage Hybrid FWD (Hybrid, Front-Wheel Drive) 41 comb
-kia-sportage-plug-in-hybrid: 2027 Sportage Plug-in Hybrid (Plug-in Hybrid, All-Wheel Drive) 36 comb
-kia-telluride: 2027 Telluride AWD (gas, All-Wheel Drive) 20 comb; 2027 Telluride FWD (gas, Front-Wheel Drive) 22 comb; 2027 Telluride X-Pro (gas, All-Wheel Drive) 19 comb
-kia-telluride-hybrid: 2027 Telluride FE Hybrid (Hybrid, Front-Wheel Drive) 35 comb; 2027 Telluride Hybrid AWD (Hybrid, All-Wheel Drive) 31 comb; 2027 Telluride Hybrid FWD (Hybrid, Front-Wheel Drive) 33 comb
-mazda-cx-30: 2026 CX-30 4WD (gas, 4-Wheel Drive) 25 comb; 2026 CX-30 4WD (gas, 4-Wheel Drive) 27 comb
-mazda-cx-5: 2026 CX-5 4WD (gas, 4-Wheel Drive) 26 comb
-mazda-cx-50: 2026 CX-50 4WD (Hybrid, 4-Wheel Drive) 38 comb; 2026 CX-50 4WD (gas, 4-Wheel Drive) 25 comb; 2026 CX-50 4WD (gas, 4-Wheel Drive) 26 comb
-mazda-cx-70: 2026 CX-70 Hybrid Boost High Power 4WD (Hybrid, 4-Wheel Drive) 25 comb; 2026 CX-70 Hybrid Boost Low Power 4WD (Hybrid, 4-Wheel Drive) 25 comb
-mazda-cx-90: 2026 CX-90 4WD (Hybrid, 4-Wheel Drive) 25 comb
-mazda-mazda3: 2026 3 4-Door 2WD (gas, Front-Wheel Drive) 30 comb; 2026 3 4-Door 4WD (gas, 4-Wheel Drive) 27 comb; 2026 3 4-Door 4WD (gas, 4-Wheel Drive) 29 comb; 2026 3 5-Door 2WD (gas, Front-Wheel Drive) 28 comb; 2026 3 5-Door 2WD (gas, Front-Wheel Drive) 29 comb; 2026 3 5-Door 4WD (gas, 4-Wheel Drive) 26 comb; 2026 3 5-Door 4WD (gas, 4-Wheel Drive) 28 comb
-mazda-mx-5-miata: 2026 MX-5 (gas, Rear-Wheel Drive) 29 comb
-nissan-altima: 2026 Altima (gas, Front-Wheel Drive) 30 comb; 2026 Altima AWD (gas, All-Wheel Drive) 28 comb
-nissan-armada: 2026 Armada 2WD (gas, Rear-Wheel Drive) 18 comb; 2026 Armada 4WD (gas, 4-Wheel Drive) 17 comb; 2026 Armada 4WD PRO-4X (gas, 4-Wheel Drive) 16 comb; 2027 Armada 2WD (gas, Rear-Wheel Drive) 18 comb; 2027 Armada 4WD (gas, 4-Wheel Drive) 17 comb; 2027 Armada 4WD PRO-4X (gas, 4-Wheel Drive) 16 comb
-nissan-frontier: 2026 Frontier 2WD (gas, Rear-Wheel Drive) 21 comb; 2026 Frontier 4WD (gas, Part-time 4-Wheel Drive) 19 comb; 2026 Frontier 4WD PRO4X (gas, Part-time 4-Wheel Drive) 18 comb; 2027 Frontier 2WD (gas, Rear-Wheel Drive) 21 comb; 2027 Frontier 4WD (gas, Part-time 4-Wheel Drive) 19 comb; 2027 Frontier 4WD PRO4X (gas, Part-time 4-Wheel Drive) 18 comb
-nissan-kicks: 2026 Kicks (gas, Front-Wheel Drive) 31 comb; 2026 Kicks AWD (gas, All-Wheel Drive) 30 comb; 2027 Kicks  FWD (gas, Front-Wheel Drive) 31 comb; 2027 Kicks AWD (gas, All-Wheel Drive) 30 comb
-nissan-murano: 2026 Murano AWD (gas, All-Wheel Drive) 23 comb; 2027 Murano AWD (gas, All-Wheel Drive) 23 comb
-nissan-nissan-leaf: 2026 LEAF 75kWh (18 inch alloy Wheels) (EV, Front-Wheel Drive) 114 comb; 2026 LEAF 75kWh (18 inch steel Wheels) (EV, Front-Wheel Drive) 121 comb; 2026 LEAF 75kWh (19 inch Wheels) (EV, Front-Wheel Drive) 103 comb
-nissan-nissan-z: 2026 Z (gas, Rear-Wheel Drive) 20 comb; 2026 Z (gas, Rear-Wheel Drive) 22 comb; 2026 Z NISMO (gas, Rear-Wheel Drive) 19 comb; 2027 Z (gas, Rear-Wheel Drive) 20 comb; 2027 Z (gas, Rear-Wheel Drive) 22 comb; 2027 Z NISMO (gas, Rear-Wheel Drive) 18 comb; 2027 Z NISMO (gas, Rear-Wheel Drive) 19 comb
-nissan-pathfinder: 2026 Pathfinder 2WD (gas, Front-Wheel Drive) 23 comb; 2026 Pathfinder 4WD (gas, 4-Wheel Drive) 23 comb; 2026 Pathfinder 4WD Platinum (gas, 4-Wheel Drive) 22 comb; 2026 Pathfinder 4WD Rock Creek (gas, 4-Wheel Drive) 21 comb
-nissan-rogue: 2027 Rogue AWD (gas, All-Wheel Drive) 29 comb; 2027 Rogue AWD Rock Creek (gas, All-Wheel Drive) 28 comb; 2027 Rogue FWD (gas, Front-Wheel Drive) 30 comb
-nissan-sentra: 2026 Sentra (2-mode) (gas, Front-Wheel Drive) 33 comb; 2026 Sentra (3-mode) (gas, Front-Wheel Drive) 33 comb; 2026 Sentra SL/SR (gas, Front-Wheel Drive) 32 comb; 2027 Sentra SR (gas, Front-Wheel Drive) 32 comb; 2027 Sentra with Normal/Eco Modes (gas, Front-Wheel Drive) 33 comb; 2027 Sentra with Sport/Normal/Eco Modes (gas, Front-Wheel Drive) 33 comb
-subaru-ascent: 2026 Ascent (gas, All-Wheel Drive) 22 comb; 2026 Ascent Limited/Touring/Onyx AWD (gas, All-Wheel Drive) 21 comb; 2027 Ascent (gas, All-Wheel Drive) 22 comb; 2027 Ascent Limited/Touring/Onyx AWD (gas, All-Wheel Drive) 21 comb
-subaru-brz: 2026 BRZ (gas, Rear-Wheel Drive) 22 comb; 2026 BRZ (gas, Rear-Wheel Drive) 25 comb; 2027 BRZ (gas, Rear-Wheel Drive) 22 comb; 2027 BRZ (gas, Rear-Wheel Drive) 25 comb
-subaru-crosstrek: 2026 Crosstrek AWD (gas, All-Wheel Drive) 29 comb; 2026 Crosstrek Hybrid AWD (Hybrid, All-Wheel Drive) 36 comb; 2026 Crosstrek Wilderness AWD (gas, All-Wheel Drive) 26 comb
-subaru-forester: 2026 Forester AWD (gas, All-Wheel Drive) 29 comb; 2026 Forester Hybrid AWD (Hybrid, All-Wheel Drive) 35 comb; 2026 Forester Sport/Touring AWD (gas, All-Wheel Drive) 28 comb; 2026 Forester Wilderness AWD (gas, All-Wheel Drive) 26 comb
-subaru-impreza: 2026 Impreza (gas, All-Wheel Drive) 29 comb
-subaru-outback: 2026 Outback AWD (gas, All-Wheel Drive) 24 comb; 2026 Outback AWD (gas, All-Wheel Drive) 27 comb; 2026 Outback Wilderness AWD (gas, All-Wheel Drive) 23 comb
-subaru-solterra: 2026 Solterra 20 AWD (EV, All-Wheel Drive) 117 comb; 2026 Solterra AWD (EV, All-Wheel Drive) 120 comb
-subaru-trailseeker: 2026 Trailseeker 20 inch AWD (EV, All-Wheel Drive) 114 comb; 2026 Trailseeker AWD (EV, All-Wheel Drive) 117 comb; 2027 Trailseeker 20 inch AWD (EV, All-Wheel Drive) 114 comb; 2027 Trailseeker AWD (EV, All-Wheel Drive) 117 comb
-subaru-uncharted: 2026 Uncharted (EV, Front-Wheel Drive) 129 comb; 2026 Uncharted 20 inch AWD (EV, All-Wheel Drive) 112 comb; 2026 Uncharted AWD (EV, All-Wheel Drive) 117 comb; 2027 Uncharted (EV, Front-Wheel Drive) 129 comb; 2027 Uncharted 20 inch AWD (EV, All-Wheel Drive) 112 comb; 2027 Uncharted AWD (EV, All-Wheel Drive) 117 comb
-subaru-wrx: 2026 WRX (gas, All-Wheel Drive) 21 comb; 2026 WRX (gas, All-Wheel Drive) 22 comb
-toyota-4runner: 2026 4Runner 2WD (gas, Rear-Wheel Drive) 22 comb; 2026 4Runner 4WD (gas, 4-Wheel Drive) 21 comb; 2026 4Runner 4WD (gas, Part-time 4-Wheel Drive) 21 comb; 2026 4Runner Hybrid 4WD (Hybrid, 4-Wheel Drive) 23 comb; 2026 4Runner Hybrid 4WD (Hybrid, Part-time 4-Wheel Drive) 23 comb
-toyota-bz: 2027 bZ (energy capacity 191 Ah) (EV, Front-Wheel Drive) 131 comb; 2027 bZ (energy capacity 200 Ah) (EV, Front-Wheel Drive) 130 comb; 2027 bZ AWD (EV, All-Wheel Drive) 120 comb; 2027 bZ AWD LIMITED (EV, All-Wheel Drive) 117 comb; 2027 bZ LIMITED (EV, Front-Wheel Drive) 125 comb
-toyota-bz-woodland: 2027 bZ Woodland AWD 235/60R18 (EV, All-Wheel Drive) 117 comb; 2027 bZ Woodland AWD 235/65R18 (EV, All-Wheel Drive) 109 comb
-toyota-c-hr: 2027 C-HR AWD 18inch (EV, All-Wheel Drive) 117 comb
-toyota-camry: 2026 Camry HEV AWD LE (Hybrid, All-Wheel Drive) 50 comb; 2026 Camry HEV AWD SE/XLE (Hybrid, All-Wheel Drive) 46 comb; 2026 Camry HEV AWD XSE (Hybrid, All-Wheel Drive) 43 comb; 2026 Camry HEV FF LE (Hybrid, Front-Wheel Drive) 51 comb; 2026 Camry HEV FF SE/XLE/XSE (Hybrid, Front-Wheel Drive) 46 comb; 2027 Camry HEV AWD LE (Hybrid, All-Wheel Drive) 50 comb; 2027 Camry HEV AWD SE/XLE (Hybrid, All-Wheel Drive) 46 comb; 2027 Camry HEV AWD XSE (Hybrid, All-Wheel Drive) 43 comb; 2027 Camry HEV FF LE (Hybrid, Front-Wheel Drive) 51 comb; 2027 Camry HEV FF SE/XLE/XSE (Hybrid, Front-Wheel Drive) 46 comb
-toyota-corolla: 2026 Corolla (1-mode TM) (gas, Front-Wheel Drive) 35 comb; 2026 Corolla (3-mode TM) (gas, Front-Wheel Drive) 34 comb; 2026 Corolla (gas, Front-Wheel Drive) 34 comb; 2026 Corolla Hybrid (Hybrid, Front-Wheel Drive) 50 comb; 2026 Corolla Hybrid AWD (Hybrid, All-Wheel Drive) 48 comb; 2026 Corolla Hybrid SE (Hybrid, Front-Wheel Drive) 47 comb; 2026 Corolla Hybrid SE AWD (Hybrid, All-Wheel Drive) 44 comb; 2027 Corolla (1-mode transmission) (gas, Front-Wheel Drive) 35 comb; 2027 Corolla (3-mode transmission) (gas, Front-Wheel Drive) 33 comb; 2027 Corolla (gas, Front-Wheel Drive) 33 comb; 2027 Corolla Hybrid (Normal/Eco Modes) (Hybrid, Front-Wheel Drive) 50 comb; 2027 Corolla Hybrid (Sport/Normal/Eco Modes) (Hybrid, Front-Wheel Drive) 47 comb; 2027 Corolla Hybrid AWD (Normal/Eco Modes) (Hybrid, All-Wheel Drive) 48 comb; 2027 Corolla Hybrid AWD (Sport/Normal/Eco Modes) (Hybrid, All-Wheel Drive) 44 comb
-toyota-corolla-cross: 2026 Corolla Cross (gas, Front-Wheel Drive) 32 comb; 2026 Corolla Cross AWD (gas, All-Wheel Drive) 30 comb; 2026 Corolla Cross Hybrid AWD (Hybrid, All-Wheel Drive) 42 comb; 2027 Corolla Cross (gas, Front-Wheel Drive) 31 comb; 2027 Corolla Cross AWD (gas, All-Wheel Drive) 30 comb; 2027 Corolla Cross Hybrid AWD (Hybrid, All-Wheel Drive) 42 comb
-toyota-corolla-cross-hybrid: 2026 Corolla Cross Hybrid AWD (Hybrid, All-Wheel Drive) 42 comb
-toyota-corolla-hatchback: 2027 Corolla Hatchback (gas, Front-Wheel Drive) 35 comb; 2027 Corolla Hatchback XSE (gas, Front-Wheel Drive) 33 comb
-toyota-gr-corolla: 2026 GR Corolla (gas, All-Wheel Drive) 22 comb; 2026 GR Corolla (gas, All-Wheel Drive) 24 comb
-toyota-gr-supra: 2026 GR Supra (gas, Rear-Wheel Drive) 21 comb; 2026 GR Supra (gas, Rear-Wheel Drive) 25 comb; 2026 GR Supra (gas, Rear-Wheel Drive) 27 comb
-toyota-gr86: 2027 GR 86 (gas, Rear-Wheel Drive) 22 comb; 2027 GR 86 (gas, Rear-Wheel Drive) 24 comb
-toyota-grand-highlander: 2026 Grand Highlander AWD LE/XLE (gas, All-Wheel Drive) 23 comb; 2026 Grand Highlander AWD Limited/Platinum (gas, All-Wheel Drive) 22 comb; 2026 Grand Highlander Hybrid (Hybrid, Front-Wheel Drive) 36 comb; 2026 Grand Highlander Hybrid AWD (Hybrid, All-Wheel Drive) 27 comb; 2026 Grand Highlander Hybrid AWD (Hybrid, All-Wheel Drive) 34 comb; 2026 Grand Highlander LE/XLE (gas, Front-Wheel Drive) 24 comb; 2026 Grand Highlander Limited (gas, Front-Wheel Drive) 24 comb
-toyota-highlander: 2026 Highlander AWD (gas, All-Wheel Drive) 24 comb; 2026 Highlander Hybrid AWD (Hybrid, All-Wheel Drive) 35 comb; 2026 Highlander Hybrid AWD LTD/PLAT (Hybrid, All-Wheel Drive) 35 comb
-toyota-land-cruiser: 2027 Land Cruiser (Hybrid, 4-Wheel Drive) 23 comb
-toyota-prius: 2027 Prius (Hybrid, Front-Wheel Drive) 55 comb; 2027 Prius AWD (Hybrid, All-Wheel Drive) 53 comb; 2027 Prius AWD XLE/LTD (Hybrid, All-Wheel Drive) 48 comb; 2027 Prius XLE/LTD (Hybrid, Front-Wheel Drive) 51 comb
-toyota-rav4: 2026 RAV4 (Hybrid, Front-Wheel Drive) 43 comb; 2026 RAV4 AWD Limited & XSE (Hybrid, All-Wheel Drive) 41 comb; 2026 RAV4 AWD SE & LE (Hybrid, All-Wheel Drive) 42 comb; 2026 RAV4 AWD XLE (Hybrid, All-Wheel Drive) 41 comb; 2026 RAV4 Hybrid AWD Woodland Edition (Hybrid, All-Wheel Drive) 38 comb
-toyota-sequoia: 2026 Sequoia 2WD (Hybrid, Rear-Wheel Drive) 22 comb; 2026 Sequoia 4WD (Hybrid, Part-time 4-Wheel Drive) 20 comb
-toyota-sienna: 2026 Sienna 2WD (Hybrid, Front-Wheel Drive) 36 comb; 2026 Sienna AWD (Hybrid, All-Wheel Drive) 35 comb
-toyota-tacoma: 2026 Tacoma 2WD (gas, Rear-Wheel Drive) 23 comb; 2026 Tacoma 4WD (gas, Part-time 4-Wheel Drive) 21 comb; 2026 Tacoma 4WD MT (gas, Part-time 4-Wheel Drive) 20 comb; 2026 Tacoma Hybrid 4WD (Hybrid, 4-Wheel Drive) 23 comb; 2026 Tacoma Hybrid 4WD (Hybrid, Part-time 4-Wheel Drive) 23 comb; 2026 Tacoma SR5/Sport/Off-Road/Limited 4WD (gas, Part-time 4-Wheel Drive) 21 comb; 2026 Tacoma SR5/Sport/PreRunner 2WD (gas, Rear-Wheel Drive) 22 comb; 2026 Tacoma SR5/Sport/PreRunner 2WD (gas, Rear-Wheel Drive) 23 comb
-toyota-tacoma-i-force-max: 2026 Tacoma Hybrid 4WD (Hybrid, 4-Wheel Drive) 23 comb; 2026 Tacoma Hybrid 4WD (Hybrid, Part-time 4-Wheel Drive) 23 comb
-toyota-toyota-crown: 2027 Crown AWD (Hybrid, All-Wheel Drive) 30 comb; 2027 Crown AWD (Hybrid, All-Wheel Drive) 40 comb
-toyota-toyota-crown-signia: 2026 Crown Signia AWD (Hybrid, All-Wheel Drive) 38 comb
-toyota-tundra: 2026 Tundra 2WD (gas, Rear-Wheel Drive) 20 comb; 2026 Tundra 2WD TRD Perf (gas, Rear-Wheel Drive) 20 comb; 2026 Tundra 4WD (gas, Part-time 4-Wheel Drive) 19 comb; 2026 Tundra 4WD TRD Perf (gas, Part-time 4-Wheel Drive) 19 comb; 2026 Tundra Hybrid 2WD (Hybrid, Rear-Wheel Drive) 22 comb; 2026 Tundra Hybrid 2WD TRD Perf (Hybrid, Rear-Wheel Drive) 22 comb; 2026 Tundra Hybrid 4WD (Hybrid, Part-time 4-Wheel Drive) 20 comb; 2026 Tundra Hybrid 4WD PRO (Hybrid, Part-time 4-Wheel Drive) 19 comb; 2026 Tundra Hybrid 4WD PRO TRD Perf (Hybrid, Part-time 4-Wheel Drive) 19 comb; 2026 Tundra Hybrid 4WD TRD Per (Hybrid, Part-time 4-Wheel Drive) 20 comb
-toyota-tundra-i-force-max: 2026 Tundra Hybrid 2WD (Hybrid, Rear-Wheel Drive) 22 comb; 2026 Tundra Hybrid 2WD TRD Perf (Hybrid, Rear-Wheel Drive) 22 comb; 2026 Tundra Hybrid 4WD (Hybrid, Part-time 4-Wheel Drive) 20 comb; 2026 Tundra Hybrid 4WD PRO (Hybrid, Part-time 4-Wheel Drive) 19 comb; 2026 Tundra Hybrid 4WD PRO TRD Perf (Hybrid, Part-time 4-Wheel Drive) 19 comb; 2026 Tundra Hybrid 4WD TRD Per (Hybrid, Part-time 4-Wheel Drive) 20 comb
-volkswagen-atlas: 2026 Atlas (gas, Front-Wheel Drive) 23 comb; 2026 Atlas 4motion Peak Edition (gas, All-Wheel Drive) 21 comb; 2026 Atlas SE 4motion (gas, All-Wheel Drive) 22 comb; 2026 Atlas SEL 4motion (gas, All-Wheel Drive) 21 comb
-volkswagen-atlas-cross-sport: 2026 Atlas Cross Sport (gas, Front-Wheel Drive) 23 comb; 2026 Atlas Cross Sport 4motion (gas, All-Wheel Drive) 22 comb
-volkswagen-golf-gti: 2026 GTI (gas, Front-Wheel Drive) 27 comb
-volkswagen-golf-r: 2026 Golf R (gas, All-Wheel Drive) 25 comb
-volkswagen-id-4: 2026 ID.4 (EV, Rear-Wheel Drive) 113 comb; 2026 ID.4 AWD (EV, All-Wheel Drive) 102 comb
-volkswagen-jetta: 2027 Jetta (gas, Front-Wheel Drive) 34 comb; 2027 Jetta Sport/SE/SEL (gas, Front-Wheel Drive) 33 comb
-volkswagen-jetta-gli: 2027 GLI (gas, Front-Wheel Drive) 29 comb
-volkswagen-taos: 2027 Taos (gas, Front-Wheel Drive) 30 comb; 2027 Taos 4motion (gas, 4-Wheel Drive) 28 comb
-volkswagen-tiguan: 2026 Tiguan (gas, Front-Wheel Drive) 28 comb; 2026 Tiguan 4motion (gas, All-Wheel Drive) 25 comb; 2026 Tiguan S (gas, Front-Wheel Drive) 29 comb; 2026 Tiguan SEL 4Motion (gas, All-Wheel Drive) 25 comb
+chevrolet-blazer (0 configurations with one exact rating): Blazer AWD 21; Blazer AWD 24; Blazer FWD 22; Blazer FWD 25
+chevrolet-blazer-ev (6 configurations with one exact rating): Blazer EV AWD 283; Blazer EV AWD SS 302; Blazer EV FWD 312; Blazer EV FWD 22 inch tire 283
+chevrolet-bolt (2 configurations with one exact rating): BOLT FWD 262
+chevrolet-colorado (0 configurations with one exact rating): Colorado 2WD RWD 21; Colorado 4WD 19; Colorado Mud Terrain Tires 4WD 18; Colorado ZR2 4WD 17; Colorado ZR2 Bison 4WD 16
+chevrolet-corvette-grand-sport (2 configurations with one exact rating): Corvette Grand Sport RWD 17
+chevrolet-corvette-stingray (4 configurations with one exact rating): Corvette RWD 18; Corvette RWD 19
+chevrolet-equinox (12 configurations with one exact rating): Equinox AWD 26; Equinox FWD 27; Equinox FWD 27
+chevrolet-equinox-ev (9 configurations with one exact rating): Equinox EV AWD 307; Equinox EV FWD 319; Equinox EV AWD (11 kW Charger) 307; Equinox EV AWD (19 kW Charger) 288
+chevrolet-silverado-1500 (0 configurations with one exact rating): Silverado (with Sport Mode) 2WD RWD 19; Silverado (with Sport Mode) 2WD RWD 18; Silverado (with Sport Mode) 4WD 17; Silverado (with Sport Mode) 4WD 24; Silverado (with Sport Mode) 4WD M6 18; Silverado 2WD RWD 20; Silverado 2WD RWD 17; Silverado 2WD RWD 25; Silverado 4WD 17; Silverado 4WD 17; Silverado 4WD 23; Silverado 4WD (Flex Fuel) 17; Silverado 4WD 4M 19; Silverado 4WD ZR2 15; Silverado 4WD ZR2 (Sport/Off Road) 21; Silverado Mud Terrain Tires (Sport Mode) 4WD 16; Silverado Mud Terrain Tires (with Sport Mode) 4WD 17; Silverado Mud Terrain Tires 4WD 15; Silverado Mud Terrain Tires 4WD 16; Silverado Mud Terrain Tires 4WD 23; Silverado Mud Terrain Tires 4WD (Sport/off road) 23; Silverado Mud Terrain Tires 4WD 4M 17; Silverado Mud Terrain Tires 4WD FFV 17
+chevrolet-silverado-ev (0 configurations with one exact rating): Silverado EV Ext Range (11kW Charger) 4WD 410; Silverado EV Ext Range (19kW Charger) 4WD 385; Silverado EV Ext Range WT 4WD 424; Silverado EV Max Range WT (19kW Charger) 4WD 493; Silverado EV Std Range (11kW Charger) 4WD 283; Silverado EV Std Range WT (11kW Charger) 4WD 286
+chevrolet-suburban (0 configurations with one exact rating): Suburban 2WD RWD 16; Suburban 2WD RWD 17; Suburban 2WD RWD 23; Suburban 4WD 16; Suburban 4WD 16; Suburban 4WD 22
+chevrolet-tahoe (0 configurations with one exact rating): Tahoe 2WD RWD 17; Tahoe 2WD RWD 24; Tahoe 4WD 16; Tahoe 4WD 17; Tahoe 4WD 22
+chevrolet-trailblazer (4 configurations with one exact rating): Trailblazer AWD 27; Trailblazer FWD 31; Trailblazer FWD FFV 30
+chevrolet-traverse (14 configurations with one exact rating): Traverse AWD 21; Traverse FWD 22
+chevrolet-trax (0 configurations with one exact rating): Trax FFV FWD 30; Trax FWD 29
+ford-bronco (2 configurations with one exact rating): Bronco 4WD 20; Bronco 4WD 17; Bronco 4WD 19; Bronco Badlands 4WD 18; Bronco Badlands 4WD 17; Bronco Outer Banks 4WD 20; Bronco Raptor 4WD 15; Bronco Sasquatch 4WD 18
+ford-bronco-sport (0 configurations with one exact rating): Bronco Sport 4WD 23; Bronco Sport 4WD 27; Bronco Sport Sasquatch 4WD 24
+ford-expedition (0 configurations with one exact rating): Expedition 2WD RWD 18; Expedition 4WD 18; Expedition 2WD RWD 19
+ford-explorer (0 configurations with one exact rating): Explorer AWD 23; Explorer AWD 20; Explorer RWD 20; Explorer RWD 23; Explorer RWD 21; Explorer Tremor AWD 20; Explorer Tremor AWD 19; Explorer AWD 20; Explorer RWD 21; Explorer RWD 24; Explorer Tremor AWD 21
+ford-f-150 (1 configurations with one exact rating): F150 Pickup 2WD RWD 21; F150 Pickup 2WD RWD 20; F150 Pickup 2WD RWD 19; F150 Pickup 4WD 20; F150 Pickup 4WD 19; F150 Pickup 4WD 19; F150 Pickup Tremor 4WD 18; F150 Pickup Tremor 4WD 17; F150 RAPTOR 4WD 16; F150 Pickup 2WD HEV RWD 24; F150 Pickup 4WD HEV 23
+ford-maverick (3 configurations with one exact rating): Maverick AWD 25; Maverick FWD 26; Maverick Lobo AWD 24; Maverick Tremor AWD 23; Maverick HEV AWD 37; Maverick HEV FWD 38; Maverick Lariat HEV AWD 36
+ford-mustang (0 configurations with one exact rating): Mustang Dark Horse RWD 17; Mustang Dark Horse SC RWD 14; Mustang Performance Package RWD 25; Mustang RWD 19; Mustang RWD 18; Mustang RWD 26
+ford-mustang-mach-e (2 configurations with one exact rating): Mustang Mach-E AWD 240; Mustang Mach-E AWD Extended 300; Mustang Mach-E GT AWD 280; Mustang Mach-E RWD 260; Mustang Mach-E RWD Extended 320; Mustang Mach-E Rally AWD 255
+ford-ranger (1 configurations with one exact rating): Ranger 2WD RWD 23; Ranger 4WD 21; Ranger 4WD 20; Ranger RAPTOR 4WD 17
+honda-accord (6 configurations with one exact rating): Accord FWD 32; Accord SE FWD 31; Accord Hybrid FWD 48; Accord Hybrid Sport/Touring FWD 44
+honda-civic (0 configurations with one exact rating): Civic 4Dr FWD 31; Civic 4Dr FWD 36; Civic 4Dr FWD 34; Civic 5Dr FWD 34; Civic 5Dr FWD 24; Civic 4Dr FWD 49; Civic 5Dr FWD 48
+honda-cr-v (18 configurations with one exact rating): CR-V AWD 29; CR-V FWD 30; CR-V e-FCEV FWD 39; CR-V AWD 37; CR-V AWD TrailSport 35; CR-V FWD 40
+honda-hr-v (6 configurations with one exact rating): HR-V AWD 27; HR-V FWD 28
+honda-odyssey (7 configurations with one exact rating): Odyssey FWD 22
+honda-passport (13 configurations with one exact rating): Passport AWD 21; Passport AWD Trailsport 20; Passport AWD Trailsport 20
+honda-pilot (9 configurations with one exact rating): Pilot AWD 21; Pilot AWD Touring/Elite/Black 21; Pilot AWD TrailSport 20; Pilot FWD 22
+honda-prelude (2 configurations with one exact rating): Prelude FWD 44
+honda-prologue (4 configurations with one exact rating): Prologue AWD Elite 283; Prologue AWD Touring 294; Prologue FWD 308
+honda-ridgeline (6 configurations with one exact rating): Ridgeline AWD 21; Ridgeline AWD TrailSport 20
+hyundai-elantra (0 configurations with one exact rating): Elantra FWD 31; Elantra non-ISG FWD 34; Elantra w/Stop-Start FWD 35
+hyundai-elantra-hybrid (3 configurations with one exact rating): Elantra Hybrid Blue FWD 54; Elantra Hybrid FWD 50
+hyundai-ioniq-5 (5 configurations with one exact rating): Ioniq 5 AWD (19inch Wheels) 290; Ioniq 5 AWD (20inch Wheels) 269; Ioniq 5 AWD XRT 259; Ioniq 5 RWD 318; Ioniq 5 Standard range RWD 245
+hyundai-ioniq-5-n (1 configurations with one exact rating): Ioniq 5 N AWD 221
+hyundai-ioniq-9 (1 configurations with one exact rating): Ioniq 9 AWD 320; Ioniq 9 AWD Performance 311; Ioniq 9 RWD 335
+hyundai-kona (0 configurations with one exact rating): Kona AWD 26; Kona AWD 27; Kona FWD 28; Kona FWD 31; Kona AWD SX2 1.6T 8AT AWD 26; Kona AWD w/Stop-Start 28; Kona FWD SX2 1.6T 8AT FWD 28; Kona FWD w/Stop-Start 31
+hyundai-palisade (24 configurations with one exact rating): Palisade AWD 20; Palisade FWD 22; Palisade XRT Pro AWD 19; Palisade FWD 21
+hyundai-palisade-hybrid (9 configurations with one exact rating): Palisade Hybrid AWD 30; Palisade Hybrid FWD 31; Palisade Hybrid FWD Blue 34; Palisade Hybrid AWD 29
+hyundai-santa-cruz (3 configurations with one exact rating): Santa Cruz AWD NX4 OB 2.5 AWD 8AT 24; Santa Cruz AWD NX4 OB 2.5T AWD 8AT 20; Santa Cruz FWD 25; Santa Cruz XRT AWD 20
+hyundai-santa-fe (13 configurations with one exact rating): Santa Fe AWD 23; Santa Fe AWD XRT 21; Santa Fe FWD 24
+hyundai-santa-fe-hybrid (12 configurations with one exact rating): Santa Fe Hybrid AWD 35; Santa Fe Hybrid FWD 36; Santa Fe Hybrid AWD 34
+hyundai-tucson (11 configurations with one exact rating): Tucson AWD 26; Tucson FWD 28
+hyundai-tucson-hybrid (2 configurations with one exact rating): Tucson Hybrid AWD 36; Tucson Hybrid Blue AWD 38; Tucson Hybrid FWD 38
+hyundai-tucson-plug-in-hybrid (2 configurations with one exact rating): Tucson Plug-in Hybrid AWD 35
+hyundai-venue (3 configurations with one exact rating): Venue FWD 31
+jeep-cherokee (6 configurations with one exact rating): Cherokee AWD 37
+jeep-compass (6 configurations with one exact rating): Compass 4WD 26
+jeep-gladiator (13 configurations with one exact rating): Gladiator 4WD 19; Gladiator 4WD 18
+jeep-grand-cherokee (0 configurations with one exact rating): Grand Cherokee 2WD RWD 23; Grand Cherokee 2WD RWD 22; Grand Cherokee 4WD 22; Grand Cherokee 4WD 22; Grand Cherokee L 2WD RWD 23; Grand Cherokee L 2WD RWD 21; Grand Cherokee L 4WD 22; Grand Cherokee L 4WD 21; Grand Cherokee 2WD RWD 23
+jeep-grand-wagoneer (0 configurations with one exact rating): Grand Wagoneer 2WD RWD 19; Grand Wagoneer 4WD 18; Grand Wagoneer L 2WD RWD 19; Grand Wagoneer L 4WD 18; Grand Wagoneer 2WD RWD 19; Grand Wagoneer 4WD 19; Grand Wagoneer L 2WD RWD 19; Grand Wagoneer L 4WD 18
+jeep-jeep-recon (1 configurations with one exact rating): Recon MOAB 4WD 222
+jeep-wrangler (0 configurations with one exact rating): Wrangler 2dr 4WD 21; Wrangler 2dr 4WD 19; Wrangler 2dr 4WD 18; Wrangler 4dr 4WD 21; Wrangler 4dr 4WD 19; Wrangler 4dr 4WD 19; Wrangler 4dr 4WD 14; Wrangler 4dr 4WD 18; Wrangler 4dr 4WD 20
+kia-carnival-mpv (5 configurations with one exact rating): Carnival FWD 21
+kia-carnival-mpv-hybrid (4 configurations with one exact rating): Carnival Hybrid FWD 33
+kia-ev3 (4 configurations with one exact rating): EV3 Long Range AWD 280; EV3 Long Range FWD 321; EV3 Long Range GT AWD 280; EV3 Standard Range FWD 221
+kia-ev6 (1 configurations with one exact rating): EV6 AWD GT 231; EV6 Long Range AWD (19 inch Wheels) 295; EV6 Long Range AWD (20 inch Wheels) 270; EV6 Long Range RWD 319; EV6 Standard Range RWD 237
+kia-ev9 (0 configurations with one exact rating): EV9 GT AWD 260; EV9 Long Range AWD 283; EV9 Long Range AWD GT-Line 280; EV9 Long Range RWD 305; EV9 Standard Range RWD 230
+kia-k4 (0 configurations with one exact rating): K4 4DR w/ DMS FWD 33; K4 FWD 28; K4 without DMS FWD 33
+kia-k4-hatchback (0 configurations with one exact rating): K4 Hatchback FWD 30; K4 Hatchback FWD 28
+kia-k5 (1 configurations with one exact rating): K5 AWD 27; K5 FWD 27; K5 FWD 29; K5 w/Stop-Start FWD 30
+kia-niro (5 configurations with one exact rating): Niro FWD 50
+kia-niro-ev (2 configurations with one exact rating): Niro Electric FWD 253
+kia-seltos (3 configurations with one exact rating): Seltos AWD 26; Seltos AWD 28; Seltos FWD 30; Seltos Hybrid AWD 40; Seltos Hybrid FWD 43
+kia-sorento (0 configurations with one exact rating): Sorento AWD 25; Sorento AWD 23; Sorento FWD 26; Sorento FWD 23
+kia-sorento-hybrid (3 configurations with one exact rating): Sorento Hybrid AWD 34; Sorento Hybrid FWD 37
+kia-sorento-plug-in-hybrid (2 configurations with one exact rating): Sorento Plug-in Hybrid AWD 33
+kia-sportage (9 configurations with one exact rating): Sportage AWD 26; Sportage FWD 28; Sportage X-pro AWD 24
+kia-sportage-hybrid (7 configurations with one exact rating): Sportage Hybrid AWD 35; Sportage Hybrid FWD 41
+kia-sportage-plug-in-hybrid (2 configurations with one exact rating): Sportage Plug-in Hybrid AWD 36
+kia-telluride (12 configurations with one exact rating): Telluride AWD 20; Telluride FWD 22; Telluride X-Pro AWD 19
+kia-telluride-hybrid (4 configurations with one exact rating): Telluride FE Hybrid FWD 35; Telluride Hybrid AWD 31; Telluride Hybrid FWD 33
+mazda-cx-30 (0 configurations with one exact rating): CX-30 4WD 27; CX-30 4WD 25
+mazda-cx-5 (4 configurations with one exact rating): CX-5 4WD 26
+mazda-cx-50 (3 configurations with one exact rating): CX-50 4WD 25; CX-50 4WD 26; CX-50 4WD 38
+mazda-cx-70 (0 configurations with one exact rating): CX-70 Hybrid Boost High Power 4WD 25; CX-70 Hybrid Boost Low Power 4WD 25
+mazda-cx-90 (6 configurations with one exact rating): CX-90 4WD 25
+mazda-mazda3 (0 configurations with one exact rating): 3 4-Door 2WD FWD 30; 3 4-Door 4WD 29; 3 4-Door 4WD 27; 3 5-Door 2WD FWD 28; 3 5-Door 2WD FWD 29; 3 5-Door 4WD 28; 3 5-Door 4WD 26
+mazda-mx-5-miata (0 configurations with one exact rating): MX-5 RWD 29; MX-5 RWD 29
+nissan-altima (8 configurations with one exact rating): Altima AWD 28; Altima FWD 30
+nissan-armada (14 configurations with one exact rating): Armada 2WD RWD 18; Armada 4WD 17; Armada 4WD PRO-4X 16
+nissan-frontier (0 configurations with one exact rating): Frontier 2WD RWD 21; Frontier 4WD 19; Frontier 4WD PRO4X 18
+nissan-kicks (12 configurations with one exact rating): Kicks AWD 30; Kicks FWD 31
+nissan-murano (6 configurations with one exact rating): Murano AWD 23
+nissan-nissan-leaf (0 configurations with one exact rating): LEAF 75kWh (18 inch alloy Wheels) FWD 288; LEAF 75kWh (18 inch steel Wheels) FWD 303; LEAF 75kWh (19 inch Wheels) FWD 259
+nissan-nissan-z (1 configurations with one exact rating): Z NISMO RWD 19; Z NISMO RWD 18; Z RWD 20; Z RWD 22
+nissan-pathfinder (5 configurations with one exact rating): Pathfinder 2WD FWD 23; Pathfinder 4WD 23; Pathfinder 4WD Platinum 22; Pathfinder 4WD Rock Creek 21
+nissan-rogue (8 configurations with one exact rating): Rogue AWD 29; Rogue AWD Rock Creek 28; Rogue FWD 30
+nissan-sentra (9 configurations with one exact rating): Sentra SR FWD 32; Sentra with Normal/Eco Modes FWD 33; Sentra with Sport/Normal/Eco Modes FWD 33; Sentra (2-mode) FWD 33; Sentra (3-mode) FWD 33; Sentra SL/SR FWD 32
+subaru-ascent (14 configurations with one exact rating): Ascent AWD 22; Ascent Limited/Touring/Onyx AWD 21
+subaru-brz (0 configurations with one exact rating): BRZ RWD 22; BRZ RWD 25
+subaru-crosstrek (7 configurations with one exact rating): Crosstrek AWD 29; Crosstrek Wilderness AWD 26; Crosstrek Hybrid AWD 36
+subaru-forester (10 configurations with one exact rating): Forester AWD 29; Forester Sport/Touring AWD 28; Forester Wilderness AWD 26; Forester Hybrid AWD 35
+subaru-impreza (0 configurations with one exact rating): Impreza AWD 29; Impreza AWD 29
+subaru-outback (1 configurations with one exact rating): Outback AWD 27; Outback AWD 24; Outback Wilderness AWD 23
+subaru-solterra (0 configurations with one exact rating): Solterra 20 AWD 278; Solterra AWD 288
+subaru-trailseeker (0 configurations with one exact rating): Trailseeker 20 inch AWD 274; Trailseeker AWD 281
+subaru-uncharted (2 configurations with one exact rating): Uncharted 20 inch AWD 273; Uncharted AWD 287; Uncharted FWD 308
+subaru-wrx (0 configurations with one exact rating): WRX AWD 22; WRX AWD 21
+toyota-4runner (0 configurations with one exact rating): 4Runner 2WD RWD 22; 4Runner 2WD RWD 22; 4Runner 4WD 21; 4Runner 4WD 21; 4Runner Hybrid 4WD 23; 4Runner Hybrid 4WD 23
+toyota-bz (1 configurations with one exact rating): bZ (energy capacity 191 Ah) FWD 314; bZ (energy capacity 200 Ah) FWD 236; bZ AWD 288; bZ AWD LIMITED 278; bZ LIMITED FWD 299
+toyota-bz-woodland (0 configurations with one exact rating): bZ Woodland AWD 235/60R18 281; bZ Woodland AWD 235/65R18 260
+toyota-c-hr (2 configurations with one exact rating): C-HR AWD 18inch 287
+toyota-camry (14 configurations with one exact rating): Camry HEV AWD LE 50; Camry HEV AWD SE/XLE 46; Camry HEV AWD XSE 43; Camry HEV FF LE FWD 51; Camry HEV FF SE/XLE/XSE FWD 46
+toyota-corolla (2 configurations with one exact rating): Corolla (1-mode transmission) FWD 35; Corolla (3-mode transmission) FWD 33; Corolla FWD 33; Corolla (1-mode TM) FWD 35; Corolla (3-mode TM) FWD 34; Corolla FWD 34; Corolla Hybrid (Normal/Eco Modes) FWD 50; Corolla Hybrid (Sport/Normal/Eco Modes) FWD 47; Corolla Hybrid AWD (Normal/Eco Modes) 48; Corolla Hybrid AWD (Sport/Normal/Eco Modes) 44; Corolla Hybrid AWD 48; Corolla Hybrid FWD 50; Corolla Hybrid SE AWD 44; Corolla Hybrid SE FWD 47
+toyota-corolla-cross (13 configurations with one exact rating): Corolla Cross AWD 30; Corolla Cross FWD 31; Corolla Cross FWD 32; Corolla Cross Hybrid AWD 42
+toyota-corolla-cross-hybrid (1 configurations with one exact rating): Corolla Cross Hybrid AWD 42
+toyota-corolla-hatchback (2 configurations with one exact rating): Corolla Hatchback FWD 35; Corolla Hatchback XSE FWD 33
+toyota-gr-corolla (0 configurations with one exact rating): GR Corolla AWD 24; GR Corolla AWD 22
+toyota-gr-supra (0 configurations with one exact rating): GR Supra RWD 27; GR Supra RWD 25; GR Supra RWD 21
+toyota-gr86 (0 configurations with one exact rating): GR 86 RWD 24; GR 86 RWD 22
+toyota-grand-highlander (4 configurations with one exact rating): Grand Highlander AWD LE/XLE 23; Grand Highlander AWD Limited/Platinum 22; Grand Highlander LE/XLE FWD 24; Grand Highlander Limited FWD 24; Grand Highlander Hybrid AWD 34; Grand Highlander Hybrid AWD 27; Grand Highlander Hybrid FWD 36
+toyota-highlander (4 configurations with one exact rating): Highlander AWD 24; Highlander Hybrid AWD 35; Highlander Hybrid AWD LTD/PLAT 35
+toyota-land-cruiser (2 configurations with one exact rating): Land Cruiser 4WD 23
+toyota-prius (4 configurations with one exact rating): Prius AWD 53; Prius AWD XLE/LTD 48; Prius FWD 55; Prius XLE/LTD FWD 51
+toyota-rav4 (6 configurations with one exact rating): RAV4 AWD Limited & XSE 41; RAV4 AWD SE & LE 42; RAV4 AWD XLE 41; RAV4 FWD 43; RAV4 Hybrid AWD Woodland Edition 38
+toyota-sequoia (6 configurations with one exact rating): Sequoia 2WD RWD 22; Sequoia 4WD 20
+toyota-sienna (6 configurations with one exact rating): Sienna 2WD FWD 36; Sienna AWD 35
+toyota-tacoma (3 configurations with one exact rating): Tacoma 2WD RWD 23; Tacoma 4WD 21; Tacoma 4WD MT 20; Tacoma SR5/Sport/Off-Road/Limited 4WD 21; Tacoma SR5/Sport/Off-Road/Limited 4WD 21; Tacoma SR5/Sport/Off-Road/Limited 4WD 21; Tacoma SR5/Sport/PreRunner 2WD RWD 22; Tacoma SR5/Sport/PreRunner 2WD RWD 23; Tacoma Hybrid 4WD 23
+toyota-tacoma-i-force-max (1 configurations with one exact rating): Tacoma Hybrid 4WD 23
+toyota-toyota-crown (0 configurations with one exact rating): Crown AWD 40; Crown AWD 30
+toyota-toyota-crown-signia (2 configurations with one exact rating): Crown Signia AWD 38
+toyota-tundra (8 configurations with one exact rating): Tundra 2WD RWD 20; Tundra 2WD TRD Perf RWD 20; Tundra 4WD 19; Tundra 4WD TRD Perf 19; Tundra Hybrid 2WD RWD 22; Tundra Hybrid 2WD TRD Perf RWD 22; Tundra Hybrid 4WD 20; Tundra Hybrid 4WD PRO 19; Tundra Hybrid 4WD PRO TRD Perf 19; Tundra Hybrid 4WD TRD Per 20
+toyota-tundra-i-force-max (1 configurations with one exact rating): Tundra Hybrid 2WD RWD 22; Tundra Hybrid 2WD TRD Perf RWD 22; Tundra Hybrid 4WD 20; Tundra Hybrid 4WD PRO 19; Tundra Hybrid 4WD PRO TRD Perf 19; Tundra Hybrid 4WD TRD Per 20
+volkswagen-atlas (7 configurations with one exact rating): Atlas 4motion Peak Edition 21; Atlas FWD 23; Atlas SE 4motion 22; Atlas SEL 4motion 21
+volkswagen-atlas-cross-sport (7 configurations with one exact rating): Atlas Cross Sport 4motion 22; Atlas Cross Sport FWD 23
+volkswagen-golf-gti (3 configurations with one exact rating): GTI FWD 27
+volkswagen-golf-r (1 configurations with one exact rating): Golf R AWD 25
+volkswagen-id-4 (5 configurations with one exact rating): ID.4 AWD 263; ID.4 RWD 291
+volkswagen-jetta (4 configurations with one exact rating): Jetta FWD 34; Jetta Sport/SE/SEL FWD 33
+volkswagen-jetta-gli (1 configurations with one exact rating): GLI FWD 29
+volkswagen-taos (4 configurations with one exact rating): Taos 4motion 28; Taos FWD 30
+volkswagen-tiguan (4 configurations with one exact rating): Tiguan 4motion 25; Tiguan FWD 28; Tiguan S FWD 29; Tiguan SEL 4Motion 25
 
 No EPA record found (no MPG shown): chevrolet-express-cargo, chevrolet-express-passenger, chevrolet-silverado-2500-hd, chevrolet-silverado-3500-hd, ford-super-duty, ford-transit, nissan-rogue-plug-in-hybrid, toyota-prius-plug-in-hybrid, toyota-rav4-plug-in-hybrid

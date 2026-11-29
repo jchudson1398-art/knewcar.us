@@ -1,7 +1,7 @@
 // "About this model": a short description written only from facts the site holds for the model (checklist item 4,
 // 2026-11-29). Nothing is opinion and nothing is guessed: a fact the site does not have is left out of the sentence.
 import { CONFIGS, money, type Car } from "./catalog";
-import { epa } from "./mpg";
+import { epaVersions, stickerLine } from "./mpg";
 
 const article = (w: string) => (/^[aeiou]|^suv/i.test(w) ? "an" : "a");
 const list = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} or ${xs[xs.length - 1]}`);
@@ -35,16 +35,10 @@ export function aboutModel(car: Car): string[] {
   else if (second) second += ".";
   if (second) out.push(second);
 
-  const e = epa(car.key);
-  if (e?.ev?.rangeMiles) {
-    const [a, b] = e.ev.rangeMiles;
-    out.push(`The EPA rates its range at ${a === b ? a : `${a} to ${b}`} miles, depending on the version.`);
-  } else if (e?.plugIn?.electricRangeMiles && e.mpg?.combined) {
-    const [a, b] = e.plugIn.electricRangeMiles, [c, d] = e.mpg.combined;
-    out.push(`The EPA rates it at ${a === b ? a : `${a} to ${b}`} miles on electricity, then ${c === d ? c : `${c} to ${d}`} MPG combined on gas.`);
-  } else if (e?.mpg?.combined) {
-    const [a, b] = e.mpg.combined;
-    out.push(a === b ? `The EPA rates it at ${a} MPG combined.` : `The EPA rates it at ${a} to ${b} MPG combined, depending on the version.`);
-  }
+  // Fuel economy: one rating is given as the sticker; several are left to the list on the page, never a range.
+  const v = epaVersions(car.key);
+  const distinct = [...new Set(v.map((s) => stickerLine(s)))];
+  if (distinct.length === 1) out.push(`The EPA rates it at ${distinct[0].replace(" / ", ", ").replace(" / ", " and ")}.`);
+  else if (distinct.length > 1) out.push(`The EPA's rating for each version is listed below.`);
   return out;
 }

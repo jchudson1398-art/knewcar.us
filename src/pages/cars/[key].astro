@@ -5,7 +5,7 @@ import Base from "../../layouts/Base.astro";
 import CarTile from "../../components/CarTile.astro";
 import { CATALOG, CONFIGS, carImage, carName, configsLabel, money, type Car } from "../../lib/catalog";
 import { APP_STORE_URL } from "../../site";
-import { EPA_CREDIT, epaLines } from "../../lib/mpg";
+import { EPA_CREDIT, KIND_LABEL, epaVersions, stickerParts } from "../../lib/mpg";
 import { aboutModel } from "../../lib/about";
 
 export function getStaticPaths() {
@@ -21,7 +21,9 @@ const hybridOnly = (trim: string) => /hybrid|phev|plug-in|i-force max/i.test(tri
 const related = CATALOG.filter((c) => c.key !== car.key && c.make === car.make && c.type === car.type).slice(0, 4);
 const more = related.length >= 2 ? related : CATALOG.filter((c) => c.key !== car.key && c.make === car.make).slice(0, 4);
 const about = aboutModel(car);
-const fuelEconomy = epaLines(car.key);
+// Each EPA version on its own line, grouped as gas, hybrid, plug-in hybrid, electric. No ranges.
+const versions = epaVersions(car.key);
+const groups = (["gas", "hybrid", "plugIn", "electric"] as const).map((k) => ({ k, rows: versions.filter((s) => s.kind === k) })).filter((g) => g.rows.length);
 ---
 
 <Base title={`${name} trims`} description={`Every ${name} trim in one place: ${car.trims.slice(0, 5).map((t) => t.name).join(", ")}${car.trims.length > 5 ? " and more" : ""}. ${configsLabel(mine.length)}.`}>
@@ -43,11 +45,18 @@ const fuelEconomy = epaLines(car.key);
       </div>
       <p class="msrp">{car.msrpFrom ? (car.msrpFrom === car.msrpTo ? money(car.msrpFrom) : `${money(car.msrpFrom)} to ${money(car.msrpTo!)}`) : "MSRP in the app"} {car.msrpFrom && <span>MSRP</span>}</p>
       <p class="about">{about.join(" ")}</p>
-      {fuelEconomy.length > 0 && (
+      {versions.length > 0 && (
         <div class="epa">
-          <p class="epa-head">EPA fuel economy{fuelEconomy.length && " "}<span>for every {car.model} version</span></p>
-          <dl>{fuelEconomy.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-          <p class="credit">{EPA_CREDIT}</p>
+          <p class="epa-head">EPA fuel economy</p>
+          {groups.map((g) => (
+            <div class="epa-group">
+              {groups.length > 1 && <p class="epa-kind">{KIND_LABEL[g.k]}</p>}
+              <ul>{g.rows.map((s) => (
+                <li><span class="v">{s.name}</span><span class="n">{stickerParts(s).map(([k, x]) => <span><b>{x}</b> {k.toLowerCase()}</span>)}</span></li>
+              ))}</ul>
+            </div>
+          ))}
+          <p class="credit">Each line is one version as the EPA lists it. {EPA_CREDIT}</p>
         </div>
       )}
       <p class="count"><strong>{mine.length}</strong> {mine.length === 1 ? "configuration" : "configurations"} in the app</p>
@@ -101,10 +110,14 @@ const fuelEconomy = epaLines(car.key);
   .epa { margin: 16px 0 4px; padding: 14px 16px; border-radius: 14px; background: #0b221c; border: 1px solid rgba(160, 230, 205, 0.16); max-width: 520px; }
   .epa-head { margin: 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mint); }
   .epa-head span { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--sub); }
-  .epa dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 6px 22px; }
-  .epa dl div { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
-  .epa dt { color: var(--sub); }
-  .epa dd { margin: 0; font-weight: 700; white-space: nowrap; }
+  .epa-kind { margin: 10px 0 4px; font-size: 12px; font-weight: 700; color: var(--text); }
+  .epa ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .epa ul li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; font-size: 13px; padding: 5px 0; margin: 0; border: 0; border-radius: 0; background: none; border-bottom: 1px solid rgba(160, 230, 205, 0.1); }
+  .epa ul li:last-child { border-bottom: 0; }
+  .epa .v { color: var(--sub); }
+  .epa .n { display: flex; gap: 12px; white-space: nowrap; }
+  .epa .n span { color: var(--sub); }
+  .epa .n b { color: var(--text); }
   .credit { margin: 8px 0 0; font-size: 11px; color: var(--sub); }
   h1 { font-size: clamp(38px, 5vw, 60px); letter-spacing: -0.03em; overflow-wrap: anywhere; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }

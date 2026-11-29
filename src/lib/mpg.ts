@@ -1,42 +1,45 @@
-// Official EPA fuel economy and electric range for each model, from src/data/mpg.json (built by
-// scripts/build-mpg.py from fueleconomy.gov). A model the EPA file does not list has no entry and shows nothing.
+// Official EPA fuel economy and electric range, from src/data/mpg.json (built by scripts/build-mpg.py from
+// fueleconomy.gov). Shown like a window sticker: one set of numbers per version, never a range (Jacob, 2026-11-29).
 import data from "../data/mpg.json";
+import type { Config } from "./catalog";
 
-interface Entry {
-  years: number[];
-  versions: number;
-  mpg?: { combined: [number, number] | null; city: [number, number] | null; highway: [number, number] | null };
-  ev?: { rangeMiles: [number, number] | null; mpge: [number, number] | null };
-  plugIn?: { electricRangeMiles: [number, number] | null; mpge: [number, number] | null };
+export interface Sticker {
+  kind: "gas" | "hybrid" | "plugIn" | "electric";
+  name?: string;
+  city?: number | null; highway?: number | null; combined?: number | null;
+  rangeMiles?: number | null; mpge?: number | null; cityMpge?: number | null; highwayMpge?: number | null;
+  electricRangeMiles?: number | null;
 }
-const MPG = data as unknown as Record<string, Entry>;
+const D = data as unknown as { models: Record<string, { years: number[]; versions: Sticker[] }>; configs: Record<string, Sticker> };
 
 /** The credit line fueleconomy.gov asks for. */
 export const EPA_CREDIT = "Courtesy of FuelEconomy.gov, U.S. Dept. of Energy.";
-const span = (r: [number, number] | null | undefined, unit: string) => (r ? (r[0] === r[1] ? `${r[0]} ${unit}` : `${r[0]} to ${r[1]} ${unit}`) : null);
+export const KIND_LABEL: Record<Sticker["kind"], string> = { gas: "Gas", hybrid: "Hybrid", plugIn: "Plug-in hybrid", electric: "Electric" };
 
-export const epa = (key: string): Entry | null => MPG[key] ?? null;
+/** Every EPA version of a model, gas first. Empty when the EPA file does not list the model. */
+export const epaVersions = (key: string): Sticker[] => D.models[key]?.versions ?? [];
 
-/** One short line, for cards: "EPA 38 to 43 MPG combined", or for an electric model "EPA range 283 to 312 miles". */
-export function epaShort(key: string): string | null {
-  const e = MPG[key];
-  if (!e) return null;
-  if (e.ev?.rangeMiles) return `EPA range ${span(e.ev.rangeMiles, "miles")}`;
-  if (e.plugIn?.electricRangeMiles) return `EPA ${span(e.plugIn.electricRangeMiles, "miles")} electric`;
-  if (e.mpg?.combined) return `EPA ${span(e.mpg.combined, "MPG")} combined`;
-  return null;
+/** The exact sticker for one configuration, or null when more than one EPA rating could fit it. */
+export const epaFor = (key: string, c: Config): Sticker | null => D.configs[`${key}|${c.year}|${c.trim}|${c.drive ?? ""}|${c.body ?? ""}`] ?? null;
+
+/** Sticker numbers as short pairs, for example [["City", "29 MPG"], ["Highway", "37 MPG"], ["Combined", "32 MPG"]]. */
+export function stickerParts(s: Sticker): [string, string][] {
+  const out: [string, string][] = [];
+  if (s.kind === "electric") {
+    if (s.rangeMiles) out.push(["Range", `${s.rangeMiles} mi`]);
+    if (s.mpge) out.push(["Combined", `${s.mpge} MPGe`]);
+    return out;
+  }
+  if (s.kind === "plugIn" && s.electricRangeMiles) out.push(["Electric", `${s.electricRangeMiles} mi`]);
+  if (s.city) out.push(["City", `${s.city} MPG`]);
+  if (s.highway) out.push(["Highway", `${s.highway} MPG`]);
+  if (s.combined) out.push(["Combined", `${s.combined} MPG`]);
+  return out;
 }
 
-/** The full set of lines for a model page. */
-export function epaLines(key: string): [string, string][] {
-  const e = MPG[key];
-  if (!e) return [];
-  const out: [string, string][] = [];
-  if (e.ev?.rangeMiles) out.push(["Electric range", span(e.ev.rangeMiles, "miles")!]);
-  if (e.ev?.mpge) out.push(["Efficiency", span(e.ev.mpge, "MPGe")!]);
-  if (e.plugIn?.electricRangeMiles) out.push(["Electric range", span(e.plugIn.electricRangeMiles, "miles")!]);
-  if (e.mpg?.combined) out.push([e.plugIn ? "On gas, combined" : "Combined", span(e.mpg.combined, "MPG")!]);
-  if (e.mpg?.city) out.push(["City", span(e.mpg.city, "MPG")!]);
-  if (e.mpg?.highway) out.push(["Highway", span(e.mpg.highway, "MPG")!]);
-  return out;
+/** One line: "29 city / 37 highway / 32 combined MPG", or "312 mi range / 104 MPGe". */
+export function stickerLine(s: Sticker): string {
+  if (s.kind === "electric") return [s.rangeMiles && `${s.rangeMiles} mi range`, s.mpge && `${s.mpge} MPGe`].filter(Boolean).join(" / ");
+  const mpg = [s.city && `${s.city} city`, s.highway && `${s.highway} hwy`, s.combined && `${s.combined} combined`].filter(Boolean).join(" / ");
+  return s.kind === "plugIn" && s.electricRangeMiles ? `${s.electricRangeMiles} mi electric, then ${mpg} MPG` : `${mpg} MPG`;
 }

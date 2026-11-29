@@ -75,25 +75,79 @@ def epa_for(car):
         if siblings_take_hybrid(car) and car["fuel"] != "Hybrid available": found = [r for r in found if r["atvType"] != "Hybrid"]
     return found
 
-span = lambda xs: [min(xs), max(xs)] if xs else None
-out, report, missing = {}, [], []
+# ---- What gets shown (Jacob, 2026-11-29: "it shows 31 to 48 MPG ... the range is way too wide"). No ranges.
+# Like a window sticker, every rating is one set of numbers: city, highway, combined (or range and MPGe).
+#  * Each model lists its EPA versions one by one, grouped as gas, hybrid, plug-in hybrid and electric.
+#  * Each configuration gets that exact sticker only when exactly one EPA rating fits it: same drivetrain, same
+#    powertrain, and the EPA version that names its trim (or, when the EPA names other trims but not this one, the
+#    EPA's plain "everything else" version). Otherwise the configuration shows no number.
+DRV = {"AWD": {"All-Wheel Drive", "4-Wheel or All-Wheel Drive"},
+       "4WD": {"4-Wheel Drive", "Part-time 4-Wheel Drive", "4-Wheel or All-Wheel Drive", "All-Wheel Drive"},
+       "FWD": {"Front-Wheel Drive"}, "RWD": {"Rear-Wheel Drive", "2-Wheel Drive"}}
+SHORT_DRIVE = {"Front-Wheel Drive": "FWD", "Rear-Wheel Drive": "RWD", "All-Wheel Drive": "AWD", "4-Wheel Drive": "4WD",
+               "Part-time 4-Wheel Drive": "4WD", "4-Wheel or All-Wheel Drive": "AWD", "2-Wheel Drive": "2WD"}
+KIND = {"EV": "electric", "Plug-in Hybrid": "plugIn", "Hybrid": "hybrid"}
+HYB = re.compile(r"hybrid|phev|plug-in|i-force max|\bhev\b", re.I)
+GENERIC = {"HYBRID", "AWD", "FWD", "RWD", "4WD", "2WD", "4X4", "4X2", "HEV", "EV", "PLUG", "IN", "PLUG-IN", "FF", "AND",
+           "WITH", "W", "THE", "MODE", "MODES", "DRIVE", "DOOR", "2-DOOR", "4-DOOR"}
+tok = lambda s: {t for t in re.split(r"[\s/&(),.-]+", s.upper()) if len(t) >= 2 and t not in GENERIC and not t.isdigit()}
+num = lambda v: int(float(v)) if v not in ("", "0", None) else None
+
+def sticker(r):
+    k = KIND.get(r["atvType"], "gas")
+    if k == "electric": return {"kind": k, "rangeMiles": num(r["range"]), "mpge": num(r["comb08"]), "cityMpge": num(r["city08"]), "highwayMpge": num(r["highway08"])}
+    s = {"kind": k, "city": num(r["city08"]), "highway": num(r["highway08"]), "combined": num(r["comb08"])}
+    if k == "plugIn": s.update({"electricRangeMiles": num(r["rangeA"]), "mpge": num(r["combA08"])})
+    return s
+
+def label(r):
+    """The EPA's own version name, with its drivetrain when the name does not already say it."""
+    name = re.sub(r"\s+", " ", r["model"]).strip()
+    d = SHORT_DRIVE.get(r["drive"], "")
+    return name if not d or re.search(rf"\b{d}\b|4x4|4WD|AWD|4motion", name, re.I) else f"{name} {d}"
+
+def for_config(car, x, rows):
+    r = rows
+    if x["drive"]: r = [q for q in r if q["drive"] in DRV[x["drive"]]] or []
+    if any(q["atvType"] == "Hybrid" for q in r) and any(q["atvType"] not in ("Hybrid", "EV", "Plug-in Hybrid") for q in r):
+        h = bool(HYB.search(x["trim"]))
+        r = [q for q in r if (q["atvType"] == "Hybrid") == h]
+    trim_words = set().union(*(tok(t["name"]) for t in car["trims"])) if car["trims"] else set()
+    mine = tok(x["trim"]) | tok(car["model"])
+    names = lambda q: tok(q["model"]) & trim_words
+    # "Sport/Touring" in an EPA name means either trim, so one shared trim word is enough.
+    hit = [q for q in r if names(q) & mine]
+    plain = [q for q in r if not names(q)]
+    r = hit or plain
+    found = {json.dumps(sticker(q), sort_keys=True) for q in r}
+    return json.loads(found.pop()) if len(found) == 1 else None
+
+out, by_config, report, missing = {}, {}, [], []
 for car in sorted(catalog, key=lambda c: c["key"]):
     found = epa_for(car)
     if not found:
         missing.append(car["key"]); continue
-    ints = lambda f, rs=found: [int(float(r[f])) for r in rs if r[f] not in ("", "0")]
-    ev = [r for r in found if r["atvType"] == "EV"]
-    phev = [r for r in found if r["atvType"] == "Plug-in Hybrid"]
-    fuel = [r for r in found if r["atvType"] != "EV"]
-    entry = {"years": sorted({int(r["year"]) for r in found}), "versions": len(found)}
-    if fuel: entry["mpg"] = {"combined": span(ints("comb08", fuel)), "city": span(ints("city08", fuel)), "highway": span(ints("highway08", fuel))}
-    if ev: entry["ev"] = {"rangeMiles": span(ints("range", ev)), "mpge": span(ints("comb08", ev))}
-    if phev: entry["plugIn"] = {"electricRangeMiles": span(ints("rangeA", phev)), "mpge": span(ints("combA08", phev))}
-    out[car["key"]] = entry
-    report.append(f"{car['key']}: " + "; ".join(sorted({f"{r['year']} {r['model']} ({r['atvType'] or 'gas'}, {r['drive']}) {r['comb08']} comb" for r in found})))
+    seen, versions = set(), []
+    for r in sorted(found, key=lambda q: (["gas", "hybrid", "plugIn", "electric"].index(KIND.get(q["atvType"], "gas")), -int(q["year"]), label(q))):
+        s = sticker(r); s["name"] = label(r)
+        # The same version name with the same sticker numbers (for example in both model years) is listed once.
+        shown = (s["name"], s.get("city"), s.get("highway"), s.get("combined"), s.get("rangeMiles"), s.get("mpge"), s.get("electricRangeMiles"))
+        if shown in seen: continue
+        seen.add(shown)
+        versions.append(s)
+    out[car["key"]] = {"years": sorted({int(r["year"]) for r in found}), "versions": versions}
+    exact = 0
+    for x in configs:
+        if x["key"] != car["key"]: continue
+        same_year = [q for q in found if q["year"] == str(x["year"])]
+        s = for_config(car, x, same_year)
+        if s:
+            by_config[f'{x["key"]}|{x["year"]}|{x["trim"]}|{x["drive"] or ""}|{x["body"] or ""}'] = s; exact += 1
+    report.append(f"{car['key']} ({exact} configurations with one exact rating): " + "; ".join(f"{v['name']} {v.get('combined') or v.get('rangeMiles')}" for v in versions))
 
-json.dump(out, open("src/data/mpg.json", "w"), separators=(",", ":"), sort_keys=True)
+json.dump({"models": out, "configs": by_config}, open("src/data/mpg.json", "w"), separators=(",", ":"), sort_keys=True)
 open("scripts/epa/match-report.txt", "w").write(
-    "EPA versions matched to each model (year, EPA model name, type, drive, combined MPG or MPGe).\n\n" + "\n".join(report) +
+    "EPA versions matched to each model (EPA version name, then combined MPG, or range in miles for electric).\n\n" + "\n".join(report) +
     "\n\nNo EPA record found (no MPG shown): " + ", ".join(missing) + "\n")
-print(len(out), "of", len(catalog), "models matched;", len(missing), "not in the EPA file:", ", ".join(missing))
+print(len(out), "of", len(catalog), "models matched;", len(by_config), "of", len(configs), "configurations with one exact rating;",
+      len(missing), "models not in the EPA file:", ", ".join(missing))
