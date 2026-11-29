@@ -348,31 +348,30 @@ const steps = [
 </style>
 
 <script>
-  // 0) Hero slideshow: advances by itself, pauses while hovered or focused, and stops once someone picks a slide.
+  // 0) Hero slideshow: each slide shows for 8 seconds, then the next comes up (Jacob, 2026-11-29). A slide whose clip
+  //    runs longer than that stays until its clip has finished. Picking a slide (arrows, dots, swipe) starts that
+  //    slide's 8 seconds again; only the pause button stops it. It does not pause under the mouse.
   const heroEl = document.querySelector<HTMLElement>("[data-hero]");
   if (heroEl) {
     const slides = [...heroEl.querySelectorAll<HTMLElement>("[data-slide]")];
     const pips = [...heroEl.querySelectorAll<HTMLButtonElement>("[data-pip]")];
     let i = 0;
-    let hold = false;
     let stopped = false;
+    let shown = 0;                        // milliseconds the current slide has been on screen
     let started = false;
     const go = (n: number) => {
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => { s.setAttribute("aria-hidden", String(k !== i)); s.toggleAttribute("inert", k !== i); });
       pips.forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
+      shown = 0;
       if (started) playClip();
     };
-    pips.forEach((b, k) => b.addEventListener("click", () => { setStopped(true); go(k); }));
-    heroEl.querySelector("[data-hprev]")!.addEventListener("click", () => { setStopped(true); go(i - 1); });
-    heroEl.querySelector("[data-hnext]")!.addEventListener("click", () => { setStopped(true); go(i + 1); });
-    heroEl.addEventListener("pointerenter", () => (hold = true));
-    heroEl.addEventListener("pointerleave", () => (hold = false));
-    heroEl.addEventListener("focusin", () => (hold = true));
-    heroEl.addEventListener("focusout", () => (hold = false));
+    pips.forEach((b, k) => b.addEventListener("click", () => go(k)));
+    heroEl.querySelector("[data-hprev]")!.addEventListener("click", () => go(i - 1));
+    heroEl.querySelector("[data-hnext]")!.addEventListener("click", () => go(i + 1));
     let x0 = 0;
     heroEl.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
-    heroEl.addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) { setStopped(true); go(i + (dx < 0 ? 1 : -1)); } }, { passive: true });
+    heroEl.addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); }, { passive: true });
     // Slides that are clips: the video plays once each time its slide comes up, and holds on its last frame.
     // Two clips are in each such slide (wide and phone); only the one the screen shows is played.
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -390,17 +389,15 @@ const steps = [
     started = true;
     playClip();
     if (!still) {
-      // Every 2 seconds. A clip slide waits for its video to finish; then, as on every slide, three ticks pass
-      // before the next one.
-      let ticks = 0;
+      const SLIDE_MS = 8000, TICK = 250;
       setInterval(() => {
-        if (hold || stopped || document.hidden) return;
+        if (stopped || document.hidden) return;
+        shown += TICK;
         const v = clipOf(i);
-        if (v && !v.ended && !v.error) { ticks = 0; return; }
-        if (++ticks < 3) return;
-        ticks = 0;
+        const clipRunning = !!v && !v.ended && !v.error && !v.paused;
+        if (shown < SLIDE_MS || clipRunning) return;
         go(i + 1);
-      }, 2000);
+      }, TICK);
     }
   }
 
