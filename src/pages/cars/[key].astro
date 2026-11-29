@@ -5,6 +5,8 @@ import Base from "../../layouts/Base.astro";
 import CarTile from "../../components/CarTile.astro";
 import { CATALOG, CONFIGS, carImage, carName, configsLabel, money, type Car } from "../../lib/catalog";
 import { APP_STORE_URL } from "../../site";
+import { EPA_CREDIT, epaLines } from "../../lib/mpg";
+import { aboutModel } from "../../lib/about";
 
 export function getStaticPaths() {
   return CATALOG.map((car) => ({ params: { key: car.key }, props: { car } }));
@@ -18,6 +20,8 @@ const years = [...new Set(mine.map((c) => c.year))].sort((a, b) => b - a);
 const hybridOnly = (trim: string) => /hybrid|phev|plug-in|i-force max/i.test(trim);
 const related = CATALOG.filter((c) => c.key !== car.key && c.make === car.make && c.type === car.type).slice(0, 4);
 const more = related.length >= 2 ? related : CATALOG.filter((c) => c.key !== car.key && c.make === car.make).slice(0, 4);
+const about = aboutModel(car);
+const fuelEconomy = epaLines(car.key);
 ---
 
 <Base title={`${name} trims`} description={`Every ${name} trim in one place: ${car.trims.slice(0, 5).map((t) => t.name).join(", ")}${car.trims.length > 5 ? " and more" : ""}. ${configsLabel(mine.length)}.`}>
@@ -38,6 +42,14 @@ const more = related.length >= 2 ? related : CATALOG.filter((c) => c.key !== car
         <span>{car.trims.length} {car.trims.length === 1 ? "trim" : "trims"}</span>
       </div>
       <p class="msrp">{car.msrpFrom ? (car.msrpFrom === car.msrpTo ? money(car.msrpFrom) : `${money(car.msrpFrom)} to ${money(car.msrpTo!)}`) : "MSRP in the app"} {car.msrpFrom && <span>MSRP</span>}</p>
+      <p class="about">{about.join(" ")}</p>
+      {fuelEconomy.length > 0 && (
+        <div class="epa">
+          <p class="epa-head">EPA fuel economy{fuelEconomy.length && " "}<span>for every {car.model} version</span></p>
+          <dl>{fuelEconomy.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <p class="credit">{EPA_CREDIT}</p>
+        </div>
+      )}
       <p class="count"><strong>{mine.length}</strong> {mine.length === 1 ? "configuration" : "configurations"} in the app</p>
       <p class="sub">
         A configuration is one exact build: a trim with its drivetrain and body.
@@ -85,6 +97,15 @@ const more = related.length >= 2 ? related : CATALOG.filter((c) => c.key !== car
   .top { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 48px; align-items: center; padding-top: 16px; padding-bottom: 56px; }
   .photo { padding: 28px; border-radius: 24px; background: #0b221c; border: 1px solid rgba(160, 230, 205, 0.12); box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5), 0 0 80px rgba(92, 235, 196, 0.08); }
   .photo img { width: 100%; height: auto; border-radius: 14px; }
+  .about { margin: 14px 0 0; font-size: 17px; line-height: 1.55; color: #e8f3ee; max-width: 60ch; }
+  .epa { margin: 16px 0 4px; padding: 14px 16px; border-radius: 14px; background: #0b221c; border: 1px solid rgba(160, 230, 205, 0.16); max-width: 520px; }
+  .epa-head { margin: 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mint); }
+  .epa-head span { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--sub); }
+  .epa dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 6px 22px; }
+  .epa dl div { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+  .epa dt { color: var(--sub); }
+  .epa dd { margin: 0; font-weight: 700; white-space: nowrap; }
+  .credit { margin: 8px 0 0; font-size: 11px; color: var(--sub); }
   h1 { font-size: clamp(38px, 5vw, 60px); letter-spacing: -0.03em; overflow-wrap: anywhere; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .tags span { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(160, 230, 205, 0.22); color: var(--sub); }

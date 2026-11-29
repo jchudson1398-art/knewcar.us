@@ -3,6 +3,7 @@
 // photo and MSRP; with a trim, that trim; with neither, the model and its lowest verified MSRP. No payments or offers.
 // Clicking a model card opens the model's page. Clicking a configuration card flips it over to show that build's
 // details, with a link on the back to the model's page (Jacob, 2026-11-29). Without JavaScript every card is a link.
+import { epaShort } from "../lib/mpg";
 import { CONFIGS, carImage, carName, carSearchText, carUrl, money, priceLabel, trimImage, type Car, type Config } from "../lib/catalog";
 interface Props { car: Car; trim?: Car["trims"][number]; config?: Config; eager?: boolean; hide?: boolean }
 const { car, trim, config, eager = false, hide = false } = Astro.props;
@@ -30,10 +31,11 @@ const facts: [string, string][] = config
   ? ([
       ["MSRP", config.msrp ? money(config.msrp) : "In the app"],
       ["Drivetrain", config.drive ?? ""],
-      ["Body", config.body ?? ""],
-      ["Type", car.type ?? ""],
+      // Body when the build has one that says more than the type (a "Sedan" type with a "Sedan" body says it once).
+      [config.body && config.body !== car.type ? "Body" : "Type", config.body && config.body !== car.type ? config.body : car.type ?? ""],
       ["Fuel", fuel ?? ""],
       [`All ${car.model}`, range ? `${range} MSRP` : ""],
+      ["Fuel economy", epaShort(car.key)?.replace(/^EPA /, "") ?? ""],
     ] as [string, string][]).filter(([, v]) => v)
   : [];
 ---
@@ -64,7 +66,7 @@ const facts: [string, string][] = config
         <p class="b-sub">{sub}</p>
       </div>
       <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      <p class="b-note">MSRP is the manufacturer's price, without destination.</p>
+      <p class="b-note">MSRP excludes destination.{epaShort(car.key) && ` Fuel economy: EPA, all ${car.model} versions.`}</p>
       <div class="b-actions">
         <a class="b-link" href={carUrl(car)}>All {car.configs} {car.model} configurations <span aria-hidden="true">→</span></a>
         <button type="button" class="b-back" data-unflip aria-label={`Back to the photo of ${full}`}>Back</button>
@@ -104,22 +106,23 @@ const facts: [string, string][] = config
 
 <style>
   .tile { min-width: 0; }
-  .faces { display: grid; perspective: 1400px; }
-  .face { grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .55s cubic-bezier(.4, 0, .2, 1); }
+  .faces { position: relative; perspective: 1400px; }
+  .face { min-width: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .55s cubic-bezier(.4, 0, .2, 1); }
   .front { display: flex; flex-direction: column; gap: 8px; }
-  .back { transform: rotateY(180deg); display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 12px; border-radius: 12px; background: #0b221c; border: 1px solid rgba(92, 235, 196, 0.45); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); overflow: hidden; }
+  /* The back sits exactly over the front, so a card never changes size. */
+  .back { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 10px; overflow-y: auto; border-radius: 12px; background: #0b221c; border: 1px solid rgba(92, 235, 196, 0.45); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); overflow: hidden; }
   .tile.flipped .front { transform: rotateY(-180deg); }
   .tile.flipped .back { transform: rotateY(0deg); }
   .b-title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
   .b-sub { margin: 0; font-size: 13px; color: var(--sub); }
-  .back dl { margin: 2px 0 0; display: grid; gap: 3px; }
-  .back dl div { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; border-bottom: 1px solid rgba(160, 230, 205, 0.1); padding-bottom: 3px; }
+  .back dl { margin: 0; display: grid; gap: 2px; }
+  .back dl div { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; line-height: 1.35; border-bottom: 1px solid rgba(160, 230, 205, 0.1); padding-bottom: 2px; }
   .back dt { color: var(--sub); }
   .back dd { margin: 0; font-weight: 700; text-align: right; }
   .b-note { margin: 0; font-size: 11px; color: var(--sub); }
-  .b-actions { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .b-actions { margin-top: auto; padding-top: 2px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .b-link { font-size: 13px; font-weight: 700; color: var(--mint); }
-  .b-back { flex: none; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(160, 230, 205, 0.35); background: none; color: var(--text); font: 600 13px var(--font); cursor: pointer; }
+  .b-back { flex: none; min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(160, 230, 205, 0.35); background: none; color: var(--text); font: 600 13px var(--font); cursor: pointer; }
   .b-back:hover { border-color: var(--mint); color: var(--mint); }
   .tile[hidden] { display: none; }
   .frame { position: relative; display: block; border-radius: 12px; overflow: hidden; background: #0b221c; border: 1px solid rgba(160, 230, 205, 0.12); transition: border-color .2s ease, box-shadow .2s ease; }
@@ -142,4 +145,6 @@ const facts: [string, string][] = config
   .cmp::before { content: "\21C6"; font-size: 13px; }
   .cmp[aria-pressed="true"] { color: var(--mint); }
   @media (prefers-reduced-motion: reduce) { .frame, .frame img, .face { transition: none; } }
+  /* Small phones: the card is short, so the back drops its footnote to fit. */
+  @media (max-width: 380px) { .b-note { display: none; } }
 </style>
