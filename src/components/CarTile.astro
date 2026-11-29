@@ -3,7 +3,7 @@
 // photo and MSRP; with a trim, that trim; with neither, the model and its lowest verified MSRP. No payments or offers.
 // Clicking a model card opens the model's page. Clicking a configuration card flips it over to show that build's
 // details, with a link on the back to the model's page (Jacob, 2026-11-29). Without JavaScript every card is a link.
-import { carImage, carName, carSearchText, carUrl, money, priceLabel, trimImage, type Car, type Config } from "../lib/catalog";
+import { CONFIGS, carImage, carName, carSearchText, carUrl, money, priceLabel, trimImage, type Car, type Config } from "../lib/catalog";
 interface Props { car: Car; trim?: Car["trims"][number]; config?: Config; eager?: boolean; hide?: boolean }
 const { car, trim, config, eager = false, hide = false } = Astro.props;
 const year = config?.year ?? car.year;
@@ -17,6 +17,8 @@ const price = config ? config.msrp : trim ? trim.msrp : car.msrpFrom;
 const oneName = config?.trim ?? trim?.name;
 const fuel = oneName && car.fuel === "Hybrid available" ? (/hybrid|phev|plug-in|i-force max/i.test(oneName) ? "Hybrid" : null) : car.fuel;
 const one = config ?? trim;
+// The drivetrains a card can match in the drivetrain filter: the build's own, or for a model every one it comes in.
+const drives = config ? config.drive ?? "" : trim ? trim.drive.join(" ") : [...new Set([...car.trims.flatMap((t) => t.drive), ...CONFIGS.filter((c) => c.car.key === car.key).map((c) => c.config.drive).filter(Boolean)])].join(" ");
 const label = one ? (one.msrp ? `${money(one.msrp)} MSRP` : "MSRP in the app") : priceLabel(car);
 const text = config ? `${carSearchText(car)} ${config.year} ${config.trim} ${config.drive ?? ""} ${config.body ?? ""}`.toLowerCase() : trim ? `${carSearchText(car)} ${trim.name.toLowerCase()} ${trim.drive.join(" ").toLowerCase()}` : carSearchText(car);
 // Configuration photos come in two sizes; sharp screens and phones pick the larger one.
@@ -36,7 +38,7 @@ const facts: [string, string][] = config
   : [];
 ---
 
-<article class={config ? "tile flips" : "tile"} data-tile hidden={hide} data-kind={config ? "config" : trim ? "trim" : "model"} data-make={car.make} data-text={text} data-type={car.type ?? ""} data-fuel={fuel ?? ""} data-drive={config?.drive ?? ""} data-price={price ?? ""} data-name-sort={`${car.make} ${car.model} ${9999 - year} ${sub}`}>
+<article class={config ? "tile flips" : "tile"} data-tile hidden={hide} data-kind={config ? "config" : trim ? "trim" : "model"} data-make={car.make} data-text={text} data-type={car.type ?? ""} data-fuel={fuel ?? ""} data-drive={drives} data-price={price ?? ""} data-name-sort={`${car.make} ${car.model} ${9999 - year} ${sub}`}>
   <div class="faces">
   <div class="face front">
   <a class="frame" href={carUrl(car)} data-flip={config ? "" : undefined} aria-label={config ? `${full}: show details` : `${full}: see every configuration`}>

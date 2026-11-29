@@ -28,7 +28,11 @@ const configs = [...CONFIGS].sort((a, b) => a.car.make.localeCompare(b.car.make)
       {FILTERS.map((f) => (
         <button type="button" class="chip" data-chip={f} aria-pressed={f === "All" ? "true" : "false"}>{f}</button>
       ))}
-      <button type="button" class="chip" data-awd aria-pressed="false">All-wheel drive</button>
+    </div>
+
+    <div class="chips" role="group" aria-label="Filter by drivetrain">
+      <button type="button" class="chip" data-drive-chip="" aria-pressed="true">All drivetrains</button>
+      {["AWD", "4WD", "FWD", "RWD"].map((d) => <button type="button" class="chip" data-drive-chip={d} aria-pressed="false">{d}</button>)}
     </div>
 
     <div class="chips" role="group" aria-label="Filter by brand">
@@ -127,9 +131,11 @@ const configs = [...CONFIGS].sort((a, b) => a.car.make.localeCompare(b.car.make)
     const chips = [...root.querySelectorAll<HTMLButtonElement>("[data-chip]")];
     const makeChips = [...root.querySelectorAll<HTMLButtonElement>("button[data-make]")];
     const views = [...root.querySelectorAll<HTMLButtonElement>("[data-view]")];
-    const awdChip = root.querySelector<HTMLButtonElement>("[data-awd]")!;
+    const driveChips = [...root.querySelectorAll<HTMLButtonElement>("[data-drive-chip]")];
+    const DRIVES = ["AWD", "4WD", "FWD", "RWD"];
+    const DRIVE_WORDS: Record<string, string> = { AWD: "all-wheel drive", "4WD": "four-wheel drive", FWD: "front-wheel drive", RWD: "rear-wheel drive" };
     let kind = "config";
-    let awd = false;
+    let drive = "";
     const count = root.querySelector<HTMLElement>("[data-count]")!;
     const empty = root.querySelector<HTMLElement>("[data-empty]")!;
     const clears = [...root.querySelectorAll<HTMLButtonElement>("[data-clear]")];
@@ -145,7 +151,8 @@ const configs = [...CONFIGS].sort((a, b) => a.car.make.localeCompare(b.car.make)
     let type = chips.some((c) => c.dataset.chip === params.get("type")) ? params.get("type")! : "All";
     let make = makeChips.some((c) => c.dataset.make === params.get("make")) ? params.get("make")! : "";
     kind = params.get("view") === "models" ? "model" : "config";
-    awd = params.get("awd") === "1";
+    // ?drive=AWD; older links used ?awd=1.
+    drive = DRIVES.includes(params.get("drive") ?? "") ? params.get("drive")! : params.get("awd") === "1" ? "AWD" : "";
 
 
     const matchesType = (t: HTMLElement) =>
@@ -158,10 +165,14 @@ const configs = [...CONFIGS].sort((a, b) => a.car.make.localeCompare(b.car.make)
       // "trucks" should find "truck": drop a trailing s from each word before matching.
       const words = query.toLowerCase().split(/\s+/).filter(Boolean).map((w) => (w.length > 3 ? w.replace(/s$/, "") : w));
       let shown = 0;
+      let unlisted = 0;                         // builds that match everything else but have no drivetrain on record
       const noun = kind === "model" ? "models" : "configurations";
       for (const t of tiles) {
         const price = Number(t.dataset.price) || 0;
-        const ok = t.dataset.kind === kind && (!awd || kind === "model" || ["AWD", "4WD"].includes(t.dataset.drive ?? "")) && (!make || t.dataset.make === make) && matchesType(t) && words.every((w) => (t.dataset.text ?? "").includes(w)) && (!max || (price > 0 && price < max));
+        const rest = t.dataset.kind === kind && (!make || t.dataset.make === make) && matchesType(t) && words.every((w) => (t.dataset.text ?? "").includes(w)) && (!max || (price > 0 && price < max));
+        const has = (t.dataset.drive ?? "").split(" ").filter(Boolean);
+        const ok = rest && (!drive || has.includes(drive));
+        if (rest && drive && has.length === 0) unlisted++;
         t.hidden = !ok;
         if (ok) shown++;
       }
@@ -176,12 +187,12 @@ const configs = [...CONFIGS].sort((a, b) => a.car.make.localeCompare(b.car.make)
       chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.chip === type)));
       makeChips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.make === make)));
       views.forEach((v) => v.setAttribute("aria-pressed", String(v.dataset.view === kind)));
-      awdChip.setAttribute("aria-pressed", String(awd));
-      awdChip.hidden = kind === "model";
-      const what = [make, type === "All" ? "" : type, awd && kind === "config" ? "all-wheel drive" : "", noun].filter(Boolean).join(" ");
-      const plain = !query && type === "All" && !make && !max && !(awd && kind === "config");
+      driveChips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.driveChip === drive)));
+      const what = [make, type === "All" ? "" : type, drive ? DRIVE_WORDS[drive] : "", noun].filter(Boolean).join(" ");
+      const plain = !query && type === "All" && !make && !max && !drive;
       count.textContent = query ? `${shown} ${shown === 1 ? "result" : "results"} for “${query}”${what === noun ? "" : ` in ${what}`}` : plain ? `All ${shown.toLocaleString("en-US")} ${noun}` : `${shown} ${what}`;
       if (max) count.textContent += ` under $${max.toLocaleString("en-US")} MSRP`;
+      if (unlisted) count.textContent += `. ${unlisted} more ${unlisted === 1 ? "has" : "have"} no drivetrain on record and ${unlisted === 1 ? "is" : "are"} not shown`;
       empty.hidden = shown !== 0;
       clears[0].hidden = plain;
       if (updateUrl) {
@@ -190,7 +201,7 @@ const configs = [...CONFIGS].sort((a, b) => a.car.make.localeCompare(b.car.make)
         if (type !== "All") next.set("type", type);
         if (make) next.set("make", make);
         if (kind === "model") next.set("view", "models");
-        if (awd) next.set("awd", "1");
+        if (drive) next.set("drive", drive);
         if (max) next.set("max", String(max));
         if (sort !== "shuffle") next.set("sort", sort);
         const qs = next.toString();
@@ -204,12 +215,12 @@ const configs = [...CONFIGS].sort((a, b) => a.car.make.localeCompare(b.car.make)
     chips.forEach((c) => c.addEventListener("click", () => { type = c.dataset.chip!; apply(); }));
     makeChips.forEach((c) => c.addEventListener("click", () => { make = c.dataset.make!; apply(); }));
     views.forEach((v) => v.addEventListener("click", () => { kind = v.dataset.view!; apply(); }));
-    awdChip.addEventListener("click", () => { awd = !awd; apply(); });
+    driveChips.forEach((c) => c.addEventListener("click", () => { drive = c.dataset.driveChip!; apply(); }));
     maxSel.value = max ? String(max) : "";
     sortSel.value = sort;
     maxSel.addEventListener("change", () => { max = Number(maxSel.value) || 0; apply(); });
     sortSel.addEventListener("change", () => { sort = sortSel.value; apply(); });
-    clears.forEach((b) => b.addEventListener("click", () => { query = ""; type = "All"; make = ""; awd = false; max = 0; maxSel.value = ""; input.value = ""; apply(); }));
+    clears.forEach((b) => b.addEventListener("click", () => { query = ""; type = "All"; make = ""; drive = ""; max = 0; maxSel.value = ""; input.value = ""; apply(); }));
     apply(false);
   }
 </script>

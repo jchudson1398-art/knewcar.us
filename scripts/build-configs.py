@@ -52,7 +52,10 @@ for l in open("scripts/configs.txt").read().strip().split("\n"):
             msrp, drive, body, photo = item.split(":")
             assert photo in paths, f"no photo path for {photo}"
             need[photo] = paths[photo]
-            out.append({"key": key, "year": int(year), "trim": tidy(make, model, name, known), "drive": DRIVE[drive],
+            # When the catalog has no drivetrain but the manufacturer's own trim name says "4x4" or "4WD", that is
+            # the drivetrain (checklist 6, 2026-11-29). Nothing else is inferred: "4x2" does not say which wheels.
+            dt = DRIVE[drive] or ("4WD" if re.search(r"\b(4x4|4wd)\b", name, re.I) else None)
+            out.append({"key": key, "year": int(year), "trim": tidy(make, model, name, known), "drive": dt,
                         "body": BODY[body], "msrp": int(msrp) if msrp else None, "img": photo})
 
 REDO = set(sys.argv[sys.argv.index("--redo") + 1].split(",")) if "--redo" in sys.argv else set()
