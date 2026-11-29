@@ -66,6 +66,8 @@ def epa_for(car):
     found = [r for r in rows if r["year"] in years and norm(r["make"]) == norm(car["make"]) and norm(r["baseModel"]) == base]
     if car["key"] in ONLY: found = [r for r in found if re.search(ONLY[car["key"]], r["model"])]
     if car["key"] in NOT: found = [r for r in found if not re.search(NOT[car["key"]], r["model"])]
+    # Fuel-cell versions (for example the CR-V e:FCEV) are not sold as part of any model on the site.
+    found = [r for r in found if r["atvType"] != "eFCV"]
     kind = kind_of(car)
     if kind: found = [r for r in found if r["atvType"] == kind]
     else:

@@ -26,7 +26,7 @@ ford-mustang-mach-e (2 configurations with one exact rating): Mustang Mach-E AWD
 ford-ranger (1 configurations with one exact rating): Ranger 2WD RWD 23; Ranger 4WD 21; Ranger 4WD 20; Ranger RAPTOR 4WD 17
 honda-accord (6 configurations with one exact rating): Accord FWD 32; Accord SE FWD 31; Accord Hybrid FWD 48; Accord Hybrid Sport/Touring FWD 44
 honda-civic (0 configurations with one exact rating): Civic 4Dr FWD 31; Civic 4Dr FWD 36; Civic 4Dr FWD 34; Civic 5Dr FWD 34; Civic 5Dr FWD 24; Civic 4Dr FWD 49; Civic 5Dr FWD 48
-honda-cr-v (18 configurations with one exact rating): CR-V AWD 29; CR-V FWD 30; CR-V e-FCEV FWD 39; CR-V AWD 37; CR-V AWD TrailSport 35; CR-V FWD 40
+honda-cr-v (19 configurations with one exact rating): CR-V AWD 29; CR-V FWD 30; CR-V AWD 37; CR-V AWD TrailSport 35; CR-V FWD 40
 honda-hr-v (6 configurations with one exact rating): HR-V AWD 27; HR-V FWD 28
 honda-odyssey (7 configurations with one exact rating): Odyssey FWD 22
 honda-passport (13 configurations with one exact rating): Passport AWD 21; Passport AWD Trailsport 20; Passport AWD Trailsport 20
