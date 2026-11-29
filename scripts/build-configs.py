@@ -8,10 +8,12 @@ Inputs, both exported read-only from the catalog on 2026-11-23:
   scripts/config-photos.txt  photo id (six characters)|path inside the public vehicle-images bucket after hero/hero_v1/
 
 Photos are saved as public/img/cfg/<photo id>.webp (560x420) and <photo id>-lg.webp (1040x780, for sharp screens).
-Ones already saved are skipped, so this can be re-run.
+Ones already saved are skipped, so this can be re-run; --redo id,id,... saves those again.
+Most source photos are 1448x1086 (4:3). A few are another shape (the HR-V and Cherokee are 1672x941): those are trimmed
+evenly to 4:3 first, never squeezed (fixed 2026-11-29 after Jacob saw the HR-V looking compressed).
 Run scripts/build-catalog.py first: this script reads src/data/catalog.json for model keys and trim spellings.
 
-usage: python3 scripts/build-configs.py [--no-download]
+usage: python3 scripts/build-configs.py [--no-download] [--redo id,id,...]
 """
 import io, json, os, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -53,16 +55,28 @@ for l in open("scripts/configs.txt").read().strip().split("\n"):
             out.append({"key": key, "year": int(year), "trim": tidy(make, model, name, known), "drive": DRIVE[drive],
                         "body": BODY[body], "msrp": int(msrp) if msrp else None, "img": photo})
 
+REDO = set(sys.argv[sys.argv.index("--redo") + 1].split(",")) if "--redo" in sys.argv else set()
+
+def four_by_three(im):
+    """Trims a photo evenly to the 4:3 shape of the cards, so nothing is squeezed."""
+    w, h = im.size
+    if abs(w / h - 4 / 3) < 0.005: return im
+    if w / h > 4 / 3:
+        nw = round(h * 4 / 3); x = (w - nw) // 2
+        return im.crop((x, 0, x + nw, h))
+    nh = round(w * 3 / 4); y = (h - nh) // 2
+    return im.crop((0, y, w, y + nh))
+
 def fetch(job):
     photo, path = job
     dest = f"public/img/cfg/{photo}.webp"
     large = f"public/img/cfg/{photo}-lg.webp"  # for sharp screens and phones
-    if os.path.exists(dest) and os.path.exists(large): return None
+    if photo not in REDO and os.path.exists(dest) and os.path.exists(large): return None
     for attempt in range(4):
         try:
             raw = urllib.request.urlopen(BASE + path, timeout=60).read()
-            im = Image.open(io.BytesIO(raw)).convert("RGB")
-            if not os.path.exists(dest): im.resize((560, 420), Image.LANCZOS).save(dest, "WEBP", quality=78)
+            im = four_by_three(Image.open(io.BytesIO(raw)).convert("RGB"))
+            if photo in REDO or not os.path.exists(dest): im.resize((560, 420), Image.LANCZOS).save(dest, "WEBP", quality=78)
             im.resize((1040, 780), Image.LANCZOS).save(large, "WEBP", quality=74)
             return None
         except Exception as e:
