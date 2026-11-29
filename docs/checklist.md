@@ -1,0 +1,25 @@
+# Jacob's checklist
+
+Started 2026-11-29. One place for everything on Jacob's list, so nothing has to be asked twice.
+
+How it works: items are worked in order. Each has one mark:
+
+- **Not started**
+- **In progress**
+- **Waiting on Jacob**: needs a decision, a file or an answer from him
+- **Done**: on the Vercel preview and Jacob has said it is right
+
+An item is only marked Done after Jacob confirms it. New items go on the bottom with the next number. Anything
+flagged along the way also goes in `docs/launch-flags.md`.
+
+| # | Item (Jacob's words, shortened) | What it means in practice | Kind | Mark |
+|---|---|---|---|---|
+| 1 | "Explore your options" should open the page in a shuffled order like the home page, with a drop-down to sort by price, A to Z and so on. | The Explore page currently opens sorted A to Z. Make "Shuffled" the default order, and keep a sort drop-down with Shuffled, A to Z, Price low to high, Price high to low. | Build | Not started |
+| 2 | Clicking a card: in the by-model view, show a little info (MSRP range, then the model underneath); otherwise flip the card to show some details about the vehicle. | In the Models view, a click keeps going to the model's page. In the Configurations view, a click flips the card over in place to show details of that configuration, with a link to the full model page. The details to show are to be agreed. | Build | Not started |
+| 3 | How hard is it to add MPG and range? Brainstorm adding it to the website (v1) and maybe the app. | Find out what fuel economy and EV range data exists or can be sourced officially, and propose how it would show on the site and the app. | Brainstorm | Not started |
+| 4 | Brainstorm a description for the model pages: why people buy it, pros and cons. | Propose what goes on each model page and where the words would come from, without inventing facts. | Brainstorm | Not started |
+| 5 | Look into adding Consumer Reports links. | Find out what Consumer Reports allows (links, ratings, terms of use) and propose how to show it. | Research | Not started |
+| 6 | Look into an AWD / FWD filter. | Explore has an All-wheel drive chip today. Look at a full drive filter (AWD, 4WD, FWD, RWD) on Explore and maybe the home page. | Build | Not started |
+| 7 | Find out why the HR-V photos look funny and compressed. | Check the HR-V pictures against the source images and fix them. | Fix | Not started |
+| 8 | In the app section below the cars ("Live in Texas? Get the app"), the box changes size between steps 1 to 4 and 5 to 8, so the button moves. Make it one size. | The headline for steps 1 to 4 and the one for steps 5 to 8 are different lengths. Keep the section the same height for all eight steps so the App Store button stays put. | Fix | Not started |
+| 9 | Work on the Saved page and what the experience looks like with the premium subscription. | Design what Saved looks like free versus Premium (saving, comparing, cost estimates), before payments are live. | Design | Not started |
