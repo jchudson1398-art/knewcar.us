@@ -40,7 +40,9 @@ const configs = [...CONFIGS].sort((a, b) => a.car.make.localeCompare(b.car.make)
       <div class="seg" role="group" aria-label="Show"><button type="button" data-view="config" aria-pressed="true">Configurations</button><button type="button" data-view="model" aria-pressed="false">Models</button></div>
       <label>Sort by
         <select data-sort>
-          <option value="name">Make and model</option>
+          <option value="shuffle">Shuffled</option>
+          <option value="name">Make and model, A to Z</option>
+          <option value="za">Make and model, Z to A</option>
           <option value="low">MSRP: low to high</option>
           <option value="high">MSRP: high to low</option>
         </select>
@@ -116,7 +118,7 @@ const configs = [...CONFIGS].sort((a, b) => a.car.make.localeCompare(b.car.make)
 </style>
 
 <script>
-  // Search and type filters for the Explore page. The page works without this script: every car is listed.
+  // Search, filters and sort for the Explore page. The page works without this script: every car is listed.
   const root = document.querySelector<HTMLElement>("[data-explore]");
   if (root) {
     const tiles = [...root.querySelectorAll<HTMLElement>("[data-tile]")];
@@ -137,7 +139,9 @@ const configs = [...CONFIGS].sort((a, b) => a.car.make.localeCompare(b.car.make)
     const sortSel = root.querySelector<HTMLSelectElement>("[data-sort]")!;
     const grid = root.querySelector<HTMLElement>(".car-grid")!;
     let max = Number(params.get("max")) || 0;
-    let sort = ["low", "high"].includes(params.get("sort") ?? "") ? params.get("sort")! : "name";
+    // Opens shuffled, like the home page: a fresh order on every visit, which stays put while filtering.
+    let sort = ["name", "za", "low", "high"].includes(params.get("sort") ?? "") ? params.get("sort")! : "shuffle";
+    const luck = new Map(tiles.map((t) => [t, Math.random()]));
     let type = chips.some((c) => c.dataset.chip === params.get("type")) ? params.get("type")! : "All";
     let make = makeChips.some((c) => c.dataset.make === params.get("make")) ? params.get("make")! : "";
     kind = params.get("view") === "models" ? "model" : "config";
@@ -163,7 +167,11 @@ const configs = [...CONFIGS].sort((a, b) => a.car.make.localeCompare(b.car.make)
       }
       const priceOf = (t: HTMLElement) => Number(t.dataset.price) || (sort === "high" ? -1 : Infinity);
       [...tiles]
-        .sort((a, b) => sort === "name" ? (a.dataset.nameSort ?? "").localeCompare(b.dataset.nameSort ?? "") : sort === "low" ? priceOf(a) - priceOf(b) : priceOf(b) - priceOf(a))
+        .sort((a, b) =>
+          sort === "shuffle" ? luck.get(a)! - luck.get(b)! :
+          sort === "name" ? (a.dataset.nameSort ?? "").localeCompare(b.dataset.nameSort ?? "") :
+          sort === "za" ? (b.dataset.nameSort ?? "").localeCompare(a.dataset.nameSort ?? "") :
+          sort === "low" ? priceOf(a) - priceOf(b) : priceOf(b) - priceOf(a))
         .forEach((t) => grid.appendChild(t));
       chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.chip === type)));
       makeChips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.make === make)));
@@ -184,7 +192,7 @@ const configs = [...CONFIGS].sort((a, b) => a.car.make.localeCompare(b.car.make)
         if (kind === "model") next.set("view", "models");
         if (awd) next.set("awd", "1");
         if (max) next.set("max", String(max));
-        if (sort !== "name") next.set("sort", sort);
+        if (sort !== "shuffle") next.set("sort", sort);
         const qs = next.toString();
         history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
       }
