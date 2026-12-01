@@ -16,7 +16,7 @@ import csv, io, json, re, sys, zipfile
 
 EXTRACT = "scripts/epa/fueleconomy-2026-2027.csv"
 COLS = ["year", "make", "baseModel", "model", "atvType", "fuelType", "drive", "trany", "displ", "cylinders",
-        "city08", "highway08", "comb08", "cityA08", "highwayA08", "combA08", "range", "rangeA", "id"]
+        "city08", "highway08", "comb08", "cityA08", "highwayA08", "combA08", "range", "rangeA", "id", "combE"]
 
 if len(sys.argv) > 1:
     z = zipfile.ZipFile(sys.argv[1])
@@ -95,10 +95,18 @@ GENERIC = {"HYBRID", "AWD", "FWD", "RWD", "4WD", "2WD", "4X4", "4X2", "HEV", "EV
 tok = lambda s: {t for t in re.split(r"[\s/&(),.-]+", s.upper()) if len(t) >= 2 and t not in GENERIC and not t.isdigit()}
 num = lambda v: int(float(v)) if v not in ("", "0", None) else None
 
+# The fuel the EPA lists for the gas side of each version (for the app's monthly fuel cost; checklist 13).
+FUEL = {"Regular": "regular", "Premium": "premium", "Midgrade": "midgrade", "Diesel": "diesel", "Electricity": "electricity",
+        "Premium and Electricity": "premium", "Regular Gas and Electricity": "regular", "Gasoline or E85": "regular"}
+
 def sticker(r):
     k = KIND.get(r["atvType"], "gas")
-    if k == "electric": return {"kind": k, "rangeMiles": num(r["range"]), "mpge": num(r["comb08"]), "cityMpge": num(r["city08"]), "highwayMpge": num(r["highway08"])}
-    s = {"kind": k, "city": num(r["city08"]), "highway": num(r["highway08"]), "combined": num(r["comb08"])}
+    fuel = FUEL.get(r["fuelType"])
+    if k == "electric":
+        kwh = float(r["combE"]) if r.get("combE") not in ("", "0", None) else None
+        return {"kind": k, "rangeMiles": num(r["range"]), "mpge": num(r["comb08"]), "cityMpge": num(r["city08"]), "highwayMpge": num(r["highway08"]),
+                "fuel": "electricity", "kwhPer100Miles": kwh}
+    s = {"kind": k, "city": num(r["city08"]), "highway": num(r["highway08"]), "combined": num(r["comb08"]), "fuel": fuel}
     if k == "plugIn": s.update({"electricRangeMiles": num(r["rangeA"]), "mpge": num(r["combA08"])})
     return s
 
@@ -121,8 +129,17 @@ def for_config(car, x, rows):
     hit = [q for q in r if names(q) & mine]
     plain = [q for q in r if not names(q)]
     r = hit or plain
-    found = {json.dumps(sticker(q), sort_keys=True) for q in r}
-    return json.loads(found.pop()) if len(found) == 1 else None
+    # One rating = one set of sticker numbers. When those versions differ only in the fuel the EPA lists (for example
+    # regular in one model year, premium in the other), the dearer fuel is kept so a fuel cost is never understated.
+    COST = ["regular", "midgrade", "premium", "diesel", "electricity", None]
+    found = {}
+    for q in r:
+        s = sticker(q); fuel = s.pop("fuel", None); k = json.dumps(s, sort_keys=True)
+        if k not in found or COST.index(fuel) > COST.index(found[k]): found[k] = fuel
+    if len(found) != 1: return None
+    k, fuel = found.popitem(); s = json.loads(k)
+    if fuel: s["fuel"] = fuel
+    return s
 
 out, by_config, report, missing = {}, {}, [], []
 for car in sorted(catalog, key=lambda c: c["key"]):
