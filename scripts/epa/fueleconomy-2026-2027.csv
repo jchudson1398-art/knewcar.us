@@ -1,4 +1,1113 @@
 year,make,baseModel,model,atvType,fuelType,drive,trany,displ,cylinders,city08,highway08,comb08,cityA08,highwayA08,combA08,range,rangeA,id,combE
+2025,BMW,Z4,Z4 sDrive30i,,Premium,Rear-Wheel Drive,Automatic (S8),2.0,4,25,33,28,0,0,0,0,,47695,0.0
+2025,BMW,8 Series,840i Coupe,,Premium,Rear-Wheel Drive,Automatic (S8),3.0,6,21,29,24,0,0,0,0,,47696,0.0
+2025,BMW,8 Series,840i xDrive Coupe,,Premium,All-Wheel Drive,Automatic (S8),3.0,6,21,29,24,0,0,0,0,,47697,0.0
+2025,BMW,8 Series,840i Convertible,,Premium,Rear-Wheel Drive,Automatic (S8),3.0,6,21,29,24,0,0,0,0,,47698,0.0
+2025,BMW,8 Series,840i xDrive Convertible,,Premium,All-Wheel Drive,Automatic (S8),3.0,6,21,29,24,0,0,0,0,,47699,0.0
+2025,BMW,8 Series,M850i xDrive Coupe,,Premium,All-Wheel Drive,Automatic (S8),4.4,8,17,24,19,0,0,0,0,,47700,0.0
+2025,BMW,8 Series,M850i xDrive Convertible,,Premium,All-Wheel Drive,Automatic (S8),4.4,8,17,24,19,0,0,0,0,,47701,0.0
+2025,BMW,M,M8 Competition Coupe,,Premium,All-Wheel Drive,Automatic (S8),4.4,8,15,22,17,0,0,0,0,,47702,0.0
+2025,BMW,M,M8 Competition Convertible,,Premium,All-Wheel Drive,Automatic (S8),4.4,8,15,22,17,0,0,0,0,,47703,0.0
+2025,Genesis,G70,G70 AWD,,Premium,All-Wheel Drive,Automatic (S8),3.3,6,17,23,19,0,0,0,0,,47704,0.0
+2025,Genesis,G70,G70 RWD,,Premium,Rear-Wheel Drive,Automatic (S8),3.3,6,17,25,20,0,0,0,0,,47705,0.0
+2025,Genesis,G70,G70 AWD,,Premium,All-Wheel Drive,Automatic (S8),2.5,4,20,28,23,0,0,0,0,,47706,0.0
+2025,Genesis,G70,G70 RWD,,Premium,Rear-Wheel Drive,Automatic (S8),2.5,4,21,29,24,0,0,0,0,,47707,0.0
+2025,Lexus,UX,UX 300h,Hybrid,Regular,Front-Wheel Drive,Automatic (AV-S6),2.0,4,45,41,43,0,0,0,0,,47708,0.0
+2025,Lexus,UX,UX 300h AWD,Hybrid,Regular,All-Wheel Drive,Automatic (AV-S6),2.0,4,44,40,42,0,0,0,0,,47709,0.0
+2025,Lexus,UX,UX 300h,Hybrid,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,45,41,43,0,0,0,0,,47710,0.0
+2025,Lexus,UX,UX 300h AWD,Hybrid,Regular,All-Wheel Drive,Automatic (variable gear ratios),2.0,4,44,40,42,0,0,0,0,,47711,0.0
+2025,BMW,8 Series,840i Gran Coupe,,Premium,Rear-Wheel Drive,Automatic (S8),3.0,6,21,29,24,0,0,0,0,,47712,0.0
+2025,BMW,8 Series,840i xDrive Gran Coupe,,Premium,All-Wheel Drive,Automatic (S8),3.0,6,21,29,24,0,0,0,0,,47713,0.0
+2025,BMW,8 Series,M850i xDrive Gran Coupe,,Premium,All-Wheel Drive,Automatic (S8),4.4,8,17,24,19,0,0,0,0,,47714,0.0
+2025,BMW,8 Series,Alpina B8 Gran Coupe,,Premium,All-Wheel Drive,Automatic (S8),4.4,8,17,24,19,0,0,0,0,,47715,0.0
+2025,BMW,M,M8 Competition Gran Coupe,,Premium,All-Wheel Drive,Automatic (S8),4.4,8,15,22,17,0,0,0,0,,47716,0.0
+2025,Kia,K5,K5 AWD,,Regular,All-Wheel Drive,Automatic (S8),2.5,4,24,33,27,0,0,0,0,,47717,0.0
+2025,Kia,K5,K5,,Regular,Front-Wheel Drive,Automatic (S8),2.5,4,25,36,29,0,0,0,0,,47718,0.0
+2025,Kia,K5,K5,,Regular,Front-Wheel Drive,Automatic (S8),2.5,4,26,37,30,0,0,0,0,,47719,0.0
+2025,Kia,K5,K5,,Regular,Front-Wheel Drive,Automatic (AM-S8),2.5,4,23,33,27,0,0,0,0,,47720,0.0
+2025,Chevrolet,Trax,Trax,FFV,Gasoline or E85,Front-Wheel Drive,Automatic 6-spd,1.2,3,28,32,30,21,24,22,0,288,47721,0.0
+2025,Ram,1500,1500 2WD,,Regular,Rear-Wheel Drive,Automatic 8-spd,3.0,6,18,25,21,0,0,0,0,,47722,0.0
+2025,Ram,1500,1500 2WD,Hybrid,Regular,Rear-Wheel Drive,Automatic 8-spd,3.6,6,20,25,22,0,0,0,0,,47723,0.0
+2025,Ram,1500,1500 HFE 2WD,Hybrid,Regular,Rear-Wheel Drive,Automatic 8-spd,3.6,6,20,26,23,0,0,0,0,,47724,0.0
+2025,Ram,1500,1500 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,3.0,6,17,24,19,0,0,0,0,,47725,0.0
+2025,Ram,1500,1500 4WD,Hybrid,Regular,4-Wheel Drive,Automatic 8-spd,3.6,6,19,24,21,0,0,0,0,,47726,0.0
+2025,Ram,1500,1500 HO 4WD,,Premium,4-Wheel Drive,Automatic 8-spd,3.0,6,15,21,17,0,0,0,0,,47727,0.0
+2025,Honda,Pilot,Pilot FWD,,Regular,Front-Wheel Drive,Automatic (S10),3.5,6,19,27,22,0,0,0,0,,47728,0.0
+2025,Kia,Sorento,Sorento Hybrid FWD,Hybrid,Regular,Front-Wheel Drive,Automatic (AM-S6),1.6,4,36,36,36,0,0,0,0,,47729,0.0
+2025,Genesis,GV70,GV70 AWD,,Premium,All-Wheel Drive,Automatic (S8),2.5,4,19,26,22,0,0,0,0,,47730,0.0
+2025,Genesis,GV70,GV70 AWD,,Premium,All-Wheel Drive,Automatic (S8),2.5,4,22,28,24,0,0,0,0,,47731,0.0
+2025,Genesis,GV70,GV70 AWD,,Premium,All-Wheel Drive,Automatic (S8),3.5,6,18,24,20,0,0,0,0,,47732,0.0
+2025,Jaguar,F-Pace,F-Pace,,Premium,All-Wheel Drive,Automatic (S8),2.0,4,22,27,24,0,0,0,0,,47733,0.0
+2025,Jaguar,F-Pace,F-Pace SVR,,Premium,All-Wheel Drive,Automatic (S8),5.0,8,15,21,17,0,0,0,0,,47734,0.0
+2025,Jaguar,F-Pace,F-Pace MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),3.0,6,19,25,21,0,0,0,0,,47735,0.0
+2025,Kia,Sorento,Sorento Hybrid AWD,Hybrid,Regular,All-Wheel Drive,Automatic (AM-S6),1.6,4,34,34,34,0,0,0,0,,47736,0.0
+2025,Land Rover,Range Rover,Range Rover Velar,,Premium,All-Wheel Drive,Automatic (S8),2.0,4,22,26,23,0,0,0,0,,47737,0.0
+2025,Land Rover,Range Rover,Range Rover Velar P340 MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),3.0,6,19,26,22,0,0,0,0,,47738,0.0
+2025,Land Rover,Range Rover,Range Rover Velar P400 MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),3.0,6,19,25,21,0,0,0,0,,47739,0.0
+2025,Subaru,Forester,Forester AWD,,Regular,All-Wheel Drive,Automatic (AV-S8),2.5,4,26,33,29,0,0,0,0,,47740,0.0
+2025,Subaru,Forester,Forester Sport/Touring AWD,,Regular,All-Wheel Drive,Automatic (AV-S8),2.5,4,25,32,28,0,0,0,0,,47741,0.0
+2025,BMW,X5,X5 sDrive40i,Hybrid,Premium,Rear-Wheel Drive,Automatic (S8),3.0,6,23,27,25,0,0,0,0,,47742,0.0
+2025,BMW,X5,X5 xDrive40i,Hybrid,Premium,All-Wheel Drive,Automatic (S8),3.0,6,23,27,25,0,0,0,0,,47743,0.0
+2025,BMW,X5,X5 M60i xDrive,Hybrid,Premium,All-Wheel Drive,Automatic (S8),4.4,8,17,22,19,0,0,0,0,,47744,0.0
+2025,BMW,X5,X5 M Competition,Hybrid,Premium,All-Wheel Drive,Automatic (S8),4.4,8,13,18,15,0,0,0,0,,47745,0.0
+2025,BMW,X6,X6 xDrive40i,Hybrid,Premium,All-Wheel Drive,Automatic (S8),3.0,6,23,26,24,0,0,0,0,,47746,0.0
+2025,BMW,X6,X6 M60i xDrive,Hybrid,Premium,All-Wheel Drive,Automatic (S8),4.4,8,17,22,19,0,0,0,0,,47747,0.0
+2025,BMW,X6,X6 M Competition,Hybrid,Premium,All-Wheel Drive,Automatic (S8),4.4,8,13,18,15,0,0,0,0,,47748,0.0
+2025,BMW,X7,X7 M60i xDrive,Hybrid,Premium,All-Wheel Drive,Automatic (S8),4.4,8,16,20,18,0,0,0,0,,47749,0.0
+2025,BMW,X7,Alpina XB7,Hybrid,Premium,All-Wheel Drive,Automatic (S8),4.4,8,16,20,17,0,0,0,0,,47750,0.0
+2025,Genesis,GV80,GV80 AWD,,Premium,All-Wheel Drive,Automatic (S8),2.5,4,19,24,21,0,0,0,0,,47751,0.0
+2025,Genesis,GV80,GV80 AWD,,Premium,All-Wheel Drive,Automatic (S8),3.5,6,16,22,19,0,0,0,0,,47752,0.0
+2025,Honda,Pilot,Pilot AWD,,Regular,All-Wheel Drive,Automatic (S10),3.5,6,19,25,21,0,0,0,0,,47753,0.0
+2025,Honda,Pilot,Pilot AWD Touring/Elite/Black,,Regular,All-Wheel Drive,Automatic (S10),3.5,6,19,25,21,0,0,0,0,,47754,0.0
+2025,Honda,Pilot,Pilot AWD TrailSport,,Regular,All-Wheel Drive,Automatic (S10),3.5,6,18,23,20,0,0,0,0,,47755,0.0
+2025,BMW,Z4,Z4 M40i,,Premium,Rear-Wheel Drive,Automatic (S8),3.0,6,23,29,25,0,0,0,0,,47763,0.0
+2025,BMW,Z4,Z4 M40i,,Premium,Rear-Wheel Drive,Manual 6-spd,3.0,6,19,26,22,0,0,0,0,,47764,0.0
+2025,BMW,4 Series,430i Coupe,Hybrid,Premium,Rear-Wheel Drive,Automatic (S8),2.0,4,28,36,31,0,0,0,0,,47765,0.0
+2025,BMW,4 Series,430i xDrive Coupe,Hybrid,Premium,All-Wheel Drive,Automatic (S8),2.0,4,27,34,30,0,0,0,0,,47766,0.0
+2025,BMW,4 Series,430i Convertible,Hybrid,Premium,Rear-Wheel Drive,Automatic (S8),2.0,4,27,35,30,0,0,0,0,,47767,0.0
+2025,BMW,4 Series,430i xDrive Convertible,Hybrid,Premium,All-Wheel Drive,Automatic (S8),2.0,4,24,33,28,0,0,0,0,,47768,0.0
+2025,BMW,4 Series,M440i Coupe,Hybrid,Premium,Rear-Wheel Drive,Automatic (S8),3.0,4,27,34,30,0,0,0,0,,47769,0.0
+2025,BMW,4 Series,M440i xDrive Coupe,Hybrid,Premium,All-Wheel Drive,Automatic (S8),3.0,4,26,33,29,0,0,0,0,,47770,0.0
+2025,BMW,4 Series,M440i Convertible,Hybrid,Premium,Rear-Wheel Drive,Automatic (S8),3.0,4,27,33,29,0,0,0,0,,47771,0.0
+2025,BMW,4 Series,M440i xDrive Convertible,Hybrid,Premium,All-Wheel Drive,Automatic (S8),3.0,4,25,32,28,0,0,0,0,,47772,0.0
+2025,BMW,M,M4 Coupe,,Premium,Rear-Wheel Drive,Manual 6-spd,3.0,6,16,23,19,0,0,0,0,,47773,0.0
+2025,BMW,M,M4 Competition Coupe,,Premium,Rear-Wheel Drive,Automatic (S8),3.0,6,16,23,19,0,0,0,0,,47774,0.0
+2025,BMW,M,M4 Competition M xDrive Coupe,,Premium,All-Wheel Drive,Automatic (S8),3.0,6,16,23,18,0,0,0,0,,47775,0.0
+2025,BMW,M,M4 Competition M xDrive Convertible,,Premium,All-Wheel Drive,Automatic (S8),3.0,6,16,22,18,0,0,0,0,,47776,0.0
+2025,MINI,Cooper,Cooper S Hardtop 2 door,,Premium,Front-Wheel Drive,Automatic (AM-S7),2.0,4,28,39,32,0,0,0,0,,47777,0.0
+2025,Subaru,Legacy,Legacy AWD,,Regular,All-Wheel Drive,Automatic (AV-S8),2.5,4,27,35,30,0,0,0,0,,47778,0.0
+2025,Subaru,Legacy,Legacy AWD,,Regular,All-Wheel Drive,Automatic (AV-S8),2.4,4,23,31,26,0,0,0,0,,47779,0.0
+2025,Buick,Envista,Envista,,Regular,Front-Wheel Drive,Automatic 6-spd,1.2,3,28,32,30,0,0,0,0,,47780,0.0
+2025,Chevrolet,Trax,Trax,,Regular,Front-Wheel Drive,Automatic 6-spd,1.2,3,28,31,29,0,0,0,0,,47781,0.0
+2025,Honda,HR-V,HR-V AWD,,Regular,All-Wheel Drive,Automatic (variable gear ratios),2.0,4,25,30,27,0,0,0,0,,47782,0.0
+2025,Honda,HR-V,HR-V FWD,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,26,32,28,0,0,0,0,,47783,0.0
+2025,Kia,Carnival,Carnival,,Regular,Front-Wheel Drive,Automatic (S8),3.5,6,18,26,21,0,0,0,0,,47784,0.0
+2025,Buick,Encore,Encore GX FWD,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),1.3,3,29,31,30,0,0,0,0,,47785,0.0
+2025,Buick,Encore,Encore GX FWD,FFV,Gasoline or E85,Front-Wheel Drive,Automatic (variable gear ratios),1.2,3,30,31,30,22,23,22,0,290,47786,0.0
+2025,Chevrolet,Trailblazer,Trailblazer FWD,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),1.3,3,29,33,31,0,0,0,0,,47787,0.0
+2025,Chevrolet,Trailblazer,Trailblazer FWD,FFV,Gasoline or E85,Front-Wheel Drive,Automatic (variable gear ratios),1.2,3,30,31,30,22,23,22,0,290,47788,0.0
+2025,Hyundai,Tucson,Tucson FWD,,Regular,Front-Wheel Drive,Automatic (S8),2.5,4,25,33,28,0,0,0,0,,47789,0.0
+2025,Lexus,NX,NX 250,,Regular,Front-Wheel Drive,Automatic (S8),2.5,4,26,33,28,0,0,0,0,,47790,0.0
+2025,Buick,Encore,Encore GX AWD,,Regular,All-Wheel Drive,Automatic 9-spd,1.3,3,26,28,27,0,0,0,0,,47791,0.0
+2025,Chevrolet,Trailblazer,Trailblazer AWD,,Regular,All-Wheel Drive,Automatic 9-spd,1.3,3,26,29,27,0,0,0,0,,47792,0.0
+2025,Hyundai,Tucson,Tucson AWD,,Regular,All-Wheel Drive,Automatic (S8),2.5,4,24,30,26,0,0,0,0,,47793,0.0
+2025,Lexus,NX,NX 250 AWD,,Regular,All-Wheel Drive,Automatic (S8),2.5,4,25,32,28,0,0,0,0,,47794,0.0
+2025,Lexus,NX,NX 350h AWD,Hybrid,Premium,All-Wheel Drive,Automatic (AV-S6),2.5,4,41,37,39,0,0,0,0,,47795,0.0
+2025,Lexus,NX,NX 350 AWD,,Premium,All-Wheel Drive,Automatic (S8),2.4,4,21,28,24,0,0,0,0,,47797,0.0
+2025,Lexus,NX,NX 350 AWD F Sport,,Premium,All-Wheel Drive,Automatic (S8),2.4,4,21,28,24,0,0,0,0,,47798,0.0
+2025,MINI,Countryman,Countryman S All4,,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,24,32,27,0,0,0,0,,47799,0.0
+2025,MINI,John Cooper Works,JCW Countryman All4,,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,23,30,26,0,0,0,0,,47800,0.0
+2025,Subaru,Outback,Outback AWD,,Regular,All-Wheel Drive,Automatic (AV-S8),2.5,4,26,32,28,0,0,0,0,,47801,0.0
+2025,Subaru,Outback,Outback AWD,,Regular,All-Wheel Drive,Automatic (AV-S8),2.4,4,22,29,25,0,0,0,0,,47802,0.0
+2025,Subaru,Outback,Outback Wilderness AWD,,Regular,All-Wheel Drive,Automatic (AV-S8),2.4,4,21,26,23,0,0,0,0,,47803,0.0
+2025,Audi,Q7,Q7,,Premium,All-Wheel Drive,Automatic (S8),2.0,4,20,26,22,0,0,0,0,,47804,0.0
+2025,Audi,Q7,Q7,Hybrid,Premium,All-Wheel Drive,Automatic (S8),3.0,6,18,23,20,0,0,0,0,,47805,0.0
+2025,Audi,SQ7,SQ7,,Premium,All-Wheel Drive,Automatic (S8),4.0,8,15,21,17,0,0,0,0,,47806,0.0
+2025,BMW,X7,X7 xDrive40i,Hybrid,Premium,All-Wheel Drive,Automatic (S8),3.0,6,20,24,22,0,0,0,0,,47807,0.0
+2025,Aston Martin,Vantage,Vantage,,Premium,Rear-Wheel Drive,Automatic 8-spd,4.0,8,15,22,18,0,0,0,0,,47925,0.0
+2025,Aston Martin,DB12 V8,DB12 V8,,Premium,Rear-Wheel Drive,Automatic 8-spd,4.0,8,15,22,17,0,0,0,0,,47926,0.0
+2025,Mercedes-Benz,CLA-Class,AMG CLA35 4matic,Hybrid,Premium,All-Wheel Drive,Automatic (AM8),2.0,4,22,29,25,0,0,0,0,,47927,0.0
+2025,Mercedes-Benz,CLA-Class,CLA250 4matic,Hybrid,Premium,All-Wheel Drive,Automatic (AM8),2.0,4,25,34,29,0,0,0,0,,47928,0.0
+2025,Mercedes-Benz,CLA-Class,CLA250,Hybrid,Premium,Front-Wheel Drive,Automatic (AM8),2.0,4,26,36,30,0,0,0,0,,47929,0.0
+2025,Cadillac,CT5,CT5 V,,Premium,Rear-Wheel Drive,Automatic (S10),3.0,6,18,27,21,0,0,0,0,,47930,0.0
+2025,Cadillac,CT5,CT5,,Premium,Rear-Wheel Drive,Automatic (S10),3.0,6,19,28,22,0,0,0,0,,47931,0.0
+2025,Cadillac,CT5,CT5 V AWD,,Premium,All-Wheel Drive,Automatic (S10),3.0,6,17,26,20,0,0,0,0,,47932,0.0
+2025,Cadillac,CT5,CT5 AWD,,Premium,All-Wheel Drive,Automatic (S10),3.0,6,18,26,21,0,0,0,0,,47933,0.0
+2025,Cadillac,CT5,CT5,,Premium,Rear-Wheel Drive,Automatic (S10),2.0,4,23,32,26,0,0,0,0,,47934,0.0
+2025,Cadillac,CT5,CT5 AWD,,Premium,All-Wheel Drive,Automatic (S10),2.0,4,21,30,25,0,0,0,0,,47935,0.0
+2025,Toyota,Crown,Crown AWD,Hybrid,Regular,All-Wheel Drive,Automatic (variable gear ratios),2.5,4,42,41,41,0,0,0,0,,47936,0.0
+2025,Toyota,Crown,Crown AWD,Hybrid,Regular,All-Wheel Drive,Automatic (AV-S6),2.4,4,29,32,30,0,0,0,0,,47937,0.0
+2025,Acura,Integra,Integra,,Premium,Front-Wheel Drive,Automatic (AV-S7),1.5,4,30,37,33,0,0,0,0,,47938,0.0
+2025,Acura,Integra,Integra A-Spec,,Premium,Front-Wheel Drive,Automatic (AV-S7),1.5,4,29,36,32,0,0,0,0,,47939,0.0
+2025,Acura,Integra,Integra A-Spec,,Premium,Front-Wheel Drive,Manual 6-spd,1.5,4,26,36,30,0,0,0,0,,47940,0.0
+2025,Buick,Envista,Envista,FFV,Gasoline or E85,Front-Wheel Drive,Automatic 6-spd,1.2,3,28,32,30,20,24,22,0,288,47941,0.0
+2025,Kia,Soul,Soul,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,27,33,30,0,0,0,0,,47942,0.0
+2025,Kia,Soul,Soul Eco dynamics,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,29,35,31,0,0,0,0,,47943,0.0
+2025,Mercedes-Benz,GLA-Class,AMG GLA35 4matic,Hybrid,Premium,All-Wheel Drive,Automatic (AM8),2.0,4,22,28,24,0,0,0,0,,47944,0.0
+2025,Mercedes-Benz,GLB-Class,AMG GLB35 4matic,Hybrid,Premium,All-Wheel Drive,Automatic (AM8),2.0,4,21,26,23,0,0,0,0,,47945,0.0
+2025,Ram,1500,1500 RHO 4WD,,Premium,4-Wheel Drive,Automatic 8-spd,3.0,6,14,16,15,0,0,0,0,,47946,0.0
+2025,Mercedes-Benz,GLA-Class,GLA250,Hybrid,Premium,Front-Wheel Drive,Automatic (AM8),2.0,4,26,34,29,0,0,0,0,,47947,0.0
+2025,Mercedes-Benz,GLB-Class,GLB250,Hybrid,Premium,Front-Wheel Drive,Automatic (AM8),2.0,4,25,33,28,0,0,0,0,,47948,0.0
+2025,Honda,CR-V,CR-V FWD,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),1.5,4,28,34,30,0,0,0,0,,47949,0.0
+2025,Honda,CR-V,CR-V FWD,Hybrid,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,43,36,40,0,0,0,0,,47950,0.0
+2025,Hyundai,Palisade,Palisade FWD,,Regular,Front-Wheel Drive,Automatic (S8),3.8,6,19,26,22,0,0,0,0,,47951,0.0
+2025,Hyundai,Kona,Kona FWD,,Regular,Front-Wheel Drive,Automatic (AV-S1),2.0,4,28,35,31,0,0,0,0,,47952,0.0
+2025,Hyundai,Kona,Kona FWD,,Regular,Front-Wheel Drive,Automatic (AV-S1),2.0,4,29,34,31,0,0,0,0,,47953,0.0
+2025,Kia,Seltos,Seltos FWD,,Regular,Front-Wheel Drive,Automatic (AV-S8),2.0,4,28,34,31,0,0,0,0,,47954,0.0
+2025,Dodge,Hornet,Hornet AWD,,Regular,All-Wheel Drive,Automatic 9-spd,2.0,4,21,29,24,0,0,0,0,,47955,0.0
+2025,Honda,CR-V,CR-V AWD,,Regular,All-Wheel Drive,Automatic (variable gear ratios),1.5,4,26,31,28,0,0,0,0,,47956,0.0
+2025,Honda,CR-V,CR-V AWD,Hybrid,Regular,All-Wheel Drive,Automatic (variable gear ratios),2.0,4,40,34,37,0,0,0,0,,47957,0.0
+2025,Hyundai,Palisade,Palisade AWD,,Regular,All-Wheel Drive,Automatic (S8),3.8,6,19,24,21,0,0,0,0,,47958,0.0
+2025,Hyundai,Kona,Kona AWD,,Regular,All-Wheel Drive,Automatic (AV-S1),2.0,4,26,29,27,0,0,0,0,,47959,0.0
+2025,Hyundai,Kona,Kona AWD,,Regular,All-Wheel Drive,Automatic (AV-S1),2.0,4,27,29,28,0,0,0,0,,47960,0.0
+2025,Kia,Seltos,Seltos AWD,,Regular,All-Wheel Drive,Automatic (S8),1.6,4,24,27,25,0,0,0,0,,47961,0.0
+2025,Kia,Seltos,Seltos AWD,,Regular,All-Wheel Drive,Automatic (AV-S8),2.0,4,27,31,29,0,0,0,0,,47962,0.0
+2025,Mercedes-Benz,GLA-Class,GLA250 4matic,Hybrid,Premium,All-Wheel Drive,Automatic (AM8),2.0,4,25,33,28,0,0,0,0,,47963,0.0
+2025,Mercedes-Benz,GLB-Class,GLB250 4matic,Hybrid,Premium,All-Wheel Drive,Automatic (AM8),2.0,4,24,33,27,0,0,0,0,,47964,0.0
+2025,Aston Martin,DBX 707,DBX 707,,Premium,4-Wheel Drive,Automatic 9-spd,4.0,8,15,20,17,0,0,0,0,,47965,0.0
+2025,Toyota,GR Supra,GR Supra,,Premium,Rear-Wheel Drive,Automatic (S8),2.0,4,25,31,27,0,0,0,0,,47966,0.0
+2025,Toyota,GR Supra,GR Supra,,Premium,Rear-Wheel Drive,Automatic (S8),3.0,6,23,31,26,0,0,0,0,,47967,0.0
+2025,Toyota,GR Supra,GR Supra,,Premium,Rear-Wheel Drive,Manual 6-spd,3.0,6,19,27,21,0,0,0,0,,47968,0.0
+2025,Audi,A3,A3 quattro,,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,24,34,28,0,0,0,0,,47969,0.0
+2025,BMW,M,M2 Coupe,,Premium,Rear-Wheel Drive,Automatic (S8),3.0,6,16,23,19,0,0,0,0,,47970,0.0
+2025,BMW,M,M4 CS Coupe,,Premium,All-Wheel Drive,Automatic (S8),3.0,6,16,23,18,0,0,0,0,,47971,0.0
+2025,MINI,Cooper,Cooper Hardtop 2 door,,Premium,Front-Wheel Drive,Automatic (AM-S7),2.0,4,28,39,32,0,0,0,0,,47972,0.0
+2025,Audi,S4,S4,,Premium,All-Wheel Drive,Automatic (S8),3.0,6,20,29,24,0,0,0,0,,47973,0.0
+2025,Audi,A4,A4 S line quattro,Hybrid,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,23,32,26,0,0,0,0,,47974,0.0
+2025,Audi,A4,A4 quattro,Hybrid,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,26,36,29,0,0,0,0,,47975,0.0
+2025,BMW,M,M3 Sedan,,Premium,Rear-Wheel Drive,Manual 6-spd,3.0,6,16,23,19,0,0,0,0,,47976,0.0
+2025,BMW,M,M3 Competition Sedan,,Premium,Rear-Wheel Drive,Automatic (S8),3.0,6,16,23,19,0,0,0,0,,47977,0.0
+2025,BMW,M,M3 Competition M xDrive Sedan,,Premium,All-Wheel Drive,Automatic (S8),3.0,6,16,23,18,0,0,0,0,,47978,0.0
+2025,Cadillac,CT4,CT4,,Premium,Rear-Wheel Drive,Automatic (S8),2.0,4,22,32,26,0,0,0,0,,47979,0.0
+2025,Cadillac,CT4,CT4 AWD,,Premium,All-Wheel Drive,Automatic (S8),2.0,4,21,31,25,0,0,0,0,,47980,0.0
+2025,Cadillac,CT4,CT4,,Premium,Rear-Wheel Drive,Automatic (S10),2.7,4,21,31,25,0,0,0,0,,47981,0.0
+2025,Cadillac,CT4,CT4 V,,Premium,Rear-Wheel Drive,Automatic (S10),2.7,4,20,29,23,0,0,0,0,,47982,0.0
+2025,Cadillac,CT4,CT4 AWD,,Premium,All-Wheel Drive,Automatic (S10),2.7,4,21,29,24,0,0,0,0,,47983,0.0
+2025,Cadillac,CT4,CT4 V AWD,,Premium,All-Wheel Drive,Automatic (S10),2.7,4,20,28,23,0,0,0,0,,47984,0.0
+2025,Cadillac,CT4,CT4 V,,Premium,Rear-Wheel Drive,Automatic (S10),3.6,6,16,24,19,0,0,0,0,,47985,0.0
+2025,Cadillac,CT4,CT4 V,,Premium,Rear-Wheel Drive,Manual 6-spd,3.6,6,15,23,18,0,0,0,0,,47986,0.0
+2025,Mazda,3,3 4-Door 2WD,,Regular,Front-Wheel Drive,Automatic (S6),2.5,4,27,37,31,0,0,0,0,,47989,0.0
+2025,Mazda,3,3 4-Door 4WD,,Regular,4-Wheel Drive,Automatic (S6),2.5,4,26,35,30,0,0,0,0,,47990,0.0
+2025,Mazda,3,3 4-Door 4WD,,Regular,4-Wheel Drive,Automatic (S6),2.5,4,23,32,27,0,0,0,0,,47991,0.0
+2025,Mercedes-Benz,C-Class,C300,Hybrid,Premium,Rear-Wheel Drive,Automatic 9-spd,2.0,4,25,35,29,0,0,0,0,,47992,0.0
+2025,Mercedes-Benz,C-Class,C300 4matic,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,2.0,4,24,33,27,0,0,0,0,,47993,0.0
+2025,Mercedes-Benz,CLA-Class,AMG CLA45 S 4matic,,Premium,All-Wheel Drive,Automatic (AM8),2.0,4,20,28,23,0,0,0,0,,47994,0.0
+2025,MINI,Cooper,Cooper S Hardtop 4 door,,Premium,Front-Wheel Drive,Automatic (AM-S7),2.0,4,28,39,32,0,0,0,0,,47995,0.0
+2025,Toyota,Corolla,Corolla Hatchback,,Regular,Front-Wheel Drive,Automatic (AV-S10),2.0,4,32,41,35,0,0,0,0,,47996,0.0
+2025,Toyota,Corolla,Corolla Hatchback XSE,,Regular,Front-Wheel Drive,Automatic (AV-S10),2.0,4,30,38,33,0,0,0,0,,47997,0.0
+2025,Volkswagen,GLI,GLI,,Regular,Front-Wheel Drive,Automatic (AM-S7),2.0,4,25,35,29,0,0,0,0,,47998,0.0
+2025,Volkswagen,GLI,GLI,,Regular,Front-Wheel Drive,Manual 6-spd,2.0,4,26,36,30,0,0,0,0,,47999,0.0
+2025,Volkswagen,Jetta,Jetta Sport/SE/SEL,,Regular,Front-Wheel Drive,Automatic (S8),1.5,4,29,40,33,0,0,0,0,,48000,0.0
+2025,Volvo,S60,S60 B5,Hybrid,Premium,Front-Wheel Drive,Automatic (S8),2.0,4,27,36,30,0,0,0,0,,48001,0.0
+2025,Volvo,S60,S60 B5 AWD,Hybrid,Premium,All-Wheel Drive,Automatic (S8),2.0,4,25,34,28,0,0,0,0,,48002,0.0
+2025,Alfa Romeo,Giulia,Giulia,,Premium,Rear-Wheel Drive,Automatic 8-spd,2.0,4,24,33,27,0,0,0,0,,48003,0.0
+2025,Alfa Romeo,Giulia,Giulia AWD,,Premium,All-Wheel Drive,Automatic 8-spd,2.0,4,23,31,26,0,0,0,0,,48004,0.0
+2025,Audi,S5,S5 Sportback,,Premium,All-Wheel Drive,Automatic (S8),3.0,6,20,29,23,0,0,0,0,,48005,0.0
+2025,Audi,RS,RS 5 Sportback,,Premium,All-Wheel Drive,Automatic (S8),2.9,6,18,25,20,0,0,0,0,,48006,0.0
+2025,Audi,RS,RS 7,Hybrid,Premium,All-Wheel Drive,Automatic (S8),4.0,8,14,21,17,0,0,0,0,,48007,0.0
+2025,Audi,A5,A5 Sportback S line quattro,Hybrid,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,23,32,26,0,0,0,0,,48008,0.0
+2025,Audi,A6,A6 quattro,Hybrid,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,24,31,26,0,0,0,0,,48009,0.0
+2025,Audi,A5,A5 Sportback quattro,Hybrid,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,26,36,29,0,0,0,0,,48010,0.0
+2025,Audi,A7,A7 quattro,Hybrid,Premium,All-Wheel Drive,Automatic (AM-S7),3.0,6,22,30,25,0,0,0,0,,48011,0.0
+2025,Audi,A6,A6 quattro,Hybrid,Premium,All-Wheel Drive,Automatic (AM-S7),3.0,6,22,30,25,0,0,0,0,,48012,0.0
+2025,Cadillac,CT5,CT5 V,,Premium,Rear-Wheel Drive,Automatic (S10),6.2,8,13,20,15,0,0,0,0,,48013,0.0
+2025,Cadillac,CT5,CT5 V,,Premium,Rear-Wheel Drive,Manual 6-spd,6.2,8,13,20,15,0,0,0,0,,48014,0.0
+2025,Chevrolet,Malibu,Malibu,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),1.5,4,28,36,31,0,0,0,0,,48015,0.0
+2025,Honda,Civic,Civic 4Dr,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,32,41,36,0,0,0,0,,48016,0.0
+2025,Honda,Civic,Civic 4Dr,,Regular,Front-Wheel Drive,Automatic (AV-S7),2.0,4,31,39,34,0,0,0,0,,48017,0.0
+2025,Honda,Civic,Civic 4Dr,Hybrid,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,50,47,49,0,0,0,0,,48018,0.0
+2025,Hyundai,Elantra,Elantra,,Regular,Front-Wheel Drive,Automatic (AV-S1),2.0,4,30,39,34,0,0,0,0,,48019,0.0
+2025,Hyundai,Elantra,Elantra,,Regular,Front-Wheel Drive,Automatic (AV-S1),2.0,4,32,41,36,0,0,0,0,,48020,0.0
+2025,Hyundai,Elantra,Elantra,,Regular,Front-Wheel Drive,Automatic (AM-S7),1.6,4,28,35,31,0,0,0,0,,48021,0.0
+2025,Hyundai,Elantra,Elantra Hybrid,Hybrid,Regular,Front-Wheel Drive,Automatic (AM-S6),1.6,4,49,52,50,0,0,0,0,,48022,0.0
+2025,Hyundai,Elantra,Elantra Hybrid Blue,Hybrid,Regular,Front-Wheel Drive,Automatic (AM-S6),1.6,4,51,58,54,0,0,0,0,,48023,0.0
+2025,Hyundai,Elantra,Elantra N,,Premium,Front-Wheel Drive,Automatic (AM-S8),2.0,4,20,27,23,0,0,0,0,,48024,0.0
+2025,Hyundai,Elantra,Elantra N,,Premium,Front-Wheel Drive,Manual 6-spd,2.0,4,21,29,24,0,0,0,0,,48025,0.0
+2025,Mazda,3,3 5-Door 2WD,,Regular,Front-Wheel Drive,Manual 6-spd,2.5,4,26,36,30,0,0,0,0,,48026,0.0
+2025,Mazda,3,3 5-Door 2WD,,Regular,Front-Wheel Drive,Automatic (S6),2.5,4,27,35,30,0,0,0,0,,48027,0.0
+2025,Mazda,3,3 5-Door 4WD,,Regular,4-Wheel Drive,Automatic (S6),2.5,4,26,33,29,0,0,0,0,,48028,0.0
+2025,Mazda,3,3 5-Door 4WD,,Regular,4-Wheel Drive,Automatic (S6),2.5,4,23,31,26,0,0,0,0,,48029,0.0
+2025,Toyota,Camry,Camry HEV AWD SE/XLE,Hybrid,Regular,All-Wheel Drive,Automatic (AV-S6),2.5,4,46,46,46,0,0,0,0,,48030,0.0
+2025,Toyota,Camry,Camry HEV AWD XSE,Hybrid,Regular,All-Wheel Drive,Automatic (AV-S6),2.5,4,44,43,44,0,0,0,0,,48031,0.0
+2025,Toyota,Camry,Camry HEV FF LE,Hybrid,Regular,Front-Wheel Drive,Automatic (AV-S6),2.5,4,53,50,51,0,0,0,0,,48032,0.0
+2025,Toyota,Camry,Camry HEV FF SE/XLE/XSE,Hybrid,Regular,Front-Wheel Drive,Automatic (AV-S6),2.5,4,48,47,47,0,0,0,0,,48033,0.0
+2025,Toyota,Camry,Camry HEV AWD LE,Hybrid,Regular,All-Wheel Drive,Automatic (AV-S6),2.5,4,51,49,50,0,0,0,0,,48034,0.0
+2025,Volvo,S90,S90 B6 AWD,Hybrid,Premium,All-Wheel Drive,Automatic (S8),2.0,4,23,31,26,0,0,0,0,,48035,0.0
+2025,Audi,A8,A8 quattro,Hybrid,Premium,All-Wheel Drive,Automatic (S8),3.0,6,20,26,22,0,0,0,0,,48036,0.0
+2025,Audi,S8,S8,Hybrid,Premium,All-Wheel Drive,Automatic (S8),4.0,8,15,24,18,0,0,0,0,,48037,0.0
+2025,Genesis,G80,G80 AWD,,Premium,All-Wheel Drive,Automatic (S8),2.5,4,20,29,24,0,0,0,0,,48038,0.0
+2025,Genesis,G80,G80 AWD,,Premium,All-Wheel Drive,Automatic (S8),3.5,6,16,24,19,0,0,0,0,,48039,0.0
+2025,Genesis,G90,G90 AWD,,Premium,All-Wheel Drive,Automatic (S8),3.5,6,18,26,21,0,0,0,0,,48040,0.0
+2025,Genesis,G90,G90 MHEV,Hybrid,Premium,All-Wheel Drive,Automatic (S8),3.5,6,17,24,20,0,0,0,0,,48041,0.0
+2025,Honda,Civic,Civic 5Dr,,Premium,Front-Wheel Drive,Manual 6-spd,2.0,4,22,28,24,0,0,0,0,,48042,0.0
+2025,Hyundai,Sonata,Sonata AWD,,Regular,All-Wheel Drive,Automatic (S8),2.5,4,25,34,28,0,0,0,0,,48043,0.0
+2025,Hyundai,Sonata,Sonata FWD,,Regular,Front-Wheel Drive,Automatic (S8),2.5,4,25,36,29,0,0,0,0,,48044,0.0
+2025,Hyundai,Sonata,Sonata FWD,,Regular,Front-Wheel Drive,Automatic (S8),2.5,4,28,38,32,0,0,0,0,,48045,0.0
+2025,Hyundai,Sonata,Sonata FWD,,Regular,Front-Wheel Drive,Automatic (AM-S8),2.5,4,23,32,27,0,0,0,0,,48046,0.0
+2025,Hyundai,Sonata,Sonata Hybrid,Hybrid,Regular,Front-Wheel Drive,Automatic (AM-S6),2.0,4,44,51,47,0,0,0,0,,48047,0.0
+2025,Audi,A4,A4 allroad quattro,Hybrid,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,23,30,26,0,0,0,0,,48048,0.0
+2025,Toyota,Crown Signia,Crown Signia AWD,Hybrid,Regular,All-Wheel Drive,Automatic (AV-S6),2.5,4,39,37,38,0,0,0,0,,48049,0.0
+2025,Volvo,V60,V60CC B5 AWD,Hybrid,Premium,All-Wheel Drive,Automatic (S8),2.0,4,24,31,27,0,0,0,0,,48050,0.0
+2025,Audi,RS,RS 6 Avant,Hybrid,Premium,All-Wheel Drive,Automatic (S8),4.0,8,14,21,17,0,0,0,0,,48051,0.0
+2025,Audi,A6,A6 Allroad quattro,Hybrid,Premium,All-Wheel Drive,Automatic (AM-S7),3.0,6,22,30,25,0,0,0,0,,48052,0.0
+2025,Volvo,V90,V90CC B6 AWD,Hybrid,Premium,All-Wheel Drive,Automatic (S8),2.0,4,22,29,25,0,0,0,0,,48053,0.0
+2025,Kia,Carnival,Carnival Hybrid,Hybrid,Regular,Front-Wheel Drive,Automatic (AM-S6),1.6,4,34,31,33,0,0,0,0,,48054,0.0
+2025,Acura,MDX,MDX FWD,,Premium,Front-Wheel Drive,Automatic (S10),3.5,6,19,26,22,0,0,0,0,,48055,0.0
+2025,Cadillac,XT4,XT4 FWD,,Premium,Front-Wheel Drive,Automatic (S9),2.0,4,24,29,26,0,0,0,0,,48056,0.0
+2025,Cadillac,XT5,XT5 FWD,,Premium,Front-Wheel Drive,Automatic (S9),2.0,4,22,29,24,0,0,0,0,,48057,0.0
+2025,Cadillac,XT6,XT6 FWD,,Premium,Front-Wheel Drive,Automatic (S9),2.0,4,21,27,23,0,0,0,0,,48058,0.0
+2025,Cadillac,XT5,XT5 FWD,,Regular,Front-Wheel Drive,Automatic (S9),3.6,6,19,26,21,0,0,0,0,,48059,0.0
+2025,Cadillac,XT6,XT6 FWD,,Regular,Front-Wheel Drive,Automatic (S9),3.6,6,19,26,21,0,0,0,0,,48060,0.0
+2025,Chevrolet,Equinox,Equinox FWD,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),1.5,4,26,28,27,0,0,0,0,,48061,0.0
+2025,Chevrolet,Blazer,Blazer FWD,,Regular,Front-Wheel Drive,Automatic 9-spd,2.0,4,22,29,25,0,0,0,0,,48062,0.0
+2025,Chevrolet,Blazer,Blazer FWD,,Regular,Front-Wheel Drive,Automatic 9-spd,3.6,6,19,26,22,0,0,0,0,,48063,0.0
+2025,Hyundai,Kona,Kona FWD,,Regular,Front-Wheel Drive,Automatic (S8),1.6,4,26,32,28,0,0,0,0,,48064,0.0
+2025,Kia,Sportage,Sportage FWD,,Regular,Front-Wheel Drive,Automatic (S8),2.5,4,25,32,28,0,0,0,0,,48065,0.0
+2025,Kia,Niro,Niro,Hybrid,Regular,Front-Wheel Drive,Automatic (AM-S6),1.6,4,53,45,49,0,0,0,0,,48066,0.0
+2025,Kia,Niro,Niro FE,Hybrid,Regular,Front-Wheel Drive,Automatic (AM-S6),1.6,4,53,54,53,0,0,0,0,,48067,0.0
+2025,Kia,Sorento,Sorento FWD,,Regular,Front-Wheel Drive,Automatic (S8),2.5,4,23,31,26,0,0,0,0,,48068,0.0
+2025,Kia,Sorento,Sorento FWD,,Regular,Front-Wheel Drive,Automatic (AM-S8),2.5,4,20,29,23,0,0,0,0,,48069,0.0
+2025,Acura,MDX,MDX AWD,,Premium,All-Wheel Drive,Automatic (S10),3.5,6,19,25,21,0,0,0,0,,48070,0.0
+2025,Alfa Romeo,Stelvio,Stelvio AWD,,Premium,All-Wheel Drive,Automatic 8-spd,2.0,4,22,28,24,0,0,0,0,,48071,0.0
+2025,Audi,SQ5,SQ5,,Premium,All-Wheel Drive,Automatic (S8),3.0,6,19,24,21,0,0,0,0,,48072,0.0
+2025,Audi,SQ5,SQ5 Sportback,,Premium,All-Wheel Drive,Automatic (S8),3.0,6,19,24,21,0,0,0,0,,48073,0.0
+2025,Audi,Q5,Q5 S line quattro,Hybrid,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,23,28,25,0,0,0,0,,48074,0.0
+2025,Audi,Q5,Q5 Sportback S line quattro,Hybrid,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,23,28,25,0,0,0,0,,48075,0.0
+2025,Audi,Q5,Q5 quattro,Hybrid,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,23,29,26,0,0,0,0,,48076,0.0
+2025,BMW,X3,X3 xDrive30i,Hybrid,Premium,All-Wheel Drive,Automatic (S8),2.0,4,27,33,29,0,0,0,0,,48077,0.0
+2025,BMW,X3,X3 M50i xDrive,Hybrid,Premium,All-Wheel Drive,Automatic (S8),3.0,4,25,30,27,0,0,0,0,,48078,0.0
+2025,BMW,X4,X4 xDrive30i,,Premium,All-Wheel Drive,Automatic (S8),2.0,4,21,27,24,0,0,0,0,,48079,0.0
+2025,BMW,X4,X4 M40i,Hybrid,Premium,All-Wheel Drive,Automatic (S8),3.0,6,22,26,23,0,0,0,0,,48080,0.0
+2025,BMW,X4,X4 M,,Premium,All-Wheel Drive,Automatic (S8),3.0,6,15,20,17,0,0,0,0,,48081,0.0
+2025,BMW,X4,X4 M Competition,,Premium,All-Wheel Drive,Automatic (S8),3.0,6,15,20,17,0,0,0,0,,48082,0.0
+2025,Buick,Envision,Envision AWD,,Regular,All-Wheel Drive,Automatic (S9),2.0,4,22,28,24,0,0,0,0,,48083,0.0
+2025,Cadillac,XT5,XT5 AWD,,Premium,All-Wheel Drive,Automatic (S9),2.0,4,21,27,23,0,0,0,0,,48084,0.0
+2025,Cadillac,XT6,XT6 AWD,,Premium,All-Wheel Drive,Automatic (S9),2.0,4,21,26,23,0,0,0,0,,48085,0.0
+2025,Cadillac,XT5,XT5 AWD,,Regular,All-Wheel Drive,Automatic (S9),3.6,6,18,26,21,0,0,0,0,,48086,0.0
+2025,Cadillac,XT6,XT6 AWD,,Regular,All-Wheel Drive,Automatic (S9),3.6,6,18,25,20,0,0,0,0,,48087,0.0
+2025,Cadillac,XT4,XT4 AWD,,Premium,All-Wheel Drive,Automatic (S9),2.0,4,23,28,25,0,0,0,0,,48088,0.0
+2025,Chevrolet,Equinox,Equinox AWD,,Regular,All-Wheel Drive,Automatic 8-spd,1.5,4,24,29,26,0,0,0,0,,48089,0.0
+2025,Chevrolet,Blazer,Blazer AWD,,Regular,All-Wheel Drive,Automatic 9-spd,2.0,4,22,27,24,0,0,0,0,,48090,0.0
+2025,Chevrolet,Blazer,Blazer AWD,,Regular,All-Wheel Drive,Automatic 9-spd,3.6,6,18,26,21,0,0,0,0,,48091,0.0
+2025,Honda,Passport,Passport AWD,,Regular,All-Wheel Drive,Automatic (S9),3.5,6,19,24,21,0,0,0,0,,48092,0.0
+2025,Hyundai,Kona,Kona AWD,,Regular,All-Wheel Drive,Automatic (S8),1.6,4,24,29,26,0,0,0,0,,48093,0.0
+2025,Infiniti,QX55,QX55 AWD,,Premium,All-Wheel Drive,Automatic (AV-S8),2.0,4,22,28,25,0,0,0,0,,48094,0.0
+2025,Jeep,Compass,Compass 4WD,,Regular,All-Wheel Drive,Automatic 8-spd,2.0,4,24,32,27,0,0,0,0,,48095,0.0
+2025,Kia,Sportage,Sportage AWD,,Regular,All-Wheel Drive,Automatic (S8),2.5,4,23,27,25,0,0,0,0,,48096,0.0
+2025,Kia,Sportage,Sportage Hybrid AWD,Hybrid,Regular,All-Wheel Drive,Automatic (AM-S6),1.6,4,38,38,38,0,0,0,0,,48097,0.0
+2025,Kia,Sportage,Sportage Hybrid FWD,Hybrid,Regular,Front-Wheel Drive,Automatic (AM-S6),1.6,4,42,44,43,0,0,0,0,,48098,0.0
+2025,Kia,Sorento,Sorento AWD,,Regular,All-Wheel Drive,Automatic (S8),2.5,4,23,28,25,0,0,0,0,,48100,0.0
+2025,Kia,Sorento,Sorento AWD,,Regular,All-Wheel Drive,Automatic (AM-S8),2.5,4,20,27,23,0,0,0,0,,48101,0.0
+2025,Kia,Sportage,Sportage X-pro,,Regular,All-Wheel Drive,Automatic (S8),2.5,4,23,30,26,0,0,0,0,,48102,0.0
+2025,Land Rover,Range Rover,Range Rover Evoque,,Premium,All-Wheel Drive,Automatic (S9),2.0,4,20,27,22,0,0,0,0,,48103,0.0
+2025,Land Rover,Discovery,Discovery Sport,,Premium,All-Wheel Drive,Automatic (S9),2.0,4,19,23,20,0,0,0,0,,48104,0.0
+2025,Maserati,Grecale,Grecale Modena,Hybrid,Premium,All-Wheel Drive,Automatic 8-spd,2.0,4,22,28,24,0,0,0,0,,48105,0.0
+2025,Mercedes-Benz,GLE-Class,GLE350 4matic,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,2.0,4,19,26,22,0,0,0,0,,48106,0.0
+2025,Volvo,XC40,XC40 B5 AWD,Hybrid,Premium,All-Wheel Drive,Automatic (S8),2.0,4,23,30,26,0,0,0,0,,48107,0.0
+2025,Volvo,XC60,XC60 B5 AWD,Hybrid,Premium,All-Wheel Drive,Automatic (S8),2.0,4,23,30,26,0,0,0,0,,48108,0.0
+2025,Buick,Enclave,Enclave FWD,,Regular,Front-Wheel Drive,Automatic 8-spd,2.5,4,20,27,23,0,0,0,0,,48109,0.0
+2025,Chevrolet,Traverse,Traverse FWD,,Regular,Front-Wheel Drive,Automatic 8-spd,2.5,4,20,27,23,0,0,0,0,,48110,0.0
+2025,GMC,Acadia,Acadia FWD,,Regular,Front-Wheel Drive,Automatic 8-spd,2.5,4,20,27,23,0,0,0,0,,48111,0.0
+2025,Lincoln,Aviator,Aviator RWD,,Regular,Rear-Wheel Drive,Automatic (S10),3.0,6,18,25,21,0,0,0,0,,48112,0.0
+2025,Acura,MDX,MDX AWD Type-S,,Premium,All-Wheel Drive,Automatic (S10),3.0,6,17,21,19,0,0,0,0,,48113,0.0
+2025,Audi,SQ8,SQ8,,Premium,All-Wheel Drive,Automatic (S8),4.0,8,15,21,17,0,0,0,0,,48114,0.0
+2025,Audi,RS Q8,RS Q8 Performance,Hybrid,Premium,All-Wheel Drive,Automatic (S8),4.0,8,14,20,16,0,0,0,0,,48115,0.0
+2025,Buick,Enclave,Enclave AWD,,Regular,All-Wheel Drive,Automatic 8-spd,2.5,4,19,24,21,0,0,0,0,,48116,0.0
+2025,Chevrolet,Traverse,Traverse AWD,,Regular,All-Wheel Drive,Automatic 8-spd,2.5,4,19,24,21,0,0,0,0,,48117,0.0
+2025,Ford,Explorer,Explorer AWD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),3.0,6,18,25,20,0,0,0,0,,48118,0.0
+2025,Ford,Explorer,Explorer AWD,,Regular,Part-time 4-Wheel Drive,Automatic 10-spd,3.0,6,18,25,21,0,0,0,0,,48119,0.0
+2025,Ford,Explorer,Explorer AWD,,Regular,Part-time 4-Wheel Drive,Automatic 10-spd,2.3,4,20,27,23,0,0,0,0,,48120,0.0
+2025,Genesis,GV80,GV80 MHEV,Hybrid,Premium,All-Wheel Drive,Automatic (S8),3.5,6,18,22,20,0,0,0,0,,48121,0.0
+2025,GMC,Acadia,Acadia AWD,,Regular,All-Wheel Drive,Automatic 8-spd,2.5,4,19,24,21,0,0,0,0,,48122,0.0
+2025,Land Rover,Discovery,Discovery,,Premium,4-Wheel Drive,Automatic (S8),2.0,4,19,24,21,0,0,0,0,,48123,0.0
+2025,Land Rover,Range Rover,Range Rover MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),4.4,8,16,23,19,0,0,0,0,,48124,0.0
+2025,Land Rover,Range Rover,Range Rover LWB MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),4.4,8,16,22,18,0,0,0,0,,48125,0.0
+2025,Land Rover,Range Rover,Range Rover Sport MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),4.4,8,16,23,19,0,0,0,0,,48126,0.0
+2025,Land Rover,Range Rover,Range Rover Sport SVR MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),4.4,8,16,22,18,0,0,0,0,,48127,0.0
+2025,Land Rover,Range Rover,Range Rover SV MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),4.4,8,16,22,18,0,0,0,0,,48128,0.0
+2025,Land Rover,Range Rover,Range Rover SV LWB MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),4.4,8,16,22,18,0,0,0,0,,48129,0.0
+2025,Land Rover,Defender,Defender 110,,Premium,4-Wheel Drive,Automatic (S8),2.0,4,18,20,19,0,0,0,0,,48130,0.0
+2025,Land Rover,Defender,Defender 90,,Premium,4-Wheel Drive,Automatic (S8),2.0,4,18,21,19,0,0,0,0,,48131,0.0
+2025,Lincoln,Aviator,Aviator AWD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),3.0,6,17,25,20,0,0,0,0,,48132,0.0
+2025,Mazda,CX-70,CX-70 4WD,Hybrid,Premium,4-Wheel Drive,Automatic (S8),3.3,6,23,28,25,0,0,0,0,,48133,0.0
+2025,Mercedes-Benz,GLE-Class,AMG GLE63 S 4matic Plus Coupe,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,4.0,8,14,19,16,0,0,0,0,,48134,0.0
+2025,Mercedes-Benz,GLE-Class,AMG GLE63 S 4matic Plus,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,4.0,8,14,19,16,0,0,0,0,,48135,0.0
+2025,Mercedes-Benz,GLS-Class,AMG GLS63 4matic Plus,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,4.0,8,14,18,15,0,0,0,0,,48136,0.0
+2025,Mercedes-Benz,GLS-Class,GLS600 4matic Maybach,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,4.0,8,13,18,15,0,0,0,0,,48137,0.0
+2025,Mercedes-Benz,GLE-Class,GLE580 4matic,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,4.0,8,15,20,17,0,0,0,0,,48138,0.0
+2025,Mercedes-Benz,GLS-Class,GLS580 4matic,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,4.0,8,14,19,16,0,0,0,0,,48139,0.0
+2025,Mercedes-Benz,GLE-Class,GLE450 4matic,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,3.0,6,19,25,21,0,0,0,0,,48140,0.0
+2025,Mercedes-Benz,GLE-Class,GLE450 4matic (coupe),Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,3.0,6,19,25,21,0,0,0,0,,48141,0.0
+2025,Mercedes-Benz,GLS-Class,GLS450 4matic,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,3.0,6,19,24,21,0,0,0,0,,48142,0.0
+2025,Mercedes-Benz,GLE-Class,AMG GLE53 4matic Plus,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,3.0,6,18,23,20,0,0,0,0,,48143,0.0
+2025,Mercedes-Benz,GLE-Class,AMG GLE53 4matic Plus Coupe,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,3.0,6,18,22,20,0,0,0,0,,48144,0.0
+2025,Mercedes-Benz,G-Class,G550,Hybrid,Premium,4-Wheel Drive,Automatic 9-spd,3.0,6,17,19,18,0,0,0,0,,48145,0.0
+2025,Volvo,XC90,XC90 B6 AWD,Hybrid,Premium,All-Wheel Drive,Automatic (S8),2.0,4,20,26,23,0,0,0,0,,48146,0.0
+2025,Volvo,XC90,XC90 B5 AWD,Hybrid,Premium,All-Wheel Drive,Automatic (S8),2.0,4,23,30,26,0,0,0,0,,48147,0.0
+2025,Maserati,MC20,MC20,,Premium,Rear-Wheel Drive,Automatic (S8),3.0,6,15,25,18,0,0,0,0,,48148,0.0
+2025,Maserati,MC20,MC20 Spyder,,Premium,Rear-Wheel Drive,Automatic (S8),3.0,6,15,25,18,0,0,0,0,,48149,0.0
+2025,Audi,S3,S3,,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,23,31,26,0,0,0,0,,48150,0.0
+2025,BMW,2 Series,230i Coupe,,Premium,Rear-Wheel Drive,Automatic (S8),2.0,4,26,35,30,0,0,0,0,,48151,0.0
+2025,BMW,2 Series,230i xDrive Coupe,,Premium,All-Wheel Drive,Automatic (S8),2.0,4,25,33,28,0,0,0,0,,48152,0.0
+2025,BMW,2 Series,M240i Coupe,,Premium,Rear-Wheel Drive,Automatic (S8),3.0,6,23,32,26,0,0,0,0,,48153,0.0
+2025,BMW,2 Series,M240i xDrive Coupe,,Premium,All-Wheel Drive,Automatic (S8),3.0,6,23,32,26,0,0,0,0,,48154,0.0
+2025,BMW,M,M2 Coupe,,Premium,Rear-Wheel Drive,Manual 6-spd,3.0,6,16,23,19,0,0,0,0,,48155,0.0
+2025,Mercedes-Benz,CLE-Class,CLE300 4matic (Convertible),Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,2.0,4,23,32,26,0,0,0,0,,48156,0.0
+2025,Mercedes-Benz,CLE-Class,CLE300 4matic (Coupe),Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,2.0,4,24,33,27,0,0,0,0,,48157,0.0
+2025,Mercedes-Benz,CLE-Class,CLE450 4matic (Convertible),Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,3.0,6,23,32,26,0,0,0,0,,48158,0.0
+2025,Mercedes-Benz,CLE-Class,CLE450 4matic (Coupe),Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,3.0,6,23,33,26,0,0,0,0,,48159,0.0
+2025,Acura,TLX,TLX FWD,,Premium,Front-Wheel Drive,Automatic (S10),2.0,4,22,31,25,0,0,0,0,,48160,0.0
+2025,Acura,TLX,TLX AWD A-SPEC,,Premium,All-Wheel Drive,Automatic (S10),2.0,4,21,29,24,0,0,0,0,,48161,0.0
+2025,Acura,TLX,TLX Type-S,,Premium,All-Wheel Drive,Automatic (S10),3.0,6,19,25,21,0,0,0,0,,48162,0.0
+2025,BMW,3 Series,330i Sedan,Hybrid,Premium,Rear-Wheel Drive,Automatic (S8),2.0,4,28,35,31,0,0,0,0,,48163,0.0
+2025,BMW,3 Series,330i xDrive Sedan,Hybrid,Premium,All-Wheel Drive,Automatic (S8),2.0,4,26,34,29,0,0,0,0,,48164,0.0
+2025,BMW,3 Series,M340i Sedan,Hybrid,Premium,Rear-Wheel Drive,Automatic (S8),3.0,4,27,33,29,0,0,0,0,,48165,0.0
+2025,BMW,3 Series,M340i xDrive Sedan,Hybrid,Premium,All-Wheel Drive,Automatic (S8),3.0,4,26,33,29,0,0,0,0,,48166,0.0
+2025,BMW,4 Series,430i Gran Coupe,Hybrid,Premium,Rear-Wheel Drive,Automatic (S8),2.0,4,27,35,30,0,0,0,0,,48167,0.0
+2025,BMW,4 Series,430i xDrive Gran Coupe,Hybrid,Premium,All-Wheel Drive,Automatic (S8),2.0,4,25,34,29,0,0,0,0,,48168,0.0
+2025,BMW,4 Series,M440i Gran Coupe,Hybrid,Premium,Rear-Wheel Drive,Automatic (S8),3.0,4,26,32,28,0,0,0,0,,48169,0.0
+2025,BMW,4 Series,M440i xDrive Gran Coupe,Hybrid,Premium,All-Wheel Drive,Automatic (S8),3.0,4,25,31,27,0,0,0,0,,48170,0.0
+2025,Mercedes-Benz,C-Class,AMG C43 4matic,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,2.0,4,19,27,22,0,0,0,0,,48171,0.0
+2025,Volkswagen,Jetta,Jetta,,Regular,Front-Wheel Drive,Automatic (S8),1.5,4,29,39,33,0,0,0,0,,48172,0.0
+2025,Audi,S6,S6,Hybrid,Premium,All-Wheel Drive,Automatic (S8),2.9,6,19,27,22,0,0,0,0,,48173,0.0
+2025,Audi,S7,S7,Hybrid,Premium,All-Wheel Drive,Automatic (S8),2.9,6,19,27,22,0,0,0,0,,48174,0.0
+2025,BMW,5 Series,530i Sedan,Hybrid,Premium,Rear-Wheel Drive,Automatic (S8),2.0,4,28,35,31,0,0,0,0,,48175,0.0
+2025,BMW,5 Series,530i xDrive Sedan,Hybrid,Premium,All-Wheel Drive,Automatic (S8),2.0,4,27,35,30,0,0,0,0,,48176,0.0
+2025,BMW,5 Series,540i xDrive Sedan,Hybrid,Premium,All-Wheel Drive,Automatic (S8),3.0,6,26,33,28,0,0,0,0,,48177,0.0
+2025,Honda,Civic,Civic 4Dr,,Premium,Front-Wheel Drive,Manual 6-spd,1.5,4,27,37,31,0,0,0,0,,48178,0.0
+2025,Kia,K4,K4,,Regular,Front-Wheel Drive,Automatic (AV-S1),2.0,4,29,39,33,0,0,0,0,,48179,0.0
+2025,Kia,K4,K4,,Regular,Front-Wheel Drive,Automatic (AV-S1),2.0,4,30,40,34,0,0,0,0,,48180,0.0
+2025,Lexus,ES,ES 350,,Regular,Front-Wheel Drive,Automatic (S8),3.5,6,22,32,25,0,0,0,0,,48181,0.0
+2025,Lexus,ES,ES 350 F Sport,,Regular,Front-Wheel Drive,Automatic (S8),3.5,6,22,31,25,0,0,0,0,,48182,0.0
+2025,Lexus,ES,ES 250 AWD,,Regular,All-Wheel Drive,Automatic (S8),2.5,4,24,33,28,0,0,0,0,,48183,0.0
+2025,Lexus,ES,ES 300h,Hybrid,Regular,Front-Wheel Drive,Automatic (AV-S6),2.5,4,43,44,44,0,0,0,0,,48184,0.0
+2025,Mercedes-Benz,E-Class,E450 4matic,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,3.0,6,22,31,25,0,0,0,0,,48185,0.0
+2025,Nissan,Altima,Altima,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.5,4,27,38,31,0,0,0,0,,48186,0.0
+2025,Nissan,Altima,Altima AWD,,Regular,All-Wheel Drive,Automatic (variable gear ratios),2.5,4,25,34,28,0,0,0,0,,48187,0.0
+2025,Nissan,Altima,Altima SL/SR,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.5,4,27,36,30,0,0,0,0,,48188,0.0
+2025,Acura,Integra,Integra,,Premium,Front-Wheel Drive,Manual 6-spd,2.0,4,21,28,24,0,0,0,0,,48189,0.0
+2025,BMW,7 Series,740i Sedan,Hybrid,Premium,Rear-Wheel Drive,Automatic (S8),3.0,6,25,31,28,0,0,0,0,,48190,0.0
+2025,BMW,7 Series,740i xDrive Sedan,Hybrid,Premium,All-Wheel Drive,Automatic (S8),3.0,6,24,31,27,0,0,0,0,,48191,0.0
+2025,BMW,7 Series,760i xDrive Sedan,Hybrid,Premium,All-Wheel Drive,Automatic (S8),4.4,8,18,25,20,0,0,0,0,,48192,0.0
+2025,Mercedes-Benz,S-Class,S500 4matic,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,3.0,6,21,31,24,0,0,0,0,,48193,0.0
+2025,Porsche,Panamera,Panamera,,Premium,Rear-Wheel Drive,Automatic (AM-S8),2.9,6,18,25,21,0,0,0,0,,48194,0.0
+2025,Porsche,Panamera,Panamera 4,,Premium,All-Wheel Drive,Automatic (AM-S8),2.9,6,18,25,21,0,0,0,0,,48195,0.0
+2025,Mercedes-Benz,GLC-Class,AMG GLC43 4matic,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,2.0,4,19,25,21,0,0,0,0,,48196,0.0
+2025,Mercedes-Benz,GLC-Class,AMG GLC43 4matic Coupe,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,2.0,4,18,24,21,0,0,0,0,,48197,0.0
+2025,Mercedes-Benz,E-Class,E450 4matic All-Terrain (wagon),Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,3.0,6,22,31,25,0,0,0,0,,48198,0.0
+2025,Chevrolet,Silverado,Silverado 2WD,Diesel,Diesel,Rear-Wheel Drive,Automatic 10-spd,3.0,6,23,29,26,0,0,0,0,,48199,0.0
+2025,Chevrolet,Silverado,Silverado 2WD,,Regular,Rear-Wheel Drive,Automatic 8-spd,2.7,4,17,21,19,0,0,0,0,,48200,0.0
+2025,Chevrolet,Silverado,Silverado 2WD,,Regular,Rear-Wheel Drive,Automatic 8-spd,2.7,4,18,21,19,0,0,0,0,,48201,0.0
+2025,Chevrolet,Silverado,Silverado 2WD,,Regular,Rear-Wheel Drive,Automatic 10-spd,5.3,8,16,21,18,0,0,0,0,,48202,0.0
+2025,Chevrolet,Silverado,Silverado 2WD,,Regular,Rear-Wheel Drive,Automatic 10-spd,5.3,8,16,21,18,0,0,0,0,,48203,0.0
+2025,GMC,Sierra,Sierra 2WD,Diesel,Diesel,Rear-Wheel Drive,Automatic 10-spd,3.0,6,23,29,26,0,0,0,0,,48204,0.0
+2025,GMC,Sierra,Sierra 2WD,,Regular,Rear-Wheel Drive,Automatic 8-spd,2.7,4,18,21,19,0,0,0,0,,48205,0.0
+2025,GMC,Sierra,Sierra 2WD,,Regular,Rear-Wheel Drive,Automatic 8-spd,2.7,4,17,21,19,0,0,0,0,,48206,0.0
+2025,GMC,Sierra,Sierra 2WD,,Regular,Rear-Wheel Drive,Automatic 10-spd,5.3,8,16,21,18,0,0,0,0,,48207,0.0
+2025,GMC,Sierra,Sierra 2WD,,Regular,Rear-Wheel Drive,Automatic 10-spd,5.3,8,16,20,17,0,0,0,0,,48208,0.0
+2025,Chevrolet,Silverado,Silverado 4WD,Diesel,Diesel,4-Wheel Drive,Automatic 10-spd,3.0,6,22,26,24,0,0,0,0,,48209,0.0
+2025,Chevrolet,Silverado,Silverado 4WD,Diesel,Diesel,4-Wheel Drive,Automatic 10-spd,3.0,6,22,25,23,0,0,0,0,,48210,0.0
+2025,Chevrolet,Silverado,Silverado Mud Terrain Tires 4WD,Diesel,Diesel,4-Wheel Drive,Automatic 10-spd,3.0,6,21,24,23,0,0,0,0,,48211,0.0
+2025,Chevrolet,Silverado,Silverado Mud Terrain Tires 4WD,Diesel,Diesel,4-Wheel Drive,Automatic 10-spd,3.0,6,21,24,22,0,0,0,0,,48212,0.0
+2025,Chevrolet,Silverado,Silverado 4WD ZR2,Diesel,Diesel,4-Wheel Drive,Automatic 10-spd,3.0,6,20,23,21,0,0,0,0,,48213,0.0
+2025,Chevrolet,Silverado,Silverado 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,2.7,4,17,20,18,0,0,0,0,,48214,0.0
+2025,Chevrolet,Silverado,Silverado 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,2.7,4,17,20,18,0,0,0,0,,48215,0.0
+2025,Chevrolet,Silverado,Silverado Mud Terrain Tires 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,2.7,4,16,17,16,0,0,0,0,,48216,0.0
+2025,Chevrolet,Silverado,Silverado Mud Terrain Tires 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,2.7,4,16,17,16,0,0,0,0,,48217,0.0
+2025,Chevrolet,Silverado,Silverado 4WD,FFV,Gasoline or E85,4-Wheel Drive,Automatic 10-spd,5.3,8,15,19,17,11,14,12,0,288/340,48218,0.0
+2025,Chevrolet,Silverado,Silverado Mud Terrain Tires 4WD,FFV,Gasoline or E85,4-Wheel Drive,Automatic 10-spd,5.3,8,15,19,17,11,14,12,0,288,48219,0.0
+2025,Chevrolet,Silverado,Silverado 4WD,,Premium,4-Wheel Drive,Automatic 10-spd,6.2,8,15,20,17,0,0,0,0,,48220,0.0
+2025,Chevrolet,Silverado,Silverado Mud Terrain Tires 4WD,,Premium,4-Wheel Drive,Automatic 10-spd,6.2,8,14,17,15,0,0,0,0,,48221,0.0
+2025,Chevrolet,Silverado,Silverado 4WD ZR2,,Premium,4-Wheel Drive,Automatic 10-spd,6.2,8,14,17,15,0,0,0,0,,48222,0.0
+2025,Chevrolet,Silverado,Silverado 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,15,19,16,0,0,0,0,,48223,0.0
+2025,Chevrolet,Silverado,Silverado Mud Terrain Tires 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,15,19,16,0,0,0,0,,48224,0.0
+2025,Chevrolet,Silverado,Silverado 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,16,19,17,0,0,0,0,,48225,0.0
+2025,Chevrolet,Silverado,Silverado Mud Terrain Tires 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,15,18,16,0,0,0,0,,48226,0.0
+2025,Chevrolet,Silverado,Silverado 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,16,19,17,0,0,0,0,,48227,0.0
+2025,Chevrolet,Silverado,Silverado Mud Terrain Tires 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,15,18,16,0,0,0,0,,48228,0.0
+2025,GMC,Sierra,Sierra 4WD,Diesel,Diesel,4-Wheel Drive,Automatic 10-spd,3.0,6,22,26,24,0,0,0,0,,48229,0.0
+2025,GMC,Sierra,Sierra Mud Terrain Tires 4WD,Diesel,Diesel,4-Wheel Drive,Automatic 10-spd,3.0,6,21,24,23,0,0,0,0,,48230,0.0
+2025,GMC,Sierra,Sierra 4WD AT4X,Diesel,Diesel,4-Wheel Drive,Automatic 10-spd,3.0,6,19,20,19,0,0,0,0,,48231,0.0
+2025,GMC,Sierra,Sierra 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,2.7,4,17,18,17,0,0,0,0,,48232,0.0
+2025,GMC,Sierra,Sierra 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,2.7,4,17,19,18,0,0,0,0,,48233,0.0
+2025,GMC,Sierra,Sierra Mud Terrain Tires 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,2.7,4,16,17,16,0,0,0,0,,48234,0.0
+2025,GMC,Sierra,Sierra 4WD,FFV,Gasoline or E85,4-Wheel Drive,Automatic 10-spd,5.3,8,15,19,17,11,14,12,0,288/340,48235,0.0
+2025,GMC,Sierra,Sierra Mud Terrain Tires 4WD,FFV,Gasoline or E85,4-Wheel Drive,Automatic 10-spd,5.3,8,15,19,17,11,14,12,0,288,48236,0.0
+2025,GMC,Sierra,Sierra 4WD,,Premium,4-Wheel Drive,Automatic 10-spd,6.2,8,15,19,16,0,0,0,0,,48237,0.0
+2025,GMC,Sierra,Sierra Mud Terrain Tires 4WD,,Premium,4-Wheel Drive,Automatic 10-spd,6.2,8,14,17,15,0,0,0,0,,48238,0.0
+2025,GMC,Sierra,Sierra 4WD AT4X,,Premium,4-Wheel Drive,Automatic 10-spd,6.2,8,14,16,15,0,0,0,0,,48239,0.0
+2025,GMC,Sierra,Sierra 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,15,19,16,0,0,0,0,,48240,0.0
+2025,GMC,Sierra,Sierra Mud Terrain Tires 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,15,19,16,0,0,0,0,,48241,0.0
+2025,GMC,Sierra,Sierra 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,15,19,17,0,0,0,0,,48242,0.0
+2025,GMC,Sierra,Sierra Mud Terrain Tires 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,15,18,16,0,0,0,0,,48243,0.0
+2025,GMC,Sierra,Sierra 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,15,19,17,0,0,0,0,,48244,0.0
+2025,GMC,Sierra,Sierra Mud Terrain Tires 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,15,18,16,0,0,0,0,,48245,0.0
+2025,Honda,Ridgeline,Ridgeline AWD,,Regular,All-Wheel Drive,Automatic (S9),3.5,6,18,24,21,0,0,0,0,,48246,0.0
+2025,Honda,Ridgeline,Ridgeline AWD TrailSport,,Regular,All-Wheel Drive,Automatic (S9),3.5,6,18,23,20,0,0,0,0,,48247,0.0
+2025,Chevrolet,Silverado,Silverado Cab Chassis 2WD,,Regular,Rear-Wheel Drive,Automatic 10-spd,5.3,8,15,18,16,0,0,0,0,,48248,0.0
+2025,Chevrolet,Silverado,Silverado Cab Chassis 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,14,16,15,0,0,0,0,,48249,0.0
+2025,GMC,Sierra,Sierra Cab Chassis 2WD,,Regular,Rear-Wheel Drive,Automatic 10-spd,5.3,8,15,18,16,0,0,0,0,,48250,0.0
+2025,GMC,Sierra,Sierra Cab Chassis 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,14,16,15,0,0,0,0,,48251,0.0
+2025,Chrysler,Pacifica,Pacifica,,Regular,Front-Wheel Drive,Automatic 9-spd,3.6,6,19,28,22,0,0,0,0,,48252,0.0
+2025,Chrysler,Voyager,Voyager,,Regular,Front-Wheel Drive,Automatic 9-spd,3.6,6,19,28,22,0,0,0,0,,48253,0.0
+2025,Honda,Odyssey,Odyssey,,Regular,Front-Wheel Drive,Automatic (S10),3.5,6,19,28,22,0,0,0,0,,48254,0.0
+2025,Chrysler,Pacifica,Pacifica AWD,,Regular,All-Wheel Drive,Automatic 9-spd,3.6,6,17,25,20,0,0,0,0,,48255,0.0
+2025,Hyundai,Santa Fe,Santa Fe Hybrid FWD,Hybrid,Regular,Front-Wheel Drive,Automatic (AM-S6),1.6,4,36,35,36,0,0,0,0,,48256,0.0
+2025,Hyundai,Santa Cruz,Santa Cruz FWD,,Regular,Front-Wheel Drive,Automatic (S8),2.5,4,22,30,25,0,0,0,0,,48257,0.0
+2025,Hyundai,Santa Fe,Santa Fe FWD,,Regular,Front-Wheel Drive,Automatic (AM-S8),2.5,4,20,29,24,0,0,0,0,,48258,0.0
+2025,Nissan,Kicks,Kicks,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,28,35,31,0,0,0,0,,48259,0.0
+2025,Audi,Q3,Q3,,Premium,All-Wheel Drive,Automatic (S8),2.0,4,22,29,25,0,0,0,0,,48260,0.0
+2025,BMW,X1,X1 xDrive28i,,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,24,33,28,0,0,0,0,,48261,0.0
+2025,BMW,X1,X1 M35i,,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,23,31,26,0,0,0,0,,48262,0.0
+2025,BMW,X2,X2 xDrive28i,,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,24,33,28,0,0,0,0,,48263,0.0
+2025,BMW,X2,X2 M35i,,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,23,32,26,0,0,0,0,,48264,0.0
+2025,Hyundai,Santa Fe,Santa Fe Hybrid AWD,Hybrid,Regular,All-Wheel Drive,Automatic (AM-S6),1.6,4,35,34,34,0,0,0,0,,48265,0.0
+2025,Hyundai,Santa Cruz,Santa Cruz AWD,,Regular,All-Wheel Drive,Automatic (S8),2.5,4,21,29,24,0,0,0,0,,48266,0.0
+2025,Hyundai,Santa Cruz,Santa Cruz AWD,,Regular,All-Wheel Drive,Automatic (AM-S8),2.5,4,19,27,22,0,0,0,0,,48267,0.0
+2025,Hyundai,Santa Fe,Santa Fe AWD XRT,,Regular,All-Wheel Drive,Automatic (AM-S8),2.5,4,19,26,22,0,0,0,0,,48268,0.0
+2025,Hyundai,Santa Fe,Santa Fe AWD,,Regular,All-Wheel Drive,Automatic (AM-S8),2.5,4,20,28,23,0,0,0,0,,48269,0.0
+2025,Hyundai,Santa Cruz,Santa Cruz XRT AWD,,Regular,All-Wheel Drive,Automatic (AM-S8),2.5,4,18,26,21,0,0,0,0,,48270,0.0
+2025,Hyundai,Tucson,Tucson Hybrid,Hybrid,Regular,All-Wheel Drive,Automatic (AM-S6),1.6,4,35,35,35,0,0,0,0,,48271,0.0
+2025,Hyundai,Tucson,Tucson Hybrid Blue,Hybrid,Regular,All-Wheel Drive,Automatic (AM-S6),1.6,4,38,38,38,0,0,0,0,,48272,0.0
+2025,Mazda,CX-50,CX-50 4WD,,Regular,4-Wheel Drive,Automatic (S6),2.5,4,25,31,28,0,0,0,0,,48273,0.0
+2025,Mazda,CX-50,CX-50 4WD,,Regular,4-Wheel Drive,Automatic (S6),2.5,4,23,29,25,0,0,0,0,,48274,0.0
+2025,Mercedes-Benz,GLC-Class,GLC300 4matic,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,2.0,4,23,31,26,0,0,0,0,,48275,0.0
+2025,Mercedes-Benz,GLC-Class,GLC300 4matic Coupe,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,2.0,4,23,31,26,0,0,0,0,,48276,0.0
+2025,Nissan,Kicks,Kicks AWD,,Regular,All-Wheel Drive,Automatic (variable gear ratios),2.0,4,27,34,30,0,0,0,0,,48277,0.0
+2025,Volkswagen,Atlas,Atlas 4motion Peak Edition,,Regular,All-Wheel Drive,Automatic (S8),2.0,4,18,25,20,0,0,0,0,,48278,0.0
+2025,Dodge,Durango,Durango RWD,,Regular,Rear-Wheel Drive,Automatic 8-spd,3.6,6,18,25,20,0,0,0,0,,48279,0.0
+2025,Dodge,Durango,Durango RWD,,Midgrade,Rear-Wheel Drive,Automatic 8-spd,5.7,8,14,22,17,0,0,0,0,,48280,0.0
+2025,Ford,Explorer,Explorer RWD,,Regular,Rear-Wheel Drive,Automatic (S10),3.0,6,18,25,21,0,0,0,0,,48281,0.0
+2025,Ford,Explorer,Explorer RWD,,Regular,Rear-Wheel Drive,Automatic 10-spd,3.0,6,18,25,21,0,0,0,0,,48282,0.0
+2025,Ford,Explorer,Explorer RWD,,Regular,Rear-Wheel Drive,Automatic 10-spd,2.3,4,20,29,24,0,0,0,0,,48283,0.0
+2025,Infiniti,QX60,QX60 FWD,,Premium,Front-Wheel Drive,Automatic (S9),2.0,4,22,28,24,0,0,0,0,,48284,0.0
+2025,Infiniti,QX80,QX80 2WD,,Premium,Rear-Wheel Drive,Automatic (S9),3.5,6,16,20,18,0,0,0,0,,48285,0.0
+2025,Audi,Q8,Q8 quattro,Hybrid,Premium,All-Wheel Drive,Automatic (S8),3.0,6,17,23,19,0,0,0,0,,48286,0.0
+2025,Dodge,Durango,Durango AWD,,Regular,All-Wheel Drive,Automatic 8-spd,3.6,6,17,24,20,0,0,0,0,,48287,0.0
+2025,Dodge,Durango,Durango AWD,,Midgrade,All-Wheel Drive,Automatic 8-spd,5.7,8,14,22,17,0,0,0,0,,48288,0.0
+2025,Dodge,Durango,Durango SRT AWD,,Premium,All-Wheel Drive,Automatic 8-spd,6.2,8,12,17,13,0,0,0,0,,48289,0.0
+2025,Infiniti,QX60,QX60 AWD,,Premium,All-Wheel Drive,Automatic (S9),2.0,4,22,27,24,0,0,0,0,,48290,0.0
+2025,Infiniti,QX80,QX80 4WD,,Premium,4-Wheel Drive,Automatic (S9),3.5,6,16,19,17,0,0,0,0,,48291,0.0
+2025,Land Rover,Discovery,Discovery MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),3.0,6,17,23,19,0,0,0,0,,48292,0.0
+2025,Mazda,CX-70,CX-70 4WD,Hybrid,Regular,4-Wheel Drive,Automatic (S8),3.3,6,24,28,25,0,0,0,0,,48293,0.0
+2025,Rolls-Royce,Cullinan,Cullinan,,Premium,All-Wheel Drive,Automatic (S8),6.7,12,12,19,14,0,0,0,0,,48294,0.0
+2025,Rolls-Royce,Cullinan,Cullinan Black Badge,,Premium,All-Wheel Drive,Automatic (S8),6.7,12,12,19,14,0,0,0,0,,48295,0.0
+2025,Audi,Q4 e-tron,Q4 45 e-tron,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,125,104,115,0,0,0,288,,48296,29.4031
+2025,Audi,Q6 e-tron,Q6 e-tron quattro (19 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,105,93,99,0,0,0,307,,48297,34.0414
+2025,Audi,Q6 e-tron,Q6 e-tron quattro (20 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,102,89,95,0,0,0,295,,48298,35.3024
+2025,Audi,Q8 e-tron,Q8 e-tron quattro (20 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,77,80,78,0,0,0,272,,48299,43.1758
+2025,Audi,Q8 e-tron,Q8 e-tron quattro (21 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,73,75,74,0,0,0,254,,48300,45.5353
+2025,Audi,Q8 e-tron,Q8 Sportback e-tron quattro (20 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,77,80,78,0,0,0,272,,48301,43.1758
+2025,Audi,Q8 e-tron,Q8 Sportback e-tron quattro (21 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,73,75,74,0,0,0,254,,48302,45.5353
+2025,Audi,SQ6 e-tron,SQ6 e-tron,EV,Electricity,All-Wheel Drive,Automatic (A1),,,96,82,89,0,0,0,275,,48303,37.8055
+2025,Audi,SQ8 e-tron,SQ8 e-tron (20 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,68,72,70,0,0,0,242,,48304,48.1489
+2025,Audi,SQ8 e-tron,SQ8 e-tron (21/22 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,59,60,60,0,0,0,208,,48305,56.2587
+2025,Audi,SQ8 e-tron,SQ8 Sportback e-tron (20 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,68,72,70,0,0,0,242,,48306,48.1489
+2025,Audi,SQ8 e-tron,SQ8 Sportback e-tron (21/22 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,59,60,60,0,0,0,208,,48307,56.2587
+2025,BMW,i4,i4 eDrive35 Gran Coupe (18 inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,117,114,116,0,0,0,266,,48308,29.1671
+2025,BMW,i4,i4 eDrive35 Gran Coupe (19 inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,108,104,106,0,0,0,244,,48309,31.7304
+2025,BMW,i4,i4 eDrive40 Gran Coupe (18 inch wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,113,111,112,0,0,0,318,,48310,30.1552
+2025,BMW,i4,i4 eDrive40 Gran Coupe (19 inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,106,103,104,0,0,0,295,,48311,32.3112
+2025,BMW,i4,i4 M50 Gran Coupe (19 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,93,96,94,0,0,0,267,,48312,35.8724
+2025,BMW,i4,i4 M50 Gran Coupe (20 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,80,80,80,0,0,0,227,,48313,42.1631
+2025,BMW,i4,i4 xDrive40 Gran Coupe (18 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,99,103,101,0,0,0,287,,48314,33.4089
+2025,BMW,i4,i4 xDrive40 Gran Coupe (19 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,93,95,94,0,0,0,268,,48315,35.9861
+2025,BMW,i5,i5 eDrive40 Sedan (19 inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,104,105,105,0,0,0,295,,48316,32.2089
+2025,BMW,i5,i5 eDrive40 Sedan (20 inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,99,98,99,0,0,0,278,,48317,34.2082
+2025,BMW,i5,i5 eDrive40 Sedan (21 inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,97,94,96,0,0,0,271,,48318,35.2736
+2025,BMW,i5,i5 M60 xDrive Sedan (19 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,89,91,90,0,0,0,253,,48319,37.5255
+2025,BMW,i5,i5 M60 xDrive Sedan (20 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,88,88,88,0,0,0,250,,48320,38.2436
+2025,BMW,i5,i5 M60 xDrive Sedan (21 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,83,85,84,0,0,0,239,,48321,40.1239
+2025,BMW,i5,i5 xDrive40 Sedan (19 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,92,95,93,0,0,0,266,,48322,36.1443
+2025,BMW,i5,i5 xDrive40 Sedan (20 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,92,94,93,0,0,0,262,,48323,36.2955
+2025,BMW,i5,i5 xDrive40 Sedan (21 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,86,87,87,0,0,0,248,,48324,38.8179
+2025,BMW,i7,i7 eDrive50 Sedan (19 inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,85,93,88,0,0,0,314,,48325,38.1958
+2025,BMW,i7,i7 eDrive50 Sedan (20 inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,82,88,85,0,0,0,301,,48326,39.8738
+2025,BMW,i7,i7 eDrive50 Sedan (21 inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,84,90,87,0,0,0,307,,48327,38.949
+2025,BMW,i7,i7 M70 xDrive Sedan (20 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,72,79,75,0,0,0,268,,48328,44.9556
+2025,BMW,i7,i7 M70 xDrive Sedan (21 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,77,83,79,0,0,0,285,,48329,42.4501
+2025,BMW,i7,i7 xDrive60 Sedan (19 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,85,91,88,0,0,0,311,,48330,38.4128
+2025,BMW,i7,i7 xDrive60 Sedan (20 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,81,85,83,0,0,0,296,,48331,40.754
+2025,BMW,i7,i7 xDrive60 Sedan (21inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,85,89,87,0,0,0,308,,48332,38.7685
+2025,BMW,iX,iX M60 (21 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,75,77,76,0,0,0,284,,48333,44.3995
+2025,BMW,iX,iX M60 (22 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,75,79,77,0,0,0,285,,48334,43.742
+2025,BMW,iX,iX xDrive40 (20 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,87,85,86,0,0,0,217,,48335,39.2541
+2025,BMW,iX,iX xDrive40 (21 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,84,81,83,0,0,0,211,,48336,40.6422
+2025,BMW,iX,iX xDrive40 (22 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,89,85,87,0,0,0,219,,48337,38.578
+2025,BMW,iX,iX xDrive50 (20 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,82,84,83,0,0,0,309,,48338,40.5945
+2025,BMW,iX,iX xDrive50 (21 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,82,81,81,0,0,0,303,,48339,41.4396
+2025,BMW,iX,iX xDrive50 (22 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,82,81,81,0,0,0,302,,48340,41.4915
+2025,Bugatti Rimac,Nevera,Nevera,EV,Electricity,4-Wheel Drive,Automatic (A1),,,52,54,53,0,0,0,204,,48341,63.2681
+2025,Chevrolet,Blazer,Blazer EV AWD,EV,Electricity,All-Wheel Drive,Automatic (A1),,,102,87,95,0,0,0,283,,48342,35.639
+2025,GMC,Hummer EV,Hummer EV Pickup 2X,EV,Electricity,All-Wheel Drive,Automatic (A1),,,59,47,53,0,0,0,318,,48343,63.8996
+2025,GMC,Hummer EV,Hummer EV Pickup 3X,EV,Electricity,All-Wheel Drive,Automatic (A1),,,58,46,52,0,0,0,312,,48344,65.1464
+2025,GMC,Hummer EV,Hummer EV Pickup MT Tires 2X,EV,Electricity,All-Wheel Drive,Automatic (A1),,,52,42,47,0,0,0,282,,48345,71.709
+2025,GMC,Hummer EV,Hummer EV Pickup MT Tires 3X,EV,Electricity,All-Wheel Drive,Automatic (A1),,,53,43,48,0,0,0,289,,48346,70.2768
+2025,GMC,Hummer EV,Hummer EV SUV 2X,EV,Electricity,All-Wheel Drive,Automatic (A1),,,59,46,53,0,0,0,315,,48347,63.935
+2025,GMC,Hummer EV,Hummer EV SUV 3X,EV,Electricity,All-Wheel Drive,Automatic (A1),,,58,46,52,0,0,0,312,,48348,65.1464
+2025,GMC,Hummer EV,Hummer EV SUV MT Tires 2X,EV,Electricity,All-Wheel Drive,Automatic (A1),,,52,42,47,0,0,0,282,,48349,71.709
+2025,GMC,Hummer EV,Hummer EV SUV MT Tires 3X,EV,Electricity,All-Wheel Drive,Automatic (A1),,,53,43,48,0,0,0,289,,48350,70.2768
+2025,Genesis,G80,Electrified G80,EV,Electricity,All-Wheel Drive,Automatic (A1),,,105,89,97,0,0,0,282,,48351,35.0
+2025,Genesis,GV60,GV60 RWD,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,125,99,112,0,0,0,294,,48352,30.0
+2025,Genesis,GV70,Electrified GV70,EV,Electricity,All-Wheel Drive,Automatic (A1),,,98,83,91,0,0,0,236,,48353,37.1566
+2025,Genesis,GV60,GV60 AWD Advanced (20 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,103,86,95,0,0,0,248,,48354,35.4988
+2025,Genesis,GV60,GV60 AWD Performance,EV,Electricity,All-Wheel Drive,Automatic (A1),,,97,82,90,0,0,0,235,,48355,36.8341
+2025,Genesis,GV60,GV60 AWD (19 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,110,90,100,0,0,0,264,,48356,34.0
+2025,Hyundai,Kona,Kona Electric (17 inch Wheels),EV,Electricity,Front-Wheel Drive,Automatic (A1),,,129,103,116,0,0,0,261,,48357,29.0825
+2025,Hyundai,Kona,Kona Electric (19 inch Wheels),EV,Electricity,Front-Wheel Drive,Automatic (A1),,,113,93,103,0,0,0,230,,48358,31.0
+2025,Hyundai,Kona,Kona Electric Standard Range,EV,Electricity,Front-Wheel Drive,Automatic (A1),,,131,105,118,0,0,0,200,,48359,28.5326
+2025,Hyundai,Ioniq 5,Ioniq 5 N,EV,Electricity,All-Wheel Drive,Automatic (A1),,,84,72,78,0,0,0,221,,48360,43.0
+2025,Hyundai,Ioniq 6,Ioniq 6 AWD (18 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,130,111,121,0,0,0,316,,48361,28.0
+2025,Hyundai,Ioniq 6,Ioniq 6 RWD (18 inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,144,120,132,0,0,0,342,,48362,26.0
+2025,Hyundai,Ioniq 6,Ioniq 6 RWD (20 inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,123,100,111,0,0,0,291,,48363,29.7709
+2025,Hyundai,Ioniq 6,Ioniq 6 Standard Range,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,151,120,135,0,0,0,240,,48364,25.0
+2025,Hyundai,Ioniq 6,Ioniq 6 AWD (20 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,111,94,103,0,0,0,270,,48365,32.5202
+2025,Kia,EV9,EV9 Long Range RWD,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,100,78,89,0,0,0,304,,48366,38.0
+2025,Kia,EV9,EV9 Standard Range RWD,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,99,77,88,0,0,0,230,,48367,38.0
+2025,Kia,EV9,EV9 Long Range AWD,EV,Electricity,All-Wheel Drive,Automatic (A1),,,91,75,83,0,0,0,280,,48368,41.0
+2025,Kia,EV9,EV9 Long Range AWD GT-Line,EV,Electricity,All-Wheel Drive,Automatic (A1),,,88,72,80,0,0,0,270,,48369,42.0
+2025,Kia,Niro,Niro Electric,EV,Electricity,Front-Wheel Drive,Automatic (A1),,,126,101,113,0,0,0,253,,48370,30.0
+2025,Lucid,Air,Air G Touring XR AWD with 19 inch wheels,EV,Electricity,All-Wheel Drive,Automatic (A1),,,129,126,128,0,0,0,512,,48371,26.4283
+2025,Lucid,Air,Air G Touring XR AWD with 20 inch wheels,EV,Electricity,All-Wheel Drive,Automatic (A1),,,122,117,120,0,0,0,480,,48372,28.1608
+2025,Lucid,Air,Air G Touring XR AWD with 21 inch wheels,EV,Electricity,All-Wheel Drive,Automatic (A1),,,114,109,112,0,0,0,446,,48373,30.1254
+2025,Lucid,Air,Air Pure RWD with 19 inch wheels,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,149,142,146,0,0,0,420,,48374,23.141
+2025,Lucid,Air,Air Pure RWD with 20 inch wheels,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,132,125,129,0,0,0,372,,48375,26.1017
+2025,Lucid,Air,Air Sapphire AWD,EV,Electricity,All-Wheel Drive,Automatic (A1),,,108,101,105,0,0,0,427,,48376,32.1321
+2025,Lucid,Air,Air Touring AWD with 19 inch wheels,EV,Electricity,All-Wheel Drive,Automatic (A1),,,133,130,132,0,0,0,406,,48377,25.5849
+2025,Lucid,Air,Air Touring AWD with 20 inch wheels,EV,Electricity,All-Wheel Drive,Automatic (A1),,,124,119,121,0,0,0,377,,48378,27.7525
+2025,Lucid,Air,Air Touring AWD with 21 inch wheels,EV,Electricity,All-Wheel Drive,Automatic (A1),,,119,113,116,0,0,0,361,,48379,28.9425
+2025,Maserati,Grecale,Grecale Folgore (20 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,80,70,75,0,0,0,245,,48380,44.906
+2025,Maserati,Grecale,Grecale Folgore (21 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,65,59,62,0,0,0,206,,48381,54.0273
+2025,Mercedes-Benz,EQE,AMG EQE 4matic Plus,EV,Electricity,All-Wheel Drive,Automatic (A1),,,69,71,70,0,0,0,220,,48382,48.0
+2025,Mercedes-Benz,EQE,EQE 350 4matic,EV,Electricity,All-Wheel Drive,Automatic (A1),,,87,85,86,0,0,0,267,,48383,39.0
+2025,Mercedes-Benz,EQE,EQE 350 Plus,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,94,94,94,0,0,0,308,,48384,36.0
+2025,Mercedes-Benz,EQE,EQE 500 4matic,EV,Electricity,All-Wheel Drive,Automatic (A1),,,85,84,85,0,0,0,266,,48385,40.0
+2025,Mercedes-Benz,EQS,AMG EQS 4matic Plus,EV,Electricity,All-Wheel Drive,Automatic (A1),,,76,81,78,0,0,0,315,,48386,42.8479
+2025,Mercedes-Benz,EQS,EQS 450 4matic,EV,Electricity,All-Wheel Drive,Automatic (A1),,,91,93,92,0,0,0,367,,48387,37.0
+2025,Mercedes-Benz,EQS,EQS 450 Plus,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,98,98,98,0,0,0,390,,48388,34.0
+2025,Mercedes-Benz,EQS,EQS 580 4matic,EV,Electricity,All-Wheel Drive,Automatic (A1),,,93,93,93,0,0,0,371,,48389,36.0
+2025,Mercedes-Benz,EQE,EQE 350 Plus (SUV),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,98,87,93,0,0,0,302,,48390,36.0755
+2025,Mercedes-Benz,EQE,EQE 500 4matic (SUV),EV,Electricity,All-Wheel Drive,Automatic (A1),,,83,78,81,0,0,0,264,,48391,42.0
+2025,Mercedes-Benz,EQS,EQS 450 Plus (SUV),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,84,79,82,0,0,0,323,,48392,41.0
+2025,Mercedes-Benz,EQE,AMG EQE 4matic Plus (SUV),EV,Electricity,All-Wheel Drive,Automatic (A1),,,76,72,74,0,0,0,230,,48393,45.5282
+2025,Mercedes-Benz,EQE,EQE 350 4matic (SUV),EV,Electricity,All-Wheel Drive,Automatic (A1),,,84,78,81,0,0,0,253,,48394,42.0
+2025,Mercedes-Benz,EQS,EQS 450 4matic (SUV),EV,Electricity,All-Wheel Drive,Automatic (A1),,,80,78,79,0,0,0,312,,48395,43.0
+2025,Mercedes-Benz,EQS,EQS 580 4matic (SUV),EV,Electricity,All-Wheel Drive,Automatic (A1),,,82,78,80,0,0,0,317,,48396,42.0
+2025,Mercedes-Benz,EQS,EQS 680 4matic Maybach (SUV),EV,Electricity,All-Wheel Drive,Automatic (A1),,,76,76,76,0,0,0,302,,48397,43.559
+2025,MINI,Countryman,Countryman SE ALL4 (18 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,99,94,96,0,0,0,212,,48398,34.9904
+2025,MINI,Countryman,Countryman SE ALL4 (19 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,94,88,91,0,0,0,204,,48399,36.8577
+2025,Nissan,LEAF,LEAF,EV,Electricity,Front-Wheel Drive,Automatic (A1),,,123,99,111,0,0,0,149,,48400,30.4264
+2025,Nissan,LEAF,LEAF SV,EV,Electricity,Front-Wheel Drive,Automatic (A1),,,121,98,109,0,0,0,212,,48401,30.7824
+2025,Polestar,2,2 Dual Motor (19 Inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,105,95,101,0,0,0,278,,48402,33.5166
+2025,Polestar,2,2 Dual Motor (20 Inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,101,92,97,0,0,0,268,,48403,35.0
+2025,Polestar,2,2 Dual Motor Performance Pack,EV,Electricity,All-Wheel Drive,Automatic (A1),,,95,87,91,0,0,0,254,,48404,36.8773
+2025,Polestar,2,2 Single Motor (19 Inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,123,104,114,0,0,0,314,,48405,29.6426
+2025,Polestar,2,2 Single Motor (20 Inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,117,101,109,0,0,0,300,,48406,30.827
+2025,Polestar,4,4 Long Range Single Motor,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,93,87,90,0,0,0,300,,48407,37.0
+2025,Polestar,3,3 Long Range Dual Motor (20 Inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,91,82,87,0,0,0,310,,48408,39.0
+2025,Polestar,3,3 Long Range Dual Motor (21 Inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,92,84,88,0,0,0,315,,48409,38.3624
+2025,Polestar,3,3 Long Range Dual Motor (22 Inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,84,76,80,0,0,0,287,,48410,42.0
+2025,Polestar,3,3 Long Range Dual Motor Performance Pack,EV,Electricity,All-Wheel Drive,Automatic (A1),,,81,73,77,0,0,0,279,,48411,43.7426
+2025,Polestar,4,4 Long Range Dual Motor,EV,Electricity,All-Wheel Drive,Automatic (A1),,,86,80,83,0,0,0,272,,48412,41.0
+2025,Porsche,Taycan,Taycan 4S Perf Battery Plus 19 inch Wheels,EV,Electricity,All-Wheel Drive,Automatic (A2),,,94,92,93,0,0,0,315,,48413,36.2403
+2025,Porsche,Taycan,Taycan Perf Battery Plus,EV,Electricity,Rear-Wheel Drive,Automatic (A2),,,94,90,92,0,0,0,318,,48414,36.6041
+2025,Porsche,Taycan,Taycan Performance Battery,EV,Electricity,Rear-Wheel Drive,Automatic (A2),,,94,88,91,0,0,0,274,,48415,37.0713
+2025,Rivian,R1T,R1T All-Terrain Dual Large Plus (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,76,67,72,0,0,0,292,,48416,46.8874
+2025,Rivian,R1T,R1T All-Terrain Dual Max (20in),EV,Electricity,Part-time 4-Wheel Drive,Automatic (A1),,,82,73,78,0,0,0,370,,48417,43.2248
+2025,Rivian,R1T,R1T All-Terrain Performance Dual Large Plus (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,76,67,72,0,0,0,292,,48418,46.8874
+2025,Rivian,R1T,R1T All-Terrain Performance Dual Max (20in),EV,Electricity,Part-time 4-Wheel Drive,Automatic (A1),,,82,73,78,0,0,0,370,,48419,43.2248
+2025,Rivian,R1T,R1T Dual Large Plus (22in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,89,75,82,0,0,0,330,,48420,40.9029
+2025,Rivian,R1T,R1T Dual Max (20in),EV,Electricity,Part-time 4-Wheel Drive,Automatic (A1),,,86,74,80,0,0,0,380,,48421,41.9729
+2025,Rivian,R1T,R1T Dual Max (22in),EV,Electricity,Part-time 4-Wheel Drive,Automatic (A1),,,93,80,87,0,0,0,420,,48422,38.8406
+2025,Rivian,R1T,R1T Dual Standard (20in),EV,Electricity,Part-time 4-Wheel Drive,Automatic (A1),,,85,72,79,0,0,0,258,,48423,42.8683
+2025,Rivian,R1T,R1T Dual Standard (22in),EV,Electricity,Part-time 4-Wheel Drive,Automatic (A1),,,92,77,85,0,0,0,270,,48424,39.8854
+2025,Rivian,R1T,R1T Performance Dual Large Plus (22in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,89,75,82,0,0,0,330,,48425,40.9029
+2025,Rivian,R1T,R1T Performance Dual Max (20in),EV,Electricity,Part-time 4-Wheel Drive,Automatic (A1),,,86,74,80,0,0,0,380,,48426,41.9729
+2025,Rivian,R1T,R1T Performance Dual Max (22in),EV,Electricity,Part-time 4-Wheel Drive,Automatic (A1),,,93,80,87,0,0,0,420,,48427,38.8406
+2025,Rivian,R1S,R1S All-Terrain Dual Large Plus (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,76,67,72,0,0,0,292,,48428,46.8874
+2025,Rivian,R1S,R1S All-Terrain Dual Max (20in),EV,Electricity,Part-time 4-Wheel Drive,Automatic (A1),,,82,73,78,0,0,0,370,,48429,43.2248
+2025,Rivian,R1S,R1S All-Terrain Performance  Dual Max (20in),EV,Electricity,Part-time 4-Wheel Drive,Automatic (A1),,,82,73,78,0,0,0,370,,48430,43.2248
+2025,Rivian,R1S,R1S All-Terrain Performance Dual Large Plus (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,76,67,72,0,0,0,292,,48431,46.8874
+2025,Rivian,R1S,R1S Dual Large Plus (22in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,89,75,82,0,0,0,330,,48432,40.9029
+2025,Rivian,R1S,R1S Dual Max (20in),EV,Electricity,Part-time 4-Wheel Drive,Automatic (A1),,,86,74,80,0,0,0,380,,48433,41.9729
+2025,Rivian,R1S,R1S Dual Max (22in),EV,Electricity,Part-time 4-Wheel Drive,Automatic (A1),,,91,77,84,0,0,0,410,,48434,39.9385
+2025,Rivian,R1S,R1S Dual Standard (20in),EV,Electricity,Part-time 4-Wheel Drive,Automatic (A1),,,85,72,79,0,0,0,258,,48435,42.8683
+2025,Rivian,R1S,R1S Dual Standard (22in),EV,Electricity,Part-time 4-Wheel Drive,Automatic (A1),,,92,77,85,0,0,0,270,,48436,39.8854
+2025,Rivian,R1S,R1S Performance Dual Large Plus (22in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,89,75,82,0,0,0,330,,48437,40.9029
+2025,Rivian,R1S,R1S Performance Dual Max (20in),EV,Electricity,Part-time 4-Wheel Drive,Automatic (A1),,,86,74,80,0,0,0,380,,48438,41.9729
+2025,Rivian,R1S,R1S Performance Dual Max (22in),EV,Electricity,Part-time 4-Wheel Drive,Automatic (A1),,,91,77,84,0,0,0,410,,48439,39.9385
+2025,Rolls-Royce,Spectre,Spectre Black Badge (22 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,70,80,74,0,0,0,266,,48440,45.4265
+2025,Rolls-Royce,Spectre,Spectre Black Badge (23 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,67,74,70,0,0,0,251,,48441,48.2792
+2025,Rolls-Royce,Spectre,Spectre (22 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,74,82,77,0,0,0,277,,48442,43.6454
+2025,Rolls-Royce,Spectre,Spectre (23 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,67,75,70,0,0,0,253,,48443,47.8369
+2025,Volkswagen,ID. Buzz,ID. Buzz,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,90,75,83,0,0,0,234,,48444,40.7703
+2025,Volkswagen,ID. Buzz,ID. Buzz 4motion,EV,Electricity,All-Wheel Drive,Automatic (A1),,,87,74,80,0,0,0,231,,48445,41.9661
+2025,Volvo,EC40,EC40 Twin,EV,Electricity,All-Wheel Drive,Automatic (A1),,,105,88,97,0,0,0,268,,48446,34.8397
+2025,Volvo,EX40,EX40 Twin,EV,Electricity,All-Wheel Drive,Automatic (A1),,,103,85,94,0,0,0,260,,48447,35.9765
+2025,Volvo,EC40,EC40,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,118,95,106,0,0,0,298,,48448,31.6837
+2025,Volvo,EX30,EX30 Single Motor extended range (18 Inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,124,103,114,0,0,0,257,,48449,29.678
+2025,Volvo,EX30,EX30 Single Motor extended range (19/20 Inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,127,104,116,0,0,0,261,,48450,29.1651
+2025,Volvo,EX40,EX40,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,118,94,106,0,0,0,296,,48451,31.7016
+2025,Chevrolet,Corvette,Corvette,,Premium,Rear-Wheel Drive,Automatic (S8),6.2,8,16,25,19,0,0,0,0,,48477,0.0
+2025,Chevrolet,Corvette,Corvette E-Ray,Hybrid,Premium,All-Wheel Drive,Automatic (S8),6.2,8,16,24,19,0,0,0,0,,48478,0.0
+2025,Chevrolet,Corvette,Corvette Z06,,Premium,Rear-Wheel Drive,Automatic (S8),5.5,8,12,20,14,0,0,0,0,,48479,0.0
+2025,Chevrolet,Corvette,Corvette Z06 Carbon Aero,,Premium,Rear-Wheel Drive,Automatic (S8),5.5,8,12,19,14,0,0,0,0,,48480,0.0
+2025,Mercedes-Benz,SL-Class,AMG SL43,Hybrid,Premium,Rear-Wheel Drive,Automatic 9-spd,2.0,4,19,27,22,0,0,0,0,,48481,0.0
+2025,Mercedes-Benz,SL-Class,AMG SL63 4matic Plus,,Premium,All-Wheel Drive,Automatic 9-spd,4.0,8,13,21,16,0,0,0,0,,48482,0.0
+2025,Mercedes-Benz,SL-Class,AMG SL55 4matic Plus,,Premium,All-Wheel Drive,Automatic 9-spd,4.0,8,13,21,16,0,0,0,0,,48483,0.0
+2025,Subaru,BRZ,BRZ,,Premium,Rear-Wheel Drive,Manual 6-spd,2.4,4,20,27,22,0,0,0,0,,48484,0.0
+2025,Subaru,BRZ,BRZ,,Premium,Rear-Wheel Drive,Automatic (S6),2.4,4,21,30,25,0,0,0,0,,48485,0.0
+2025,Mercedes-Benz,CLE-Class,AMG CLE53 4matic Plus (convertible),Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,3.0,6,19,26,22,0,0,0,0,,48486,0.0
+2025,Mercedes-Benz,CLE-Class,AMG CLE53 4matic Plus (coupe),Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,3.0,6,20,27,23,0,0,0,0,,48487,0.0
+2025,Mercedes-Benz,AMG GT,AMG GT 43 (coupe),Hybrid,Premium,Rear-Wheel Drive,Automatic 9-spd,2.0,4,19,27,22,0,0,0,0,,48488,0.0
+2025,Toyota,Corolla,Corolla Hybrid (Sport/Normal/Eco Modes),Hybrid,Regular,Front-Wheel Drive,Automatic (variable gear ratios),1.8,4,50,43,47,0,0,0,0,,48490,0.0
+2025,Toyota,Corolla,Corolla Hybrid AWD (Sport/Normal/Eco Modes),Hybrid,Regular,All-Wheel Drive,Automatic (variable gear ratios),1.8,4,47,41,44,0,0,0,0,,48492,0.0
+2025,Toyota,Corolla,Corolla,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,32,41,35,0,0,0,0,,48493,0.0
+2025,Toyota,Corolla,Corolla,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,31,40,34,0,0,0,0,,48494,0.0
+2025,Toyota,Corolla,Corolla,,Regular,Front-Wheel Drive,Automatic (AV-S10),2.0,4,31,38,34,0,0,0,0,,48495,0.0
+2025,Toyota,Corolla,Corolla FX,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,31,39,34,0,0,0,0,,48496,0.0
+2025,Honda,Accord,Accord Hybrid Sport/Touring,Hybrid,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,46,41,44,0,0,0,0,,48497,0.0
+2025,Mercedes-Benz,E-Class,E350,Hybrid,Premium,Rear-Wheel Drive,Automatic 9-spd,2.0,4,25,33,28,0,0,0,0,,48498,0.0
+2025,Mercedes-Benz,E-Class,E350 4matic,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,2.0,4,24,33,27,0,0,0,0,,48499,0.0
+2025,Nissan,Sentra,Sentra,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,30,40,34,0,0,0,0,,48500,0.0
+2025,Nissan,Sentra,Sentra SR,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,30,38,33,0,0,0,0,,48501,0.0
+2025,Honda,Civic,Civic 5Dr,,Regular,Front-Wheel Drive,Automatic (AV-S7),2.0,4,30,38,34,0,0,0,0,,48502,0.0
+2025,Honda,Civic,Civic 5Dr,Hybrid,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,50,45,48,0,0,0,0,,48503,0.0
+2025,Honda,Accord,Accord,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),1.5,4,29,37,32,0,0,0,0,,48504,0.0
+2025,Honda,Accord,Accord Hybrid,Hybrid,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,51,44,48,0,0,0,0,,48505,0.0
+2025,Mercedes-Benz,S-Class,Maybach S680 4matic,,Premium,All-Wheel Drive,Automatic 9-spd,6.0,12,12,20,15,0,0,0,0,,48506,0.0
+2025,Subaru,Impreza,Impreza,,Regular,All-Wheel Drive,Automatic (AV-S8),2.0,4,27,34,30,0,0,0,0,,48507,0.0
+2025,Subaru,Impreza,Impreza,,Regular,All-Wheel Drive,Automatic (AV-S8),2.5,4,26,33,29,0,0,0,0,,48508,0.0
+2025,Nissan,Frontier,Frontier 2WD,,Regular,Rear-Wheel Drive,Automatic (S9),3.8,6,19,24,21,0,0,0,0,,48509,0.0
+2025,Toyota,Tundra,Tundra 2WD,,Regular,Rear-Wheel Drive,Automatic (S10),3.4,6,18,23,20,0,0,0,0,,48510,0.0
+2025,Toyota,Tundra,Tundra 2WD,,Regular,Rear-Wheel Drive,Automatic (S10),3.4,6,18,23,20,0,0,0,0,,48511,0.0
+2025,Toyota,Tundra,Tundra 2WD,Hybrid,Regular,Rear-Wheel Drive,Automatic (S10),3.4,6,20,24,22,0,0,0,0,,48512,0.0
+2025,Jeep,Gladiator,Gladiator 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,3.6,6,17,22,19,0,0,0,0,,48513,0.0
+2025,Nissan,Frontier,Frontier 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S9),3.8,6,17,21,19,0,0,0,0,,48514,0.0
+2025,Nissan,Frontier,Frontier 4WD PRO4X,,Regular,Part-time 4-Wheel Drive,Automatic (S9),3.8,6,16,20,18,0,0,0,0,,48515,0.0
+2025,Toyota,Tundra,Tundra 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),3.4,6,17,22,19,0,0,0,0,,48516,0.0
+2025,Toyota,Tundra,Tundra 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),3.4,6,17,22,19,0,0,0,0,,48517,0.0
+2025,Toyota,Tundra,Tundra 4WD,Hybrid,Regular,Part-time 4-Wheel Drive,Automatic (S10),3.4,6,19,22,20,0,0,0,0,,48518,0.0
+2025,Toyota,Tundra,Tundra 4WD PRO,Hybrid,Regular,Part-time 4-Wheel Drive,Automatic (S10),3.4,6,18,20,19,0,0,0,0,,48519,0.0
+2025,Infiniti,QX50,QX50,,Premium,Front-Wheel Drive,Automatic (AV-S8),2.0,4,23,29,26,0,0,0,0,,48520,0.0
+2025,Kia,Telluride,Telluride FWD,,Regular,Front-Wheel Drive,Automatic (S8),3.8,6,20,26,22,0,0,0,0,,48521,0.0
+2025,Nissan,Rogue,Rogue FWD,,Regular,Front-Wheel Drive,Automatic (AV-S8),1.5,3,30,37,33,0,0,0,0,,48522,0.0
+2025,Nissan,Rogue,Rogue FWD SL/Platinum,,Regular,Front-Wheel Drive,Automatic (AV-S8),1.5,3,29,36,32,0,0,0,0,,48523,0.0
+2025,Volkswagen,Atlas,Atlas,,Regular,Front-Wheel Drive,Automatic (S8),2.0,4,20,26,22,0,0,0,0,,48524,0.0
+2025,Volkswagen,Atlas,Atlas Cross Sport,,Regular,Front-Wheel Drive,Automatic (S8),2.0,4,20,26,23,0,0,0,0,,48525,0.0
+2025,Acura,RDX,RDX AWD,,Premium,All-Wheel Drive,Automatic (S10),2.0,4,21,27,23,0,0,0,0,,48526,0.0
+2025,Acura,RDX,RDX AWD A-SPEC,,Premium,All-Wheel Drive,Automatic (S10),2.0,4,21,26,23,0,0,0,0,,48527,0.0
+2025,Audi,Q3,Q3 S-Line quattro,,Premium,All-Wheel Drive,Automatic (S8),2.0,4,20,28,23,0,0,0,0,,48528,0.0
+2025,Infiniti,QX50,QX50 AWD,,Premium,All-Wheel Drive,Automatic (AV-S8),2.0,4,22,28,25,0,0,0,0,,48529,0.0
+2025,Jeep,Wrangler,Wrangler 2dr 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,2.0,4,20,23,21,0,0,0,0,,48530,0.0
+2025,Jeep,Wrangler,Wrangler 2dr 4WD,,Regular,4-Wheel Drive,Manual 6-spd,3.6,6,17,23,19,0,0,0,0,,48531,0.0
+2025,Jeep,Wrangler,Wrangler 4dr 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,2.0,4,20,22,21,0,0,0,0,,48532,0.0
+2025,Jeep,Wrangler,Wrangler 4dr 4WD,,Regular,4-Wheel Drive,Manual 6-spd,3.6,6,16,22,19,0,0,0,0,,48533,0.0
+2025,Kia,Telluride,Telluride AWD,,Regular,All-Wheel Drive,Automatic (S8),3.8,6,18,23,20,0,0,0,0,,48534,0.0
+2025,Lincoln,Nautilus,Nautilus HEV AWD,Hybrid,Regular,Part-time 4-Wheel Drive,Automatic (variable gear ratios),2.0,4,30,31,30,0,0,0,0,,48535,0.0
+2025,Lincoln,Nautilus,Nautilus AWD,,Regular,All-Wheel Drive,Automatic 8-spd,2.0,4,21,29,24,0,0,0,0,,48536,0.0
+2025,Mazda,CX-5,CX-5 4WD,,Regular,4-Wheel Drive,Automatic (S6),2.5,4,23,29,25,0,0,0,0,,48537,0.0
+2025,Mazda,CX-5,CX-5 4WD,,Regular,4-Wheel Drive,Automatic (S6),2.5,4,26,30,28,0,0,0,0,,48538,0.0
+2025,Mazda,CX-5,CX-5 4WD,,Regular,4-Wheel Drive,Automatic (S6),2.5,4,22,27,24,0,0,0,0,,48539,0.0
+2025,Nissan,Rogue,Rogue AWD,,Regular,All-Wheel Drive,Automatic (AV-S8),1.5,3,28,35,31,0,0,0,0,,48540,0.0
+2025,Nissan,Rogue,Rogue AWD SL/Platinum,,Regular,All-Wheel Drive,Automatic (AV-S8),1.5,3,28,34,31,0,0,0,0,,48541,0.0
+2025,Nissan,Rogue,Rogue AWD Rock Creek,,Regular,All-Wheel Drive,Automatic (AV-S8),1.5,3,27,32,29,0,0,0,0,,48542,0.0
+2025,Subaru,Crosstrek,Crosstrek AWD,,Regular,All-Wheel Drive,Automatic (AV-S8),2.0,4,27,34,29,0,0,0,0,,48543,0.0
+2025,Subaru,Crosstrek,Crosstrek AWD,,Regular,All-Wheel Drive,Automatic (AV-S8),2.5,4,27,33,29,0,0,0,0,,48544,0.0
+2025,Subaru,Crosstrek,Crosstrek Wilderness AWD,,Regular,All-Wheel Drive,Automatic (AV-S8),2.5,4,25,29,27,0,0,0,0,,48545,0.0
+2025,Volkswagen,Atlas,Atlas SEL 4motion,,Regular,All-Wheel Drive,Automatic (S8),2.0,4,18,25,21,0,0,0,0,,48546,0.0
+2025,Volkswagen,Atlas,Atlas SE 4motion,,Regular,All-Wheel Drive,Automatic (S8),2.0,4,19,26,21,0,0,0,0,,48547,0.0
+2025,Volkswagen,Atlas,Atlas Cross Sport 4motion,,Regular,All-Wheel Drive,Automatic (S8),2.0,4,19,26,21,0,0,0,0,,48548,0.0
+2025,Jeep,Wagoneer,Wagoneer 2WD,,Regular,Rear-Wheel Drive,Automatic 8-spd,3.0,6,17,24,20,0,0,0,0,,48549,0.0
+2025,Jeep,Wagoneer,Wagoneer L 2WD,,Regular,Rear-Wheel Drive,Automatic 8-spd,3.0,6,17,24,20,0,0,0,0,,48550,0.0
+2025,Jeep,Grand Cherokee,Grand Cherokee L 2WD,,Regular,Rear-Wheel Drive,Automatic 8-spd,3.6,6,19,26,21,0,0,0,0,,48551,0.0
+2025,Jeep,Grand Cherokee,Grand Cherokee 2WD,,Regular,Rear-Wheel Drive,Automatic 8-spd,3.6,6,19,26,22,0,0,0,0,,48552,0.0
+2025,Toyota,Sequoia,Sequoia 2WD,Hybrid,Regular,Rear-Wheel Drive,Automatic (S10),3.4,6,21,24,22,0,0,0,0,,48553,0.0
+2025,Bentley,Bentayga,Bentayga,,Premium,All-Wheel Drive,Automatic (S8),4.0,8,14,21,16,0,0,0,0,,48554,0.0
+2025,Bentley,Bentayga,Bentayga EWB,,Premium,All-Wheel Drive,Automatic (S8),4.0,8,14,21,16,0,0,0,0,,48555,0.0
+2025,Cadillac,Escalade,Escalade V AWD,,Premium,4-Wheel Drive,Automatic (S10),6.2,8,11,17,13,0,0,0,0,,48556,0.0
+2025,INEOS Automotive,Grenadier,Grenadier,,Premium,4-Wheel Drive,Automatic (S8),3.0,6,15,15,15,0,0,0,0,,48557,0.0
+2025,INEOS Automotive,Grenadier,Grenadier Trialmaster Edition,,Premium,4-Wheel Drive,Automatic (S8),3.0,6,14,14,14,0,0,0,0,,48558,0.0
+2025,Jeep,Grand Wagoneer,Grand Wagoneer 4WD,,Premium,All-Wheel Drive,Automatic 8-spd,3.0,6,14,20,17,0,0,0,0,,48559,0.0
+2025,Jeep,Grand Wagoneer,Grand Wagoneer L 4WD,,Premium,All-Wheel Drive,Automatic 8-spd,3.0,6,14,20,17,0,0,0,0,,48560,0.0
+2025,Jeep,Wagoneer,Wagoneer 4WD,,Regular,All-Wheel Drive,Automatic 8-spd,3.0,6,16,23,19,0,0,0,0,,48561,0.0
+2025,Jeep,Wagoneer,Wagoneer L 4WD,,Regular,All-Wheel Drive,Automatic 8-spd,3.0,6,16,23,19,0,0,0,0,,48562,0.0
+2025,Jeep,Grand Cherokee,Grand Cherokee L 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,3.6,6,18,25,21,0,0,0,0,,48563,0.0
+2025,Jeep,Grand Cherokee,Grand Cherokee 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,3.6,6,19,26,22,0,0,0,0,,48564,0.0
+2025,Land Rover,Defender,Defender 90,,Premium,4-Wheel Drive,Automatic (S8),5.0,8,15,19,16,0,0,0,0,,48565,0.0
+2025,Land Rover,Defender,Defender 110,,Premium,4-Wheel Drive,Automatic (S8),5.0,8,14,18,16,0,0,0,0,,48566,0.0
+2025,Land Rover,Defender,Defender 130,,Premium,4-Wheel Drive,Automatic (S8),5.0,8,14,19,16,0,0,0,0,,48567,0.0
+2025,Mazda,CX-90,CX-90 4WD,Hybrid,Regular,4-Wheel Drive,Automatic (S8),3.3,6,24,28,25,0,0,0,0,,48568,0.0
+2025,Mazda,CX-90,CX-90 4WD,Hybrid,Premium,4-Wheel Drive,Automatic (S8),3.3,6,23,28,25,0,0,0,0,,48569,0.0
+2025,Mercedes-Benz,G-Class,AMG G63,Hybrid,Premium,4-Wheel Drive,Automatic 9-spd,4.0,8,14,16,15,0,0,0,0,,48570,0.0
+2025,Porsche,Cayenne,Cayenne,,Premium,All-Wheel Drive,Automatic (S8),3.0,6,17,23,19,0,0,0,0,,48571,0.0
+2025,Porsche,Cayenne,Cayenne Coupe,,Premium,All-Wheel Drive,Automatic (S8),3.0,6,17,23,19,0,0,0,0,,48572,0.0
+2025,Subaru,Ascent,Ascent,,Regular,All-Wheel Drive,Automatic (AV-S8),2.4,4,20,26,22,0,0,0,0,,48573,0.0
+2025,Subaru,Ascent,Ascent Limited/Touring/Onyx AWD,,Regular,All-Wheel Drive,Automatic (AV-S8),2.4,4,19,25,21,0,0,0,0,,48574,0.0
+2025,Toyota,Sequoia,Sequoia 4WD,Hybrid,Regular,Part-time 4-Wheel Drive,Automatic (S10),3.4,6,19,22,20,0,0,0,0,,48575,0.0
+2025,Bugatti,Mistral,Mistral,,Premium,All-Wheel Drive,Automatic (AM-S7),8.0,16,8,12,9,0,0,0,0,,48578,0.0
+2025,Ferrari,F167 ABA,F167 ABA,,Premium,Rear-Wheel Drive,Automatic (AM8),6.5,12,12,19,14,0,0,0,0,,48579,0.0
+2025,Ferrari,Daytona SP3,Daytona SP3,,Premium,Rear-Wheel Drive,Automatic (AM7),6.5,12,12,16,13,0,0,0,0,,48580,0.0
+2025,Lamborghini,Revuelto,Revuelto,Hybrid,Premium,4-Wheel Drive,Automatic (AM-S8),6.5,12,10,17,12,0,0,0,0,,48581,0.0
+2025,Mercedes-Benz,AMG GT,AMG GT 55 4matic Plus (coupe),,Premium,All-Wheel Drive,Automatic 9-spd,4.0,8,12,19,14,0,0,0,0,,48582,0.0
+2025,Mercedes-Benz,AMG GT,AMG GT 63 4matic Plus (coupe),,Premium,All-Wheel Drive,Automatic 9-spd,4.0,8,12,19,14,0,0,0,0,,48583,0.0
+2025,Porsche,718,718 Boxster GTS,,Premium,Rear-Wheel Drive,Manual 6-spd,4.0,6,17,24,19,0,0,0,0,,48584,0.0
+2025,Porsche,718,718 Boxster GTS,,Premium,Rear-Wheel Drive,Automatic (AM-S7),4.0,6,19,24,21,0,0,0,0,,48585,0.0
+2025,Porsche,718,718 Cayman GTS,,Premium,Rear-Wheel Drive,Manual 6-spd,4.0,6,17,24,19,0,0,0,0,,48586,0.0
+2025,Porsche,718,718 Cayman GTS,,Premium,Rear-Wheel Drive,Automatic (AM-S7),4.0,6,19,24,21,0,0,0,0,,48587,0.0
+2025,Ferrari,Roma,Roma Spider,,Premium,Rear-Wheel Drive,Automatic (AM8),3.9,8,17,22,19,0,0,0,0,,48588,0.0
+2025,Porsche,911,911 Carrera,,Premium,Rear-Wheel Drive,Automatic (AM-S8),3.0,6,18,25,21,0,0,0,0,,48589,0.0
+2025,Porsche,911,911 Carrera Cabriolet,,Premium,Rear-Wheel Drive,Automatic (AM-S8),3.0,6,18,25,21,0,0,0,0,,48590,0.0
+2025,Porsche,911,911 Turbo,,Premium,All-Wheel Drive,Automatic (AM-S8),3.7,6,14,21,17,0,0,0,0,,48591,0.0
+2025,Porsche,911,911 Turbo Cabriolet,,Premium,All-Wheel Drive,Automatic (AM-S8),3.7,6,14,20,16,0,0,0,0,,48592,0.0
+2025,Porsche,911,911 Turbo S,,Premium,All-Wheel Drive,Automatic (AM-S8),3.7,6,14,20,16,0,0,0,0,,48593,0.0
+2025,Porsche,911,911 Turbo S Cabriolet,,Premium,All-Wheel Drive,Automatic (AM-S8),3.7,6,14,20,16,0,0,0,0,,48594,0.0
+2025,Toyota,Corolla,GR Corolla,,Premium,All-Wheel Drive,Automatic (S8),1.6,3,19,27,22,0,0,0,0,,48595,0.0
+2025,Toyota,Corolla,GR Corolla,,Premium,All-Wheel Drive,Manual 6-spd,1.6,3,21,28,24,0,0,0,0,,48596,0.0
+2025,Nissan,Versa,Versa,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),1.6,4,32,40,35,0,0,0,0,,48597,0.0
+2025,Nissan,Versa,Versa,,Regular,Front-Wheel Drive,Manual 5-spd,1.6,4,27,35,30,0,0,0,0,,48598,0.0
+2025,Mercedes-Benz,S-Class,S580 4matic Maybach,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,4.0,8,16,27,20,0,0,0,0,,48599,0.0
+2025,Mercedes-Benz,S-Class,S580 4matic,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,4.0,8,17,25,20,0,0,0,0,,48600,0.0
+2025,Ford,Escape,Escape FWD HEV,Hybrid,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.5,4,42,36,39,0,0,0,0,,48601,0.0
+2025,Ford,Escape,Escape FWD,,Regular,Front-Wheel Drive,Automatic 8-spd,1.5,3,27,34,30,0,0,0,0,,48602,0.0
+2025,GMC,Terrain,Terrain FWD,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),1.5,4,26,28,27,0,0,0,0,,48603,0.0
+2025,Hyundai,Venue,Venue,,Regular,Front-Wheel Drive,Automatic (AV-S1),1.6,4,29,32,31,0,0,0,0,,48604,0.0
+2025,Lincoln,Corsair,Corsair FWD,,Regular,Front-Wheel Drive,Automatic (S8),2.0,4,22,30,25,0,0,0,0,,48605,0.0
+2025,Nissan,Pathfinder,Pathfinder 2WD,,Regular,Front-Wheel Drive,Automatic (S9),3.5,6,20,27,23,0,0,0,0,,48606,0.0
+2025,Ford,Escape,Escape AWD,,Regular,All-Wheel Drive,Automatic 8-spd,2.0,4,23,31,26,0,0,0,0,,48607,0.0
+2025,Ford,Escape,Escape AWD,,Regular,All-Wheel Drive,Automatic 8-spd,1.5,3,26,32,28,0,0,0,0,,48608,0.0
+2025,Ford,Escape,Escape AWD HEV,Hybrid,Regular,Part-time 4-Wheel Drive,Automatic (variable gear ratios),2.5,4,42,36,39,0,0,0,0,,48609,0.0
+2025,GMC,Terrain,Terrain AWD,,Regular,All-Wheel Drive,Automatic 8-spd,1.5,4,24,28,25,0,0,0,0,,48610,0.0
+2025,Lincoln,Corsair,Corsair AWD,,Regular,All-Wheel Drive,Automatic (S8),2.0,4,21,28,24,0,0,0,0,,48611,0.0
+2025,Mazda,CX-30,CX-30 4WD,,Regular,4-Wheel Drive,Automatic (S6),2.5,4,26,33,29,0,0,0,0,,48612,0.0
+2025,Mazda,CX-30,CX-30 4WD,,Regular,4-Wheel Drive,Automatic (S6),2.5,4,22,30,25,0,0,0,0,,48613,0.0
+2025,Mercedes-Benz,GLE-Class,GLE350,Hybrid,Premium,Rear-Wheel Drive,Automatic 9-spd,2.0,4,21,28,23,0,0,0,0,,48614,0.0
+2025,Nissan,Pathfinder,Pathfinder 4WD,,Regular,4-Wheel Drive,Automatic (S9),3.5,6,21,27,23,0,0,0,0,,48615,0.0
+2025,Nissan,Pathfinder,Pathfinder 4WD Rock Creek,,Premium,4-Wheel Drive,Automatic (S9),3.5,6,20,23,21,0,0,0,0,,48616,0.0
+2025,Porsche,Macan,Macan,,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,19,25,21,0,0,0,0,,48617,0.0
+2025,Porsche,Macan,Macan S,,Premium,All-Wheel Drive,Automatic (AM-S7),2.9,6,17,23,19,0,0,0,0,,48618,0.0
+2025,Porsche,Macan,Macan T,,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,19,25,21,0,0,0,0,,48619,0.0
+2025,Cadillac,Escalade,Escalade 2WD,,Premium,Rear-Wheel Drive,Automatic 10-spd,6.2,8,15,19,17,0,0,0,0,,48620,0.0
+2025,Chevrolet,Tahoe,Tahoe 2WD,,Premium,Rear-Wheel Drive,Automatic 10-spd,6.2,8,15,20,17,0,0,0,0,,48621,0.0
+2025,Chevrolet,Suburban,Suburban 2WD,,Premium,Rear-Wheel Drive,Automatic 10-spd,6.2,8,15,19,16,0,0,0,0,,48622,0.0
+2025,Chevrolet,Tahoe,Tahoe 2WD,,Regular,Rear-Wheel Drive,Automatic 10-spd,5.3,8,15,20,17,0,0,0,0,,48623,0.0
+2025,Chevrolet,Suburban,Suburban 2WD,,Regular,Rear-Wheel Drive,Automatic 10-spd,5.3,8,15,20,17,0,0,0,0,,48624,0.0
+2025,GMC,Yukon,Yukon 2WD,,Premium,Rear-Wheel Drive,Automatic 10-spd,6.2,8,15,20,17,0,0,0,0,,48625,0.0
+2025,GMC,Yukon,Yukon XL 2WD,,Premium,Rear-Wheel Drive,Automatic 10-spd,6.2,8,15,19,16,0,0,0,0,,48626,0.0
+2025,GMC,Yukon,Yukon 2WD,,Regular,Rear-Wheel Drive,Automatic 10-spd,5.3,8,15,20,17,0,0,0,0,,48627,0.0
+2025,GMC,Yukon,Yukon XL 2WD,,Regular,Rear-Wheel Drive,Automatic 10-spd,5.3,8,15,20,17,0,0,0,0,,48628,0.0
+2025,Cadillac,Escalade,Escalade 4WD,,Premium,4-Wheel Drive,Automatic 10-spd,6.2,8,14,18,16,0,0,0,0,,48629,0.0
+2025,Chevrolet,Tahoe,Tahoe 4WD,,Premium,4-Wheel Drive,Automatic 10-spd,6.2,8,14,18,16,0,0,0,0,,48630,0.0
+2025,Chevrolet,Suburban,Suburban 4WD,,Premium,4-Wheel Drive,Automatic 10-spd,6.2,8,14,18,16,0,0,0,0,,48631,0.0
+2025,Chevrolet,Tahoe,Tahoe 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,15,19,17,0,0,0,0,,48632,0.0
+2025,Chevrolet,Suburban,Suburban 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,14,19,16,0,0,0,0,,48633,0.0
+2025,Ferrari,Purosangue,Purosangue,,Premium,All-Wheel Drive,Automatic (AM8),6.5,12,11,15,12,0,0,0,0,,48634,0.0
+2025,GMC,Yukon,Yukon 4WD,,Premium,4-Wheel Drive,Automatic 10-spd,6.2,8,14,18,16,0,0,0,0,,48635,0.0
+2025,GMC,Yukon,Yukon XL 4WD,,Premium,4-Wheel Drive,Automatic 10-spd,6.2,8,14,18,16,0,0,0,0,,48636,0.0
+2025,GMC,Yukon,Yukon 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,15,19,17,0,0,0,0,,48637,0.0
+2025,GMC,Yukon,Yukon XL 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,14,19,16,0,0,0,0,,48638,0.0
+2025,Land Rover,Range Rover,Range Rover P400 MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),3.0,6,19,24,21,0,0,0,0,,48639,0.0
+2025,Land Rover,Range Rover,Range Rover P400 LWB MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),3.0,6,19,24,21,0,0,0,0,,48640,0.0
+2025,Land Rover,Range Rover,Range Rover Sport P360 MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),3.0,6,20,25,22,0,0,0,0,,48641,0.0
+2025,Land Rover,Range Rover,Range Rover Sport P400 MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),3.0,6,20,25,22,0,0,0,0,,48642,0.0
+2025,Land Rover,Defender,Defender 110 MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),3.0,6,18,20,19,0,0,0,0,,48643,0.0
+2025,Land Rover,Defender,Defender 90 MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),3.0,6,18,21,19,0,0,0,0,,48644,0.0
+2025,Land Rover,Defender,Defender 130 P300 MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),3.0,6,17,20,18,0,0,0,0,,48645,0.0
+2025,Land Rover,Defender,Defender 130 P400 MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),3.0,6,18,20,19,0,0,0,0,,48646,0.0
+2025,Land Rover,Defender,Defender 130 Outbound,Hybrid,Premium,4-Wheel Drive,Automatic (S8),3.0,6,16,19,18,0,0,0,0,,48647,0.0
+2025,Nissan,Pathfinder,Pathfinder 4WD Platinum,,Regular,4-Wheel Drive,Automatic (S9),3.5,6,20,25,22,0,0,0,0,,48648,0.0
+2025,Porsche,Cayenne,Cayenne Turbo GT,,Premium,All-Wheel Drive,Automatic (S8),4.0,8,15,20,17,0,0,0,0,,48649,0.0
+2025,Porsche,Cayenne,Cayenne GTS,,Premium,All-Wheel Drive,Automatic (S8),4.0,8,15,22,18,0,0,0,0,,48650,0.0
+2025,Porsche,Cayenne,Cayenne GTS Coupe,,Premium,All-Wheel Drive,Automatic (S8),4.0,8,16,22,18,0,0,0,0,,48651,0.0
+2025,Alfa Romeo,Tonale eAWD,Tonale eAWD,Plug-in Hybrid,Regular Gas and Electricity,All-Wheel Drive,Automatic 6-spd,1.3,4,29,29,29,77,77,77,360,33,48652,44.0
+2025,Audi,Q5,Q5 Plug-In Hybrid quattro,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (AM-S7),2.0,4,25,27,26,55,61,58,390,23,48653,58.0
+2025,Bentley,Bentayga,Bentayga Hybrid,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),3.0,6,19,23,21,41,43,42,440,20,48654,67.0
+2025,BMW,XM,XM,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),4.4,8,12,17,14,46,46,46,300,31,48655,73.0
+2025,Chrysler,Pacifica,Pacifica Hybrid,Plug-in Hybrid,Regular Gas and Electricity,Front-Wheel Drive,Automatic (variable gear ratios),3.6,6,29,30,30,87,77,82,520,32,48656,41.0
+2025,Dodge,Hornet,Hornet PHEV AWD,Plug-in Hybrid,Regular Gas and Electricity,All-Wheel Drive,Automatic 6-spd,1.3,4,29,29,29,77,77,77,360,33,48657,44.0
+2025,Ferrari,296 GTB,296 GTB,Plug-in Hybrid,Premium and Electricity,Rear-Wheel Drive,Automatic (AM-S8),2.9,6,16,22,18,45,49,47,350,8,48658,72.0
+2025,Ferrari,296 GTS,296 GTS,Plug-in Hybrid,Premium and Electricity,Rear-Wheel Drive,Automatic (AM-S8),2.9,6,15,21,18,48,48,48,330,7,48659,71.0
+2025,Ferrari,SF90,SF90 Spider,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (AM8),3.9,8,16,19,17,42,46,44,330,8,48660,77.0
+2025,Ferrari,SF90,SF90 XX Spider,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (AM8),3.9,8,16,19,17,45,44,45,330,8,48661,76.0
+2025,Ferrari,SF90,SF90 XX Stradale,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (AM8),3.9,8,16,19,17,45,44,45,330,8,48662,76.0
+2025,Ford,Escape,Escape FWD PHEV,Plug-in Hybrid,Regular Gas and Electricity,Front-Wheel Drive,Automatic (variable gear ratios),2.5,4,42,37,40,111,91,101,560,37,48663,33.0
+2025,Jeep,Wrangler,Wrangler 4dr 4xe,Plug-in Hybrid,Regular Gas and Electricity,4-Wheel Drive,Automatic 8-spd,2.0,4,20,20,20,52,45,49,370,22,48664,68.0
+2025,Jeep,Grand Cherokee,Grand Cherokee 4xe,Plug-in Hybrid,Regular Gas and Electricity,4-Wheel Drive,Automatic 8-spd,2.0,4,23,24,23,57,56,56,470,26,48665,58.0
+2025,Kia,Niro,Niro Plug-in Hybrid,Plug-in Hybrid,Regular Gas and Electricity,Front-Wheel Drive,Automatic (AM-S6),1.6,4,49,47,48,113,102,108,510,33,48666,31.0
+2025,Kia,Sportage,Sportage Plug-in Hybrid,Plug-in Hybrid,Regular Gas and Electricity,All-Wheel Drive,Automatic (AM-S6),1.6,4,36,35,35,88,79,84,430,34,48667,40.0
+2025,Land Rover,Range Rover,Range Rover P550 PHEV,Plug-in Hybrid,Premium and Electricity,4-Wheel Drive,Automatic (S8),3.0,6,21,22,21,51,56,53,420,21,48668,63.0
+2025,Land Rover,Range Rover,Range Rover Sport P460 PHEV,Plug-in Hybrid,Premium and Electricity,4-Wheel Drive,Automatic (S8),3.0,6,21,22,21,51,56,53,420,21,48669,63.0
+2025,Lexus,NX,NX 450h Plus AWD,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (AV-S6),2.5,4,38,33,36,93,75,84,550,37,48670,40.0
+2025,Lincoln,Corsair,Corsair AWD PHEV,Plug-in Hybrid,Regular Gas and Electricity,Part-time 4-Wheel Drive,Automatic (variable gear ratios),2.5,4,34,32,33,83,69,76,450,27,48671,44.0
+2025,Mazda,CX-70,CX-70 4WD PHEV,Plug-in Hybrid,Premium and Electricity,4-Wheel Drive,Automatic (S8),2.5,4,24,27,25,53,61,56,490,26,48672,58.0
+2025,Mazda,CX-90,CX-90 4WD PHEV,Plug-in Hybrid,Premium and Electricity,4-Wheel Drive,Automatic (S8),2.5,4,24,27,25,53,61,56,490,26,48673,58.0
+2025,Mercedes-Benz,GLC-Class,GLC350e 4matic with EQ Hybrid Tech,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic 9-spd,2.0,4,23,28,25,60,70,64,380,54,48674,52.0
+2025,Mercedes-Benz,GLE-Class,GLE450e 4matic,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic 9-spd,2.0,4,21,26,23,57,63,60,450,50,48675,56.0
+2025,Mitsubishi,Outlander,Outlander PHEV,Plug-in Hybrid,Regular Gas and Electricity,All-Wheel Drive,Automatic (A1),2.4,4,25,27,26,67,61,64,420,38,48676,52.0
+2025,Volvo,S60,S60 T8 AWD,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),2.0,4,30,33,31,74,73,74,530,40,48677,44.0
+2025,Volvo,V60,V60 T8 AWD,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),2.0,4,30,33,31,74,73,74,530,40,48678,44.0
+2025,Volvo,XC60,XC60 T8 AWD,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),2.0,4,28,28,28,66,60,63,560,36,48679,50.0
+2025,Volvo,XC90,XC90 T8 AWD,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),2.0,4,26,27,27,59,57,58,530,33,48680,55.0
+2025,Audi,Q4 e-tron,Q4 55 e-tron quattro,EV,Electricity,All-Wheel Drive,Automatic (A1),,,107,92,100,0,0,0,258,,48681,33.7331
+2025,Audi,Q4 e-tron,Q4 Sportback 55 e-tron quattro,EV,Electricity,All-Wheel Drive,Automatic (A1),,,107,92,100,0,0,0,258,,48682,33.7331
+2025,Audi,Q6 e-tron,Q6 e-tron (19 inch wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,106,93,100,0,0,0,310,,48683,33.7501
+2025,Audi,Q6 e-tron,Q6 e-tron (20 inch wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,103,88,96,0,0,0,298,,48684,35.2131
+2025,Audi,Q6 e-tron,Q6 e-tron ultra,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,112,96,104,0,0,0,321,,48685,32.4863
+2025,Audi,Q6 e-tron,Q6 Sportback e-tron quattro (19 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,109,97,103,0,0,0,319,,48686,32.6976
+2025,Audi,Q6 e-tron,Q6 Sportback e-tron quattro (20 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,104,92,98,0,0,0,305,,48687,34.2764
+2025,Audi,S e-tron,S e-tron GT (20 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,91,88,90,0,0,0,300,,48688,37.6493
+2025,Audi,S e-tron,S e-tron GT (21 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,89,85,88,0,0,0,294,,48689,38.5
+2025,Audi,SQ6 e-tron,SQ6 Sportback e-tron,EV,Electricity,All-Wheel Drive,Automatic (A1),,,97,85,91,0,0,0,283,,48690,36.8708
+2025,Cadillac,LYRIQ,LYRIQ,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,100,83,92,0,0,0,326,,48691,36.008
+2025,Cadillac,LYRIQ,LYRIQ AWD (11 kW Charger),EV,Electricity,All-Wheel Drive,Automatic (A1),,,98,80,89,0,0,0,319,,48692,37.6053
+2025,Cadillac,LYRIQ,LYRIQ AWD (19 kW Charger),EV,Electricity,All-Wheel Drive,Automatic (A1),,,93,77,86,0,0,0,303,,48693,39.7563
+2025,Chevrolet,Blazer,Blazer EV RWD,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,106,85,95,0,0,0,334,,48694,35.3391
+2025,Chevrolet,Equinox,Equinox EV AWD (11 kW Charger),EV,Electricity,All-Wheel Drive,Automatic (A1),,,112,95,103,0,0,0,307,,48695,32.6179
+2025,Chevrolet,Equinox,Equinox EV AWD (19 kW Charger),EV,Electricity,All-Wheel Drive,Automatic (A1),,,103,88,96,0,0,0,307,,48696,35.1701
+2025,Chevrolet,Equinox,Equinox EV FWD,EV,Electricity,Front-Wheel Drive,Automatic (A1),,,117,100,109,0,0,0,319,,48697,31.2399
+2025,Chevrolet,Silverado,Silverado EV 8WT,EV,Electricity,4-Wheel Drive,Automatic (A1),,,74,61,68,0,0,0,492,,48698,49.881
+2025,Chevrolet,Silverado,Silverado EV 5WT (11 kW Charger),EV,Electricity,4-Wheel Drive,Automatic (A1),,,77,63,70,0,0,0,422,,48699,48.3284
+2025,Chevrolet,Silverado,Silverado EV (11 kW Charger),EV,Electricity,4-Wheel Drive,Automatic (A1),,,74,61,68,0,0,0,408,,48700,49.9059
+2025,Chevrolet,Silverado,Silverado EV (19 kW Charger),EV,Electricity,4-Wheel Drive,Automatic (A1),,,70,59,64,0,0,0,390,,48701,52.3625
+2025,Chevrolet,Silverado,Silverado EV 5WT (19 kW Charger),EV,Electricity,4-Wheel Drive,Automatic (A1),,,77,63,70,0,0,0,422,,48702,48.3284
+2025,Fiat,500e,500e,EV,Electricity,Front-Wheel Drive,Automatic (A1),,,127,104,116,0,0,0,149,,48703,29.1808
+2025,Fiat,500e,500e All Season,EV,Electricity,Front-Wheel Drive,Automatic (A1),,,121,100,110,0,0,0,141,,48704,30.5327
+2025,Ford,F-150 Lightning,F-150 Lightning 4WD ER1,EV,Electricity,All-Wheel Drive,Automatic (A1),,,78,63,70,0,0,0,320,,48705,47.9143
+2025,Ford,F-150 Lightning,F-150 Lightning 4WD PRO ER1,EV,Electricity,All-Wheel Drive,Automatic (A1),,,78,63,70,0,0,0,320,,48706,47.9143
+2025,Ford,F-150 Lightning,F-150 Lightning 4WD SR,EV,Electricity,All-Wheel Drive,Automatic (A1),,,76,61,68,0,0,0,240,,48707,49.3643
+2025,Ford,F-150 Lightning,F-150 Lightning Platinum 4WD,EV,Electricity,All-Wheel Drive,Automatic (A1),,,73,60,66,0,0,0,300,,48708,50.7071
+2025,GMC,Sierra,Sierra EV,EV,Electricity,4-Wheel Drive,Automatic (A1),,,70,59,64,0,0,0,390,,48709,52.3625
+2025,Hyundai,Ioniq 5,Ioniq 5 AWD (19 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,116,96,106,0,0,0,290,,48710,31.6676
+2025,Hyundai,Ioniq 5,Ioniq 5 AWD (20 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,108,88,98,0,0,0,269,,48711,34.497
+2025,Hyundai,Ioniq 5,Ioniq 5 AWD XRT,EV,Electricity,All-Wheel Drive,Automatic (A1),,,103,85,94,0,0,0,259,,48712,35.7633
+2025,Hyundai,Ioniq 5,Ioniq 5 RWD,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,129,100,114,0,0,0,318,,48713,30.0
+2025,Hyundai,Ioniq 5,Ioniq 5 Standard range,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,131,100,115,0,0,0,245,,48714,29.0
+2025,Maserati,Grancabrio,Grancabrio Folgore,EV,Electricity,All-Wheel Drive,Automatic (A1),,,83,81,82,0,0,0,229,,48715,41.0835
+2025,Maserati,Granturismo,Granturismo Folgore,EV,Electricity,All-Wheel Drive,Automatic (A1),,,85,81,83,0,0,0,233,,48716,40.5097
+2025,Mercedes-Benz,G-Class,G 580 with EQ Technology,EV,Electricity,4-Wheel Drive,Automatic (A2),,,68,56,62,0,0,0,239,,48717,54.0
+2025,Nissan,ARIYA,ARIYA e-4ORCE 63kWh,EV,Electricity,All-Wheel Drive,Automatic (A1),,,101,89,95,0,0,0,205,,48718,35.2939
+2025,Nissan,ARIYA,ARIYA ENGAGE+/EVOLVE+ e-4ORCE 87kWh,EV,Electricity,All-Wheel Drive,Automatic (A1),,,97,86,92,0,0,0,272,,48719,36.6389
+2025,Nissan,ARIYA,ARIYA EVOLVE+ FWD 87kWh,EV,Electricity,Front-Wheel Drive,Automatic (A1),,,105,91,98,0,0,0,289,,48720,34.3726
+2025,Nissan,ARIYA,ARIYA FWD 63kWh,EV,Electricity,Front-Wheel Drive,Automatic (A1),,,109,94,101,0,0,0,216,,48721,33.2574
+2025,Nissan,ARIYA,ARIYA PLATINUM+ e-4ORCE 87kWh 19in. Wheels,EV,Electricity,All-Wheel Drive,Automatic (A1),,,93,87,90,0,0,0,267,,48722,37.3979
+2025,Nissan,ARIYA,ARIYA PLATINUM+ e-4ORCE 87kWh 20in. Wheels,EV,Electricity,All-Wheel Drive,Automatic (A1),,,89,84,87,0,0,0,257,,48723,38.8396
+2025,Polestar,3,3 Long Range Single Motor (20 Inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,103,84,94,0,0,0,342,,48724,36.0134
+2025,Polestar,3,3 Long Range Single Motor (21 Inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,105,86,95,0,0,0,350,,48725,35.3013
+2025,Polestar,3,3 Long Range Single Motor (22 Inch Wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,100,82,91,0,0,0,333,,48726,36.9495
+2025,Porsche,Macan,Macan 4 Electric,EV,Electricity,All-Wheel Drive,Automatic (A1),,,107,89,98,0,0,0,308,,48727,34.4628
+2025,Porsche,Macan,Macan 4S Electric,EV,Electricity,All-Wheel Drive,Automatic (A1),,,98,83,91,0,0,0,288,,48728,37.1664
+2025,Porsche,Macan,Macan Turbo Electric,EV,Electricity,All-Wheel Drive,Automatic (A1),,,99,84,91,0,0,0,288,,48729,36.9137
+2025,Porsche,Taycan,Taycan 4 Cross Turismo,EV,Electricity,All-Wheel Drive,Automatic (A2),,,84,79,81,0,0,0,277,,48730,41.5097
+2025,Porsche,Taycan,Taycan 4S Cross Turismo,EV,Electricity,All-Wheel Drive,Automatic (A2),,,82,77,80,0,0,0,272,,48731,42.2417
+2025,Porsche,Taycan,Taycan 4S Perf Battery Plus,EV,Electricity,All-Wheel Drive,Automatic (A2),,,89,85,87,0,0,0,295,,48732,38.5437
+2025,Porsche,Taycan,Taycan 4S Performance Battery,EV,Electricity,All-Wheel Drive,Automatic (A2),,,90,85,88,0,0,0,252,,48733,38.4498
+2025,Porsche,Taycan,Taycan Turbo,EV,Electricity,All-Wheel Drive,Automatic (A2),,,88,83,86,0,0,0,292,,48734,39.3432
+2025,Porsche,Taycan,Taycan Turbo 21in Aero-Design wheel (285/35),EV,Electricity,All-Wheel Drive,Automatic (A2),,,94,92,93,0,0,0,317,,48735,36.188
+2025,Porsche,Taycan,Taycan Turbo Cross Turismo,EV,Electricity,All-Wheel Drive,Automatic (A2),,,80,76,78,0,0,0,265,,48736,42.9487
+2025,Porsche,Taycan,Taycan Turbo GT,EV,Electricity,All-Wheel Drive,Automatic (A2),,,86,78,82,0,0,0,276,,48737,40.8761
+2025,Porsche,Taycan,Taycan Turbo GT with Weissach Package,EV,Electricity,All-Wheel Drive,Automatic (A2),,,85,76,81,0,0,0,269,,48738,41.7469
+2025,Porsche,Taycan,Taycan Turbo S,EV,Electricity,All-Wheel Drive,Automatic (A2),,,80,78,79,0,0,0,266,,48739,42.7654
+2025,Porsche,Taycan,Taycan Turbo S 21in Aero-Design wheel (285/35),EV,Electricity,All-Wheel Drive,Automatic (A2),,,90,90,90,0,0,0,298,,48740,37.5527
+2025,Porsche,Taycan,Taycan Turbo S Cross Turismo,EV,Electricity,All-Wheel Drive,Automatic (A2),,,79,75,77,0,0,0,261,,48741,43.6145
+2025,Rivian,R1S,R1S All-Terrain Dual Large (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,82,70,76,0,0,0,289,,48742,44.3622
+2025,Rivian,R1S,R1S All-Terrain Performance Dual Large (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,82,70,76,0,0,0,289,,48743,44.3622
+2025,Rivian,R1S,R1S All-Terrain Tri Max (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,72,63,68,0,0,0,329,,48744,49.8346
+2025,Rivian,R1S,R1S Dual Large (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,85,72,79,0,0,0,300,,48745,42.8711
+2025,Rivian,R1S,R1S Dual Large (22in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,94,77,85,0,0,0,329,,48746,39.4726
+2025,Rivian,R1S,R1S Dual Large Plus (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,85,72,78,0,0,0,317,,48747,43.1237
+2025,Rivian,R1S,R1S Performance Dual Large (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,85,72,79,0,0,0,300,,48748,42.8711
+2025,Rivian,R1S,R1S Performance Dual Large (22in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,94,77,85,0,0,0,329,,48749,39.4726
+2025,Rivian,R1S,R1S Performance Dual Large Plus (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,85,72,78,0,0,0,317,,48750,43.1237
+2025,Rivian,R1S,R1S Tri Max (22in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,81,70,76,0,0,0,371,,48751,44.5717
+2025,Rivian,R1T,R1T All-Terrain Dual Large (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,82,70,76,0,0,0,289,,48752,44.3622
+2025,Rivian,R1T,R1T All-Terrain Performance Dual Large (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,82,70,76,0,0,0,289,,48753,44.3622
+2025,Rivian,R1T,R1T All-Terrain Tri Max (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,72,63,68,0,0,0,329,,48754,49.8346
+2025,Rivian,R1T,R1T Dual Large (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,85,72,79,0,0,0,300,,48755,42.8711
+2025,Rivian,R1T,R1T Dual Large (22in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,94,77,85,0,0,0,329,,48756,39.4726
+2025,Rivian,R1T,R1T Dual Large Plus (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,85,72,78,0,0,0,317,,48757,43.1237
+2025,Rivian,R1T,R1T Performance Dual Large (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,85,72,79,0,0,0,300,,48758,42.8711
+2025,Rivian,R1T,R1T Performance Dual Large (22in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,94,77,85,0,0,0,329,,48759,39.4726
+2025,Rivian,R1T,R1T Performance Dual Large Plus (20in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,85,72,78,0,0,0,317,,48760,43.1237
+2025,Rivian,R1T,R1T Tri Max (22in),EV,Electricity,4-Wheel Drive,Automatic (A1),,,81,70,76,0,0,0,371,,48761,44.5717
+2025,Subaru,Solterra,Solterra AWD,EV,Electricity,All-Wheel Drive,Automatic (A1),,,114,94,104,0,0,0,227,,48762,32.0
+2025,Subaru,Solterra,Solterra Limited/Touring AWD,EV,Electricity,All-Wheel Drive,Automatic (A1),,,111,93,102,0,0,0,222,,48763,33.0
+2025,Tesla,Model 3,Model 3 Long Range AWD,EV,Electricity,All-Wheel Drive,Automatic (A1),,,133,122,128,0,0,0,346,,48764,26.3757
+2025,Tesla,Model 3,Model 3 Long Range RWD,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,145,128,137,0,0,0,363,,48765,24.6398
+2025,Tesla,Model S,Model S Plaid (19in wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,108,99,104,0,0,0,348,,48766,32.4868
+2025,Tesla,Model S,Model S Plaid (21in wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,97,89,93,0,0,0,312,,48767,36.1407
+2025,Tesla,Model X,Model X Plaid (20in wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,98,89,94,0,0,0,314,,48768,35.8667
+2025,Tesla,Model X,Model X Plaid (22in wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,92,84,88,0,0,0,294,,48769,38.1191
+2025,Tesla,Model Y,Model Y Long Range AWD,EV,Electricity,All-Wheel Drive,Automatic (A1),,,123,111,117,0,0,0,311,,48770,28.7946
+2025,Tesla,Model Y,Model Y Long Range RWD,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,134,117,125,0,0,0,337,,48771,26.8631
+2025,Tesla,Model Y,Model Y Performance AWD,EV,Electricity,All-Wheel Drive,Automatic (A1),,,110,97,104,0,0,0,277,,48772,32.4121
+2025,Volkswagen,ID.4,ID.4 AWD Pro,EV,Electricity,All-Wheel Drive,Automatic (A1),,,108,96,102,0,0,0,263,,48773,32.9685
+2025,Volkswagen,ID.4,ID.4 AWD Pro S,EV,Electricity,All-Wheel Drive,Automatic (A1),,,108,96,102,0,0,0,263,,48774,32.9685
+2025,Volvo,EX30,EX30 Twin Performance (19 Inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,116,100,109,0,0,0,253,,48775,31.0632
+2025,Volvo,EX30,EX30 Twin Performance (20 Inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,118,99,109,0,0,0,250,,48776,31.0437
+2025,Volvo,EX90,EX90 Twin Motor (20 and 22 Inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,83,78,81,0,0,0,300,,48777,42.0
+2025,Volvo,EX90,EX90 Twin Motor (21 Inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,86,82,84,0,0,0,310,,48778,40.0261
+2025,Volvo,EX90,EX90 Twin Motor Performance (21 Inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,86,82,84,0,0,0,310,,48779,40.0261
+2025,Volvo,EX90,EX90 Twin Motor Performance (20 and 22 Inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,83,78,81,0,0,0,300,,48780,42.0
+2025,Aston Martin,Vanquish,Vanquish,,Premium,Rear-Wheel Drive,Automatic 8-spd,5.2,12,13,21,16,0,0,0,0,,48801,0.0
+2025,Mazda,MX-5,MX-5,,Premium,Rear-Wheel Drive,Manual 6-spd,2.0,4,26,34,29,0,0,0,0,,48802,0.0
+2025,Mazda,MX-5,MX-5,,Premium,Rear-Wheel Drive,Automatic (S6),2.0,4,26,35,29,0,0,0,0,,48803,0.0
+2025,Mercedes-Benz,AMG GT,AMG GT 63 PRO 4matic Plus (coupe),,Premium,All-Wheel Drive,Automatic 9-spd,4.0,8,12,19,14,0,0,0,0,,48804,0.0
+2025,Nissan,Z,Z,,Premium,Rear-Wheel Drive,Manual 6-spd,3.0,6,18,24,20,0,0,0,0,,48805,0.0
+2025,Nissan,Z,Z,,Premium,Rear-Wheel Drive,Automatic (S9),3.0,6,19,28,22,0,0,0,0,,48806,0.0
+2025,Nissan,Z,Z NISMO,,Premium,Rear-Wheel Drive,Automatic (S9),3.0,6,17,24,19,0,0,0,0,,48807,0.0
+2025,Porsche,718,718 Boxster,,Premium,Rear-Wheel Drive,Manual 6-spd,2.0,4,20,25,22,0,0,0,0,,48808,0.0
+2025,Porsche,718,718 Boxster,,Premium,Rear-Wheel Drive,Automatic (AM-S7),2.0,4,21,27,24,0,0,0,0,,48809,0.0
+2025,Porsche,718,718 Cayman,,Premium,Rear-Wheel Drive,Manual 6-spd,2.0,4,20,25,22,0,0,0,0,,48810,0.0
+2025,Porsche,718,718 Cayman,,Premium,Rear-Wheel Drive,Automatic (AM-S7),2.0,4,21,27,24,0,0,0,0,,48811,0.0
+2025,Porsche,718,718 Boxster S,,Premium,Rear-Wheel Drive,Manual 6-spd,2.5,4,19,24,21,0,0,0,0,,48812,0.0
+2025,Porsche,718,718 Boxster S,,Premium,Rear-Wheel Drive,Automatic (AM-S7),2.5,4,19,25,22,0,0,0,0,,48813,0.0
+2025,Porsche,718,718 Cayman S,,Premium,Rear-Wheel Drive,Manual 6-spd,2.5,4,19,24,21,0,0,0,0,,48814,0.0
+2025,Porsche,718,718 Cayman S,,Premium,Rear-Wheel Drive,Automatic (AM-S7),2.5,4,19,25,22,0,0,0,0,,48815,0.0
+2025,Porsche,718,718 GT4 RS,,Premium,Rear-Wheel Drive,Automatic (AM-S7),4.0,6,15,19,16,0,0,0,0,,48816,0.0
+2025,Lexus,LC,LC 500 Convertible,,Premium,Rear-Wheel Drive,Automatic (S10),5.0,8,15,25,18,0,0,0,0,,48817,0.0
+2025,MINI,Cooper,Cooper Convertible,,Premium,Front-Wheel Drive,Automatic (AM-S7),2.0,4,27,37,30,0,0,0,0,,48818,0.0
+2025,MINI,Cooper,Cooper S Convertible,,Premium,Front-Wheel Drive,Automatic (AM-S7),2.0,4,26,36,30,0,0,0,0,,48819,0.0
+2025,MINI,John Cooper Works,JCW Convertible,,Premium,Front-Wheel Drive,Automatic (AM-S7),2.0,4,26,35,30,0,0,0,0,,48820,0.0
+2025,Toyota,GR 86,GR 86,,Premium,Rear-Wheel Drive,Manual 6-spd,2.4,4,20,26,22,0,0,0,0,,48821,0.0
+2025,Toyota,GR 86,GR 86,,Premium,Rear-Wheel Drive,Automatic (S6),2.4,4,21,30,24,0,0,0,0,,48822,0.0
+2025,Ford,Mustang,Mustang Dark Horse,,Regular,Rear-Wheel Drive,Automatic (S10),5.0,8,14,22,17,0,0,0,0,,48823,0.0
+2025,Ford,Mustang,Mustang Dark Horse,,Regular,Rear-Wheel Drive,Manual 6-spd,5.0,8,14,22,17,0,0,0,0,,48824,0.0
+2025,Ford,Mustang,Mustang,,Regular,Rear-Wheel Drive,Automatic (S10),5.0,8,16,24,19,0,0,0,0,,48825,0.0
+2025,Ford,Mustang,Mustang,,Regular,Rear-Wheel Drive,Automatic 10-spd,2.3,4,22,33,26,0,0,0,0,,48826,0.0
+2025,Ford,Mustang,Mustang,,Regular,Rear-Wheel Drive,Manual 6-spd,5.0,8,15,23,18,0,0,0,0,,48827,0.0
+2025,Ford,Mustang,Mustang GTD,,Regular,Rear-Wheel Drive,Automatic (AM-S8),5.2,8,10,17,12,0,0,0,0,,48828,0.0
+2025,Lexus,LC,LC 500,,Premium,Rear-Wheel Drive,Automatic (S10),5.0,8,16,24,18,0,0,0,0,,48829,0.0
+2025,Lexus,LC,LC 500h,Hybrid,Premium,Rear-Wheel Drive,Automatic (AV-S10),3.5,6,26,33,29,0,0,0,0,,48830,0.0
+2025,Lexus,RC,RC 300 AWD,,Premium,All-Wheel Drive,Automatic (S6),3.5,6,19,26,22,0,0,0,0,,48831,0.0
+2025,Lexus,RC,RC 350,,Premium,Rear-Wheel Drive,Automatic (S8),3.5,6,20,28,23,0,0,0,0,,48832,0.0
+2025,Lexus,RC,RC 350 AWD,,Premium,All-Wheel Drive,Automatic (S6),3.5,6,19,26,22,0,0,0,0,,48833,0.0
+2025,Lexus,RC,RC 300,,Premium,Rear-Wheel Drive,Automatic (S8),2.0,4,21,31,25,0,0,0,0,,48834,0.0
+2025,Lexus,RC,RC F,,Premium,Rear-Wheel Drive,Automatic (S8),5.0,8,16,24,19,0,0,0,0,,48835,0.0
+2025,Maserati,Granturismo,Granturismo Trofeo,,Premium,All-Wheel Drive,Automatic 8-spd,3.0,6,18,27,21,0,0,0,0,,48836,0.0
+2025,Maserati,Granturismo,Granturismo Modena,,Premium,All-Wheel Drive,Automatic 8-spd,3.0,6,18,27,21,0,0,0,0,,48837,0.0
+2025,Maserati,Grancabrio,Grancabrio Trofeo,,Premium,All-Wheel Drive,Automatic 8-spd,3.0,6,17,26,20,0,0,0,0,,48838,0.0
+2025,Maserati,Grancabrio,Grancabrio Modena,,Premium,All-Wheel Drive,Automatic 8-spd,3.0,6,17,26,20,0,0,0,0,,48839,0.0
+2025,MINI,John Cooper Works,JCW Hardtop 2 Door,,Premium,Front-Wheel Drive,Automatic (AM-S7),2.0,4,27,37,30,0,0,0,0,,48840,0.0
+2025,BMW,2 Series,228 xDrive Gran Coupe,,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,26,38,30,0,0,0,0,,48841,0.0
+2025,BMW,2 Series,M235 xDrive Gran Coupe,,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,24,33,27,0,0,0,0,,48842,0.0
+2025,Lexus,IS,IS 300 AWD,,Premium,All-Wheel Drive,Automatic (S6),3.5,6,19,26,22,0,0,0,0,,48843,0.0
+2025,Lexus,IS,IS 350,,Premium,Rear-Wheel Drive,Automatic (S8),3.5,6,20,28,23,0,0,0,0,,48844,0.0
+2025,Lexus,IS,IS 350 AWD,,Premium,All-Wheel Drive,Automatic (S6),3.5,6,19,26,22,0,0,0,0,,48845,0.0
+2025,Lexus,IS,IS 500,,Premium,Rear-Wheel Drive,Automatic (S8),5.0,8,17,25,20,0,0,0,0,,48846,0.0
+2025,Lexus,IS,IS 300,,Premium,Rear-Wheel Drive,Automatic (S8),2.0,4,21,31,25,0,0,0,0,,48847,0.0
+2025,Mercedes-Benz,AMG GT,AMG GT 63 4matic Plus,,Premium,All-Wheel Drive,Automatic 9-spd,4.0,8,15,21,17,0,0,0,0,,48848,0.0
+2025,MINI,Cooper,Cooper Hardtop 4 door,,Premium,Front-Wheel Drive,Automatic (AM-S7),2.0,4,28,39,32,0,0,0,0,,48849,0.0
+2025,Volkswagen,Golf/GTI,Golf R,,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,22,31,25,0,0,0,0,,48850,0.0
+2025,Volkswagen,Golf/GTI,GTI,,Regular,Front-Wheel Drive,Automatic (AM-S7),2.0,4,24,32,27,0,0,0,0,,48851,0.0
+2025,Kia,K4,K4,,Regular,Front-Wheel Drive,Automatic (S8),1.6,4,26,36,29,0,0,0,0,,48852,0.0
+2025,Lexus,LS,LS 500h AWD,Hybrid,Premium,All-Wheel Drive,Automatic (AV-S10),3.5,6,22,29,25,0,0,0,0,,48853,0.0
+2025,Lexus,LS,LS 500,,Premium,Rear-Wheel Drive,Automatic (S10),3.4,6,18,29,22,0,0,0,0,,48854,0.0
+2025,Lexus,LS,LS 500 AWD,,Premium,All-Wheel Drive,Automatic (S10),3.4,6,17,27,21,0,0,0,0,,48855,0.0
+2025,Subaru,WRX,WRX,,Premium,All-Wheel Drive,Manual 6-spd,2.4,4,19,26,22,0,0,0,0,,48856,0.0
+2025,Subaru,WRX,WRX,,Premium,All-Wheel Drive,Automatic (AV-S8),2.4,4,18,25,21,0,0,0,0,,48857,0.0
+2025,Toyota,Prius,Prius AWD,Hybrid,Regular,Part-time 4-Wheel Drive,Automatic (variable gear ratios),2.0,4,53,54,54,0,0,0,0,,48858,0.0
+2025,Toyota,Prius,Prius AWD XLE/LTD,Hybrid,Regular,Part-time 4-Wheel Drive,Automatic (variable gear ratios),2.0,4,49,50,49,0,0,0,0,,48859,0.0
+2025,Toyota,Prius,Prius XLE/LTD,Hybrid,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,52,52,52,0,0,0,0,,48860,0.0
+2025,Toyota,Prius,Prius,Hybrid,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,57,56,57,0,0,0,0,,48861,0.0
+2025,Rolls-Royce,Phantom,Phantom,,Premium,Rear-Wheel Drive,Automatic (S8),6.7,12,12,19,14,0,0,0,0,,48862,0.0
+2025,Rolls-Royce,Phantom,Phantom Extended,,Premium,Rear-Wheel Drive,Automatic (S8),6.7,12,12,19,14,0,0,0,0,,48863,0.0
+2025,Rolls-Royce,Ghost,Ghost,,Premium,All-Wheel Drive,Automatic (S8),6.7,12,12,19,14,0,0,0,0,,48864,0.0
+2025,Rolls-Royce,Ghost,Ghost Extended,,Premium,All-Wheel Drive,Automatic (S8),6.7,12,12,19,14,0,0,0,0,,48865,0.0
+2025,Rolls-Royce,Ghost,Ghost Black Badge,,Premium,All-Wheel Drive,Automatic (S8),6.7,12,12,19,14,0,0,0,0,,48866,0.0
+2025,Mercedes-Benz,AMG GT,AMG GT 43 4matic Plus,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,3.0,6,19,24,21,0,0,0,0,,48867,0.0
+2025,Mercedes-Benz,AMG GT,AMG GT 53 4matic Plus,Hybrid,Premium,All-Wheel Drive,Automatic 9-spd,3.0,6,19,24,21,0,0,0,0,,48868,0.0
+2025,Ford,Maverick,Maverick HEV FWD,Hybrid,Regular,Front-Wheel Drive,Automatic (variable gear ratios),2.5,4,42,35,38,0,0,0,0,,48869,0.0
+2025,Toyota,Tacoma,Tacoma SR5/Sport/PreRunner 2WD,,Regular,Rear-Wheel Drive,Automatic (S8),2.4,4,20,24,22,0,0,0,0,,48870,0.0
+2025,Toyota,Tacoma,Tacoma SR5/Sport/PreRunner 2WD,,Regular,Rear-Wheel Drive,Automatic (S8),2.4,4,21,26,23,0,0,0,0,,48871,0.0
+2025,Toyota,Tacoma,Tacoma 2WD,,Regular,Rear-Wheel Drive,Automatic (S8),2.4,4,20,26,23,0,0,0,0,,48872,0.0
+2025,Ford,Maverick,Maverick HEV AWD,Hybrid,Regular,Part-time 4-Wheel Drive,Automatic (variable gear ratios),2.5,4,40,34,37,0,0,0,0,,48873,0.0
+2025,Ford,Maverick,Maverick AWD,,Regular,Part-time 4-Wheel Drive,Automatic 8-spd,2.0,4,22,30,25,0,0,0,0,,48874,0.0
+2025,Ford,Maverick,Maverick Lobo AWD,,Regular,4-Wheel Drive,Automatic (S8),2.0,4,21,30,24,0,0,0,0,,48875,0.0
+2025,Ford,Maverick,Maverick Tremor AWD,,Regular,4-Wheel Drive,Automatic (S8),2.0,4,21,27,23,0,0,0,0,,48876,0.0
+2025,Toyota,Tacoma,Tacoma 4WD MT,,Regular,Part-time 4-Wheel Drive,Manual 6-spd,2.4,4,18,23,20,0,0,0,0,,48877,0.0
+2025,Toyota,Tacoma,Tacoma SR5/Sport/Off-Road/Limited 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S8),2.4,4,19,23,21,0,0,0,0,,48878,0.0
+2025,Toyota,Tacoma,Tacoma SR5/Sport/Off-Road/Limited 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S8),2.4,4,20,23,21,0,0,0,0,,48879,0.0
+2025,Toyota,Tacoma,Tacoma SR5/Sport/Off-Road/Limited 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S8),2.4,4,19,24,21,0,0,0,0,,48880,0.0
+2025,Toyota,Tacoma,Tacoma 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S8),2.4,4,19,24,21,0,0,0,0,,48881,0.0
+2025,Chevrolet,Colorado,Colorado 2WD,,Regular,Rear-Wheel Drive,Automatic 8-spd,2.7,4,19,23,20,0,0,0,0,,48882,0.0
+2025,Ford,Ranger,Ranger 2WD,,Regular,Rear-Wheel Drive,Automatic (S10),2.3,4,21,26,23,0,0,0,0,,48883,0.0
+2025,Ford,F150,F150 Pickup 2WD,,Regular,Rear-Wheel Drive,Automatic (S10),3.5,6,17,25,20,0,0,0,0,,48884,0.0
+2025,Ford,F150,F150 Pickup 2WD,,Regular,Rear-Wheel Drive,Automatic (S10),2.7,6,19,25,21,0,0,0,0,,48885,0.0
+2025,Ford,F150,F150 Pickup 2WD,,Regular,Rear-Wheel Drive,Automatic (S10),5.0,8,16,24,19,0,0,0,0,,48886,0.0
+2025,GMC,Canyon,Canyon 2WD,,Regular,Rear-Wheel Drive,Automatic 8-spd,2.7,4,19,23,20,0,0,0,0,,48887,0.0
+2025,Chevrolet,Colorado,Colorado 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,2.7,4,17,21,19,0,0,0,0,,48888,0.0
+2025,Chevrolet,Colorado,Colorado Mud Terrain Tires 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,2.7,4,17,20,18,0,0,0,0,,48889,0.0
+2025,Chevrolet,Colorado,Colorado ZR2 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,2.7,4,17,17,17,0,0,0,0,,48890,0.0
+2025,Chevrolet,Colorado,Colorado ZR2 Bison 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,2.7,4,16,16,16,0,0,0,0,,48891,0.0
+2025,Ford,Ranger,Ranger RAPTOR 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),3.0,6,16,18,17,0,0,0,0,,48892,0.0
+2025,Ford,F150,F150 Pickup Tremor 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),3.5,6,16,21,18,0,0,0,0,,48893,0.0
+2025,Ford,F150,F150 Pickup Tremor 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),5.0,8,15,20,17,0,0,0,0,,48894,0.0
+2025,Ford,F150,F150 Pickup 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),3.5,6,16,24,19,0,0,0,0,,48895,0.0
+2025,Ford,F150,F150 Pickup 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),5.0,8,16,24,19,0,0,0,0,,48896,0.0
+2025,Ford,F150,F150 Pickup 4WD HEV,Hybrid,Regular,Part-time 4-Wheel Drive,Automatic (S10),3.5,6,22,24,23,0,0,0,0,,48897,0.0
+2025,Ford,F150,F150 RAPTOR 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),3.5,6,14,18,16,0,0,0,0,,48898,0.0
+2025,GMC,Canyon,Canyon 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,2.7,4,17,21,19,0,0,0,0,,48899,0.0
+2025,GMC,Canyon,Canyon AT4X 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,2.7,4,17,17,17,0,0,0,0,,48900,0.0
+2025,GMC,Canyon,Canyon AT4X AEV 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,2.7,4,16,16,16,0,0,0,0,,48901,0.0
+2025,Toyota,Tacoma,Tacoma Hybrid 4WD,Hybrid,Regular,Part-time 4-Wheel Drive,Automatic (S8),2.4,4,22,24,23,0,0,0,0,,48902,0.0
+2025,Toyota,Tacoma,Tacoma Hybrid 4WD,Hybrid,Regular,4-Wheel Drive,Automatic (S8),2.4,4,23,24,23,0,0,0,0,,48903,0.0
+2025,Toyota,Sienna,Sienna 2WD,Hybrid,Regular,Front-Wheel Drive,Automatic (AV-S6),2.5,4,36,36,36,0,0,0,0,,48904,0.0
+2025,Toyota,Sienna,Sienna AWD,Hybrid,Regular,All-Wheel Drive,Automatic (AV-S6),2.5,4,34,36,35,0,0,0,0,,48905,0.0
+2025,Lexus,RX,RX 350,,Premium,Front-Wheel Drive,Automatic (S8),2.4,4,22,29,25,0,0,0,0,,48906,0.0
+2025,Mitsubishi,Outlander,Outlander 2WD,,Regular,Front-Wheel Drive,Automatic (AV-S8),2.5,4,24,31,27,0,0,0,0,,48907,0.0
+2025,Mitsubishi,Eclipse Cross,Eclipse Cross 2WD,,Regular,Front-Wheel Drive,Automatic (AV-S8),1.5,4,25,28,26,0,0,0,0,,48908,0.0
+2025,Nissan,Murano,Murano FWD,,Regular,Front-Wheel Drive,Automatic (S9),2.0,4,21,27,23,0,0,0,0,,48909,0.0
+2025,Toyota,RAV4,RAV4,,Regular,Front-Wheel Drive,Automatic (S8),2.5,4,27,35,30,0,0,0,0,,48910,0.0
+2025,Toyota,Corolla Cross,Corolla Cross,,Regular,Front-Wheel Drive,Automatic (AV-S10),2.0,4,31,33,32,0,0,0,0,,48911,0.0
+2025,Toyota,Highlander,Highlander,,Regular,Front-Wheel Drive,Automatic (S8),2.4,4,22,29,25,0,0,0,0,,48912,0.0
+2025,Toyota,Highlander,Highlander,,Regular,Front-Wheel Drive,Automatic (S8),2.4,4,21,28,24,0,0,0,0,,48913,0.0
+2025,Volkswagen,Taos,Taos,,Regular,Front-Wheel Drive,Automatic (S8),1.5,4,28,36,31,0,0,0,0,,48914,0.0
+2025,Alfa Romeo,Tonale,Tonale AWD,,Regular,All-Wheel Drive,Automatic 9-spd,2.0,4,21,29,24,0,0,0,0,,48915,0.0
+2025,Ford,Bronco Sport,Bronco Sport 4WD,,Regular,Part-time 4-Wheel Drive,Automatic 8-spd,1.5,3,25,30,27,0,0,0,0,,48916,0.0
+2025,Ford,Bronco Sport,Bronco Sport 4WD,,Regular,4-Wheel Drive,Automatic (S8),2.0,4,21,27,23,0,0,0,0,,48917,0.0
+2025,Jeep,Wrangler,Wrangler 4dr 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,3.6,6,18,23,20,0,0,0,0,,48918,0.0
+2025,Jeep,Wrangler,Wrangler 4dr 4WD,,Premium,4-Wheel Drive,Automatic 8-spd,6.4,8,13,16,14,0,0,0,0,,48919,0.0
+2025,Lexus,RX,RX 350h AWD,Hybrid,Premium,All-Wheel Drive,Automatic (AV-S6),2.5,4,37,34,36,0,0,0,0,,48920,0.0
+2025,Lexus,RX,RX 350 AWD,,Premium,All-Wheel Drive,Automatic (S8),2.4,4,21,28,24,0,0,0,0,,48921,0.0
+2025,Lexus,RX,RX 500h AWD,Hybrid,Premium,All-Wheel Drive,Automatic (S6),2.4,4,27,28,27,0,0,0,0,,48922,0.0
+2025,Maserati,Grecale,Grecale Trofeo,,Premium,All-Wheel Drive,Automatic 8-spd,3.0,6,18,25,20,0,0,0,0,,48923,0.0
+2025,Mazda,CX-50,CX-50 4WD,Hybrid,Regular,4-Wheel Drive,Automatic (variable gear ratios),2.5,4,39,37,38,0,0,0,0,,48924,0.0
+2025,Mitsubishi,Outlander,Outlander 4WD,,Regular,4-Wheel Drive,Automatic (AV-S8),2.5,4,24,30,26,0,0,0,0,,48925,0.0
+2025,Mitsubishi,Outlander,Outlander Sport 4WD,,Regular,4-Wheel Drive,Automatic (AV-S6),2.0,4,23,29,26,0,0,0,0,,48926,0.0
+2025,Mitsubishi,Outlander,Outlander Sport 4WD,,Regular,4-Wheel Drive,Automatic (AV-S6),2.4,4,23,28,25,0,0,0,0,,48927,0.0
+2025,Mitsubishi,Eclipse Cross,Eclipse Cross 4WD,,Regular,4-Wheel Drive,Automatic (AV-S8),1.5,4,25,26,25,0,0,0,0,,48928,0.0
+2025,Mitsubishi,Eclipse Cross,Eclipse Cross ES 4WD,,Regular,4-Wheel Drive,Automatic (AV-S8),1.5,4,25,28,26,0,0,0,0,,48929,0.0
+2025,Nissan,Murano,Murano AWD,,Regular,All-Wheel Drive,Automatic (S9),2.0,4,21,27,23,0,0,0,0,,48930,0.0
+2025,Subaru,Forester,Forester Wilderness AWD,,Regular,All-Wheel Drive,Automatic (AV-S8),2.5,4,25,28,26,0,0,0,0,,48931,0.0
+2025,Subaru,Forester,Forester Hybrid AWD,Hybrid,Regular,All-Wheel Drive,Automatic (AV-S6),2.5,4,35,34,35,0,0,0,0,,48932,0.0
+2025,Toyota,RAV4,RAV4 AWD,,Regular,All-Wheel Drive,Automatic (S8),2.5,4,27,33,29,0,0,0,0,,48933,0.0
+2025,Toyota,RAV4,RAV4 AWD,,Regular,All-Wheel Drive,Automatic (S8),2.5,4,25,33,28,0,0,0,0,,48934,0.0
+2025,Toyota,RAV4,RAV4 AWD LE,,Regular,All-Wheel Drive,Automatic (S8),2.5,4,27,34,30,0,0,0,0,,48935,0.0
+2025,Toyota,RAV4,RAV4 Hybrid AWD Woodland Edition,Hybrid,Regular,All-Wheel Drive,Automatic (AV-S6),2.5,4,38,35,37,0,0,0,0,,48936,0.0
+2025,Toyota,RAV4,RAV4 Hybrid AWD,Hybrid,Regular,All-Wheel Drive,Automatic (AV-S6),2.5,4,41,38,39,0,0,0,0,,48937,0.0
+2025,Toyota,Corolla Cross,Corolla Cross AWD,,Regular,All-Wheel Drive,Automatic (AV-S10),2.0,4,29,31,30,0,0,0,0,,48938,0.0
+2025,Toyota,Corolla Cross,Corolla Cross Hybrid AWD,Hybrid,Regular,All-Wheel Drive,Automatic (AV-S6),2.0,4,45,38,42,0,0,0,0,,48939,0.0
+2025,Toyota,Highlander,Highlander AWD,,Regular,All-Wheel Drive,Automatic (S8),2.4,4,21,28,24,0,0,0,0,,48940,0.0
+2025,Volkswagen,Taos,Taos 4motion,,Regular,All-Wheel Drive,Automatic (S8),1.5,4,25,33,28,0,0,0,0,,48941,0.0
+2025,Chevrolet,Suburban,Suburban 2WD,Diesel,Diesel,Rear-Wheel Drive,Automatic 10-spd,3.0,6,21,26,23,0,0,0,0,,48942,0.0
+2025,Ford,Expedition,Expedition 2WD,,Regular,Rear-Wheel Drive,Automatic (S10),3.5,6,16,24,19,0,0,0,0,,48943,0.0
+2025,GMC,Yukon,Yukon XL 2WD,Diesel,Diesel,Rear-Wheel Drive,Automatic 10-spd,3.0,6,21,26,23,0,0,0,0,,48944,0.0
+2025,GMC,Yukon,Yukon 2WD,Diesel,Diesel,Rear-Wheel Drive,Automatic 10-spd,3.0,6,21,26,23,0,0,0,0,,48945,0.0
+2025,Lexus,TX,TX 350,,Premium,Front-Wheel Drive,Automatic (S8),2.4,4,21,27,23,0,0,0,0,,48946,0.0
+2025,Nissan,Armada,Armada 2WD,,Premium,Rear-Wheel Drive,Automatic (S9),3.5,6,16,20,18,0,0,0,0,,48947,0.0
+2025,Toyota,Grand Highlander,Grand Highlander Hybrid,Hybrid,Regular,Front-Wheel Drive,Automatic (AV-S6),2.5,4,37,34,36,0,0,0,0,,48948,0.0
+2025,Toyota,Grand Highlander,Grand Highlander LE/XLE,,Regular,Front-Wheel Drive,Automatic (S8),2.4,4,21,28,24,0,0,0,0,,48949,0.0
+2025,Toyota,Grand Highlander,Grand Highlander Limited,,Regular,Front-Wheel Drive,Automatic (S8),2.4,4,21,28,24,0,0,0,0,,48950,0.0
+2025,Toyota,4Runner,4Runner 2WD,,Regular,Rear-Wheel Drive,Automatic (S8),2.4,4,20,26,22,0,0,0,0,,48951,0.0
+2025,Toyota,4Runner,4Runner 2WD,,Regular,Rear-Wheel Drive,Automatic (S8),2.4,4,20,24,22,0,0,0,0,,48952,0.0
+2025,Chevrolet,Tahoe,Tahoe 4WD,,Regular,4-Wheel Drive,Automatic 10-spd,5.3,8,14,18,16,0,0,0,0,,48953,0.0
+2025,Chevrolet,Suburban,Suburban 4WD,Diesel,Diesel,4-Wheel Drive,Automatic 10-spd,3.0,6,20,26,22,0,0,0,0,,48954,0.0
+2025,Chevrolet,Tahoe,Tahoe 4WD,Diesel,Diesel,4-Wheel Drive,Automatic 10-spd,3.0,6,20,26,22,0,0,0,0,,48955,0.0
+2025,Ford,Expedition,Expedition 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),3.5,6,15,22,18,0,0,0,0,,48956,0.0
+2025,Ford,Bronco,Bronco Raptor 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),3.0,6,15,16,15,0,0,0,0,,48957,0.0
+2025,Ford,Bronco,Bronco Outer Banks 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),2.7,6,19,21,20,0,0,0,0,,48958,0.0
+2025,GMC,Yukon,Yukon XL 4WD,Diesel,Diesel,4-Wheel Drive,Automatic 10-spd,3.0,6,20,26,22,0,0,0,0,,48959,0.0
+2025,GMC,Yukon,Yukon 4WD,Diesel,Diesel,4-Wheel Drive,Automatic 10-spd,3.0,6,20,26,22,0,0,0,0,,48960,0.0
+2025,Land Rover,Defender,Defender 110 MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),4.4,8,15,19,17,0,0,0,0,,48961,0.0
+2025,Lexus,TX,TX 500h AWD,Hybrid,Premium,All-Wheel Drive,Automatic (S6),2.4,4,27,28,27,0,0,0,0,,48962,0.0
+2025,Lexus,TX,TX 350 AWD,,Premium,All-Wheel Drive,Automatic (S8),2.4,4,20,26,23,0,0,0,0,,48963,0.0
+2025,Lexus,GX,GX 550,,Premium,4-Wheel Drive,Automatic (S10),3.4,6,15,21,17,0,0,0,0,,48964,0.0
+2025,Lexus,LX,LX 600,,Premium,All-Wheel Drive,Automatic (S10),3.4,6,17,22,19,0,0,0,0,,48965,0.0
+2025,Lexus,LX,LX 700h,Hybrid,Premium,All-Wheel Drive,Automatic (S10),3.4,6,19,22,20,0,0,0,0,,48966,0.0
+2025,Lincoln,Navigator,Navigator 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),3.5,6,15,22,17,0,0,0,0,,48967,0.0
+2025,Nissan,Armada,Armada 4WD,,Premium,4-Wheel Drive,Automatic (S9),3.5,6,16,19,17,0,0,0,0,,48968,0.0
+2025,Nissan,Armada,Armada 4WD PRO-4X,,Premium,4-Wheel Drive,Automatic (S9),3.5,6,15,18,16,0,0,0,0,,48969,0.0
+2025,Porsche,Cayenne,Cayenne S,,Premium,All-Wheel Drive,Automatic (S8),4.0,8,16,21,18,0,0,0,0,,48970,0.0
+2025,Porsche,Cayenne,Cayenne S Coupe,,Premium,All-Wheel Drive,Automatic (S8),4.0,8,16,21,18,0,0,0,0,,48971,0.0
+2025,Toyota,Grand Highlander,Grand Highlander Hybrid AWD,Hybrid,Regular,All-Wheel Drive,Automatic (AV-S6),2.5,4,36,32,34,0,0,0,0,,48972,0.0
+2025,Toyota,Grand Highlander,Grand Highlander Hybrid AWD,Hybrid,Regular,All-Wheel Drive,Automatic (S6),2.4,4,26,27,27,0,0,0,0,,48973,0.0
+2025,Toyota,Grand Highlander,Grand Highlander AWD LE/XLE,,Regular,All-Wheel Drive,Automatic (S8),2.4,4,21,27,23,0,0,0,0,,48974,0.0
+2025,Toyota,Grand Highlander,Grand Highlander AWD Limited/Platinum,,Regular,All-Wheel Drive,Automatic (S8),2.4,4,20,26,22,0,0,0,0,,48975,0.0
+2025,Toyota,4Runner,4Runner 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S8),2.4,4,19,25,21,0,0,0,0,,48976,0.0
+2025,Toyota,Land Cruiser,Land Cruiser,Hybrid,Premium,4-Wheel Drive,Automatic (S8),2.4,4,22,25,23,0,0,0,0,,48977,0.0
+2025,Toyota,Highlander,Highlander Hybrid AWD LTD/PLAT,Hybrid,Regular,All-Wheel Drive,Automatic (AV-S6),2.5,4,35,34,35,0,0,0,0,,48979,0.0
+2025,Toyota,Highlander,Highlander Hybrid AWD,Hybrid,Regular,All-Wheel Drive,Automatic (AV-S6),2.5,4,35,35,35,0,0,0,0,,48981,0.0
+2025,Toyota,4Runner,4Runner 4WD,,Regular,4-Wheel Drive,Automatic (S8),2.4,4,20,24,21,0,0,0,0,,48982,0.0
 2026,Honda,Passport,Passport AWD,,Regular,All-Wheel Drive,Automatic (S10),3.5,6,19,25,21,0,0,0,0,,48983,0.0
 2026,Honda,Passport,Passport AWD Trailsport,,Regular,All-Wheel Drive,Automatic (S10),3.5,6,18,23,20,0,0,0,0,,48984,0.0
 2026,Jaguar,F-Pace,F-Pace,,Premium,All-Wheel Drive,Automatic (S8),2.0,4,22,27,24,0,0,0,0,,48985,0.0
@@ -9,6 +1118,169 @@ year,make,baseModel,model,atvType,fuelType,drive,trany,displ,cylinders,city08,hi
 2026,Land Rover,Range Rover,Range Rover Velar,,Premium,All-Wheel Drive,Automatic (S8),2.0,4,22,26,23,0,0,0,0,,48990,0.0
 2026,Land Rover,Range Rover,Range Rover Velar P340 MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),3.0,6,19,26,22,0,0,0,0,,48991,0.0
 2026,Land Rover,Range Rover,Range Rover Velar P400 MHEV,Hybrid,Premium,4-Wheel Drive,Automatic (S8),3.0,6,19,25,21,0,0,0,0,,48992,0.0
+2025,Audi,RS e-tron,RS e-tron GT Performance,EV,Electricity,All-Wheel Drive,Automatic (A1),,,85,82,84,0,0,0,278,,48993,40.1762
+2025,Dodge,Charger,Charger Daytona R/T AWD 255/45R20,EV,Electricity,All-Wheel Drive,Automatic (A1),,,104,91,98,0,0,0,308,,48994,34.5239
+2025,Dodge,Charger,Charger Daytona Scat Pack AWD 325/35ZR20 Rear A/S,EV,Electricity,All-Wheel Drive,Automatic (A1),,,82,73,78,0,0,0,241,,48995,43.3733
+2025,Tesla,Model 3,Model 3 Performance AWD,EV,Electricity,All-Wheel Drive,Automatic (A1),,,113,104,109,0,0,0,298,,48996,30.9191
+2025,Toyota,bZ4X,bZ4X LIMITED,EV,Electricity,Front-Wheel Drive,Automatic (A1),,,121,102,112,0,0,0,236,,48997,30.1384
+2025,Bentley,Continental,Continental GT,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (AM-S8),4.0,8,17,22,19,49,57,46,440,30,48998,64.0
+2025,Bentley,Continental,Continental GT Speed,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (AM-S8),4.0,8,17,22,19,49,57,46,440,30,48999,64.0
+2025,Bentley,Continental,Continental GTC,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (AM-S8),4.0,8,17,22,19,49,57,46,440,30,49000,64.0
+2025,Bentley,Continental,Continental GTC Speed,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (AM-S8),4.0,8,17,22,19,49,57,46,440,30,49001,64.0
+2025,Bentley,Flying Spur,Flying Spur,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (AM-S8),4.0,8,17,22,19,49,57,46,440,30,49002,64.0
+2025,Bentley,Flying Spur,Flying Spur Speed,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (AM-S8),4.0,8,17,22,19,49,57,46,440,30,49003,64.0
+2025,Lamborghini,Urus,Urus SE,Plug-in Hybrid,Premium and Electricity,4-Wheel Drive,Automatic (S8),4.0,8,19,21,20,46,50,48,450,35,49004,70.0
+2025,BMW,5 Series,550e xDrive Sedan,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),3.0,6,23,26,24,64,70,67,420,34,49005,50.0
+2025,BMW,M,M5 Sedan,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),4.4,8,12,17,14,45,57,50,270,27,49006,59.0
+2025,BMW,M,M5 Touring,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),4.4,8,11,17,13,52,57,54,270,25,49007,62.0
+2025,BMW,7 Series,750e xDrive Sedan,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),3.0,6,24,27,25,60,72,65,470,34,49008,50.0
+2025,BMW,X5,X5 xDrive50e,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),3.0,6,22,23,22,57,59,58,440,39,49009,58.0
+2025,BMW,XM,XM Label,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),4.4,8,12,17,14,46,46,46,300,31,49010,73.0
+2025,Hyundai,Tucson,Tucson Plug-in Hybrid,Plug-in Hybrid,Regular Gas and Electricity,All-Wheel Drive,Automatic (AM-S6),1.6,4,35,35,35,80,73,77,420,32,49011,44.0
+2025,Kia,Sorento,Sorento Plug-in Hybrid,Plug-in Hybrid,Regular Gas and Electricity,All-Wheel Drive,Automatic (AM-S6),1.6,4,33,34,33,77,71,74,440,30,49012,45.0
+2025,Lexus,TX,TX 550h Plus AWD,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (AV-S6),3.5,6,29,28,29,81,70,76,450,33,49013,45.0
+2025,Toyota,Prius,Prius PHEV,Plug-in Hybrid,Regular Gas and Electricity,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,50,47,48,125,103,114,550,40,49014,29.0
+2025,Toyota,Prius,Prius PHEV SE,Plug-in Hybrid,Regular Gas and Electricity,Front-Wheel Drive,Automatic (variable gear ratios),2.0,4,53,51,52,140,115,127,600,45,49015,26.0
+2025,Mercedes-Benz,AMG GT,AMG GT 63 S E Performance (coupe),Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic 9-spd,4.0,8,16,22,19,32,24,28,360,11,49016,42.0
+2025,Mercedes-Benz,SL-Class,AMG SL63 S E Performance,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic 9-spd,4.0,8,16,22,18,33,25,29,350,11,49017,43.0
+2025,Mercedes-Benz,C-Class,AMG C63 S E Performance,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic 9-spd,2.0,4,19,22,20,36,38,37,320,1,49018,57.0
+2025,Mercedes-Benz,E-Class,AMG E53 Hybrid 4matic Plus,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic 9-spd,3.0,6,21,26,23,54,65,59,410,43,49019,57.0
+2025,Mercedes-Benz,S-Class,AMG S63 E Performance,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic 9-spd,4.0,8,15,23,18,46,53,49,390,16,49020,67.0
+2025,Mercedes-Benz,S-Class,S580e 4matic,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic 9-spd,3.0,6,20,29,23,59,70,63,470,48,49021,53.0
+2025,Mercedes-Benz,GLC-Class,AMG GLC63 S E Performance,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic 9-spd,2.0,4,19,21,20,36,26,31,340,1,49022,51.0
+2025,Porsche,Cayenne,Cayenne e-Hybrid,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),3.0,6,21,23,22,53,54,53,460,29,49023,63.0
+2025,Porsche,Cayenne,Cayenne e-Hybrid Coupe,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),3.0,6,21,23,22,53,54,53,460,29,49024,63.0
+2025,Porsche,Cayenne,Cayenne S E-Hybrid,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),3.0,6,21,23,22,51,53,52,430,27,49025,65.0
+2025,Porsche,Cayenne,Cayenne S E-Hybrid Coupe,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),3.0,6,21,23,22,51,53,52,430,27,49026,65.0
+2025,Porsche,Cayenne,Cayenne Turbo E-Hybrid,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),4.0,8,21,23,22,46,48,47,390,24,49027,72.0
+2025,Porsche,Cayenne,Cayenne Turbo E-Hybrid Coupe,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),4.0,8,21,23,22,46,48,47,390,24,49028,72.0
+2025,Volvo,S90,S90 T8 AWD,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (S8),2.0,4,28,31,29,66,67,66,500,38,49029,48.0
+2025,Chevrolet,Corvette,Corvette ZR1,,Premium,Rear-Wheel Drive,Automatic (S8),5.5,8,12,18,14,0,0,0,0,,49031,0.0
+2025,Porsche,718,718 Spyder RS,,Premium,Rear-Wheel Drive,Automatic (AM-S7),4.0,6,14,19,16,0,0,0,0,,49032,0.0
+2025,Porsche,911,911 Carrera T,,Premium,Rear-Wheel Drive,Manual 6-spd,3.0,6,17,25,20,0,0,0,0,,49033,0.0
+2025,Porsche,911,911 Carrera T Cabriolet,,Premium,Rear-Wheel Drive,Manual 6-spd,3.0,6,17,25,19,0,0,0,0,,49034,0.0
+2025,Porsche,911,911 Carrera GTS Cabriolet,,Premium,Rear-Wheel Drive,Automatic (AM-S8),3.6,6,17,23,19,0,0,0,0,,49035,0.0
+2025,Porsche,911,911 Carrera 4 GTS,,Premium,All-Wheel Drive,Automatic (AM-S8),3.6,6,17,23,19,0,0,0,0,,49037,0.0
+2025,Porsche,911,911 Carrera 4 GTS Cabriolet,,Premium,All-Wheel Drive,Automatic (AM-S8),3.6,6,17,23,19,0,0,0,0,,49038,0.0
+2025,Porsche,911,911 Targa 4 GTS,,Premium,All-Wheel Drive,Automatic (AM-S8),3.6,6,17,23,19,0,0,0,0,,49039,0.0
+2025,Audi,A5,A5 quattro,,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,22,31,26,0,0,0,0,,49040,0.0
+2025,Audi,S5,S5,,Premium,All-Wheel Drive,Automatic (AM-S7),3.0,6,19,28,22,0,0,0,0,,49041,0.0
+2025,Nissan,Kicks,Kicks Play,,Regular,Front-Wheel Drive,Automatic (variable gear ratios),1.6,4,31,36,33,0,0,0,0,,49042,0.0
+2025,Porsche,Panamera,Panamera GTS,,Premium,All-Wheel Drive,Automatic (AM-S8),4.0,8,16,24,18,0,0,0,0,,49043,0.0
+2025,Acura,ADX,ADX AWD,,Premium,All-Wheel Drive,Automatic (AV-S7),1.5,4,25,30,27,0,0,0,0,,49044,0.0
+2025,Acura,ADX,ADX FWD,,Premium,Front-Wheel Drive,Automatic (AV-S7),1.5,4,26,31,28,0,0,0,0,,49045,0.0
+2025,Ford,Ranger,Ranger 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),2.3,4,19,26,22,0,0,0,0,,49046,0.0
+2025,Volkswagen,Tiguan,Tiguan,,Regular,Front-Wheel Drive,Automatic (S8),2.0,4,25,32,28,0,0,0,0,,49047,0.0
+2025,Volkswagen,Tiguan,Tiguan S,,Regular,Front-Wheel Drive,Automatic (S8),2.0,4,26,34,29,0,0,0,0,,49048,0.0
+2025,Audi,SQ5,SQ5,,Premium,All-Wheel Drive,Automatic (AM-S7),3.0,6,19,26,22,0,0,0,0,,49049,0.0
+2025,Audi,SQ5,SQ5 Sportback,,Premium,All-Wheel Drive,Automatic (AM-S7),3.0,6,19,26,22,0,0,0,0,,49050,0.0
+2025,Audi,Q5,Q5 TFSI quattro,,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,22,30,25,0,0,0,0,,49051,0.0
+2025,Audi,Q5,Q5 Sportback TFSI quattro,,Premium,All-Wheel Drive,Automatic (AM-S7),2.0,4,22,30,25,0,0,0,0,,49052,0.0
+2025,Ford,Bronco,Bronco 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),2.3,4,18,22,20,0,0,0,0,,49053,0.0
+2025,Ford,Bronco,Bronco 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),2.7,6,17,18,18,0,0,0,0,,49054,0.0
+2025,Ford,Bronco,Bronco 4WD,,Regular,Part-time 4-Wheel Drive,Manual 7-spd,2.3,4,18,21,19,0,0,0,0,,49055,0.0
+2025,Ford,Bronco,Bronco Badlands 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),2.3,4,17,19,18,0,0,0,0,,49056,0.0
+2025,Ford,Bronco Sport,Bronco Sport Sasquatch 4WD,,Regular,4-Wheel Drive,Automatic 8-spd,1.5,3,23,26,24,0,0,0,0,,49057,0.0
+2025,Ford,Bronco,Bronco 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),2.7,6,17,18,18,0,0,0,0,,49058,0.0
+2025,Porsche,Macan,Macan GTS,,Premium,All-Wheel Drive,Automatic (AM-S7),2.9,6,17,22,19,0,0,0,0,,49059,0.0
+2025,Volkswagen,Tiguan,Tiguan 4motion,,Regular,All-Wheel Drive,Automatic (S8),2.0,4,22,30,25,0,0,0,0,,49060,0.0
+2025,Chevrolet,Tahoe,Tahoe 2WD,Diesel,Diesel,Rear-Wheel Drive,Automatic 10-spd,3.0,6,22,26,24,0,0,0,0,,49061,0.0
+2025,Toyota,4Runner,4Runner 4WD,Hybrid,Regular,Part-time 4-Wheel Drive,Automatic (S8),2.4,4,23,24,23,0,0,0,0,,49062,0.0
+2025,Toyota,4Runner,4Runner 4WD,Hybrid,Regular,4-Wheel Drive,Automatic (S8),2.4,4,23,24,23,0,0,0,0,,49063,0.0
+2025,Toyota,Mirai,Mirai XLE,FCV,Hydrogen,Rear-Wheel Drive,Automatic (variable gear ratios),,,76,71,74,0,0,0,402,,49064,72.0
+2025,Hyundai,Nexo,Nexo,FCV,Hydrogen,Front-Wheel Drive,Automatic (A1),,,59,54,57,0,0,0,354,,49065,56.0
+2025,Hyundai,Nexo,Nexo Blue,FCV,Hydrogen,Front-Wheel Drive,Automatic (A1),,,65,58,61,0,0,0,380,,49066,60.0
+2025,Cadillac,CELESTIQ,CELESTIQ,EV,Electricity,All-Wheel Drive,Automatic (A1),,,84,77,81,0,0,0,303,,49067,41.6988
+2025,Chevrolet,Blazer,Blazer EV AWD SS,EV,Electricity,All-Wheel Drive,Automatic (A1),,,92,77,85,0,0,0,303,,49068,39.6711
+2025,Chevrolet,Blazer,Blazer EV FWD,EV,Electricity,Front-Wheel Drive,Automatic (A1),,,114,95,104,0,0,0,312,,49069,32.2898
+2025,Chevrolet,Blazer,Blazer EV FWD 22 inch tire,EV,Electricity,Front-Wheel Drive,Automatic (A1),,,103,86,95,0,0,0,283,,49070,35.6443
+2025,Chevrolet,Silverado,Silverado EV 2WT,EV,Electricity,4-Wheel Drive,Automatic (A1),,,73,60,66,0,0,0,282,,49071,50.7794
+2025,Dodge,Charger,Charger Daytona R/T AWD 245/55ZR18,EV,Electricity,All-Wheel Drive,Automatic (A1),,,92,81,87,0,0,0,274,,49072,35.0
+2025,Dodge,Charger,Charger Daytona R/T AWD 275/40R20,EV,Electricity,All-Wheel Drive,Automatic (A1),,,90,79,85,0,0,0,268,,49073,35.0
+2025,Dodge,Charger,Charger Daytona R/T AWD 305/35ZR20,EV,Electricity,All-Wheel Drive,Automatic (A1),,,94,82,88,0,0,0,279,,49074,35.0
+2025,Dodge,Charger,Charger Daytona Scat Pack AWD 305/35ZR20,EV,Electricity,All-Wheel Drive,Automatic (A1),,,94,82,88,0,0,0,279,,49075,38.0
+2025,Dodge,Charger,Charger Daytona Scat Pack AWD 325/35ZR20 Rear,EV,Electricity,All-Wheel Drive,Automatic (A1),,,74,66,70,0,0,0,216,,49076,43.0
+2025,Ford,F-150 Lightning,F-150 Lightning 4WD ER2,EV,Electricity,4-Wheel Drive,Automatic (A1),,,79,65,72,0,0,0,300,,49077,46.9714
+2025,Ford,Mustang Mach-E,Mustang Mach-E AWD,EV,Electricity,All-Wheel Drive,Automatic (A1),,,104,96,100,0,0,0,240,,49078,33.6352
+2025,Ford,Mustang Mach-E,Mustang Mach-E AWD Extended,EV,Electricity,All-Wheel Drive,Automatic (A1),,,110,98,104,0,0,0,300,,49079,32.2577
+2025,Ford,Mustang Mach-E,Mustang Mach-E GT,EV,Electricity,All-Wheel Drive,Automatic (A1),,,95,85,90,0,0,0,280,,49080,37.3929
+2025,Ford,Mustang Mach-E,Mustang Mach-E Rally,EV,Electricity,All-Wheel Drive,Automatic (A1),,,90,81,86,0,0,0,265,,49081,39.3847
+2025,Ford,Mustang Mach-E,Mustang Mach-E RWD,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,111,103,107,0,0,0,260,,49082,31.4375
+2025,Ford,Mustang Mach-E,Mustang Mach-E RWD Extended,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,115,104,110,0,0,0,320,,49083,30.6701
+2025,Vinfast,VF 6,VF 6 Plus,EV,Electricity,Front-Wheel Drive,Automatic (A1),,,88,82,85,0,0,0,176,,49084,39.5833
+2025,Vinfast,VF 7,VF 7 Plus,EV,Electricity,All-Wheel Drive,Automatic (A1),,,80,71,76,0,0,0,209,,49085,44.3737
+2025,Vinfast,VF 8,VF 8 Eco,EV,Electricity,All-Wheel Drive,Automatic (A1),,,77,69,73,0,0,0,256,,49086,46.2475
+2025,Vinfast,VF 8,VF 8 Plus,EV,Electricity,All-Wheel Drive,Automatic (A1),,,73,80,76,0,0,0,235,,49087,44.294
+2025,Vinfast,VF 9,VF 9 Plus,EV,Electricity,All-Wheel Drive,Automatic (A1),,,70,65,68,0,0,0,287,,49088,49.7751
+2025,Honda,Prologue,Prologue AWD Touring,EV,Electricity,All-Wheel Drive,Automatic (A1),,,108,90,99,0,0,0,294,,49089,33.7777
+2025,Honda,Prologue,Prologue AWD Elite,EV,Electricity,All-Wheel Drive,Automatic (A1),,,104,87,95,0,0,0,283,,49090,35.2951
+2025,Honda,Prologue,Prologue FWD,EV,Electricity,Front-Wheel Drive,Automatic (A1),,,113,94,104,0,0,0,308,,49091,32.5465
+2025,Hyundai,Ioniq 5,Ioniq 5 Robo taxi,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,73,69,71,0,0,0,168,,49092,47.5266
+2025,Jeep,Wagoneer,Wagoneer S AWD (Falken tire),EV,Electricity,All-Wheel Drive,Automatic (A1),,,100,85,93,0,0,0,294,,49093,36.2004
+2025,Kia,EV6,EV6 AWD GT,EV,Electricity,All-Wheel Drive,Automatic (A1),,,87,79,83,0,0,0,231,,49094,40.0
+2025,Kia,EV6,EV6 Long Range AWD (19 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,117,95,106,0,0,0,295,,49095,32.0
+2025,Kia,EV6,EV6 Long Range AWD (20 inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,106,89,97,0,0,0,270,,49096,34.5856
+2025,Kia,EV6,EV6 Long Range RWD,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,128,101,114,0,0,0,319,,49097,29.5817
+2025,Kia,EV6,EV6 Standard Range RWD,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,128,103,115,0,0,0,237,,49098,29.2248
+2025,Lexus,RZ,RZ 300e (18 inch wheels),EV,Electricity,Front-Wheel Drive,Automatic (A1),,,137,112,125,0,0,0,266,,49099,26.7583
+2025,Lexus,RZ,RZ 300e (20 inch wheels),EV,Electricity,Front-Wheel Drive,Automatic (A1),,,114,96,105,0,0,0,224,,49100,31.0
+2025,Lexus,RZ,RZ 450e AWD (18 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,115,98,107,0,0,0,220,,49101,31.0
+2025,Lexus,RZ,RZ 450e AWD (20 inch wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,102,87,95,0,0,0,196,,49102,35.0
+2025,Lucid,Gravity,Gravity GT w/20F21R wheels (2R),EV,Electricity,All-Wheel Drive,Automatic (A1),,,113,103,108,0,0,0,450,,49110,31.0845
+2025,Lucid,Gravity,Gravity GT w/20F21R wheels (3R),EV,Electricity,All-Wheel Drive,Automatic (A1),,,108,100,104,0,0,0,437,,49111,32.4302
+2025,Lucid,Gravity,Gravity GT w/21F22R wheels (2R),EV,Electricity,All-Wheel Drive,Automatic (A1),,,102,94,98,0,0,0,407,,49112,34.3333
+2025,Lucid,Gravity,Gravity GT w/21F22R wheels (3R),EV,Electricity,All-Wheel Drive,Automatic (A1),,,96,89,92,0,0,0,386,,49113,36.4512
+2025,Lucid,Gravity,Gravity GT w/22F23R wheels (2R),EV,Electricity,All-Wheel Drive,Automatic (A1),,,102,94,98,0,0,0,407,,49114,34.3333
+2025,Lucid,Gravity,Gravity GT w/22F23R wheels (3R),EV,Electricity,All-Wheel Drive,Automatic (A1),,,96,89,92,0,0,0,386,,49115,36.4512
+2025,Mercedes-Benz,EQB,EQB 250 Plus,EV,Electricity,Front-Wheel Drive,Automatic (A1),,,114,100,107,0,0,0,251,,49116,31.4691
+2025,Mercedes-Benz,EQB,EQB 300 4matic,EV,Electricity,All-Wheel Drive,Automatic (A1),,,89,85,87,0,0,0,205,,49117,38.6807
+2025,Mercedes-Benz,EQB,EQB 350 4matic,EV,Electricity,All-Wheel Drive,Automatic (A1),,,89,85,87,0,0,0,207,,49118,38.7794
+2025,Porsche,Macan,Macan Electric,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,108,90,99,0,0,0,315,,49119,34.0545
+2025,Porsche,Taycan,Taycan 4 Perf Battery Plus,EV,Electricity,All-Wheel Drive,Automatic (A2),,,89,85,87,0,0,0,294,,49120,38.7298
+2025,Porsche,Taycan,Taycan GTS,EV,Electricity,All-Wheel Drive,Automatic (A2),,,88,85,86,0,0,0,293,,49121,38.977
+2025,Porsche,Taycan,Taycan GTS Sport Turismo,EV,Electricity,All-Wheel Drive,Automatic (A2),,,84,80,82,0,0,0,279,,49122,41.0496
+2025,Tesla,Cybertruck,Cybertruck AWD,EV,Electricity,All-Wheel Drive,Automatic (A1),,,85,72,79,0,0,0,325,,49123,42.9059
+2025,Tesla,Model S,Model S,EV,Electricity,All-Wheel Drive,Automatic (A1),,,132,116,124,0,0,0,410,,49124,27.1309
+2025,Tesla,Model X,Model X,EV,Electricity,All-Wheel Drive,Automatic (A1),,,103,94,98,0,0,0,329,,49125,34.2466
+2025,Toyota,bZ4X,bZ4X,EV,Electricity,Front-Wheel Drive,Automatic (A1),,,131,107,119,0,0,0,252,,49126,28.317
+2025,Toyota,bZ4X,bZ4X AWD (18inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,114,94,104,0,0,0,228,,49127,31.0
+2025,Toyota,bZ4X,bZ4X AWD (20inch Wheels),EV,Electricity,All-Wheel Drive,Automatic (A1),,,112,92,102,0,0,0,222,,49128,32.0
+2025,Toyota,bZ4X,bZ4X LIMITED AWD,EV,Electricity,All-Wheel Drive,Automatic (A1),,,112,92,102,0,0,0,222,,49129,32.0
+2025,Lotus,Emira,Emira,,Regular,Rear-Wheel Drive,Manual 6-spd,3.5,6,16,24,19,0,0,0,0,,49130,0.0
+2025,Lotus,Emira,Emira,,Regular,Rear-Wheel Drive,Automatic (S6),3.5,6,18,26,21,0,0,0,0,,49131,0.0
+2025,Maserati,GT2 Stradale,GT2 Stradale,,Premium,Rear-Wheel Drive,Automatic (S8),3.0,6,15,25,18,0,0,0,0,,49132,0.0
+2025,Porsche,911,911 Carrera S,,Premium,Rear-Wheel Drive,Automatic (AM-S8),3.0,6,17,24,20,0,0,0,0,,49133,0.0
+2025,Porsche,911,911 Carrera S Cabriolet,,Premium,Rear-Wheel Drive,Automatic (AM-S8),3.0,6,17,24,20,0,0,0,0,,49134,0.0
+2025,Porsche,911,911 Carrera GTS,,Premium,Rear-Wheel Drive,Automatic (AM-S8),3.6,6,17,24,20,0,0,0,0,,49135,0.0
+2025,Audi,RS,RS 3,,Premium,All-Wheel Drive,Automatic (AM-S7),2.5,5,20,29,23,0,0,0,0,,49136,0.0
+2025,Maserati,Granturismo,Granturismo,,Premium,All-Wheel Drive,Automatic 8-spd,3.0,6,18,27,21,0,0,0,0,,49137,0.0
+2025,Maserati,Grancabrio,Grancabrio,,Premium,All-Wheel Drive,Automatic 8-spd,3.0,6,17,26,20,0,0,0,0,,49138,0.0
+2025,Toyota,Corolla,Corolla Hybrid (Normal/Eco Modes),Hybrid,Regular,Front-Wheel Drive,Automatic (variable gear ratios),1.8,4,53,46,50,0,0,0,0,,49139,0.0
+2025,Toyota,Corolla,Corolla Hybrid AWD (Normal/Eco Modes),Hybrid,Regular,All-Wheel Drive,Automatic (variable gear ratios),1.8,4,51,44,48,0,0,0,0,,49140,0.0
+2025,Lexus,LS,LS 500h AWD,Hybrid,Premium,All-Wheel Drive,Automatic (AV-S10),3.5,6,22,29,25,0,0,0,0,,49141,0.0
+2025,Ford,Ranger,Ranger 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),2.7,6,19,23,20,0,0,0,0,,49142,0.0
+2025,Ford,F150,F150 Pickup 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),2.7,6,18,23,20,0,0,0,0,,49143,0.0
+2025,Ford,F150,F150 RAPTOR R 4WD,,Premium,Part-time 4-Wheel Drive,Automatic (S10),5.2,8,10,15,12,0,0,0,0,,49144,0.0
+2025,Mercedes-Benz,GLC-Class,GLC300,Hybrid,Premium,Rear-Wheel Drive,Automatic 9-spd,2.0,4,24,32,27,0,0,0,0,,49145,0.0
+2025,Ford,Bronco,Bronco Sasquatch 4WD,,Regular,Part-time 4-Wheel Drive,Automatic (S10),2.3,4,17,19,18,0,0,0,0,,49146,0.0
+2025,Ford,Bronco,Bronco Sasquatch 4WD,,Regular,Part-time 4-Wheel Drive,Manual 7-spd,2.3,4,17,19,18,0,0,0,0,,49147,0.0
+2025,Ford,Bronco,Bronco Badlands 4WD,,Regular,Part-time 4-Wheel Drive,Manual 7-spd,2.3,4,17,18,17,0,0,0,0,,49148,0.0
+2025,Maserati,Grecale,Grecale,Hybrid,Premium,All-Wheel Drive,Automatic 8-spd,2.0,4,22,28,24,0,0,0,0,,49149,0.0
+2025,Bugatti Rimac,Nevera,Nevera R,EV,Electricity,4-Wheel Drive,Automatic (A1),,,50,51,51,0,0,0,174,,49150,66.4549
+2025,Jeep,Wagoneer,Wagoneer S AWD (Pirelli tire),EV,Electricity,All-Wheel Drive,Automatic (A1),,,90,76,83,0,0,0,262,,49151,41.0
+2025,Tesla,Cybertruck,Cybertruck Long Range,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,93,72,82,0,0,0,335,,49152,40.8735
+2025,Tesla,Cybertruck,Cybertruck Long Range (20in Cyber wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,89,67,78,0,0,0,335,,49153,43.3555
+2025,Tesla,Model 3,Model 3 Long Range RWD-I (19in wheels),EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,140,123,131,0,0,0,346,,49154,25.6484
+2025,Volkswagen,ID.4,ID.4,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,115,98,107,0,0,0,206,,49155,31.5973
+2025,Volkswagen,ID.4,ID.4 Pro,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,122,104,113,0,0,0,291,,49156,29.783
+2025,Volkswagen,ID.4,ID.4 Pro S,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,122,104,113,0,0,0,291,,49157,29.783
+2025,Volkswagen,ID.4,ID.4 S,EV,Electricity,Rear-Wheel Drive,Automatic (A1),,,115,98,107,0,0,0,206,,49158,31.5973
+2025,Lexus,RX,RX 450h Plus AWD,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (AV-S6),2.5,4,36,33,35,91,75,83,540,37,49159,40.0
+2025,Toyota,RAV4,RAV4 PHEV AWD,Plug-in Hybrid,Regular Gas and Electricity,All-Wheel Drive,Automatic (AV-S6),2.5,4,40,36,38,105,84,94,600,42,49160,36.0
+2025,Mercedes-Benz,AMG GT,AMG GT 63 S E Performance,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic 9-spd,4.0,8,16,19,18,31,26,29,340,10,49161,47.0
+2025,Mercedes-Benz,GLC-Class,AMG GLC63 S E Performance (coupe),Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic 9-spd,2.0,4,19,21,20,36,26,31,340,1,49162,51.0
+2025,Porsche,Panamera,Panamera 4 e-Hybrid,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (AM-S8),2.9,8,21,24,21,51,60,55,490,28,49163,62.0
+2025,Porsche,Panamera,Panamera 4S E-Hybrid,Plug-in Hybrid,Premium and Electricity,All-Wheel Drive,Automatic (AM-S8),2.9,8,20,23,21,50,59,54,480,28,49164,63.0
 2026,Aston Martin,Vanquish,Vanquish,,Premium,Rear-Wheel Drive,Automatic 8-spd,5.2,12,13,21,16,0,0,0,0,,49165,0.0
 2026,Aston Martin,Vanquish,Vanquish Volante,,Premium,Rear-Wheel Drive,Automatic 8-spd,5.2,12,13,20,16,0,0,0,0,,49166,0.0
 2026,BMW,Z4,Z4 sDrive30i,,Premium,Rear-Wheel Drive,Automatic (S8),2.0,4,25,33,28,0,0,0,0,,49167,0.0
@@ -1110,6 +2382,7 @@ year,make,baseModel,model,atvType,fuelType,drive,trany,displ,cylinders,city08,hi
 2026,Mazda,CX-90,CX-90 4WD,Plug-in Hybrid,Premium and Electricity,4-Wheel Drive,Automatic (S8),2.5,4,24,28,26,52,62,56,500,27,50267,56.0
 2026,Hyundai,Nexo,Nexo,FCV,Hydrogen,Front-Wheel Drive,Automatic (A1),,,63,58,60,0,0,0,395,,50268,59.0493
 2026,Hyundai,Nexo,Nexo Blue,FCV,Hydrogen,Front-Wheel Drive,Automatic (A1),,,71,64,68,0,0,0,442,,50269,66.4187
+2025,Honda,CR-V,CR-V e-FCEV,eFCV,Electricity and Hydrogen,Front-Wheel Drive,Automatic (A1),,,36,43,39,94,79,87,245,29,50270,39.0
 2026,Chevrolet,Corvette,Corvette ZR1X,Hybrid,Premium,All-Wheel Drive,Automatic (S8),5.5,8,12,19,14,0,0,0,0,,50271,0.0
 2026,Maserati,MCPURA,MCPURA,,Premium,Rear-Wheel Drive,Automatic (S8),3.0,6,15,25,18,0,0,0,0,,50272,0.0
 2026,Maserati,GT2 Stradale,GT2 Stradale,,Premium,Rear-Wheel Drive,Automatic (S8),3.0,6,15,25,18,0,0,0,0,,50273,0.0

@@ -15,14 +15,14 @@ bmw-m4: 4 EPA versions, 2 of 4 builds with one exact rating
 bmw-m5: 2 EPA versions, 2 of 2 builds with one exact rating
 bmw-x1: 2 EPA versions, 4 of 4 builds with one exact rating
 bmw-x2: 2 EPA versions, 4 of 4 builds with one exact rating
-bmw-x3: 2 EPA versions, 0 of 2 builds with one exact rating
+bmw-x3: 2 EPA versions, 1 of 2 builds with one exact rating
 bmw-x5: 6 EPA versions, 3 of 5 builds with one exact rating
 bmw-x6: 2 EPA versions, 1 of 2 builds with one exact rating
 bmw-x6-m: 1 EPA versions, 1 of 1 builds with one exact rating
 bmw-x7: 2 EPA versions, 1 of 2 builds with one exact rating
 bmw-xm: 1 EPA versions, 1 of 1 builds with one exact rating
 gmc-acadia: 2 EPA versions, 14 of 14 builds with one exact rating
-gmc-canyon: 9 EPA versions, 3 of 14 builds with one exact rating
+gmc-canyon: 10 EPA versions, 6 of 14 builds with one exact rating
 gmc-hummer-ev-pickup: not in the EPA file
 gmc-hummer-ev-suv: not in the EPA file
 gmc-savana-cargo: not in the EPA file
@@ -37,4 +37,4 @@ gmc-yukon-xl: 6 EPA versions, 0 of 40 builds with one exact rating
 ram-1500: 14 EPA versions, 4 of 94 builds with one exact rating
 ram-2500: not in the EPA file
 ram-3500: not in the EPA file
-by car ID: 197 of 654 ({'engine': 109, 'wheels': 6, 'trim': 82})
+by car ID: 204 of 654 ({'engine': 115, 'wheels': 6, 'trim': 83})

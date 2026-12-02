@@ -61,7 +61,9 @@ def by_name(x, rows):
     hits = []
     for r in rows:
         name = ns["norm"](re.sub(r"\(.*?\)", "", r["model"]))
-        if not name.startswith(trim) or name[len(trim):] not in BODY_WORDS: continue
+        same_words = set(re.findall(r"[a-z]+|\d+", x["trim"].lower())) == \
+            set(re.findall(r"[a-z]+|\d+", re.sub(r"\(.*?\)", "", r["model"]).lower())) - {"sedan", "coupe", "gran", "touring", "convertible"}
+        if not same_words and (not name.startswith(trim) or name[len(trim):] not in BODY_WORDS): continue
         if x["drive"] and r["drive"] not in ns["DRV"][x["drive"]]: continue
         hits.append(r)
     found = {json.dumps(ns["sticker"](r), sort_keys=True) for r in hits}
@@ -120,6 +122,7 @@ def gmc_by_engine(b, car, rows):
     trim = b["trim"].upper()
     rows = [r for r in rows if not OPTION_VERSION.search(r["model"]) or
             any(w in trim and w in r["model"].upper() for w in ("AT4X", "AEV"))]
+    if "AEV" not in trim: rows = [r for r in rows if "AEV" not in r["model"].upper()]
     if "AT4X" in trim: rows = [r for r in rows if "AT4X" in r["model"].upper()] or rows
     plain = [r for r in rows if "sport mode" not in r["model"].lower()]
     return one(plain or rows)

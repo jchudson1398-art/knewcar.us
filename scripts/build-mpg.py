@@ -20,7 +20,7 @@ COLS = ["year", "make", "baseModel", "model", "atvType", "fuelType", "drive", "t
 
 if len(sys.argv) > 1:
     z = zipfile.ZipFile(sys.argv[1])
-    rows = [r for r in csv.DictReader(io.TextIOWrapper(z.open("vehicles.csv"), encoding="utf-8", errors="replace")) if r["year"] in ("2026", "2027")]
+    rows = [r for r in csv.DictReader(io.TextIOWrapper(z.open("vehicles.csv"), encoding="utf-8", errors="replace")) if r["year"] in ("2025", "2026", "2027")]
     with open(EXTRACT, "w", newline="") as f:
         w = csv.DictWriter(f, COLS, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
 rows = list(csv.DictReader(open(EXTRACT)))
