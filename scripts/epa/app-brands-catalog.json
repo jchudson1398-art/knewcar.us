@@ -1,0 +1,5234 @@
+[
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Rebel",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "RHO",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Warlock",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Express",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Express",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tungsten",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Express",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Express",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Warlock",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Express",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "RHO",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Express",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Express",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tungsten",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Rumble Bee",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Express",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "RHO",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "TRX SRT",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Rebel",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tungsten",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Warlock",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "TRX SRT",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tungsten",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Express",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Express",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Rebel",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Express",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Express",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Express",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "RHO",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Warlock",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 1500",
+"powertrain": null,
+"trim": "Express",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Black Express",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Black Express",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Power Wagon",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Rebel",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Warlock",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Black Express",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Rebel",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Black Express",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Black Express",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Warlock",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Power Wagon",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Black Express",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Warlock",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Power Wagon",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Rebel",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Power Wagon",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Rebel",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Black Express",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Black Express",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Black Express",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Warlock",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Black Express",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 2500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2026
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Limited",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Longhorn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Tradesman",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Laramie",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Big Horn",
+"year": 2027
+},
+{
+"drive": null,
+"make": "Ram",
+"model": "Ram 3500",
+"powertrain": null,
+"trim": "Lone Star",
+"year": 2027
+},
+{
+"drive": "fwd",
+"make": "GMC",
+"model": "Acadia",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": "fwd",
+"make": "GMC",
+"model": "Acadia",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": "fwd",
+"make": "GMC",
+"model": "Acadia",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "GMC",
+"model": "Acadia",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "GMC",
+"model": "Acadia",
+"powertrain": null,
+"trim": "AT4",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "GMC",
+"model": "Acadia",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "GMC",
+"model": "Acadia",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2026
+},
+{
+"drive": "fwd",
+"make": "GMC",
+"model": "Acadia",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": "fwd",
+"make": "GMC",
+"model": "Acadia",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": "fwd",
+"make": "GMC",
+"model": "Acadia",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "GMC",
+"model": "Acadia",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "GMC",
+"model": "Acadia",
+"powertrain": null,
+"trim": "AT4",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "GMC",
+"model": "Acadia",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "GMC",
+"model": "Acadia",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Canyon",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2025
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Canyon",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2025
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Canyon",
+"powertrain": null,
+"trim": "AT4",
+"year": 2025
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Canyon",
+"powertrain": null,
+"trim": "Denali",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Canyon",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Canyon",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Canyon",
+"powertrain": null,
+"trim": "AT4",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Canyon",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Canyon",
+"powertrain": null,
+"trim": "AT4X",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Canyon",
+"powertrain": null,
+"trim": "AT4",
+"year": 2027
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Canyon",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Canyon",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Canyon",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Canyon",
+"powertrain": null,
+"trim": "AT4X",
+"year": 2027
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Hummer EV Pickup",
+"powertrain": null,
+"trim": "2X",
+"year": 2025
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Hummer EV Pickup",
+"powertrain": null,
+"trim": "3X",
+"year": 2025
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Hummer EV Pickup",
+"powertrain": null,
+"trim": "2X",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Hummer EV Pickup",
+"powertrain": null,
+"trim": "3X",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Hummer EV SUV",
+"powertrain": null,
+"trim": "2X",
+"year": 2025
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Hummer EV SUV",
+"powertrain": null,
+"trim": "3X",
+"year": 2025
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Hummer EV SUV",
+"powertrain": null,
+"trim": "2X",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Hummer EV SUV",
+"powertrain": null,
+"trim": "3X",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Cargo",
+"powertrain": null,
+"trim": "Work Van",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Cargo",
+"powertrain": null,
+"trim": "Work Van",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Cargo",
+"powertrain": null,
+"trim": "Work Van",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Cargo",
+"powertrain": null,
+"trim": "Work Van",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Cargo",
+"powertrain": null,
+"trim": "Work Van",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Cargo",
+"powertrain": null,
+"trim": "Work Van",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Passenger",
+"powertrain": null,
+"trim": "LT",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Passenger",
+"powertrain": null,
+"trim": "LS",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Passenger",
+"powertrain": null,
+"trim": "LT",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Passenger",
+"powertrain": null,
+"trim": "LT",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Passenger",
+"powertrain": null,
+"trim": "LS",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Passenger",
+"powertrain": null,
+"trim": "LS",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Passenger",
+"powertrain": null,
+"trim": "LS",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Passenger",
+"powertrain": null,
+"trim": "LT",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Passenger",
+"powertrain": null,
+"trim": "LS",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Passenger",
+"powertrain": null,
+"trim": "LS",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Passenger",
+"powertrain": null,
+"trim": "LT",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Savana Passenger",
+"powertrain": null,
+"trim": "LT",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Pro",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Pro",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "SLE",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "SLE",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Pro",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Pro",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "SLE",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "SLE",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "SLE",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Pro",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "AT4X",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "AT4",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "AT4X",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Pro",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "AT4",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "AT4",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Pro",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "AT4X",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Pro",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Pro",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Pro",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Pro",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Pro",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 1500",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Denali",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "AT4X",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "AT4",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "SLT",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "SLE",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "AT4",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Denali",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "AT4X",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Denali",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "SLE",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "AT4X",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "SLE",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "SLT",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "SLT",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "AT4",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "SLE",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "AT4",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "SLT",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "AT4X",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "SLE",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "AT4X",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "SLE",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "AT4",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "AT4",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "SLE",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "AT4X",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "SLT",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "SLT",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "SLE",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 2500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "SLT",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "AT4",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "SLE",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Denali",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "SLT",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "SLE",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Denali",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "AT4",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "SLE",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "AT4",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "SLT",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "SLE",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Denali",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2025
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "SLE",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "AT4",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "SLT",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "SLT",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "SLE",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "AT4",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "SLT",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "SLE",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "SLE",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "AT4",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Sierra 3500 HD",
+"powertrain": null,
+"trim": "Pro",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Sierra EV",
+"powertrain": null,
+"trim": "Denali Extended Range",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Sierra EV",
+"powertrain": null,
+"trim": "Denali Max Range",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Sierra EV",
+"powertrain": null,
+"trim": "Denali Standard Range",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Sierra EV",
+"powertrain": null,
+"trim": "Elevation Standard Range",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Sierra EV",
+"powertrain": null,
+"trim": "Elevation Extended Range",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Sierra EV",
+"powertrain": null,
+"trim": "AT4 Extended Range",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Sierra EV",
+"powertrain": null,
+"trim": "AT4 Max Range",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Sierra EV",
+"powertrain": null,
+"trim": "Elevation Standard Range",
+"year": 2027
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Sierra EV",
+"powertrain": null,
+"trim": "Elevation Extended Range",
+"year": 2027
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Sierra EV",
+"powertrain": null,
+"trim": "AT4 Extended Range",
+"year": 2027
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Sierra EV",
+"powertrain": null,
+"trim": "AT4 Max Range",
+"year": 2027
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Sierra EV",
+"powertrain": null,
+"trim": "Denali Extended Range",
+"year": 2027
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Sierra EV",
+"powertrain": null,
+"trim": "Denali Max Range",
+"year": 2027
+},
+{
+"drive": "fwd",
+"make": "GMC",
+"model": "Terrain",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "GMC",
+"model": "Terrain",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "GMC",
+"model": "Terrain",
+"powertrain": null,
+"trim": "AT4",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "GMC",
+"model": "Terrain",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": "fwd",
+"make": "GMC",
+"model": "Terrain",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "GMC",
+"model": "Terrain",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "GMC",
+"model": "Terrain",
+"powertrain": null,
+"trim": "AT4",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "GMC",
+"model": "Terrain",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "AT4 Ultimate",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "AT4",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "AT4",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "AT4",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "AT4",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "AT4 Ultimate",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "AT4 Ultimate",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "AT4",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "AT4 Ultimate",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "AT4",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "AT4 Ultimate",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "AT4",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "AT4",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "AT4 Ultimate",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Yukon",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "AT4",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "AT4 Ultimate",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "AT4 Ultimate",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "AT4",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "AT4",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "AT4",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "AT4 Ultimate",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Denali",
+"year": 2026
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2026
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "AT4 Ultimate",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "AT4",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "AT4 Ultimate",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "AT4",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "AT4",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "AT4",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "AT4 Ultimate",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Denali Ultimate",
+"year": 2027
+},
+{
+"drive": null,
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Denali",
+"year": 2027
+},
+{
+"drive": "four_wd",
+"make": "GMC",
+"model": "Yukon XL",
+"powertrain": null,
+"trim": "Elevation",
+"year": 2027
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "2 Series",
+"powertrain": null,
+"trim": "230i Coupe",
+"year": 2026
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "2 Series",
+"powertrain": null,
+"trim": "M240i Coupe",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "2 Series",
+"powertrain": null,
+"trim": "230i xDrive Coupe",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "2 Series",
+"powertrain": null,
+"trim": "M240i xDrive Coupe",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "2 Series",
+"powertrain": null,
+"trim": "228 xDrive Gran Coupe",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "2 Series",
+"powertrain": null,
+"trim": "M235 xDrive Gran Coupe",
+"year": 2026
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "2 Series",
+"powertrain": null,
+"trim": "228 Gran Coupe",
+"year": 2026
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "2 Series",
+"powertrain": null,
+"trim": "M240i Coupe",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "2 Series",
+"powertrain": null,
+"trim": "M240i xDrive Coupe",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "2 Series",
+"powertrain": null,
+"trim": "228 xDrive Gran Coupe",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "2 Series",
+"powertrain": null,
+"trim": "M235 xDrive Gran Coupe",
+"year": 2027
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "2 Series",
+"powertrain": null,
+"trim": "228 Gran Coupe",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "3 Series",
+"powertrain": null,
+"trim": "M340i xDrive Sedan",
+"year": 2026
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "3 Series",
+"powertrain": null,
+"trim": "M340i Sedan",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "3 Series",
+"powertrain": null,
+"trim": "330i xDrive Sedan",
+"year": 2026
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "3 Series",
+"powertrain": null,
+"trim": "330i Sedan",
+"year": 2026
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "3 Series",
+"powertrain": null,
+"trim": "M350 xDrive Sedan",
+"year": 2027
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "3 Series",
+"powertrain": null,
+"trim": "330 xDrive Sedan",
+"year": 2027
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "3 Series",
+"powertrain": null,
+"trim": "330 Sedan",
+"year": 2027
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "4 Series",
+"powertrain": null,
+"trim": "430i Gran Coupe",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "4 Series",
+"powertrain": null,
+"trim": "430i xDrive Gran Coupe",
+"year": 2026
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "4 Series",
+"powertrain": null,
+"trim": "M440i Gran Coupe",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "4 Series",
+"powertrain": null,
+"trim": "M440i xDrive Gran Coupe",
+"year": 2026
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "4 Series",
+"powertrain": null,
+"trim": "430i Coupe",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "4 Series",
+"powertrain": null,
+"trim": "430i xDrive Coupe",
+"year": 2027
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "4 Series",
+"powertrain": null,
+"trim": "M440i Coupe",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "4 Series",
+"powertrain": null,
+"trim": "M440i xDrive Coupe",
+"year": 2027
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "4 Series",
+"powertrain": null,
+"trim": "430i Convertible",
+"year": 2027
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "4 Series",
+"powertrain": null,
+"trim": "M440i Convertible",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "4 Series",
+"powertrain": null,
+"trim": "430i xDrive Convertible",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "4 Series",
+"powertrain": null,
+"trim": "M440i xDrive Convertible",
+"year": 2027
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "4 Series",
+"powertrain": null,
+"trim": "430i Gran Coupe",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "4 Series",
+"powertrain": null,
+"trim": "430i xDrive Gran Coupe",
+"year": 2027
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "4 Series",
+"powertrain": null,
+"trim": "M440i Gran Coupe",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "4 Series",
+"powertrain": null,
+"trim": "M440i xDrive Gran Coupe",
+"year": 2027
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "5 Series",
+"powertrain": null,
+"trim": "530i Sedan",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "5 Series",
+"powertrain": null,
+"trim": "530i xDrive Sedan",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "5 Series",
+"powertrain": null,
+"trim": "540i xDrive Sedan",
+"year": 2027
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "5 Series",
+"powertrain": null,
+"trim": "550e xDrive Sedan",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "7 Series",
+"powertrain": null,
+"trim": "760i xDrive Sedan",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "7 Series",
+"powertrain": null,
+"trim": "750e xDrive Sedan",
+"year": 2026
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "7 Series",
+"powertrain": null,
+"trim": "740 Sedan",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "7 Series",
+"powertrain": null,
+"trim": "740 xDrive Sedan",
+"year": 2027
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "8 Series",
+"powertrain": null,
+"trim": "840i Gran Coupe",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "8 Series",
+"powertrain": null,
+"trim": "840i xDrive Gran Coupe",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "8 Series",
+"powertrain": null,
+"trim": "M850i xDrive Gran Coupe",
+"year": 2026
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "M2",
+"powertrain": null,
+"trim": "M2 Coupe",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "M2",
+"powertrain": null,
+"trim": "M2 M xDrive Coupe",
+"year": 2027
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "M3",
+"powertrain": null,
+"trim": "M3 Sedan",
+"year": 2027
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "M3",
+"powertrain": null,
+"trim": "M3 Competition",
+"year": 2027
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "M3",
+"powertrain": null,
+"trim": "M3 Competition xDrive Sedan",
+"year": 2027
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "M4",
+"powertrain": null,
+"trim": "M4 Coupe",
+"year": 2027
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "M4",
+"powertrain": null,
+"trim": "M4 Competition xDrive Convertible",
+"year": 2027
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "M4",
+"powertrain": null,
+"trim": "M4 Competition Coupe",
+"year": 2027
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "M4",
+"powertrain": null,
+"trim": "M4 Competition xDrive Coupe",
+"year": 2027
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "M5",
+"powertrain": null,
+"trim": "M5 Sedan",
+"year": 2027
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "M5",
+"powertrain": null,
+"trim": "M5 Touring",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X1",
+"powertrain": null,
+"trim": "X1 xDrive28i",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X1",
+"powertrain": null,
+"trim": "X1 M35i",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X1",
+"powertrain": null,
+"trim": "X1 xDrive28i",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X1",
+"powertrain": null,
+"trim": "X1 M35i",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X2",
+"powertrain": null,
+"trim": "X2 xDrive28i",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X2",
+"powertrain": null,
+"trim": "X2 M35i",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X2",
+"powertrain": null,
+"trim": "X2 xDrive28i",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X2",
+"powertrain": null,
+"trim": "X2 M35i",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X3",
+"powertrain": null,
+"trim": "X3 30 xDrive",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X3",
+"powertrain": null,
+"trim": "X3 M50 xDrive",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X5",
+"powertrain": null,
+"trim": "X5 M60i",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X5",
+"powertrain": null,
+"trim": "X5 xDrive40i",
+"year": 2026
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "X5",
+"powertrain": null,
+"trim": "X5 sDrive40i",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X5",
+"powertrain": null,
+"trim": "X5 xDrive50e",
+"year": 2026
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X5",
+"powertrain": null,
+"trim": "X5 40 xDrive",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X6",
+"powertrain": null,
+"trim": "X6 xDrive40i",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X6",
+"powertrain": null,
+"trim": "X6 M60i",
+"year": 2027
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "X6 M",
+"powertrain": null,
+"trim": "X6 M Competition",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X7",
+"powertrain": null,
+"trim": "X7 xDrive40i",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "X7",
+"powertrain": null,
+"trim": "X7 M60i",
+"year": 2027
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "XM",
+"powertrain": null,
+"trim": "XM Label",
+"year": 2027
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "i3",
+"powertrain": null,
+"trim": "i3 50 xDrive",
+"year": 2027
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "i4",
+"powertrain": null,
+"trim": "i4 eDrive40",
+"year": 2026
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "i4",
+"powertrain": null,
+"trim": "i4 M60",
+"year": 2026
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "i4",
+"powertrain": null,
+"trim": "i4 xDrive40",
+"year": 2026
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "i5",
+"powertrain": null,
+"trim": "i5 M60",
+"year": 2026
+},
+{
+"drive": "rwd",
+"make": "BMW",
+"model": "i5",
+"powertrain": null,
+"trim": "i5 eDrive40",
+"year": 2027
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "i5",
+"powertrain": null,
+"trim": "i5 M60",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "i5",
+"powertrain": null,
+"trim": "i5 xDrive40",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "i7",
+"powertrain": null,
+"trim": "i7 60 xDrive",
+"year": 2027
+},
+{
+"drive": "awd",
+"make": "BMW",
+"model": "i7",
+"powertrain": null,
+"trim": "i7 50 xDrive",
+"year": 2027
+},
+{
+"drive": null,
+"make": "BMW",
+"model": "iX3",
+"powertrain": null,
+"trim": "iX3 50 xDrive",
+"year": 2027
+}
+]
