@@ -142,6 +142,7 @@ def for_config(car, x, rows):
     return s
 
 out, by_config, report, missing = {}, {}, [], []
+found_by_key = {}
 for car in sorted(catalog, key=lambda c: c["key"]):
     found = epa_for(car)
     if not found:
@@ -155,6 +156,7 @@ for car in sorted(catalog, key=lambda c: c["key"]):
         seen.add(shown)
         versions.append(s)
     out[car["key"]] = {"years": sorted({int(r["year"]) for r in found}), "versions": versions}
+    found_by_key[car["key"]] = found
     exact = 0
     for x in configs:
         if x["key"] != car["key"]: continue
@@ -186,7 +188,54 @@ for key, e in extra.items():
                 "kind": "plugIn", "combined": v.get("combined"), "mpge": v.get("mpge"), "electricRangeMiles": v.get("electricRangeMiles"), "source": e["source"]}
     report.append(f"{key} (from {e['source']}, not the EPA file): " + "; ".join(v["name"] for v in e["versions"]))
 
-json.dump({"models": out, "configs": by_config}, open("src/data/mpg.json", "w"), separators=(",", ":"), sort_keys=True)
+# ---- Every configuration gets a figure (Jacob, 2026-12-02: "Absolutely every vehicle configuration and vehicle card
+# on the website MUST have mpg ... find reasonable substitutes"). A configuration without one exact rating gets an
+# estimate, always labelled "Est." and never shown as an EPA rating:
+#  * "leastEfficient": the model's EPA version with the lowest combined MPG (lowest MPGe for electric) among those
+#    with the configuration's drivetrain and powertrain, so the figure never overstates the build.
+#  * "owner": a model the EPA does not rate, from the unloaded owner figures in scripts/epa/not-in-epa-file.json.
+def least_efficient(car_key, x):
+    vs = [r for r in found_by_key.get(car_key, []) if r["year"] == str(x["year"])] or found_by_key.get(car_key, [])
+    if not vs: return None
+    d = [r for r in vs if x["drive"] and r["drive"] in DRV[x["drive"]]]
+    vs = d or vs
+    hyb = bool(HYB.search(x["trim"]))
+    kinds = {KIND.get(r["atvType"], "gas") for r in vs}
+    if hyb and kinds & {"hybrid", "plugIn"}: vs = [r for r in vs if KIND.get(r["atvType"], "gas") in ("hybrid", "plugIn")]
+    elif not hyb and "gas" in kinds: vs = [r for r in vs if KIND.get(r["atvType"], "gas") == "gas"]
+    # Special packages and police, municipal or cab-chassis versions only for a trim that names them.
+    special = re.compile(r"ZR2|AT4X|AEV|Raptor|TRX|Tremor|Mud Terrain|Municipal|Cab Chassis|Police|Pursuit|FFV|Off[- ]?Road", re.I)
+    plain = [r for r in vs if not special.search(r["model"]) or
+             re.search(rf"\b{re.escape(special.search(r['model']).group(0))}\b", x["trim"], re.I)]
+    vs = plain or vs
+    doors = re.search(r"\b([24])[- ]?door", x["trim"], re.I)
+    if doors: vs = [r for r in vs if re.search(rf"\b{doors.group(1)}(dr|-door)\b", r["model"], re.I)] or vs
+    auto = [r for r in vs if not r["trany"].startswith("Manual")]
+    vs = auto or vs
+    score = lambda r: (num(r["comb08"]) or 999)
+    worst = min(vs, key=lambda r: (score(r), label(r)))
+    s = sticker(worst); s["estimate"] = "leastEfficient"; s["name"] = label(worst)
+    return s
+
+def owner_text(lines):
+    first = lines[0]
+    return "Est. " + " / ".join(f'{v.replace("-", "–")} {k.lower()}' for k, v in first["parts"]) + f' ({first["name"]})'
+
+estimates = {}
+for x in configs:
+    sig = f'{x["key"]}|{x["year"]}|{x["trim"]}|{x["drive"] or ""}|{x["body"] or ""}'
+    if sig in by_config: continue
+    m_ = out.get(x["key"], {})
+    if m_.get("estimate"):
+        estimates[sig] = {"estimate": "owner", "text": owner_text(m_["estimate"])}
+    else:
+        s = least_efficient(x["key"], x)
+        if s: estimates[sig] = s
+no_figure = [x for x in configs if f'{x["key"]}|{x["year"]}|{x["trim"]}|{x["drive"] or ""}|{x["body"] or ""}' not in by_config and
+             f'{x["key"]}|{x["year"]}|{x["trim"]}|{x["drive"] or ""}|{x["body"] or ""}' not in estimates]
+print(len(estimates), "configurations get an Est. figure;", len(no_figure), "have none:", sorted({x["key"] for x in no_figure}))
+
+json.dump({"models": out, "configs": by_config, "estimates": estimates}, open("src/data/mpg.json", "w"), separators=(",", ":"), sort_keys=True)
 open("scripts/epa/match-report.txt", "w").write(
     "EPA versions matched to each model (EPA version name, then combined MPG, or range in miles for electric).\n\n" + "\n".join(report) +
     "\n\nNo EPA record found (no MPG shown): " + ", ".join(missing) + "\n")

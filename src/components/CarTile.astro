@@ -3,7 +3,7 @@
 // photo and MSRP; with a trim, that trim; with neither, the model and its lowest verified MSRP. No payments or offers.
 // Clicking a model card opens the model's page. Clicking a configuration card flips it over to show that build's
 // details, with a link on the back to the model's page (Jacob, 2026-11-29). Without JavaScript every card is a link.
-import { epaFor, epaVersions, extraFor, stickerLine } from "../lib/mpg";
+import { epaFor, mpgLine } from "../lib/mpg";
 import { CONFIGS, carImage, carName, carSearchText, carUrl, money, priceLabel, trimImage, type Car, type Config } from "../lib/catalog";
 interface Props { car: Car; trim?: Car["trims"][number]; config?: Config; eager?: boolean; hide?: boolean }
 const { car, trim, config, eager = false, hide = false } = Astro.props;
@@ -35,8 +35,8 @@ const facts: [string, string][] = config
       [config.body && config.body !== car.type ? "Body" : "Type", config.body && config.body !== car.type ? config.body : car.type ?? ""],
       ["Fuel", fuel ?? ""],
       [`All ${car.model}`, range ? `${range} MSRP` : ""],
-      // Fuel economy: the EPA's (or the manufacturer's EPA estimate) for this exact build when one fits; otherwise a pointer.
-      [extraFor(car.key)?.estimate ? "MPG" : "EPA", config ? (epaFor(car.key, config) ? stickerLine(epaFor(car.key, config)!) : extraFor(car.key)?.estimate ? "Est. only, see model page" : epaVersions(car.key).length ? "Depends on engine, see model page" : "") : ""],
+      // Fuel economy: the exact EPA sticker for this build, or a figure labelled "Est." (lib/mpg.ts mpgLine).
+      [config ? mpgLine(car.key, config)?.label ?? "MPG" : "MPG", config ? mpgLine(car.key, config)?.text ?? "" : ""],
     ] as [string, string][]).filter(([, v]) => v)
   : [];
 ---
@@ -67,7 +67,7 @@ const facts: [string, string][] = config
         <p class="b-sub">{sub}</p>
       </div>
       <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      <p class="b-note">MSRP excludes destination.{config && epaFor(car.key, config) && " EPA fuel economy for this build."}</p>
+      <p class="b-note">MSRP excludes destination.{config && (epaFor(car.key, config) ? " EPA fuel economy for this build." : mpgLine(car.key, config)?.estimated ? " Est. = estimated: the least efficient EPA version of this model, or owner figures where the EPA does not rate it." : "")}</p>
       <div class="b-actions">
         <a class="b-link" href={carUrl(car)}>All {car.configs} {car.model} configurations <span aria-hidden="true">→</span></a>
         <button type="button" class="b-back" data-unflip aria-label={`Back to the photo of ${full}`}>Back</button>

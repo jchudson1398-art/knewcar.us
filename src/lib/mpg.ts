@@ -13,7 +13,11 @@ export interface Sticker {
 }
 /** A model the EPA file does not list: the manufacturer's own EPA estimates, or Jacob's "Est." figures. */
 export interface Extra { source?: string; sourceUrl?: string; note?: string; estimate?: { name: string; parts: [string, string][] }[] }
-const D = data as unknown as { models: Record<string, { years?: number[]; versions?: Sticker[] } & Extra>; configs: Record<string, Sticker> };
+const D = data as unknown as {
+  models: Record<string, { years?: number[]; versions?: Sticker[] } & Extra>;
+  configs: Record<string, Sticker>;
+  estimates: Record<string, (Sticker & { estimate: "leastEfficient" }) | { estimate: "owner"; text: string }>;
+};
 /** Where a model's numbers come from, when not the EPA file. */
 export const extraFor = (key: string): Extra | null => (D.models[key] && !D.models[key].years ? D.models[key] : null);
 
@@ -26,6 +30,20 @@ export const epaVersions = (key: string): Sticker[] => D.models[key]?.versions ?
 
 /** The exact sticker for one configuration, or null when more than one EPA rating could fit it. */
 export const epaFor = (key: string, c: Config): Sticker | null => D.configs[`${key}|${c.year}|${c.trim}|${c.drive ?? ""}|${c.body ?? ""}`] ?? null;
+
+/**
+ * The figure every configuration shows (Jacob, 2026-12-02: every configuration must have MPG): its exact EPA
+ * sticker, or else an estimate labelled "Est.": the model's least efficient EPA version for that drivetrain and
+ * powertrain, or, for models the EPA does not rate, the unloaded owner figure.
+ */
+export function mpgLine(key: string, c: Config): { label: string; text: string; estimated: boolean } | null {
+  const exact = epaFor(key, c);
+  if (exact) return { label: exact.source ? `${exact.source} EPA est.` : "EPA", text: stickerLine(exact), estimated: false };
+  const e = D.estimates?.[`${key}|${c.year}|${c.trim}|${c.drive ?? ""}|${c.body ?? ""}`];
+  if (!e) return null;
+  if (e.estimate === "owner") return { label: "MPG", text: e.text, estimated: true };
+  return { label: "MPG", text: `Est. ${stickerLine(e)}`, estimated: true };
+}
 
 /** Sticker numbers as short pairs, for example [["City", "29 MPG"], ["Highway", "37 MPG"], ["Combined", "32 MPG"]]. */
 export function stickerParts(s: Sticker): [string, string][] {

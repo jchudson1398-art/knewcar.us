@@ -1,0 +1,45 @@
+{
+ "_about": "Unloaded fuel economy for Ram heavy-duty pickups, which the EPA does not rate. KnewCar estimate, 2026-12-02 (Jacob: every car must show MPG; find reasonable substitutes). Same basis as the website's owner-reported Chevrolet and GMC heavy-duty figures: typical unloaded owner results for the same engine class. To be checked by Jacob (flag R-53).",
+ "models": {
+  "ram-2500": [
+   {
+    "name": "6.4L HEMI gas V8, unloaded",
+    "parts": [
+     [
+      "Combined",
+      "11-13 MPG"
+     ]
+    ]
+   },
+   {
+    "name": "6.7L Cummins diesel, unloaded",
+    "parts": [
+     [
+      "Highway",
+      "17-20 MPG"
+     ]
+    ]
+   }
+  ],
+  "ram-3500": [
+   {
+    "name": "6.4L HEMI gas V8, unloaded",
+    "parts": [
+     [
+      "Combined",
+      "11-13 MPG"
+     ]
+    ]
+   },
+   {
+    "name": "6.7L Cummins diesel, unloaded",
+    "parts": [
+     [
+      "Highway",
+      "17-20 MPG"
+     ]
+    ]
+   }
+  ]
+ }
+}

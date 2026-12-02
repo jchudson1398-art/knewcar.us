@@ -23,8 +23,8 @@ bmw-x7: 2 EPA versions, 1 of 2 builds with one exact rating
 bmw-xm: 1 EPA versions, 1 of 1 builds with one exact rating
 gmc-acadia: 2 EPA versions, 14 of 14 builds with one exact rating
 gmc-canyon: 10 EPA versions, 6 of 14 builds with one exact rating
-gmc-hummer-ev-pickup: not in the EPA file
-gmc-hummer-ev-suv: not in the EPA file
+gmc-hummer-ev-pickup: 4 EPA versions, 0 of 4 builds with one exact rating
+gmc-hummer-ev-suv: 4 EPA versions, 0 of 4 builds with one exact rating
 gmc-savana-cargo: not in the EPA file
 gmc-savana-passenger: not in the EPA file
 gmc-sierra-1500: 28 EPA versions, 0 of 48 builds with one exact rating
@@ -38,3 +38,14 @@ ram-1500: 14 EPA versions, 4 of 94 builds with one exact rating
 ram-2500: not in the EPA file
 ram-3500: not in the EPA file
 by car ID: 219 of 654 ({'engine': 115, 'wheels': 6, 'trim': 22, 'loose': 76})
+app-only Chevrolet Corvette Grand Sport X: hybrid 18
+app-only Chevrolet Corvette Z06: gas 14
+app-only Chevrolet Corvette ZR1: gas 14
+app-only Chevrolet Corvette ZR1X: hybrid 14
+app-only Hyundai Elantra N: gas 23
+app-only Hyundai Ioniq 6: electric 103
+app-only Hyundai Kona Electric: electric 103
+app-only Hyundai Sonata: gas 26
+app-only Jeep Wagoneer S: electric 83
+app-only Toyota Mirai: electric 72
+app-only Volkswagen ID. Buzz: electric 80

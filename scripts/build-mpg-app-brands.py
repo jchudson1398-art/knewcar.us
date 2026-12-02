@@ -45,9 +45,10 @@ for car in catalog:
 
 # Where the EPA's model name differs from the app's (same mechanism as the website's rules).
 ns["BASE"].update({"ram-1500": "1500", "gmc-sierra-1500": "Sierra", "gmc-sierra-ev": "Sierra", "gmc-yukon-xl": "Yukon",
-                   "bmw-m2": "M", "bmw-m3": "M", "bmw-m4": "M", "bmw-m5": "M", "bmw-x6-m": "X6"})
+                   "bmw-m2": "M", "bmw-m3": "M", "bmw-m4": "M", "bmw-m5": "M", "bmw-x6-m": "X6",
+                   "gmc-hummer-ev-pickup": "Hummer EV", "gmc-hummer-ev-suv": "Hummer EV"})
 ns["ONLY"].update({"gmc-yukon-xl": r"XL", "bmw-m2": r"^M2", "bmw-m3": r"^M3", "bmw-m4": r"^M4", "bmw-m5": r"^M5",
-                   "bmw-x6-m": r"^X6 M Comp"})
+                   "bmw-x6-m": r"^X6 M Comp", "gmc-hummer-ev-pickup": r"Pickup", "gmc-hummer-ev-suv": r"SUV"})
 ns["NOT"].update({"gmc-yukon": r"XL", "gmc-sierra-1500": r"Cab Chassis|Municipal", "bmw-x6": r"^X6 M Comp"})
 ns["catalog"], ns["configs"] = catalog, configs
 
@@ -198,9 +199,82 @@ for b in builds:
         s and basis.__setitem__("trim", basis["trim"] + 1)
     if s: by_id[b["id"]] = s
 report.append(f"by car ID: {len(by_id)} of {len(builds)} ({basis})")
+
+# ---- Every car gets a figure (Jacob, 2026-12-02). Without an exact rating, an estimate labelled "Est.":
+#  * the model's least efficient EPA version with the car's drivetrain (and recorded engine, for GMC), any model
+#    year in the EPA file (the 2026 Hummer EV uses the EPA's 2025 Hummer EV ratings), special packages left out;
+#  * models the EPA has never rated: unloaded owner figures (scripts/epa/not-in-epa-file.json; GMC's twins of the
+#    Chevrolet heavy-duty pickups and vans use the Chevrolet figures; Ram 2500/3500 from app-brands-owner-estimates).
+SPECIAL = re.compile(r"ZR2|AT4X|AEV|Raptor|TRX|Mud Terrain|MT Tires|Municipal|Cab Chassis|Police|FFV|2M20|\bRHO\b|\bHO\b|Warlock|HFE", re.I)
+not_in_epa = json.load(open("scripts/epa/not-in-epa-file.json"))["models"]
+owner_lines = {"gmc-sierra-2500-hd": not_in_epa["chevrolet-silverado-2500-hd"]["lines"],
+               "gmc-sierra-3500-hd": not_in_epa["chevrolet-silverado-3500-hd"]["lines"],
+               "gmc-savana-cargo": not_in_epa["chevrolet-express-cargo"]["lines"],
+               "gmc-savana-passenger": not_in_epa["chevrolet-express-passenger"]["lines"]}
+owner_lines.update(json.load(open("scripts/epa/app-brands-owner-estimates.json"))["models"])
+owner_text = lambda lines: "Est. " + " / ".join(f'{v.replace("-", "–")} {k.lower()}' for k, v in lines[0]["parts"]) + f' ({lines[0]["name"]})'
+all_years = {}
+estimates = {}
+for b in builds:
+    if b["id"] in by_id: continue
+    model = b["model"][len(b["make"]) + 1:] if b["model"].lower().startswith(b["make"].lower() + " ") else b["model"]
+    key = slug(f'{b["make"]} {model}')
+    if key in owner_lines:
+        estimates[b["id"]] = {"estimate": "owner", "text": owner_text(owner_lines[key])}; continue
+    car = next(c for c in catalog if c["key"] == key)
+    if key not in all_years:
+        saved = ns["configs"]; ns["configs"] = [{"key": key, "year": y} for y in (2025, 2026, 2027)]
+        all_years[key] = all_kinds(car); ns["configs"] = saved
+    vs = [r for r in all_years[key] if r["year"] == str(b["year"])] or all_years[key]
+    drive = DRIVE.get((b["drive"] or b["gmc_drive"] or "").upper()) or {"4x4": "4WD", "4x2": "RWD"}.get(b["ram_drive"] or "")
+    if b["gmc_drive"] == "2WD": vs = [r for r in vs if r["drive"] in GM_DRIVE["2WD"]] or vs
+    elif drive: vs = [r for r in vs if r["drive"] in ns["DRV"][drive]] or vs
+    e = ENGINE.get(b["gmc_engine_rpo"] or "")
+    if e: vs = [r for r in vs if (e[0] is None or r["displ"] == e[0]) and r["cylinders"] == str(e[1])] or vs
+    named = lambda r: re.search(rf"\b{re.escape(SPECIAL.search(r['model']).group(0))}\b", b["trim"], re.I)
+    vs = [r for r in vs if not SPECIAL.search(r["model"]) or named(r)] or vs
+    vs = [r for r in vs if not r["trany"].startswith("Manual")] or vs
+    # Ram's 6.2L supercharged V8 is the TRX's engine only.
+    if b["make"] == "Ram" and "TRX" not in b["trim"].upper(): vs = [r for r in vs if r["displ"] != "6.2"] or vs
+    if not vs: continue
+    worst = min(vs, key=lambda r: (ns["num"](r["comb08"]) or 999, ns["label"](r)))
+    s = ns["sticker"](worst); s["estimate"] = "leastEfficient"; s["name"] = ns["label"](worst) + ("" if worst["year"] == str(b["year"]) else f' ({worst["year"]})')
+    estimates[b["id"]] = s
+left = [b for b in builds if b["id"] not in by_id and b["id"] not in estimates]
+print(f"estimates: {len(estimates)}; no figure: {len(left)}", sorted({(b['make'], b['model']) for b in left}))
 print(f"by car ID: {len(by_id)} of {len(builds)} builds ({basis})")
 
-json.dump({"byConfiguration": by_id, "catalog": [{k: c[k] for k in ("key", "make", "model")} for c in catalog], "models": out, "configs": by_config},
+# ---- Models the app sells that the website does not list (Jacob, 2026-12-02: every card shows MPG). Per model the
+# least efficient EPA version of each kind, from any year in the EPA file; shown in the app as "Est.".
+APP_ONLY = {  # (make, app model): (EPA make, EPA base model, version names that belong, version names that do not)
+    ("Chevrolet", "Corvette Grand Sport X"): ("Chevrolet", "Corvette", r"Grand Sport X", None),
+    ("Chevrolet", "Corvette Z06"): ("Chevrolet", "Corvette", r"Z06", None),
+    ("Chevrolet", "Corvette ZR1"): ("Chevrolet", "Corvette", r"ZR1$|Z06", r"ZR1X"),
+    ("Chevrolet", "Corvette ZR1X"): ("Chevrolet", "Corvette", r"ZR1X|E-Ray", None),
+    ("Hyundai", "Elantra N"): ("Hyundai", "Elantra", r"Elantra N$", None),
+    ("Hyundai", "Ioniq 6"): ("Hyundai", "Ioniq 6", None, r" N$"),
+    ("Hyundai", "Kona Electric"): ("Hyundai", "Kona", r"Electric", None),
+    ("Hyundai", "Sonata"): ("Hyundai", "Sonata", None, r"Hybrid|\bN\b"),
+    ("Jeep", "Wagoneer S"): ("Jeep", "Wagoneer", r"Wagoneer S", None),
+    ("Toyota", "Mirai"): ("Toyota", "Mirai", None, None),
+    ("Volkswagen", "ID. Buzz"): ("Volkswagen", "ID. Buzz", None, None)}
+app_only = {}
+for (make, model), (emake, base, only, notre) in APP_ONLY.items():
+    rows = [r for r in ns["rows"] if r["make"] == emake and r["baseModel"] == base and (not only or re.search(only, r["model"]))
+            and (not notre or not re.search(notre, r["model"]))]
+    worst = {}
+    for r in rows:
+        if r["atvType"] == "FCV":     # hydrogen fuel cell: MPGe and range, as the EPA lists them
+            s = {"kind": "electric", "mpge": ns["num"](r["comb08"]), "rangeMiles": ns["num"](r["range"]), "fuel": "hydrogen"}
+        else:
+            s = ns["sticker"](r)
+        k = s["kind"]; v = s.get("mpge") if k == "electric" else s.get("combined")
+        if v and (k not in worst or v < (worst[k].get("mpge") if k == "electric" else worst[k].get("combined"))): worst[k] = s
+    if worst: app_only[f"{make.lower()}|{model.lower()}"] = worst
+    report.append(f"app-only {make} {model}: " + (", ".join(f"{k} {v.get('combined') or v.get('mpge')}" for k, v in worst.items()) or "NOT IN EPA FILE"))
+print("app-only models:", {k: {kk: vv.get("combined") or vv.get("mpge") for kk, vv in v.items()} for k, v in app_only.items()})
+
+json.dump({"appOnlyModels": app_only, "byConfiguration": by_id, "estimatesByConfiguration": estimates, "catalog": [{k: c[k] for k in ("key", "make", "model")} for c in catalog], "models": out, "configs": by_config},
           open("src/data/mpg-app-brands.json", "w"), sort_keys=True)
 open("scripts/epa/match-report-app-brands.txt", "w").write("\n".join(report) + "\n")
 print(f"{len(out)} of {len(catalog)} models matched; {len(by_config)} of {len(configs)} builds with one exact rating")
