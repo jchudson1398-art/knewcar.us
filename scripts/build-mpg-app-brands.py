@@ -94,7 +94,76 @@ for car in sorted(catalog, key=lambda c: c["key"]):
             by_config[f'{x["key"]}|{x["year"]}|{x["trim"]}|{x["drive"] or ""}|'] = s; exact += 1
     report.append(f'{car["key"]}: {len(versions)} EPA versions, {exact} of {sum(1 for x in configs if x["key"] == car["key"])} builds with one exact rating')
 
-json.dump({"catalog": [{k: c[k] for k in ("key", "make", "model")} for c in catalog], "models": out, "configs": by_config},
+# ---- One rating per car ID (Jacob, 2026-12-02: "Yes, use the standard engine and start now"). A card carries its
+# configuration ID but not its engine, so these ratings are keyed by ID.
+#  * GMC: the database records each build's own engine (GM RPO code) and drivetrain. The EPA version with that
+#    engine and drivetrain, as standard equipment: no AT4X, AEV, mud-terrain-tire, municipal, cab-chassis or
+#    flex-fuel version unless the trim is that version; the plain version before a "Sport Mode" one.
+#  * BMW electric models: the EPA rates them per wheel size; the standard wheel comes from BMW's own configurator
+#    capture (scripts/epa/bmw-standard-wheels.json).
+#  * Everything else: the trim and drivetrain match above.
+ENGINE = {  # GM RPO code -> (displacement litres or None, cylinders, diesel); the EPA file has no other 4-cylinder Sierra/Canyon.
+    "L84": ("5.3", 8, False), "L87": ("6.2", 8, False), "L3B": (None, 4, False), "L4B": (None, 4, False),
+    "LZ0": ("3.0", 6, True), "LSD": ("1.5", 4, False), "LK0": ("2.5", 4, False)}
+GM_DRIVE = {"2WD": {"Rear-Wheel Drive", "2-Wheel Drive", "Front-Wheel Drive"}, "4WD": ns["DRV"]["4WD"],
+            "AWD": ns["DRV"]["AWD"], "FWD": ns["DRV"]["FWD"], "RWD": ns["DRV"]["RWD"]}
+OPTION_VERSION = re.compile(r"AT4X|AEV|Mud Terrain|Municipal|Cab Chassis", re.I)
+one = lambda rows: (lambda f: json.loads(f.pop()) if len(f) == 1 else None)({json.dumps(ns["sticker"](r), sort_keys=True) for r in rows})
+
+def gmc_by_engine(b, car, rows):
+    e = ENGINE.get(b["gmc_engine_rpo"] or "")
+    if not e or not b["gmc_drive"]: return None
+    displ, cyl, diesel = e
+    rows = [r for r in rows if r["drive"] in GM_DRIVE.get(b["gmc_drive"], set())
+            and (displ is None or r["displ"] == displ) and r["cylinders"] == str(cyl)
+            and (r["atvType"] == "Diesel") == diesel and r["atvType"] != "FFV"]
+    trim = b["trim"].upper()
+    rows = [r for r in rows if not OPTION_VERSION.search(r["model"]) or
+            any(w in trim and w in r["model"].upper() for w in ("AT4X", "AEV"))]
+    if "AT4X" in trim: rows = [r for r in rows if "AT4X" in r["model"].upper()] or rows
+    plain = [r for r in rows if "sport mode" not in r["model"].lower()]
+    return one(plain or rows)
+
+wheels = json.load(open("scripts/epa/bmw-standard-wheels.json"))
+
+words = lambda s: set(re.findall(r"[a-z]+|\d+", s.lower()))
+
+def bmw_by_wheel(b, car, rows):
+    w = wheels.get(f'{b["year"]}|{(b["ref"] or "").split("|")[-1]}')
+    if not w: return None
+    trim = ns["norm"](b["trim"])
+    hits = []
+    for r in rows:
+        name = r["model"]
+        if f'({w["inches"]} inch' not in name: continue
+        if "Tires" in name and (not w["tires"] or w["tires"] not in name): continue
+        base = ns["norm"](re.sub(r"\(.*?\)", "", name))
+        # "i5 eDrive40" or "i7 50 xDrive" (2027 naming) against the EPA's "i5 eDrive40 Sedan" / "i7 xDrive50 Sedan".
+        if base.startswith(trim) and base[len(trim):] in BODY_WORDS: hits.append(r)
+        elif words(b["trim"]) == words(re.sub(r"\(.*?\)", "", name)) - {"sedan", "coupe", "gran", "touring"}: hits.append(r)
+    return one(hits)
+
+builds = json.load(open("scripts/epa/app-brands-builds.json"))
+by_id, basis = {}, {"engine": 0, "wheels": 0, "trim": 0}
+for b in builds:
+    model = b["model"][len(b["make"]) + 1:] if b["model"].lower().startswith(b["make"].lower() + " ") else b["model"]
+    key = slug(f'{b["make"]} {model}')
+    car = next(c for c in catalog if c["key"] == key)
+    found = ns["epa_for"](car)
+    if not found and car["key"] in out: found = [r for r in ns["rows"] if ns["label"](r) in {v["name"] for v in out[car["key"]]["versions"]}
+                                               and r["make"] == car["make"]]
+    same_year = [r for r in found if r["year"] == str(b["year"])] or found
+    s = None
+    if b["make"] == "GMC": s = gmc_by_engine(b, car, same_year); s and basis.__setitem__("engine", basis["engine"] + 1)
+    if s is None and b["make"] == "BMW": s = bmw_by_wheel(b, car, same_year); s and basis.__setitem__("wheels", basis["wheels"] + 1)
+    if s is None:
+        s = by_config.get(f'{key}|{b["year"]}|{b["trim"]}|{DRIVE.get((b["drive"] or "").upper()) or ""}|')
+        s and basis.__setitem__("trim", basis["trim"] + 1)
+    if s: by_id[b["id"]] = s
+report.append(f"by car ID: {len(by_id)} of {len(builds)} ({basis})")
+print(f"by car ID: {len(by_id)} of {len(builds)} builds ({basis})")
+
+json.dump({"byConfiguration": by_id, "catalog": [{k: c[k] for k in ("key", "make", "model")} for c in catalog], "models": out, "configs": by_config},
           open("src/data/mpg-app-brands.json", "w"), sort_keys=True)
 open("scripts/epa/match-report-app-brands.txt", "w").write("\n".join(report) + "\n")
 print(f"{len(out)} of {len(catalog)} models matched; {len(by_config)} of {len(configs)} builds with one exact rating")
