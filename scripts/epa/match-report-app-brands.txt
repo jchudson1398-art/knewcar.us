@@ -37,4 +37,4 @@ gmc-yukon-xl: 6 EPA versions, 0 of 40 builds with one exact rating
 ram-1500: 14 EPA versions, 4 of 94 builds with one exact rating
 ram-2500: not in the EPA file
 ram-3500: not in the EPA file
-by car ID: 204 of 654 ({'engine': 115, 'wheels': 6, 'trim': 83})
+by car ID: 219 of 654 ({'engine': 115, 'wheels': 6, 'trim': 22, 'loose': 76})

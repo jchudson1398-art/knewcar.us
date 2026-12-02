@@ -146,6 +146,37 @@ def bmw_by_wheel(b, car, rows):
         elif words(b["trim"]) == words(re.sub(r"\(.*?\)", "", name)) - {"sedan", "coupe", "gran", "touring"}: hits.append(r)
     return one(hits)
 
+# BMW, any build the wheel capture does not settle: the EPA versions whose name is the build's trim apart from
+# "xDrive", "M", a body word or a wheel note; plug-in and electric versions included (550e, 750e, i4). Where they
+# differ only by wheel size, the smallest wheel (Jacob, 2026-12-02: "Wheel size ... We'll go with the lower").
+EXTRA_WORDS = {"xdrive", "m", "sedan", "coupe", "gran", "touring", "convertible", "sports", "activity", "vehicle"}
+
+def bmw_loose(b, car, rows):
+    # First the EPA names that contain every word of the trim; only then names that may leave out "xDrive" or "M".
+    return bmw_loose_rule(b, rows, strict=True) or bmw_loose_rule(b, rows, strict=False)
+
+def bmw_loose_rule(b, rows, strict):
+    want = words(b["trim"])
+    drive = DRIVE.get((b["drive"] or "").upper())
+    hits = []
+    for r in rows:
+        have = words(re.sub(r"\(.*?\)", "", r["model"]))
+        if strict and (not want <= have or not (have - want) <= EXTRA_WORDS): continue
+        if not strict and (not (want ^ have) <= EXTRA_WORDS or not (want & have - EXTRA_WORDS)): continue
+        if drive and r["drive"] not in ns["DRV"][drive]: continue
+        hits.append(r)
+    inch = lambda r: int(re.search(r"\((\d{2}) inch", r["model"]).group(1)) if re.search(r"\((\d{2}) inch", r["model"]) else 0
+    if hits and any(inch(r) for r in hits):
+        small = min(inch(r) for r in hits if inch(r))
+        hits = [r for r in hits if inch(r) in (0, small)]
+    return one(hits)
+
+def all_kinds(car):
+    rows = list(ns["epa_for"](car))
+    car["fuel"] = "Electric"; extra = list(ns["epa_for"](car)); car["fuel"] = None
+    name = car["model"]; car["model"] = name + " Plug-in Hybrid"; extra += ns["epa_for"](car); car["model"] = name
+    return rows + [r for r in extra if r not in rows]
+
 builds = json.load(open("scripts/epa/app-brands-builds.json"))
 by_id, basis = {}, {"engine": 0, "wheels": 0, "trim": 0}
 for b in builds:
@@ -159,6 +190,9 @@ for b in builds:
     s = None
     if b["make"] == "GMC": s = gmc_by_engine(b, car, same_year); s and basis.__setitem__("engine", basis["engine"] + 1)
     if s is None and b["make"] == "BMW": s = bmw_by_wheel(b, car, same_year); s and basis.__setitem__("wheels", basis["wheels"] + 1)
+    if s is None and b["make"] == "BMW":
+        rows_all = all_kinds(car); rows_all = [r for r in rows_all if r["year"] == str(b["year"])] or rows_all
+        s = bmw_loose(b, car, rows_all); s and basis.__setitem__("loose", basis.get("loose", 0) + 1)
     if s is None:
         s = by_config.get(f'{key}|{b["year"]}|{b["trim"]}|{DRIVE.get((b["drive"] or "").upper()) or ""}|')
         s and basis.__setitem__("trim", basis["trim"] + 1)
