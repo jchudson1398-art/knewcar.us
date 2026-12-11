@@ -22,14 +22,28 @@ npm run build    # static files in dist/
 ## Car catalog snapshot
 
 Home, Explore and the car pages (`/cars/<make-model>/`) come from a snapshot, not a live query: the catalog tables
-are not readable by logged-out visitors. `src/data/catalog.json` holds, for the eleven brands the app shows, each
+are not readable by logged-out visitors. `src/data/catalog.json` holds, for the 25 brands the app shows, each
 model's make, latest model year, body type, powertrain, the trims of that year with their drivetrains and verified MSRP (destination excluded), and how many
 configurations the app has for the model. `public/img/cars/<key>.webp` is each model's published card photo at
 560px. The site shows MSRP only; no offers.
 
-To refresh after the catalog changes, re-export `scripts/catalog-rows.txt`, `scripts/catalog-categories.json` and
-`scripts/trims.txt` and `scripts/msrp.txt` (formats are in each file and in the script header), run
-`python3 scripts/build-catalog.py scripts/catalog-rows.txt scripts/catalog-categories.json`, and replace the photos.
+`src/data/configs.json` holds every configuration (trim, model year, drivetrain, body) with its own photo in
+`public/img/cfg/`. Only cars that are active, belong to a brand the app shows, and have a published photo are listed.
+
+To refresh after the catalog changes:
+
+1. Run the read-only SELECT in the header of `scripts/export-catalog.py` and save its text as
+   `scripts/catalog-export.txt`.
+2. `python3 scripts/export-catalog.py` writes `catalog-rows.txt`, `trims.txt`, `msrp.txt`, `trim-photos.txt`,
+   `configs.txt` and `config-photos.txt` in `scripts/`, and lists saved photos that changed in
+   `scripts/photo-redo.json` (pass those to the `--redo` option of the photo scripts).
+3. `python3 scripts/body-categories.py path/to/body_category_registry.ts` (the app repository's list) writes
+   `scripts/catalog-categories.json`. A model the app's list has no rule for gets no body type.
+4. `python3 scripts/build-catalog.py scripts/catalog-rows.txt scripts/catalog-categories.json`, then
+   `python3 scripts/build-configs.py`, `python3 scripts/fetch-trim-photos.py`,
+   `python3 scripts/fetch-model-photos.py --prune`, then `build-catalog.py` once more (it notes which trims have a photo).
+5. `python3 scripts/build-mpg.py` for fuel economy. New electric-only or hybrid models go in the lists at the top of
+   `scripts/build-catalog.py`; EPA name differences go in the tables at the top of `scripts/build-mpg.py`.
 
 ## Free site and website upgrade
 

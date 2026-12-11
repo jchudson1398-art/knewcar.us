@@ -47,7 +47,8 @@ export const configsLabel = (n: number) => `${n} ${n === 1 ? "configuration" : "
 export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 export const priceLabel = (c: Car) => (c.msrpFrom ? `From ${money(c.msrpFrom)} MSRP` : "MSRP in the app");
 export const carImage = (c: Car) => `/img/cars/${c.key}.webp`;
-const trimSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// A "+" is kept as "plus", so "PREMIUM" and "PREMIUM+" have their own photos (same rule as scripts/fetch-trim-photos.py).
+const trimSlug = (s: string) => s.toLowerCase().replace(/\+/g, " plus ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 /** The trim's own photo when one was exported, else the model's photo. */
 export const trimImage = (c: Car, t: Car["trims"][number]) => (t.photo ? `/img/trims/${c.key}--${trimSlug(t.name)}.webp` : carImage(c));
 

@@ -1,5 +1,2511 @@
 [
  {
+  "key": "acura-adx",
+  "make": "Acura",
+  "model": "ADX",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 6,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "A-Spec",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 38200,
+    "photo": true
+   },
+   {
+    "name": "A-Spec with Advance",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 42400,
+    "photo": true
+   },
+   {
+    "name": "ADX",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 35000,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 35000,
+  "msrpTo": 42400
+ },
+ {
+  "key": "acura-integra",
+  "make": "Acura",
+  "model": "Integra",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 5,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "A-Spec",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 35950,
+    "photo": true
+   },
+   {
+    "name": "A-Spec with Technology",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 39200,
+    "photo": true
+   },
+   {
+    "name": "Integra",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 33400,
+    "photo": true
+   },
+   {
+    "name": "Type S",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 53900,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 33400,
+  "msrpTo": 53900
+ },
+ {
+  "key": "acura-mdx",
+  "make": "Acura",
+  "model": "MDX",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 8,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "A-Spec",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 62400,
+    "photo": true
+   },
+   {
+    "name": "A-Spec Advance Packages",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 68900,
+    "photo": true
+   },
+   {
+    "name": "Advance",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 66900,
+    "photo": true
+   },
+   {
+    "name": "MDX",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 51800,
+    "photo": true
+   },
+   {
+    "name": "Technology",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 57200,
+    "photo": true
+   },
+   {
+    "name": "Type S Advance",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 75850,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 51800,
+  "msrpTo": 75850
+ },
+ {
+  "key": "acura-rdx",
+  "make": "Acura",
+  "model": "RDX",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 5,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "A-Spec",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 50700,
+    "photo": true
+   },
+   {
+    "name": "A-Spec Advance",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 54850,
+    "photo": true
+   },
+   {
+    "name": "Advance",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 52850,
+    "photo": true
+   },
+   {
+    "name": "RDX",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 45100,
+    "photo": true
+   },
+   {
+    "name": "Technology",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 47700,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 45100,
+  "msrpTo": 54850
+ },
+ {
+  "key": "audi-a3",
+  "make": "Audi",
+  "model": "A3",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "TFSI quattro S tronic",
+    "drive": [],
+    "msrp": 40700,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 40700,
+  "msrpTo": 40700
+ },
+ {
+  "key": "audi-a5",
+  "make": "Audi",
+  "model": "A5",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "TFSI quattro S tronic",
+    "drive": [],
+    "msrp": 50400,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 50400,
+  "msrpTo": 50400
+ },
+ {
+  "key": "audi-a6-sedan",
+  "make": "Audi",
+  "model": "A6 Sedan",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 3,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "TFSI quattro Premium S tronic",
+    "drive": [],
+    "msrp": 64900,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 64900,
+  "msrpTo": 64900
+ },
+ {
+  "key": "audi-a6-sportback-e-tron",
+  "make": "Audi",
+  "model": "A6 Sportback e-tron",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "Premium",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 66700,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 66700,
+  "msrpTo": 66700
+ },
+ {
+  "key": "audi-a8",
+  "make": "Audi",
+  "model": "A8",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "55 TFSI quattro tiptronic",
+    "drive": [],
+    "msrp": 95100,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 95100,
+  "msrpTo": 95100
+ },
+ {
+  "key": "audi-q3",
+  "make": "Audi",
+  "model": "Q3",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "TFSI quattro S tronic",
+    "drive": [],
+    "msrp": 44400,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 44400,
+  "msrpTo": 44400
+ },
+ {
+  "key": "audi-q5",
+  "make": "Audi",
+  "model": "Q5",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "TFSI quattro S tronic",
+    "drive": [],
+    "msrp": 53300,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 53300,
+  "msrpTo": 53300
+ },
+ {
+  "key": "audi-q5-sportback",
+  "make": "Audi",
+  "model": "Q5 Sportback",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "TFSI quattro S tronic",
+    "drive": [],
+    "msrp": 55600,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 55600,
+  "msrpTo": 55600
+ },
+ {
+  "key": "audi-q6-sportback-e-tron",
+  "make": "Audi",
+  "model": "Q6 Sportback e-tron",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 3,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "quattro Premium",
+    "drive": [],
+    "msrp": 68300,
+    "photo": true
+   },
+   {
+    "name": "quattro Premium Plus",
+    "drive": [],
+    "msrp": 72300,
+    "photo": true
+   },
+   {
+    "name": "quattro Prestige",
+    "drive": [],
+    "msrp": 76500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 68300,
+  "msrpTo": 76500
+ },
+ {
+  "key": "audi-q6-e-tron",
+  "make": "Audi",
+  "model": "Q6 e-tron",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 3,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "quattro Premium",
+    "drive": [],
+    "msrp": 64500,
+    "photo": true
+   },
+   {
+    "name": "quattro Premium Plus",
+    "drive": [],
+    "msrp": 69500,
+    "photo": true
+   },
+   {
+    "name": "quattro Prestige",
+    "drive": [],
+    "msrp": 73700,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 64500,
+  "msrpTo": 73700
+ },
+ {
+  "key": "audi-q7",
+  "make": "Audi",
+  "model": "Q7",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 5,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "TFSI quattro Premium Plus tiptronic",
+    "drive": [],
+    "msrp": 75300,
+    "photo": true
+   },
+   {
+    "name": "TFSI quattro Premium tiptronic",
+    "drive": [],
+    "msrp": 70900,
+    "photo": true
+   },
+   {
+    "name": "TFSI quattro Prestige tiptronic",
+    "drive": [],
+    "msrp": 84900,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 70900,
+  "msrpTo": 84900
+ },
+ {
+  "key": "audi-q8",
+  "make": "Audi",
+  "model": "Q8",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 4,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "TFSI quattro Premium Plus Tiptronic",
+    "drive": [],
+    "msrp": 82100,
+    "photo": true
+   },
+   {
+    "name": "TFSI quattro Premium Tiptronic",
+    "drive": [],
+    "msrp": 76900,
+    "photo": true
+   },
+   {
+    "name": "TFSI quattro Prestige Tiptronic",
+    "drive": [],
+    "msrp": 87500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 76900,
+  "msrpTo": 87500
+ },
+ {
+  "key": "audi-q9",
+  "make": "Audi",
+  "model": "Q9",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 3,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "TFSI quattro Premium Plus tiptronic",
+    "drive": [],
+    "msrp": 93300,
+    "photo": true
+   },
+   {
+    "name": "TFSI quattro Premium tiptronic",
+    "drive": [],
+    "msrp": 87700,
+    "photo": true
+   },
+   {
+    "name": "TFSI quattro Prestige tiptronic",
+    "drive": [],
+    "msrp": 102400,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 87700,
+  "msrpTo": 102400
+ },
+ {
+  "key": "audi-rs-3",
+  "make": "Audi",
+  "model": "RS 3",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "Sedan S tronic",
+    "drive": [],
+    "msrp": 67500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 67500,
+  "msrpTo": 67500
+ },
+ {
+  "key": "audi-rs-q8-performance",
+  "make": "Audi",
+  "model": "RS Q8 performance",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "SUV performance Tiptronic",
+    "drive": [],
+    "msrp": 139700,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 139700,
+  "msrpTo": 139700
+ },
+ {
+  "key": "audi-rs-e-tron-gt",
+  "make": "Audi",
+  "model": "RS e-tron GT",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 2,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "RS e-tron GT performance",
+    "drive": [],
+    "msrp": 170500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 170500,
+  "msrpTo": 170500
+ },
+ {
+  "key": "audi-s-e-tron-gt",
+  "make": "Audi",
+  "model": "S e-tron GT",
+  "year": 2026,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 2,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "S e-tron GT Premium Plus",
+    "drive": [],
+    "msrp": 127700,
+    "photo": true
+   },
+   {
+    "name": "S e-tron GT Prestige",
+    "drive": [],
+    "msrp": 137000,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 127700,
+  "msrpTo": 137000
+ },
+ {
+  "key": "audi-s3",
+  "make": "Audi",
+  "model": "S3",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "TFSI S tronic",
+    "drive": [],
+    "msrp": 52500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 52500,
+  "msrpTo": 52500
+ },
+ {
+  "key": "audi-s5",
+  "make": "Audi",
+  "model": "S5",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "TFSI S tronic",
+    "drive": [],
+    "msrp": 63600,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 63600,
+  "msrpTo": 63600
+ },
+ {
+  "key": "audi-s6-sportback-e-tron",
+  "make": "Audi",
+  "model": "S6 Sportback e-tron",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 2,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "e-tron Premium Plus",
+    "drive": [],
+    "msrp": 79600,
+    "photo": true
+   },
+   {
+    "name": "e-tron Prestige",
+    "drive": [],
+    "msrp": 83300,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 79600,
+  "msrpTo": 83300
+ },
+ {
+  "key": "audi-s8",
+  "make": "Audi",
+  "model": "S8",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "L TFSI tiptronic",
+    "drive": [],
+    "msrp": 130000,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 130000,
+  "msrpTo": 130000
+ },
+ {
+  "key": "audi-sq5",
+  "make": "Audi",
+  "model": "SQ5",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "SUV TFSI S tronic",
+    "drive": [],
+    "msrp": 65900,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 65900,
+  "msrpTo": 65900
+ },
+ {
+  "key": "audi-sq5-sportback",
+  "make": "Audi",
+  "model": "SQ5 Sportback",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "TFSI S tronic",
+    "drive": [],
+    "msrp": 67300,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 67300,
+  "msrpTo": 67300
+ },
+ {
+  "key": "audi-sq6-sportback-e-tron",
+  "make": "Audi",
+  "model": "SQ6 Sportback e-tron",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 2,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "e-tron Premium Plus",
+    "drive": [],
+    "msrp": 75600,
+    "photo": true
+   },
+   {
+    "name": "e-tron Prestige",
+    "drive": [],
+    "msrp": 79000,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 75600,
+  "msrpTo": 79000
+ },
+ {
+  "key": "audi-sq6-e-tron",
+  "make": "Audi",
+  "model": "SQ6 e-tron",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 2,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "SQ6 SUV e-tron Premium Plus",
+    "drive": [],
+    "msrp": 73200,
+    "photo": true
+   },
+   {
+    "name": "SQ6 SUV e-tron Prestige",
+    "drive": [],
+    "msrp": 76600,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 73200,
+  "msrpTo": 76600
+ },
+ {
+  "key": "audi-sq7",
+  "make": "Audi",
+  "model": "SQ7",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "SUV TFSI tiptronic",
+    "drive": [],
+    "msrp": 98700,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 98700,
+  "msrpTo": 98700
+ },
+ {
+  "key": "audi-sq8",
+  "make": "Audi",
+  "model": "SQ8",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "SUV TFSI Premium Plus Tiptronic",
+    "drive": [],
+    "msrp": 100600,
+    "photo": true
+   },
+   {
+    "name": "SUV TFSI Prestige Tiptronic",
+    "drive": [],
+    "msrp": 108100,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 100600,
+  "msrpTo": 108100
+ },
+ {
+  "key": "audi-sq9",
+  "make": "Audi",
+  "model": "SQ9",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "SQ9 SUV TFSI tiptronic",
+    "drive": [],
+    "msrp": 118000,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 118000,
+  "msrpTo": 118000
+ },
+ {
+  "key": "bmw-2-series",
+  "make": "BMW",
+  "model": "2 Series",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 12,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "228 Gran Coupe",
+    "drive": [],
+    "msrp": 40000,
+    "photo": true
+   },
+   {
+    "name": "228 xDrive Gran Coupe",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 42000,
+    "photo": true
+   },
+   {
+    "name": "M235 xDrive Gran Coupe",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 50000,
+    "photo": true
+   },
+   {
+    "name": "M240i Coupe",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 53600,
+    "photo": true
+   },
+   {
+    "name": "M240i xDrive Coupe",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 55600,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 40000,
+  "msrpTo": 55600
+ },
+ {
+  "key": "bmw-3-series",
+  "make": "BMW",
+  "model": "3 Series",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 7,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "330 Sedan",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 49900,
+    "photo": true
+   },
+   {
+    "name": "330 xDrive Sedan",
+    "drive": [],
+    "msrp": 51900,
+    "photo": true
+   },
+   {
+    "name": "M350 xDrive Sedan",
+    "drive": [],
+    "msrp": 65900,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 49900,
+  "msrpTo": 65900
+ },
+ {
+  "key": "bmw-4-series",
+  "make": "BMW",
+  "model": "4 Series",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 16,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "430i Convertible",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 61300,
+    "photo": true
+   },
+   {
+    "name": "430i Coupe",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 53300,
+    "photo": true
+   },
+   {
+    "name": "430i Gran Coupe",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 51200,
+    "photo": true
+   },
+   {
+    "name": "430i xDrive Convertible",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 63300,
+    "photo": true
+   },
+   {
+    "name": "430i xDrive Coupe",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 55300,
+    "photo": true
+   },
+   {
+    "name": "430i xDrive Gran Coupe",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 53200,
+    "photo": true
+   },
+   {
+    "name": "M440i Convertible",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 75200,
+    "photo": true
+   },
+   {
+    "name": "M440i Coupe",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 67100,
+    "photo": true
+   },
+   {
+    "name": "M440i Gran Coupe",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 65100,
+    "photo": true
+   },
+   {
+    "name": "M440i xDrive Convertible",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 77200,
+    "photo": true
+   },
+   {
+    "name": "M440i xDrive Coupe",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 69100,
+    "photo": true
+   },
+   {
+    "name": "M440i xDrive Gran Coupe",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 67100,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 51200,
+  "msrpTo": 77200
+ },
+ {
+  "key": "bmw-5-series",
+  "make": "BMW",
+  "model": "5 Series",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 4,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "530i Sedan",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 60500,
+    "photo": true
+   },
+   {
+    "name": "530i xDrive Sedan",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 62800,
+    "photo": true
+   },
+   {
+    "name": "540i xDrive Sedan",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 67700,
+    "photo": true
+   },
+   {
+    "name": "550e xDrive Sedan",
+    "drive": [],
+    "msrp": 75500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 60500,
+  "msrpTo": 75500
+ },
+ {
+  "key": "bmw-7-series",
+  "make": "BMW",
+  "model": "7 Series",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 4,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "740 Sedan",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 99800,
+    "photo": true
+   },
+   {
+    "name": "740 xDrive Sedan",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 102800,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 99800,
+  "msrpTo": 102800
+ },
+ {
+  "key": "bmw-8-series",
+  "make": "BMW",
+  "model": "8 Series",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 3,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "840i Gran Coupe",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 94500,
+    "photo": true
+   },
+   {
+    "name": "840i xDrive Gran Coupe",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 97500,
+    "photo": true
+   },
+   {
+    "name": "M850i xDrive Gran Coupe",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 110500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 94500,
+  "msrpTo": 110500
+ },
+ {
+  "key": "bmw-m2",
+  "make": "BMW",
+  "model": "M2",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "M2 Coupe",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 69500,
+    "photo": true
+   },
+   {
+    "name": "M2 M xDrive Coupe",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 73600,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 69500,
+  "msrpTo": 73600
+ },
+ {
+  "key": "bmw-m3",
+  "make": "BMW",
+  "model": "M3",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 3,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "M3 Competition",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 83500,
+    "photo": true
+   },
+   {
+    "name": "M3 Competition xDrive Sedan",
+    "drive": [],
+    "msrp": 88600,
+    "photo": true
+   },
+   {
+    "name": "M3 Sedan",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 79300,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 79300,
+  "msrpTo": 88600
+ },
+ {
+  "key": "bmw-m4",
+  "make": "BMW",
+  "model": "M4",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 4,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "M4 Competition Coupe",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 86600,
+    "photo": true
+   },
+   {
+    "name": "M4 Competition xDrive Convertible",
+    "drive": [],
+    "msrp": 98600,
+    "photo": true
+   },
+   {
+    "name": "M4 Competition xDrive Coupe",
+    "drive": [],
+    "msrp": 91700,
+    "photo": true
+   },
+   {
+    "name": "M4 Coupe",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 82200,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 82200,
+  "msrpTo": 98600
+ },
+ {
+  "key": "bmw-m5",
+  "make": "BMW",
+  "model": "M5",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "M5 Sedan",
+    "drive": [],
+    "msrp": 123300,
+    "photo": true
+   },
+   {
+    "name": "M5 Touring",
+    "drive": [],
+    "msrp": 125300,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 123300,
+  "msrpTo": 125300
+ },
+ {
+  "key": "bmw-x1",
+  "make": "BMW",
+  "model": "X1",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 4,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "X1 M35i",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 52400,
+    "photo": true
+   },
+   {
+    "name": "X1 xDrive28i",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 43200,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 43200,
+  "msrpTo": 52400
+ },
+ {
+  "key": "bmw-x2",
+  "make": "BMW",
+  "model": "X2",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 4,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "X2 M35i",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 53900,
+    "photo": true
+   },
+   {
+    "name": "X2 xDrive28i",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 44700,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 44700,
+  "msrpTo": 53900
+ },
+ {
+  "key": "bmw-x3",
+  "make": "BMW",
+  "model": "X3",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "X3 30 xDrive",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 51300,
+    "photo": true
+   },
+   {
+    "name": "X3 M50 xDrive",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 66500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 51300,
+  "msrpTo": 66500
+ },
+ {
+  "key": "bmw-x5",
+  "make": "BMW",
+  "model": "X5",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 5,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "X5 40 xDrive",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 72100,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 72100,
+  "msrpTo": 72100
+ },
+ {
+  "key": "bmw-x6",
+  "make": "BMW",
+  "model": "X6",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "X6 M60i",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 98000,
+    "photo": true
+   },
+   {
+    "name": "X6 xDrive40i",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 77300,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 77300,
+  "msrpTo": 98000
+ },
+ {
+  "key": "bmw-x6-m",
+  "make": "BMW",
+  "model": "X6 M",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "X6 M Competition",
+    "drive": [],
+    "msrp": 136100,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 136100,
+  "msrpTo": 136100
+ },
+ {
+  "key": "bmw-x7",
+  "make": "BMW",
+  "model": "X7",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "X7 M60i",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 115000,
+    "photo": true
+   },
+   {
+    "name": "X7 xDrive40i",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 87500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 87500,
+  "msrpTo": 115000
+ },
+ {
+  "key": "bmw-xm",
+  "make": "BMW",
+  "model": "XM",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "XM Label",
+    "drive": [],
+    "msrp": 159600,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 159600,
+  "msrpTo": 159600
+ },
+ {
+  "key": "bmw-i3",
+  "make": "BMW",
+  "model": "i3",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "i3 50 xDrive",
+    "drive": [],
+    "msrp": 61500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 61500,
+  "msrpTo": 61500
+ },
+ {
+  "key": "bmw-i4",
+  "make": "BMW",
+  "model": "i4",
+  "year": 2026,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 3,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "i4 eDrive40",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 57900,
+    "photo": true
+   },
+   {
+    "name": "i4 M60",
+    "drive": [],
+    "msrp": 70700,
+    "photo": true
+   },
+   {
+    "name": "i4 xDrive40",
+    "drive": [],
+    "msrp": 62300,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 57900,
+  "msrpTo": 70700
+ },
+ {
+  "key": "bmw-i5",
+  "make": "BMW",
+  "model": "i5",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 4,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "i5 eDrive40",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 67100,
+    "photo": true
+   },
+   {
+    "name": "i5 M60",
+    "drive": [],
+    "msrp": 84100,
+    "photo": true
+   },
+   {
+    "name": "i5 xDrive40",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 70100,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 67100,
+  "msrpTo": 84100
+ },
+ {
+  "key": "bmw-i7",
+  "make": "BMW",
+  "model": "i7",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 2,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "i7 50 xDrive",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 106200,
+    "photo": true
+   },
+   {
+    "name": "i7 60 xDrive",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 124700,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 106200,
+  "msrpTo": 124700
+ },
+ {
+  "key": "bmw-ix3",
+  "make": "BMW",
+  "model": "iX3",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "iX3 50 xDrive",
+    "drive": [],
+    "msrp": 61500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 61500,
+  "msrpTo": 61500
+ },
+ {
+  "key": "buick-enclave",
+  "make": "Buick",
+  "model": "Enclave",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 12,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Avenir",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 64200,
+    "photo": true
+   },
+   {
+    "name": "Preferred",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 47500,
+    "photo": true
+   },
+   {
+    "name": "Sport Touring",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 50900,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 47500,
+  "msrpTo": 64200
+ },
+ {
+  "key": "buick-encore-gx",
+  "make": "Buick",
+  "model": "Encore GX",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 7,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Avenir",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 31700,
+    "photo": true
+   },
+   {
+    "name": "Preferred",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 26500,
+    "photo": true
+   },
+   {
+    "name": "Sport Touring",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 27700,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 26500,
+  "msrpTo": 31700
+ },
+ {
+  "key": "buick-encore-gx-limited",
+  "make": "Buick",
+  "model": "Encore GX Limited",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 6,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "Avenir",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 31700,
+    "photo": true
+   },
+   {
+    "name": "Preferred",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 26900,
+    "photo": true
+   },
+   {
+    "name": "Sport Touring",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 27700,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 26900,
+  "msrpTo": 31700
+ },
+ {
+  "key": "buick-envision",
+  "make": "Buick",
+  "model": "Envision",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 3,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Avenir",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 50700,
+    "photo": true
+   },
+   {
+    "name": "Preferred",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 41300,
+    "photo": true
+   },
+   {
+    "name": "Sport Touring",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 43800,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 41300,
+  "msrpTo": 50700
+ },
+ {
+  "key": "buick-envista",
+  "make": "Buick",
+  "model": "Envista",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 3,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Avenir",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 29500,
+    "photo": true
+   },
+   {
+    "name": "Preferred",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 24700,
+    "photo": true
+   },
+   {
+    "name": "Sport Touring",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 26500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 24700,
+  "msrpTo": 29500
+ },
+ {
+  "key": "cadillac-ct5",
+  "make": "Cadillac",
+  "model": "CT5",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 4,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "PREMIUM LUXURY",
+    "drive": [
+     "AWD",
+     "RWD"
+    ],
+    "msrp": 49200,
+    "photo": true
+   },
+   {
+    "name": "SPORT",
+    "drive": [
+     "AWD",
+     "RWD"
+    ],
+    "msrp": 50200,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 49200,
+  "msrpTo": 50200
+ },
+ {
+  "key": "cadillac-ct5-v-series",
+  "make": "Cadillac",
+  "model": "CT5 V-SERIES",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 4,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "V-SERIES",
+    "drive": [
+     "AWD",
+     "RWD"
+    ],
+    "msrp": 58300,
+    "photo": true
+   },
+   {
+    "name": "V-SERIES BLACKWING",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": null,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 58300,
+  "msrpTo": 58300
+ },
+ {
+  "key": "cadillac-escalade",
+  "make": "Cadillac",
+  "model": "ESCALADE",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 18,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "LUXURY",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 103900,
+    "photo": true
+   },
+   {
+    "name": "PLATINUM LUXURY",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 125900,
+    "photo": true
+   },
+   {
+    "name": "PLATINUM SPORT",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 126500,
+    "photo": true
+   },
+   {
+    "name": "SPORT",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 104600,
+    "photo": true
+   },
+   {
+    "name": "V-SERIES",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 171000,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 103900,
+  "msrpTo": 171000
+ },
+ {
+  "key": "cadillac-escalade-esv",
+  "make": "Cadillac",
+  "model": "ESCALADE ESV",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 18,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "LUXURY",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 106900,
+    "photo": true
+   },
+   {
+    "name": "PLATINUM LUXURY",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 128900,
+    "photo": true
+   },
+   {
+    "name": "PLATINUM SPORT",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 129500,
+    "photo": true
+   },
+   {
+    "name": "SPORT",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 107600,
+    "photo": true
+   },
+   {
+    "name": "V-SERIES",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 174000,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 106900,
+  "msrpTo": 174000
+ },
+ {
+  "key": "cadillac-escalade-iq",
+  "make": "Cadillac",
+  "model": "ESCALADE IQ",
+  "year": 2026,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 4,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "LUXURY",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 127405,
+    "photo": true
+   },
+   {
+    "name": "PREMIUM LUXURY",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 147705,
+    "photo": true
+   },
+   {
+    "name": "PREMIUM SPORT",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 148205,
+    "photo": true
+   },
+   {
+    "name": "SPORT",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 127905,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 127405,
+  "msrpTo": 148205
+ },
+ {
+  "key": "cadillac-escalade-iql",
+  "make": "Cadillac",
+  "model": "ESCALADE IQL",
+  "year": 2026,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 4,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "LUXURY",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 130405,
+    "photo": true
+   },
+   {
+    "name": "PREMIUM LUXURY",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 150705,
+    "photo": true
+   },
+   {
+    "name": "PREMIUM SPORT",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 151205,
+    "photo": true
+   },
+   {
+    "name": "SPORT",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 130905,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 130405,
+  "msrpTo": 151205
+ },
+ {
+  "key": "cadillac-lyriq",
+  "make": "Cadillac",
+  "model": "LYRIQ",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 28,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "LUXURY",
+    "drive": [
+     "AWD",
+     "RWD"
+    ],
+    "msrp": 60100,
+    "photo": true
+   },
+   {
+    "name": "PREMIUM LUXURY",
+    "drive": [
+     "AWD",
+     "RWD"
+    ],
+    "msrp": 64100,
+    "photo": true
+   },
+   {
+    "name": "PREMIUM SPORT",
+    "drive": [
+     "AWD",
+     "RWD"
+    ],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "SIGNATURE LUXURY",
+    "drive": [
+     "AWD",
+     "RWD"
+    ],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "SIGNATURE SPORT",
+    "drive": [
+     "AWD",
+     "RWD"
+    ],
+    "msrp": 68100,
+    "photo": true
+   },
+   {
+    "name": "SPORT",
+    "drive": [
+     "AWD",
+     "RWD"
+    ],
+    "msrp": 60700,
+    "photo": true
+   },
+   {
+    "name": "V-SERIES",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 79400,
+    "photo": true
+   },
+   {
+    "name": "V-SERIES PREMIUM",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 84600,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 60100,
+  "msrpTo": 84600
+ },
+ {
+  "key": "cadillac-optiq",
+  "make": "Cadillac",
+  "model": "OPTIQ",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 18,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "LUXURY",
+    "drive": [
+     "AWD",
+     "RWD"
+    ],
+    "msrp": 49995,
+    "photo": true
+   },
+   {
+    "name": "PREMIUM LUXURY",
+    "drive": [
+     "AWD",
+     "RWD"
+    ],
+    "msrp": 53200,
+    "photo": true
+   },
+   {
+    "name": "PREMIUM SPORT",
+    "drive": [
+     "AWD",
+     "RWD"
+    ],
+    "msrp": 53700,
+    "photo": true
+   },
+   {
+    "name": "SPORT",
+    "drive": [
+     "AWD",
+     "RWD"
+    ],
+    "msrp": 50600,
+    "photo": true
+   },
+   {
+    "name": "V-SERIES",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 67500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 49995,
+  "msrpTo": 67500
+ },
+ {
+  "key": "cadillac-vistiq",
+  "make": "Cadillac",
+  "model": "VISTIQ",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 4,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "LUXURY",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 78400,
+    "photo": true
+   },
+   {
+    "name": "PLATINUM",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 97500,
+    "photo": true
+   },
+   {
+    "name": "PREMIUM LUXURY",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 92900,
+    "photo": true
+   },
+   {
+    "name": "SPORT",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 79000,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 78400,
+  "msrpTo": 97500
+ },
+ {
+  "key": "cadillac-xt5",
+  "make": "Cadillac",
+  "model": "XT5",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 7,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "LUXURY",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 44800,
+    "photo": true
+   },
+   {
+    "name": "PREMIUM LUXURY",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 53500,
+    "photo": true
+   },
+   {
+    "name": "SPORT",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 62800,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 44800,
+  "msrpTo": 62800
+ },
+ {
   "key": "chevrolet-blazer",
   "make": "Chevrolet",
   "model": "Blazer",
@@ -1120,13 +3626,220 @@
   "msrpTo": 25700
  },
  {
+  "key": "chrysler-pacifica",
+  "make": "Chrysler",
+  "model": "Pacifica",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 13,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Limited",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 48095,
+    "photo": true
+   },
+   {
+    "name": "LX",
+    "drive": [],
+    "msrp": 41595,
+    "photo": true
+   },
+   {
+    "name": "Pinnacle",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 54910,
+    "photo": true
+   },
+   {
+    "name": "Select",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 43645,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 41595,
+  "msrpTo": 54910
+ },
+ {
+  "key": "chrysler-voyager",
+  "make": "Chrysler",
+  "model": "Voyager",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 1,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "LX",
+    "drive": [],
+    "msrp": 41395,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 41395,
+  "msrpTo": 41395
+ },
+ {
+  "key": "dodge-charger",
+  "make": "Dodge",
+  "model": "Charger",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 22,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Daytona Scat Pack Plus",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 77490,
+    "photo": true
+   },
+   {
+    "name": "R/T",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 49995,
+    "photo": true
+   },
+   {
+    "name": "R/T Plus",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 54990,
+    "photo": true
+   },
+   {
+    "name": "Scat Pack",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 55845,
+    "photo": true
+   },
+   {
+    "name": "Scat Pack Plus",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 60840,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 49995,
+  "msrpTo": 77490
+ },
+ {
+  "key": "dodge-durango",
+  "make": "Dodge",
+  "model": "Durango",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 21,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "GT AWD HEMI V8",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 43875,
+    "photo": true
+   },
+   {
+    "name": "GT Plus AWD HEMI V8",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 47475,
+    "photo": true
+   },
+   {
+    "name": "GT Premium AWD HEMI V8",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 50475,
+    "photo": true
+   },
+   {
+    "name": "R/T 392",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 51745,
+    "photo": true
+   },
+   {
+    "name": "R/T 392 Plus",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 55645,
+    "photo": true
+   },
+   {
+    "name": "R/T 392 Premium",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 58345,
+    "photo": true
+   },
+   {
+    "name": "SRT Hellcat",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 81495,
+    "photo": true
+   },
+   {
+    "name": "SRT Hellcat Jailbreak",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 82490,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 43875,
+  "msrpTo": 82490
+ },
+ {
   "key": "ford-bronco",
   "make": "Ford",
   "model": "Bronco",
   "year": 2026,
   "type": "SUV",
   "fuel": null,
-  "configs": 7,
+  "configs": 9,
   "years": [
    2026
   ],
@@ -1460,7 +4173,7 @@
   "year": 2026,
   "type": "Truck",
   "fuel": "Hybrid available",
-  "configs": 6,
+  "configs": 8,
   "years": [
    2026
   ],
@@ -1532,7 +4245,7 @@
    {
     "name": "Dark Horse",
     "drive": [],
-    "msrp": 64080,
+    "msrp": 65080,
     "photo": true,
     "lbMin": 3741,
     "lbMax": 4012,
@@ -1716,7 +4429,7 @@
    {
     "name": "F-250 King Ranch",
     "drive": [],
-    "msrp": 78575,
+    "msrp": 78725,
     "photo": true,
     "lbMin": 6480,
     "lbMax": 6480,
@@ -1725,7 +4438,7 @@
    {
     "name": "F-250 Lariat",
     "drive": [],
-    "msrp": 62975,
+    "msrp": 63125,
     "photo": true,
     "lbMin": 6124,
     "lbMax": 6124,
@@ -1734,7 +4447,7 @@
    {
     "name": "F-250 Platinum",
     "drive": [],
-    "msrp": 79465,
+    "msrp": 79615,
     "photo": true,
     "lbMin": 6480,
     "lbMax": 6480,
@@ -1743,7 +4456,7 @@
    {
     "name": "F-250 XL",
     "drive": [],
-    "msrp": 45975,
+    "msrp": 46125,
     "photo": true,
     "lbMin": 5691,
     "lbMax": 6348,
@@ -1752,7 +4465,7 @@
    {
     "name": "F-250 XLT",
     "drive": [],
-    "msrp": 49275,
+    "msrp": 49425,
     "photo": true,
     "lbMin": 6124,
     "lbMax": 6124,
@@ -1761,7 +4474,7 @@
    {
     "name": "F-350 King Ranch",
     "drive": [],
-    "msrp": 79880,
+    "msrp": 80030,
     "photo": true,
     "lbMin": 6784,
     "lbMax": 6979,
@@ -1770,7 +4483,7 @@
    {
     "name": "F-350 Lariat",
     "drive": [],
-    "msrp": 64280,
+    "msrp": 64430,
     "photo": true,
     "lbMin": 6393,
     "lbMax": 6779,
@@ -1779,7 +4492,7 @@
    {
     "name": "F-350 Platinum",
     "drive": [],
-    "msrp": 80770,
+    "msrp": 80920,
     "photo": true,
     "lbMin": 6784,
     "lbMax": 7342,
@@ -1788,7 +4501,7 @@
    {
     "name": "F-350 XL",
     "drive": [],
-    "msrp": 47280,
+    "msrp": 47430,
     "photo": true,
     "lbMin": 6335,
     "lbMax": 6335,
@@ -1797,7 +4510,7 @@
    {
     "name": "F-350 XLT",
     "drive": [],
-    "msrp": 50580,
+    "msrp": 50730,
     "photo": true,
     "lbMin": 6393,
     "lbMax": 6779,
@@ -1849,7 +4562,7 @@
     "lbThird": true
    }
   ],
-  "msrpFrom": 45975,
+  "msrpFrom": 46125,
   "msrpTo": 97985
  },
  {
@@ -1885,6 +4598,1050 @@
   ],
   "msrpFrom": 59680,
   "msrpTo": 62665
+ },
+ {
+  "key": "gmc-acadia",
+  "make": "GMC",
+  "model": "Acadia",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 14,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AT4",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 52700,
+    "photo": true
+   },
+   {
+    "name": "Denali",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 58900,
+    "photo": true
+   },
+   {
+    "name": "Denali Ultimate",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 63400,
+    "photo": true
+   },
+   {
+    "name": "Elevation",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 43900,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 43900,
+  "msrpTo": 63400
+ },
+ {
+  "key": "gmc-canyon",
+  "make": "GMC",
+  "model": "Canyon",
+  "year": 2027,
+  "type": "Truck",
+  "fuel": null,
+  "configs": 10,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AT4",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "AT4X",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Denali",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Elevation",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": null,
+    "photo": true
+   }
+  ],
+  "msrpFrom": null,
+  "msrpTo": null
+ },
+ {
+  "key": "gmc-hummer-ev-pickup",
+  "make": "GMC",
+  "model": "Hummer EV Pickup",
+  "year": 2026,
+  "type": "Truck",
+  "fuel": "Electric",
+  "configs": 2,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "2X",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 97200,
+    "photo": true
+   },
+   {
+    "name": "3X",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 105300,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 97200,
+  "msrpTo": 105300
+ },
+ {
+  "key": "gmc-hummer-ev-suv",
+  "make": "GMC",
+  "model": "Hummer EV SUV",
+  "year": 2026,
+  "type": "SUV",
+  "fuel": "Electric",
+  "configs": 2,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "2X",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 97200,
+    "photo": true
+   },
+   {
+    "name": "3X",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 105300,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 97200,
+  "msrpTo": 105300
+ },
+ {
+  "key": "gmc-savana-cargo",
+  "make": "GMC",
+  "model": "Savana Cargo",
+  "year": 2027,
+  "type": "Van",
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Work Van",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   }
+  ],
+  "msrpFrom": null,
+  "msrpTo": null
+ },
+ {
+  "key": "gmc-savana-passenger",
+  "make": "GMC",
+  "model": "Savana Passenger",
+  "year": 2027,
+  "type": "Van",
+  "fuel": null,
+  "configs": 4,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "LS",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "LT",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   }
+  ],
+  "msrpFrom": null,
+  "msrpTo": null
+ },
+ {
+  "key": "gmc-sierra-1500",
+  "make": "GMC",
+  "model": "Sierra 1500",
+  "year": 2027,
+  "type": "Truck",
+  "fuel": null,
+  "configs": 9,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AT4",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "AT4X",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Denali",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Denali Ultimate",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Elevation",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Pro",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   }
+  ],
+  "msrpFrom": null,
+  "msrpTo": null
+ },
+ {
+  "key": "gmc-sierra-2500-hd",
+  "make": "GMC",
+  "model": "Sierra 2500 HD",
+  "year": 2026,
+  "type": "Truck",
+  "fuel": null,
+  "configs": 7,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AT4",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "AT4X",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Denali",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Denali Ultimate",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Pro",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "SLE",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "SLT",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   }
+  ],
+  "msrpFrom": null,
+  "msrpTo": null
+ },
+ {
+  "key": "gmc-sierra-3500-hd",
+  "make": "GMC",
+  "model": "Sierra 3500 HD",
+  "year": 2026,
+  "type": "Truck",
+  "fuel": null,
+  "configs": 6,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AT4",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Denali",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Denali Ultimate",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Pro",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "SLE",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "SLT",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   }
+  ],
+  "msrpFrom": null,
+  "msrpTo": null
+ },
+ {
+  "key": "gmc-sierra-ev",
+  "make": "GMC",
+  "model": "Sierra EV",
+  "year": 2027,
+  "type": "Truck",
+  "fuel": "Electric",
+  "configs": 13,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AT4 Extended Range",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 79500,
+    "photo": true
+   },
+   {
+    "name": "AT4 Max Range",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 89800,
+    "photo": true
+   },
+   {
+    "name": "Denali Extended Range",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 78100,
+    "photo": true
+   },
+   {
+    "name": "Denali Max Range",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 98800,
+    "photo": true
+   },
+   {
+    "name": "Elevation Extended Range",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 71100,
+    "photo": true
+   },
+   {
+    "name": "Elevation Standard Range",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 62900,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 62900,
+  "msrpTo": 98800
+ },
+ {
+  "key": "gmc-terrain",
+  "make": "GMC",
+  "model": "Terrain",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 8,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AT4",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 39400,
+    "photo": true
+   },
+   {
+    "name": "Denali",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 42200,
+    "photo": true
+   },
+   {
+    "name": "Elevation",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 30700,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 30700,
+  "msrpTo": 42200
+ },
+ {
+  "key": "gmc-yukon",
+  "make": "GMC",
+  "model": "Yukon",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 12,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AT4",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "AT4 Ultimate",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Denali",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Denali Ultimate",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Elevation",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 73200,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 73200,
+  "msrpTo": 73200
+ },
+ {
+  "key": "gmc-yukon-xl",
+  "make": "GMC",
+  "model": "Yukon XL",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 12,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AT4",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "AT4 Ultimate",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Denali",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Denali Ultimate",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Elevation",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 76200,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 76200,
+  "msrpTo": 76200
+ },
+ {
+  "key": "genesis-electrified-gv70",
+  "make": "Genesis",
+  "model": "Electrified GV70",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 3,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "ADVANCED AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 66300,
+    "photo": true
+   },
+   {
+    "name": "AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 58500,
+    "photo": true
+   },
+   {
+    "name": "PRESTIGE AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 70650,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 58500,
+  "msrpTo": 70650
+ },
+ {
+  "key": "genesis-g70",
+  "make": "Genesis",
+  "model": "G70",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 15,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "2.5T AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 45800,
+    "photo": true
+   },
+   {
+    "name": "2.5T PRESTIGE GRAPHITE AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 53800,
+    "photo": true
+   },
+   {
+    "name": "2.5T RWD",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 43800,
+    "photo": true
+   },
+   {
+    "name": "2.5T SPORT ADVANCED AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 49250,
+    "photo": true
+   },
+   {
+    "name": "2.5T SPORT ADVANCED RWD",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 47250,
+    "photo": true
+   },
+   {
+    "name": "2.5T SPORT PRESTIGE AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 52800,
+    "photo": true
+   },
+   {
+    "name": "2.5T SPORT PRESTIGE RWD",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 50800,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 43800,
+  "msrpTo": 53800
+ },
+ {
+  "key": "genesis-g80",
+  "make": "Genesis",
+  "model": "G80",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 5,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "2.5T ADVANCED AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 64550,
+    "photo": true
+   },
+   {
+    "name": "2.5T AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 59450,
+    "photo": true
+   },
+   {
+    "name": "2.5T SPORT PRESTIGE AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 70450,
+    "photo": true
+   },
+   {
+    "name": "3.5T PRESTIGE BLACK AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 80150,
+    "photo": true
+   },
+   {
+    "name": "3.5T SPORT PRESTIGE AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 79150,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 59450,
+  "msrpTo": 80150
+ },
+ {
+  "key": "genesis-g90",
+  "make": "Genesis",
+  "model": "G90",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 3,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "3.5T AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 92700,
+    "photo": true
+   },
+   {
+    "name": "3.5T E-SC AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 103000,
+    "photo": true
+   },
+   {
+    "name": "3.5T E-SC PRESTIGE BLACK AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 105750,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 92700,
+  "msrpTo": 105750
+ },
+ {
+  "key": "genesis-gv60",
+  "make": "Genesis",
+  "model": "GV60",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 3,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 49950,
+    "photo": true
+   },
+   {
+    "name": "PRESTIGE AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 57500,
+    "photo": true
+   },
+   {
+    "name": "RWD",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 46250,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 46250,
+  "msrpTo": 57500
+ },
+ {
+  "key": "genesis-gv60-magma",
+  "make": "Genesis",
+  "model": "GV60 Magma",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 69950,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 69950,
+  "msrpTo": 69950
+ },
+ {
+  "key": "genesis-gv70",
+  "make": "Genesis",
+  "model": "GV70",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 6,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "2.5T ADVANCED AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 57050,
+    "photo": true
+   },
+   {
+    "name": "2.5T AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 49350,
+    "photo": true
+   },
+   {
+    "name": "2.5T SELECT AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 52550,
+    "photo": true
+   },
+   {
+    "name": "2.5T SPORT PRESTIGE AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 61550,
+    "photo": true
+   },
+   {
+    "name": "3.5T PRESTIGE GRAPHITE AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 71700,
+    "photo": true
+   },
+   {
+    "name": "3.5T SPORT PRESTIGE AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 70500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 49350,
+  "msrpTo": 71700
+ },
+ {
+  "key": "genesis-gv80",
+  "make": "Genesis",
+  "model": "GV80",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 16,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "2.5T ADVANCED AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 68900,
+    "photo": true
+   },
+   {
+    "name": "2.5T AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 61200,
+    "photo": true
+   },
+   {
+    "name": "2.5T PRESTIGE AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 74000,
+    "photo": true
+   },
+   {
+    "name": "2.5T RWD",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 58850,
+    "photo": true
+   },
+   {
+    "name": "2.5T SELECT AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 64850,
+    "photo": true
+   },
+   {
+    "name": "3.5T ADVANCED AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 76250,
+    "photo": true
+   },
+   {
+    "name": "3.5T PRESTIGE AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 83100,
+    "photo": true
+   },
+   {
+    "name": "3.5T PRESTIGE BLACK AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 84100,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 58850,
+  "msrpTo": 84100
+ },
+ {
+  "key": "genesis-gv80-coupe",
+  "make": "Genesis",
+  "model": "GV80 Coupe",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 6,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "3.5T ADVANCED AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 77200,
+    "photo": true
+   },
+   {
+    "name": "3.5T E-SC PRESTIGE AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 88500,
+    "photo": true
+   },
+   {
+    "name": "3.5T E-SC PRESTIGE BLACK AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 90200,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 77200,
+  "msrpTo": 90200
  },
  {
   "key": "honda-accord",
@@ -1969,95 +5726,13 @@
   "msrpTo": 39495
  },
  {
-  "key": "honda-civic",
-  "make": "Honda",
-  "model": "Civic",
-  "year": 2026,
-  "type": "Sedan",
-  "fuel": "Hybrid available",
-  "configs": 9,
-  "years": [
-   2026
-  ],
-  "trims": [
-   {
-    "name": "LX",
-    "drive": [
-     "FWD"
-    ],
-    "msrp": 24695,
-    "photo": true,
-    "lbMin": 2875,
-    "lbMax": 2875,
-    "lbThird": true
-   },
-   {
-    "name": "Si",
-    "drive": [
-     "FWD"
-    ],
-    "msrp": 31495,
-    "photo": true,
-    "lbMin": 2952,
-    "lbMax": 2952,
-    "lbThird": true
-   },
-   {
-    "name": "Sport",
-    "drive": [
-     "FWD"
-    ],
-    "msrp": 26695,
-    "photo": true,
-    "lbMin": 2926,
-    "lbMax": 2976,
-    "lbThird": true
-   },
-   {
-    "name": "Sport Hybrid",
-    "drive": [
-     "FWD"
-    ],
-    "msrp": 29395,
-    "photo": true,
-    "lbMin": 3208,
-    "lbMax": 3252,
-    "lbThird": true
-   },
-   {
-    "name": "Sport Touring Hybrid",
-    "drive": [
-     "FWD"
-    ],
-    "msrp": 32395,
-    "photo": true,
-    "lbMin": 3252,
-    "lbMax": 3289,
-    "lbThird": true
-   },
-   {
-    "name": "Type R",
-    "drive": [
-     "FWD"
-    ],
-    "msrp": 47395,
-    "photo": true,
-    "lbMin": 3188,
-    "lbMax": 3188,
-    "lbThird": true
-   }
-  ],
-  "msrpFrom": 24695,
-  "msrpTo": 47395
- },
- {
   "key": "honda-cr-v",
   "make": "Honda",
   "model": "CR-V",
   "year": 2027,
   "type": "SUV",
   "fuel": "Hybrid available",
-  "configs": 19,
+  "configs": 24,
   "years": [
    2027,
    2026
@@ -2150,15 +5825,98 @@
   "msrpTo": 42950
  },
  {
+  "key": "honda-civic",
+  "make": "Honda",
+  "model": "Civic",
+  "year": 2026,
+  "type": "Sedan",
+  "fuel": "Hybrid available",
+  "configs": 9,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "LX",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 24695,
+    "photo": true,
+    "lbMin": 2875,
+    "lbMax": 2875,
+    "lbThird": true
+   },
+   {
+    "name": "Si",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 31495,
+    "photo": true,
+    "lbMin": 2952,
+    "lbMax": 2952,
+    "lbThird": true
+   },
+   {
+    "name": "Sport",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 26695,
+    "photo": true,
+    "lbMin": 2926,
+    "lbMax": 2976,
+    "lbThird": true
+   },
+   {
+    "name": "Sport Hybrid",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 29395,
+    "photo": true,
+    "lbMin": 3208,
+    "lbMax": 3252,
+    "lbThird": true
+   },
+   {
+    "name": "Sport Touring Hybrid",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 32395,
+    "photo": true,
+    "lbMin": 3252,
+    "lbMax": 3289,
+    "lbThird": true
+   },
+   {
+    "name": "Type R",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 47395,
+    "photo": true,
+    "lbMin": 3188,
+    "lbMax": 3188,
+    "lbThird": true
+   }
+  ],
+  "msrpFrom": 24695,
+  "msrpTo": 47395
+ },
+ {
   "key": "honda-hr-v",
   "make": "Honda",
   "model": "HR-V",
   "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 6,
+  "configs": 12,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
@@ -2208,7 +5966,7 @@
   "year": 2027,
   "type": "Minivan",
   "fuel": null,
-  "configs": 7,
+  "configs": 8,
   "years": [
    2027,
    2026
@@ -2447,9 +6205,10 @@
   "year": 2027,
   "type": "Coupe",
   "fuel": "Hybrid",
-  "configs": 2,
+  "configs": 4,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
@@ -2700,7 +6459,7 @@
   "year": 2026,
   "type": "Sedan",
   "fuel": "Hybrid",
-  "configs": 3,
+  "configs": 4,
   "years": [
    2026
   ],
@@ -2737,10 +6496,43 @@
     "lbMin": 3069,
     "lbMax": 3069,
     "lbThird": false
+   },
+   {
+    "name": "SEL Sport Plus",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 27300,
+    "photo": true
    }
   ],
   "msrpFrom": 25650,
   "msrpTo": 30000
+ },
+ {
+  "key": "hyundai-elantra-n",
+  "make": "Hyundai",
+  "model": "ELANTRA N",
+  "year": 2026,
+  "type": "Sedan",
+  "fuel": null,
+  "configs": 3,
+  "years": [
+   2026,
+   2025
+  ],
+  "trims": [
+   {
+    "name": "N",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 35300,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 35300,
+  "msrpTo": 35300
  },
  {
   "key": "hyundai-ioniq-5",
@@ -2749,9 +6541,10 @@
   "year": 2027,
   "type": "SUV",
   "fuel": "Electric",
-  "configs": 8,
+  "configs": 16,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
@@ -2932,7 +6725,7 @@
   "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 6,
+  "configs": 16,
   "years": [
    2027,
    2026
@@ -2941,28 +6734,48 @@
    {
     "name": "Limited",
     "drive": [
-     "AWD"
+     "AWD",
+     "FWD"
     ],
-    "msrp": 34035,
+    "msrp": 32535,
     "photo": true,
     "lbMin": 3505,
     "lbMax": 3505,
     "lbThird": false
    },
    {
+    "name": "SE",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 25500,
+    "photo": true
+   },
+   {
     "name": "SEL Premium",
     "drive": [
-     "AWD"
+     "AWD",
+     "FWD"
     ],
-    "msrp": 29925,
+    "msrp": 28425,
     "photo": true,
     "lbMin": 3461,
     "lbMax": 3461,
     "lbThird": false
+   },
+   {
+    "name": "SEL Sport",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 26825,
+    "photo": true
    }
   ],
-  "msrpFrom": 29925,
-  "msrpTo": 34035
+  "msrpFrom": 25500,
+  "msrpTo": 32535
  },
  {
   "key": "hyundai-palisade",
@@ -3133,64 +6946,26 @@
   "key": "hyundai-santa-cruz",
   "make": "Hyundai",
   "model": "SANTA CRUZ",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 7,
+  "configs": 9,
   "years": [
+   2027,
    2026
   ],
   "trims": [
    {
-    "name": "Limited",
+    "name": "XRT",
     "drive": [
      "AWD"
     ],
-    "msrp": 43700,
-    "photo": true,
-    "lbMin": 4191,
-    "lbMax": 4191,
-    "lbThird": false
-   },
-   {
-    "name": "SE",
-    "drive": [
-     "AWD",
-     "FWD"
-    ],
-    "msrp": 29750,
-    "photo": true,
-    "lbMin": 3779,
-    "lbMax": 3922,
-    "lbThird": false
-   },
-   {
-    "name": "SEL",
-    "drive": [
-     "AWD",
-     "FWD"
-    ],
-    "msrp": 31400,
-    "photo": true,
-    "lbMin": 3805,
-    "lbMax": 3948,
-    "lbThird": false
-   },
-   {
-    "name": "SEL Activity",
-    "drive": [
-     "AWD",
-     "FWD"
-    ],
-    "msrp": 34450,
-    "photo": true,
-    "lbMin": 3900,
-    "lbMax": 4043,
-    "lbThird": false
+    "msrp": 42775,
+    "photo": true
    }
   ],
-  "msrpFrom": 29750,
-  "msrpTo": 43700
+  "msrpFrom": 42775,
+  "msrpTo": 42775
  },
  {
   "key": "hyundai-santa-fe",
@@ -3199,7 +6974,7 @@
   "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 13,
+  "configs": 18,
   "years": [
    2027,
    2026
@@ -3208,9 +6983,10 @@
    {
     "name": "Calligraphy",
     "drive": [
-     "AWD"
+     "AWD",
+     "FWD"
     ],
-    "msrp": 49650,
+    "msrp": 47850,
     "photo": true,
     "lbMin": 4486,
     "lbMax": 4486,
@@ -3219,9 +6995,10 @@
    {
     "name": "Limited",
     "drive": [
-     "AWD"
+     "AWD",
+     "FWD"
     ],
-    "msrp": 46650,
+    "msrp": 44850,
     "photo": true,
     "lbMin": 4486,
     "lbMax": 4486,
@@ -3230,9 +7007,10 @@
    {
     "name": "SE",
     "drive": [
-     "AWD"
+     "AWD",
+     "FWD"
     ],
-    "msrp": 37100,
+    "msrp": 35300,
     "photo": true,
     "lbMin": 4486,
     "lbMax": 4486,
@@ -3241,9 +7019,10 @@
    {
     "name": "SEL",
     "drive": [
-     "AWD"
+     "AWD",
+     "FWD"
     ],
-    "msrp": 39640,
+    "msrp": 37840,
     "photo": true,
     "lbMin": 4486,
     "lbMax": 4486,
@@ -3261,8 +7040,8 @@
     "lbThird": false
    }
   ],
-  "msrpFrom": 37100,
-  "msrpTo": 49650
+  "msrpFrom": 35300,
+  "msrpTo": 47850
  },
  {
   "key": "hyundai-santa-fe-hybrid",
@@ -3271,7 +7050,7 @@
   "year": 2027,
   "type": "SUV",
   "fuel": "Hybrid",
-  "configs": 12,
+  "configs": 16,
   "years": [
    2027,
    2026
@@ -3280,9 +7059,10 @@
    {
     "name": "Calligraphy",
     "drive": [
-     "AWD"
+     "AWD",
+     "FWD"
     ],
-    "msrp": 50750,
+    "msrp": 48950,
     "photo": true,
     "lbMin": 4575,
     "lbMax": 4575,
@@ -3291,9 +7071,10 @@
    {
     "name": "Limited",
     "drive": [
-     "AWD"
+     "AWD",
+     "FWD"
     ],
-    "msrp": 47750,
+    "msrp": 45950,
     "photo": true,
     "lbMin": 4575,
     "lbMax": 4575,
@@ -3302,9 +7083,10 @@
    {
     "name": "SE",
     "drive": [
-     "AWD"
+     "AWD",
+     "FWD"
     ],
-    "msrp": 38450,
+    "msrp": 36650,
     "photo": true,
     "lbMin": 4575,
     "lbMax": 4575,
@@ -3313,17 +7095,83 @@
    {
     "name": "SEL",
     "drive": [
-     "AWD"
+     "AWD",
+     "FWD"
     ],
-    "msrp": 40740,
+    "msrp": 38940,
     "photo": true,
     "lbMin": 4575,
     "lbMax": 4575,
     "lbThird": false
    }
   ],
-  "msrpFrom": 38450,
-  "msrpTo": 50750
+  "msrpFrom": 36650,
+  "msrpTo": 48950
+ },
+ {
+  "key": "hyundai-sonata",
+  "make": "Hyundai",
+  "model": "SONATA",
+  "year": 2026,
+  "type": "Sedan",
+  "fuel": "Hybrid available",
+  "configs": 7,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Blue Hybrid",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 29200,
+    "photo": true
+   },
+   {
+    "name": "Limited Hybrid",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 38250,
+    "photo": true
+   },
+   {
+    "name": "N Line",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 36050,
+    "photo": true
+   },
+   {
+    "name": "SE",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 27450,
+    "photo": true
+   },
+   {
+    "name": "SEL Hybrid",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 32450,
+    "photo": true
+   },
+   {
+    "name": "SEL Sport",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 29150,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 27450,
+  "msrpTo": 38250
  },
  {
   "key": "hyundai-tucson",
@@ -3332,7 +7180,7 @@
   "year": 2026,
   "type": "SUV",
   "fuel": null,
-  "configs": 11,
+  "configs": 12,
   "years": [
    2026
   ],
@@ -3400,9 +7248,10 @@
    {
     "name": "XRT",
     "drive": [
-     "AWD"
+     "AWD",
+     "FWD"
     ],
-    "msrp": 35225,
+    "msrp": 33725,
     "photo": true,
     "lbMin": 3713,
     "lbMax": 3713,
@@ -3419,7 +7268,7 @@
   "year": 2026,
   "type": "SUV",
   "fuel": "Hybrid",
-  "configs": 6,
+  "configs": 7,
   "years": [
    2026
   ],
@@ -3434,6 +7283,14 @@
     "lbMin": 3794,
     "lbMax": 3920,
     "lbThird": false
+   },
+   {
+    "name": "Night",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 42925,
+    "photo": true
    },
    {
     "name": "SE",
@@ -3472,7 +7329,7 @@
    }
   ],
   "msrpFrom": 31300,
-  "msrpTo": 42425
+  "msrpTo": 42925
  },
  {
   "key": "hyundai-tucson-plug-in-hybrid",
@@ -3565,27 +7422,19 @@
   "key": "jeep-cherokee",
   "make": "Jeep",
   "model": "Cherokee",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 6,
+  "configs": 13,
   "years": [
+   2027,
    2026
   ],
   "trims": [
    {
     "name": "Cherokee 4x4",
     "drive": [],
-    "msrp": 35000,
-    "photo": true,
-    "lbMin": 4295,
-    "lbMax": 4295,
-    "lbThird": false
-   },
-   {
-    "name": "85th Anniversary Edition 4x4",
-    "drive": [],
-    "msrp": 40905,
+    "msrp": 35130,
     "photo": true,
     "lbMin": 4295,
     "lbMax": 4295,
@@ -3594,16 +7443,22 @@
    {
     "name": "Laredo 4x4",
     "drive": [],
-    "msrp": 38000,
+    "msrp": 38130,
     "photo": true,
     "lbMin": 4295,
     "lbMax": 4295,
     "lbThird": false
    },
    {
+    "name": "Laredo Altitude 4x4",
+    "drive": [],
+    "msrp": 39125,
+    "photo": true
+   },
+   {
     "name": "Limited 4x4",
     "drive": [],
-    "msrp": 40000,
+    "msrp": 40130,
     "photo": true,
     "lbMin": 4295,
     "lbMax": 4295,
@@ -3612,7 +7467,7 @@
    {
     "name": "Limited Altitude 4x4",
     "drive": [],
-    "msrp": 40595,
+    "msrp": 40725,
     "photo": true,
     "lbMin": 4295,
     "lbMax": 4295,
@@ -3621,41 +7476,39 @@
    {
     "name": "Overland 4x4",
     "drive": [],
-    "msrp": 43000,
+    "msrp": 43130,
     "photo": true,
     "lbMin": 4295,
     "lbMax": 4295,
     "lbThird": false
+   },
+   {
+    "name": "Trailhawk 4x4",
+    "drive": [],
+    "msrp": null,
+    "photo": true
    }
   ],
-  "msrpFrom": 35000,
-  "msrpTo": 43000
+  "msrpFrom": 35130,
+  "msrpTo": 43130
  },
  {
   "key": "jeep-compass",
   "make": "Jeep",
   "model": "Compass",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 6,
+  "configs": 11,
   "years": [
+   2027,
    2026
   ],
   "trims": [
    {
-    "name": "85th Anniversary Edition 4x4",
-    "drive": [],
-    "msrp": 32345,
-    "photo": true,
-    "lbMin": 3620,
-    "lbMax": 3620,
-    "lbThird": false
-   },
-   {
     "name": "Latitude 4x4",
     "drive": [],
-    "msrp": 29550,
+    "msrp": 29990,
     "photo": true,
     "lbMin": 3620,
     "lbMax": 3620,
@@ -3664,7 +7517,7 @@
    {
     "name": "Latitude Altitude 4x4",
     "drive": [],
-    "msrp": 31665,
+    "msrp": 32205,
     "photo": true,
     "lbMin": 3620,
     "lbMax": 3620,
@@ -3673,7 +7526,7 @@
    {
     "name": "Limited 4x4",
     "drive": [],
-    "msrp": 33560,
+    "msrp": 34150,
     "photo": true,
     "lbMin": 3620,
     "lbMax": 3620,
@@ -3682,7 +7535,7 @@
    {
     "name": "Limited Altitude 4x4",
     "drive": [],
-    "msrp": 36150,
+    "msrp": 35145,
     "photo": true,
     "lbMin": 3620,
     "lbMax": 3620,
@@ -3691,41 +7544,33 @@
    {
     "name": "Trailhawk 4x4",
     "drive": [],
-    "msrp": 34060,
+    "msrp": 34650,
     "photo": true,
     "lbMin": 3840,
     "lbMax": 3840,
     "lbThird": false
    }
   ],
-  "msrpFrom": 29550,
-  "msrpTo": 36150
+  "msrpFrom": 29990,
+  "msrpTo": 35145
  },
  {
   "key": "jeep-gladiator",
   "make": "Jeep",
   "model": "Gladiator",
-  "year": 2026,
+  "year": 2027,
   "type": "Truck",
   "fuel": null,
-  "configs": 13,
+  "configs": 21,
   "years": [
+   2027,
    2026
   ],
   "trims": [
    {
-    "name": "85th Anniversary Edition 4x4",
-    "drive": [],
-    "msrp": 46810,
-    "photo": true,
-    "lbMin": 4695,
-    "lbMax": 4695,
-    "lbThird": false
-   },
-   {
     "name": "Mojave 4x4",
     "drive": [],
-    "msrp": 53215,
+    "msrp": 56200,
     "photo": true,
     "lbMin": 5042,
     "lbMax": 5042,
@@ -3734,7 +7579,7 @@
    {
     "name": "Mojave X 4x4",
     "drive": [],
-    "msrp": 61210,
+    "msrp": 63295,
     "photo": true,
     "lbMin": 5042,
     "lbMax": 5042,
@@ -3743,7 +7588,7 @@
    {
     "name": "Rewind 4x4",
     "drive": [],
-    "msrp": 49245,
+    "msrp": 51540,
     "photo": true,
     "lbMin": 4695,
     "lbMax": 4695,
@@ -3752,7 +7597,7 @@
    {
     "name": "Rubicon 4x4",
     "drive": [],
-    "msrp": 53215,
+    "msrp": 55700,
     "photo": true,
     "lbMin": 5031,
     "lbMax": 5031,
@@ -3761,7 +7606,7 @@
    {
     "name": "Rubicon X 4x4",
     "drive": [],
-    "msrp": 61210,
+    "msrp": null,
     "photo": true,
     "lbMin": 5031,
     "lbMax": 5031,
@@ -3770,25 +7615,7 @@
    {
     "name": "Sahara 4x4",
     "drive": [],
-    "msrp": 48115,
-    "photo": true,
-    "lbMin": 4695,
-    "lbMax": 4695,
-    "lbThird": false
-   },
-   {
-    "name": "Shadow Ops 4x4",
-    "drive": [],
-    "msrp": 58210,
-    "photo": true,
-    "lbMin": 5031,
-    "lbMax": 5031,
-    "lbThird": false
-   },
-   {
-    "name": "Sport 4x4",
-    "drive": [],
-    "msrp": 39820,
+    "msrp": 48400,
     "photo": true,
     "lbMin": 4695,
     "lbMax": 4695,
@@ -3797,77 +7624,42 @@
    {
     "name": "Sport S 4x4",
     "drive": [],
-    "msrp": 43015,
+    "msrp": null,
     "photo": true,
     "lbMin": 4695,
     "lbMax": 4695,
-    "lbThird": false
-   },
-   {
-    "name": "Texas Trail 4x4",
-    "drive": [],
-    "msrp": 45820,
-    "photo": true,
-    "lbMin": 4695,
-    "lbMax": 4695,
-    "lbThird": false
-   },
-   {
-    "name": "Willys '41 4x4",
-    "drive": [],
-    "msrp": 48955,
-    "photo": true,
-    "lbMin": 4860,
-    "lbMax": 4860,
     "lbThird": false
    },
    {
     "name": "Willys 4x4",
     "drive": [],
-    "msrp": 46445,
+    "msrp": null,
     "photo": true,
     "lbMin": 4860,
     "lbMax": 4860,
     "lbThird": false
    }
   ],
-  "msrpFrom": 39820,
-  "msrpTo": 61210
+  "msrpFrom": 48400,
+  "msrpTo": 63295
  },
  {
   "key": "jeep-grand-cherokee",
   "make": "Jeep",
   "model": "Grand Cherokee",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 22,
+  "configs": 43,
   "years": [
+   2027,
    2026
   ],
   "trims": [
    {
-    "name": "85th Anniversary Edition 4x4",
-    "drive": [],
-    "msrp": 50415,
-    "photo": true,
-    "lbMin": 4413,
-    "lbMax": 4413,
-    "lbThird": false
-   },
-   {
-    "name": "L 85th Anniversary Edition 4x4",
-    "drive": [],
-    "msrp": 52415,
-    "photo": true,
-    "lbMin": 4692,
-    "lbMax": 4692,
-    "lbThird": false
-   },
-   {
     "name": "L Laredo 4x2",
     "drive": [],
-    "msrp": 40920,
+    "msrp": 41730,
     "photo": true,
     "lbMin": 4524,
     "lbMax": 4524,
@@ -3876,7 +7668,7 @@
    {
     "name": "L Laredo 4x4",
     "drive": [],
-    "msrp": 42920,
+    "msrp": 43730,
     "photo": true,
     "lbMin": 4658,
     "lbMax": 4658,
@@ -3885,7 +7677,7 @@
    {
     "name": "L Laredo Altitude 4x2",
     "drive": [],
-    "msrp": 46360,
+    "msrp": 47170,
     "photo": true,
     "lbMin": 4524,
     "lbMax": 4524,
@@ -3894,7 +7686,7 @@
    {
     "name": "L Laredo Altitude 4x4",
     "drive": [],
-    "msrp": 48360,
+    "msrp": 49170,
     "photo": true,
     "lbMin": 4658,
     "lbMax": 4658,
@@ -3903,7 +7695,7 @@
    {
     "name": "L Laredo X 4x2",
     "drive": [],
-    "msrp": 43415,
+    "msrp": 44225,
     "photo": true,
     "lbMin": 4524,
     "lbMax": 4524,
@@ -3912,7 +7704,7 @@
    {
     "name": "L Laredo X 4x4",
     "drive": [],
-    "msrp": 45415,
+    "msrp": 46225,
     "photo": true,
     "lbMin": 4658,
     "lbMax": 4658,
@@ -3921,7 +7713,7 @@
    {
     "name": "L Limited 4x2",
     "drive": [],
-    "msrp": 46320,
+    "msrp": 47130,
     "photo": true,
     "lbMin": 4541,
     "lbMax": 4541,
@@ -3930,7 +7722,7 @@
    {
     "name": "L Limited 4x4",
     "drive": [],
-    "msrp": 48320,
+    "msrp": 49130,
     "photo": true,
     "lbMin": 4692,
     "lbMax": 4692,
@@ -3939,7 +7731,7 @@
    {
     "name": "L Limited Reserve 4x4",
     "drive": [],
-    "msrp": 53915,
+    "msrp": 54725,
     "photo": true,
     "lbMin": 4692,
     "lbMax": 4692,
@@ -3948,7 +7740,7 @@
    {
     "name": "L Summit 4x4",
     "drive": [],
-    "msrp": 62600,
+    "msrp": 63130,
     "photo": true,
     "lbMin": 5068,
     "lbMax": 5068,
@@ -3957,7 +7749,7 @@
    {
     "name": "Laredo 4x2",
     "drive": [],
-    "msrp": 38920,
+    "msrp": 39730,
     "photo": true,
     "lbMin": 4238,
     "lbMax": 4238,
@@ -3966,7 +7758,7 @@
    {
     "name": "Laredo 4x4",
     "drive": [],
-    "msrp": 40920,
+    "msrp": 41730,
     "photo": true,
     "lbMin": 4365,
     "lbMax": 4365,
@@ -3975,7 +7767,7 @@
    {
     "name": "Laredo Altitude 4x2",
     "drive": [],
-    "msrp": 44360,
+    "msrp": 45170,
     "photo": true,
     "lbMin": 4238,
     "lbMax": 4238,
@@ -3984,7 +7776,7 @@
    {
     "name": "Laredo Altitude 4x4",
     "drive": [],
-    "msrp": 46360,
+    "msrp": 47170,
     "photo": true,
     "lbMin": 4365,
     "lbMax": 4365,
@@ -3993,7 +7785,7 @@
    {
     "name": "Laredo X 4x2",
     "drive": [],
-    "msrp": 41415,
+    "msrp": 42225,
     "photo": true,
     "lbMin": 4238,
     "lbMax": 4238,
@@ -4002,7 +7794,7 @@
    {
     "name": "Laredo X 4x4",
     "drive": [],
-    "msrp": 43415,
+    "msrp": 44225,
     "photo": true,
     "lbMin": 4365,
     "lbMax": 4365,
@@ -4011,7 +7803,7 @@
    {
     "name": "Limited 4x2",
     "drive": [],
-    "msrp": 44320,
+    "msrp": 45130,
     "photo": true,
     "lbMin": 4266,
     "lbMax": 4266,
@@ -4020,7 +7812,7 @@
    {
     "name": "Limited 4x4",
     "drive": [],
-    "msrp": 46320,
+    "msrp": 47130,
     "photo": true,
     "lbMin": 4413,
     "lbMax": 4413,
@@ -4029,7 +7821,7 @@
    {
     "name": "Limited Reserve 4x4",
     "drive": [],
-    "msrp": 51915,
+    "msrp": 52725,
     "photo": true,
     "lbMin": 4413,
     "lbMax": 4413,
@@ -4038,32 +7830,39 @@
    {
     "name": "Summit 4x4",
     "drive": [],
-    "msrp": 60600,
+    "msrp": 61130,
     "photo": true,
     "lbMin": 4784,
     "lbMax": 4784,
     "lbThird": false
+   },
+   {
+    "name": "Trailhawk 4x4",
+    "drive": [],
+    "msrp": null,
+    "photo": true
    }
   ],
-  "msrpFrom": 38920,
-  "msrpTo": 62600
+  "msrpFrom": 39730,
+  "msrpTo": 63130
  },
  {
   "key": "jeep-grand-wagoneer",
   "make": "Jeep",
   "model": "Grand Wagoneer",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 19,
+  "configs": 36,
   "years": [
+   2027,
    2026
   ],
   "trims": [
    {
     "name": "Grand Wagoneer 4x2",
     "drive": [],
-    "msrp": 63995,
+    "msrp": 65000,
     "photo": true,
     "lbMin": 5730,
     "lbMax": 5730,
@@ -4072,106 +7871,16 @@
    {
     "name": "Grand Wagoneer 4x4",
     "drive": [],
-    "msrp": 66995,
+    "msrp": 68000,
     "photo": true,
     "lbMin": 5940,
     "lbMax": 5940,
-    "lbThird": false
-   },
-   {
-    "name": "85th Anniversary Edition 4x4",
-    "drive": [],
-    "msrp": 75990,
-    "photo": true,
-    "lbMin": 5940,
-    "lbMax": 5940,
-    "lbThird": false
-   },
-   {
-    "name": "L 4x2",
-    "drive": [],
-    "msrp": 66995,
-    "photo": true,
-    "lbMin": 5980,
-    "lbMax": 5980,
-    "lbThird": false
-   },
-   {
-    "name": "L 4x4",
-    "drive": [],
-    "msrp": 69995,
-    "photo": true,
-    "lbMin": 6185,
-    "lbMax": 6185,
-    "lbThird": false
-   },
-   {
-    "name": "L 85th Anniversary Edition 4x4",
-    "drive": [],
-    "msrp": 78990,
-    "photo": true,
-    "lbMin": 6185,
-    "lbMax": 6185,
-    "lbThird": false
-   },
-   {
-    "name": "L Limited 4x4",
-    "drive": [],
-    "msrp": 75060,
-    "photo": true,
-    "lbMin": 6285,
-    "lbMax": 6285,
-    "lbThird": false
-   },
-   {
-    "name": "L Limited Altitude 4x4",
-    "drive": [],
-    "msrp": 75060,
-    "photo": true,
-    "lbMin": 6285,
-    "lbMax": 6285,
-    "lbThird": false
-   },
-   {
-    "name": "L Limited Reserve 4x4",
-    "drive": [],
-    "msrp": 82960,
-    "photo": true,
-    "lbMin": 6285,
-    "lbMax": 6285,
-    "lbThird": false
-   },
-   {
-    "name": "L Summit 4x4",
-    "drive": [],
-    "msrp": 97310,
-    "photo": true,
-    "lbMin": 6444,
-    "lbMax": 6444,
-    "lbThird": false
-   },
-   {
-    "name": "L Summit Obsidian 4x4",
-    "drive": [],
-    "msrp": 97310,
-    "photo": true,
-    "lbMin": 6444,
-    "lbMax": 6444,
-    "lbThird": false
-   },
-   {
-    "name": "L Summit Reserve 4x4",
-    "drive": [],
-    "msrp": 103310,
-    "photo": true,
-    "lbMin": 6444,
-    "lbMax": 6444,
     "lbThird": false
    },
    {
     "name": "Limited 4x4",
     "drive": [],
-    "msrp": 72060,
+    "msrp": 73100,
     "photo": true,
     "lbMin": 6004,
     "lbMax": 6004,
@@ -4180,25 +7889,70 @@
    {
     "name": "Limited Altitude 4x4",
     "drive": [],
-    "msrp": 72060,
+    "msrp": 74095,
     "photo": true,
     "lbMin": 6004,
     "lbMax": 6004,
     "lbThird": false
    },
    {
-    "name": "Limited Reserve 4x4",
+    "name": "Long Wheelbase 4x2",
     "drive": [],
-    "msrp": 79960,
-    "photo": true,
-    "lbMin": 6004,
-    "lbMax": 6004,
-    "lbThird": false
+    "msrp": 68000,
+    "photo": true
+   },
+   {
+    "name": "Long Wheelbase 4x4",
+    "drive": [],
+    "msrp": 71000,
+    "photo": true
+   },
+   {
+    "name": "Long Wheelbase Limited 4x4",
+    "drive": [],
+    "msrp": 76100,
+    "photo": true
+   },
+   {
+    "name": "Long Wheelbase Limited Altitude 4x4",
+    "drive": [],
+    "msrp": 77095,
+    "photo": true
+   },
+   {
+    "name": "Long Wheelbase Overland 4x4",
+    "drive": [],
+    "msrp": 84000,
+    "photo": true
+   },
+   {
+    "name": "Long Wheelbase Summit 4x4",
+    "drive": [],
+    "msrp": 98400,
+    "photo": true
+   },
+   {
+    "name": "Long Wheelbase Summit Obsidian 4x4",
+    "drive": [],
+    "msrp": 99395,
+    "photo": true
+   },
+   {
+    "name": "Long Wheelbase Summit Reserve 4x4",
+    "drive": [],
+    "msrp": 104400,
+    "photo": true
+   },
+   {
+    "name": "Overland 4x4",
+    "drive": [],
+    "msrp": 81000,
+    "photo": true
    },
    {
     "name": "Summit 4x4",
     "drive": [],
-    "msrp": 94310,
+    "msrp": 95400,
     "photo": true,
     "lbMin": 6175,
     "lbMax": 6175,
@@ -4207,7 +7961,7 @@
    {
     "name": "Summit Obsidian 4x4",
     "drive": [],
-    "msrp": 94310,
+    "msrp": 96395,
     "photo": true,
     "lbMin": 6175,
     "lbMax": 6175,
@@ -4216,7 +7970,7 @@
    {
     "name": "Summit Reserve 4x4",
     "drive": [],
-    "msrp": 100310,
+    "msrp": 101400,
     "photo": true,
     "lbMin": 6175,
     "lbMax": 6175,
@@ -4225,15 +7979,15 @@
    {
     "name": "Upland 4x4",
     "drive": [],
-    "msrp": 73060,
+    "msrp": 74100,
     "photo": true,
     "lbMin": 5940,
     "lbMax": 5940,
     "lbThird": false
    }
   ],
-  "msrpFrom": 63995,
-  "msrpTo": 103310
+  "msrpFrom": 65000,
+  "msrpTo": 104400
  },
  {
   "key": "jeep-jeep-recon",
@@ -4264,18 +8018,25 @@
   "key": "jeep-wrangler",
   "make": "Jeep",
   "model": "Wrangler",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 16,
+  "configs": 34,
   "years": [
+   2027,
    2026
   ],
   "trims": [
    {
+    "name": "2-Door California Edition",
+    "drive": [],
+    "msrp": 42630,
+    "photo": true
+   },
+   {
     "name": "2-Door Rubicon",
     "drive": [],
-    "msrp": 46610,
+    "msrp": null,
     "photo": true,
     "lbMin": 4246,
     "lbMax": 4246,
@@ -4284,7 +8045,7 @@
    {
     "name": "2-Door Rubicon X",
     "drive": [],
-    "msrp": 56560,
+    "msrp": 57030,
     "photo": true,
     "lbMin": 4309,
     "lbMax": 4309,
@@ -4293,7 +8054,7 @@
    {
     "name": "2-Door Sport",
     "drive": [],
-    "msrp": 36035,
+    "msrp": 36635,
     "photo": true,
     "lbMin": 4012,
     "lbMax": 4012,
@@ -4302,7 +8063,7 @@
    {
     "name": "2-Door Sport S",
     "drive": [],
-    "msrp": 39685,
+    "msrp": 39035,
     "photo": true,
     "lbMin": 4012,
     "lbMax": 4012,
@@ -4311,20 +8072,17 @@
    {
     "name": "2-Door Willys",
     "drive": [],
-    "msrp": 43755,
+    "msrp": 43230,
     "photo": true,
     "lbMin": 4012,
     "lbMax": 4012,
     "lbThird": false
    },
    {
-    "name": "4-Door 85th Anniversary Edition",
+    "name": "4-Door California Edition",
     "drive": [],
-    "msrp": 47240,
-    "photo": true,
-    "lbMin": 4297,
-    "lbMax": 4297,
-    "lbThird": false
+    "msrp": 44980,
+    "photo": true
    },
    {
     "name": "4-Door Moab 392",
@@ -4338,7 +8096,7 @@
    {
     "name": "4-Door Rewind",
     "drive": [],
-    "msrp": 48435,
+    "msrp": 49380,
     "photo": true,
     "lbMin": 4251,
     "lbMax": 4251,
@@ -4347,7 +8105,7 @@
    {
     "name": "4-Door Rubicon",
     "drive": [],
-    "msrp": 50535,
+    "msrp": null,
     "photo": true,
     "lbMin": 4594,
     "lbMax": 4594,
@@ -4365,16 +8123,22 @@
    {
     "name": "4-Door Sahara",
     "drive": [],
-    "msrp": 48910,
+    "msrp": 51410,
     "photo": true,
     "lbMin": 4481,
     "lbMax": 4481,
     "lbThird": false
    },
    {
+    "name": "4-Door Smoky Mountain",
+    "drive": [],
+    "msrp": 50545,
+    "photo": true
+   },
+   {
     "name": "4-Door Sport",
     "drive": [],
-    "msrp": 39040,
+    "msrp": 39985,
     "photo": true,
     "lbMin": 4251,
     "lbMax": 4251,
@@ -4383,7 +8147,7 @@
    {
     "name": "4-Door Sport S",
     "drive": [],
-    "msrp": 41440,
+    "msrp": 42385,
     "photo": true,
     "lbMin": 4251,
     "lbMax": 4251,
@@ -4392,32 +8156,23 @@
    {
     "name": "4-Door Willys",
     "drive": [],
-    "msrp": 45635,
+    "msrp": 46580,
     "photo": true,
     "lbMin": 4251,
     "lbMax": 4251,
     "lbThird": false
    },
    {
-    "name": "4-Door Willys '41",
-    "drive": [],
-    "msrp": 49335,
-    "photo": true,
-    "lbMin": 4280,
-    "lbMax": 4280,
-    "lbThird": false
-   },
-   {
     "name": "4-Door Willys 392",
     "drive": [],
-    "msrp": 69995,
+    "msrp": 70995,
     "photo": true,
     "lbMin": 5268,
     "lbMax": 5268,
     "lbThird": false
    }
   ],
-  "msrpFrom": 36035,
+  "msrpFrom": 36635,
   "msrpTo": 79995
  },
  {
@@ -4427,9 +8182,10 @@
   "year": 2027,
   "type": "Minivan",
   "fuel": null,
-  "configs": 5,
+  "configs": 10,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
@@ -4498,9 +8254,10 @@
   "year": 2027,
   "type": "Minivan",
   "fuel": "Hybrid",
-  "configs": 4,
+  "configs": 8,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
@@ -4762,11 +8519,12 @@
   "key": "kia-k4",
   "make": "Kia",
   "model": "K4",
-  "year": 2026,
+  "year": 2027,
   "type": "Sedan",
   "fuel": null,
-  "configs": 5,
+  "configs": 10,
   "years": [
+   2027,
    2026
   ],
   "trims": [
@@ -4775,7 +8533,7 @@
     "drive": [
      "FWD"
     ],
-    "msrp": 24490,
+    "msrp": 24590,
     "photo": true,
     "lbMin": 3000,
     "lbMax": 3000,
@@ -4786,7 +8544,7 @@
     "drive": [
      "FWD"
     ],
-    "msrp": 25490,
+    "msrp": 25590,
     "photo": true,
     "lbMin": 3080,
     "lbMax": 3161,
@@ -4797,7 +8555,7 @@
     "drive": [
      "FWD"
     ],
-    "msrp": 28390,
+    "msrp": 28490,
     "photo": true,
     "lbMin": 3265,
     "lbMax": 3280,
@@ -4808,7 +8566,7 @@
     "drive": [
      "FWD"
     ],
-    "msrp": 22290,
+    "msrp": 22390,
     "photo": true,
     "lbMin": 2932,
     "lbMax": 2956,
@@ -4819,25 +8577,26 @@
     "drive": [
      "FWD"
     ],
-    "msrp": 23390,
+    "msrp": 23590,
     "photo": true,
     "lbMin": 2932,
     "lbMax": 2956,
     "lbThird": true
    }
   ],
-  "msrpFrom": 22290,
-  "msrpTo": 28390
+  "msrpFrom": 22390,
+  "msrpTo": 28490
  },
  {
   "key": "kia-k4-hatchback",
   "make": "Kia",
   "model": "K4 Hatchback",
-  "year": 2026,
+  "year": 2027,
   "type": "Hatchback",
   "fuel": null,
-  "configs": 3,
+  "configs": 6,
   "years": [
+   2027,
    2026
   ],
   "trims": [
@@ -4846,7 +8605,7 @@
     "drive": [
      "FWD"
     ],
-    "msrp": 24990,
+    "msrp": 25090,
     "photo": true,
     "lbMin": 3060,
     "lbMax": 3080,
@@ -4857,7 +8616,7 @@
     "drive": [
      "FWD"
     ],
-    "msrp": 25990,
+    "msrp": 26090,
     "photo": true,
     "lbMin": 3146,
     "lbMax": 3228,
@@ -4868,15 +8627,15 @@
     "drive": [
      "FWD"
     ],
-    "msrp": 28890,
+    "msrp": 28990,
     "photo": true,
     "lbMin": 3318,
     "lbMax": 3338,
     "lbThird": true
    }
   ],
-  "msrpFrom": 24990,
-  "msrpTo": 28890
+  "msrpFrom": 25090,
+  "msrpTo": 28990
  },
  {
   "key": "kia-k5",
@@ -4885,9 +8644,10 @@
   "year": 2027,
   "type": "Sedan",
   "fuel": null,
-  "configs": 4,
+  "configs": 9,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
@@ -4935,9 +8695,10 @@
   "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 5,
+  "configs": 9,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
@@ -5115,11 +8876,12 @@
   "key": "kia-sorento",
   "make": "Kia",
   "model": "Sorento",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 10,
+  "configs": 20,
   "years": [
+   2027,
    2026
   ],
   "trims": [
@@ -5129,7 +8891,7 @@
      "AWD",
      "FWD"
     ],
-    "msrp": 38490,
+    "msrp": 38690,
     "photo": true,
     "lbMin": 4074,
     "lbMax": 4250,
@@ -5140,7 +8902,7 @@
     "drive": [
      "FWD"
     ],
-    "msrp": 32390,
+    "msrp": 32590,
     "photo": true,
     "lbMin": 3814,
     "lbMax": 3814,
@@ -5152,7 +8914,7 @@
      "AWD",
      "FWD"
     ],
-    "msrp": 35290,
+    "msrp": 35490,
     "photo": true,
     "lbMin": 3975,
     "lbMax": 4123,
@@ -5163,7 +8925,7 @@
     "drive": [
      "FWD"
     ],
-    "msrp": 42290,
+    "msrp": 42490,
     "photo": true,
     "lbMin": 3979,
     "lbMax": 4074,
@@ -5174,7 +8936,7 @@
     "drive": [
      "AWD"
     ],
-    "msrp": 42790,
+    "msrp": 42990,
     "photo": true,
     "lbMin": 4211,
     "lbMax": 4250,
@@ -5185,7 +8947,7 @@
     "drive": [
      "AWD"
     ],
-    "msrp": 44090,
+    "msrp": 44290,
     "photo": true,
     "lbMin": 4211,
     "lbMax": 4250,
@@ -5196,7 +8958,7 @@
     "drive": [
      "AWD"
     ],
-    "msrp": 46790,
+    "msrp": 46990,
     "photo": true,
     "lbMin": 4211,
     "lbMax": 4250,
@@ -5207,25 +8969,26 @@
     "drive": [
      "AWD"
     ],
-    "msrp": 47790,
+    "msrp": 47990,
     "photo": true,
     "lbMin": 4213,
     "lbMax": 4213,
     "lbThird": true
    }
   ],
-  "msrpFrom": 32390,
-  "msrpTo": 47790
+  "msrpFrom": 32590,
+  "msrpTo": 47990
  },
  {
   "key": "kia-sorento-hybrid",
   "make": "Kia",
   "model": "Sorento Hybrid",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": "Hybrid",
-  "configs": 3,
+  "configs": 7,
   "years": [
+   2027,
    2026
   ],
   "trims": [
@@ -5235,26 +8998,34 @@
      "AWD",
      "FWD"
     ],
-    "msrp": 38890,
+    "msrp": 39090,
     "photo": true,
     "lbMin": 4211,
     "lbMax": 4431,
     "lbThird": true
    },
    {
+    "name": "X-Line EX AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 43090,
+    "photo": true
+   },
+   {
     "name": "X-Line SX Prestige AWD",
     "drive": [
      "AWD"
     ],
-    "msrp": 47190,
+    "msrp": 47590,
     "photo": true,
     "lbMin": 4345,
     "lbMax": 4544,
     "lbThird": true
    }
   ],
-  "msrpFrom": 38890,
-  "msrpTo": 47190
+  "msrpFrom": 39090,
+  "msrpTo": 47590
  },
  {
   "key": "kia-sorento-plug-in-hybrid",
@@ -5301,9 +9072,10 @@
   "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 9,
+  "configs": 18,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
@@ -5386,9 +9158,10 @@
   "year": 2027,
   "type": "SUV",
   "fuel": "Hybrid",
-  "configs": 7,
+  "configs": 12,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
@@ -5459,9 +9232,10 @@
   "year": 2027,
   "type": "SUV",
   "fuel": "Hybrid",
-  "configs": 2,
+  "configs": 4,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
@@ -5691,6 +9465,976 @@
   "msrpTo": 57590
  },
  {
+  "key": "lexus-es",
+  "make": "Lexus",
+  "model": "ES",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 16,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "ES 350e LUXURY",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 56010,
+    "photo": true
+   },
+   {
+    "name": "ES 350e PREMIUM",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 47610,
+    "photo": true
+   },
+   {
+    "name": "ES 350h PREMIUM",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 49805,
+    "photo": true
+   },
+   {
+    "name": "ES 350h PREMIUM AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 51205,
+    "photo": true
+   },
+   {
+    "name": "ES 350h PREMIUM+",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 54605,
+    "photo": true
+   },
+   {
+    "name": "ES 350h PREMIUM+ AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 56005,
+    "photo": true
+   },
+   {
+    "name": "ES 500e LUXURY AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 59010,
+    "photo": true
+   },
+   {
+    "name": "ES 500e PREMIUM AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 50610,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 47610,
+  "msrpTo": 59010
+ },
+ {
+  "key": "lexus-gx",
+  "make": "Lexus",
+  "model": "GX",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 12,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "GX 550 LUXURY",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 80050,
+    "photo": true
+   },
+   {
+    "name": "GX 550 LUXURY+",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 84050,
+    "photo": true
+   },
+   {
+    "name": "GX 550 OVERTRAIL",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 75180,
+    "photo": true
+   },
+   {
+    "name": "GX 550 OVERTRAIL+",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 83460,
+    "photo": true
+   },
+   {
+    "name": "GX 550 PREMIUM",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 67535,
+    "photo": true
+   },
+   {
+    "name": "GX 550 PREMIUM+",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 71850,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 67535,
+  "msrpTo": 84050
+ },
+ {
+  "key": "lexus-is",
+  "make": "Lexus",
+  "model": "IS",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 12,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "IS 350 F SPORT",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 48450,
+    "photo": true
+   },
+   {
+    "name": "IS 350 F SPORT AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 50450,
+    "photo": true
+   },
+   {
+    "name": "IS 350 F SPORT DESIGN",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 46150,
+    "photo": true
+   },
+   {
+    "name": "IS 350 F SPORT DESIGN AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 48150,
+    "photo": true
+   },
+   {
+    "name": "IS 350 F SPORT SPECIAL APPEARANCE PACKAGE",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 58790,
+    "photo": true
+   },
+   {
+    "name": "IS 350 F SPORT SPECIAL APPEARANCE PACKAGE AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 60400,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 46150,
+  "msrpTo": 60400
+ },
+ {
+  "key": "lexus-lx",
+  "make": "Lexus",
+  "model": "LX",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 14,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "LX 600 F SPORT HANDLING",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 115360,
+    "photo": true
+   },
+   {
+    "name": "LX 600 LUXURY",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 116300,
+    "photo": true
+   },
+   {
+    "name": "LX 600 PREMIUM",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 107500,
+    "photo": true
+   },
+   {
+    "name": "LX 700h F SPORT HANDLING",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 119360,
+    "photo": true
+   },
+   {
+    "name": "LX 700h LUXURY",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 120300,
+    "photo": true
+   },
+   {
+    "name": "LX 700h OVERTRAIL",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 116505,
+    "photo": true
+   },
+   {
+    "name": "LX 700h ULTRA LUXURY",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 141800,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 107500,
+  "msrpTo": 141800
+ },
+ {
+  "key": "lexus-nx",
+  "make": "Lexus",
+  "model": "NX",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 15,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "NX 350 AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 46025,
+    "photo": true
+   },
+   {
+    "name": "NX 350 F SPORT HANDLING AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 52000,
+    "photo": true
+   },
+   {
+    "name": "NX 350 LUXURY AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 52090,
+    "photo": true
+   },
+   {
+    "name": "NX 350 PREMIUM AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 47950,
+    "photo": true
+   },
+   {
+    "name": "NX 350h AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 46725,
+    "photo": true
+   },
+   {
+    "name": "NX 350h F SPORT HANDLING AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 55200,
+    "photo": true
+   },
+   {
+    "name": "NX 350h F SPORT HANDLING FWD",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 53650,
+    "photo": true
+   },
+   {
+    "name": "NX 350h FWD",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 45175,
+    "photo": true
+   },
+   {
+    "name": "NX 350h LUXURY AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 52790,
+    "photo": true
+   },
+   {
+    "name": "NX 350h LUXURY FWD",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 51240,
+    "photo": true
+   },
+   {
+    "name": "NX 350h PREMIUM AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 48650,
+    "photo": true
+   },
+   {
+    "name": "NX 350h PREMIUM FWD",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 47100,
+    "photo": true
+   },
+   {
+    "name": "NX 450h+ F SPORT HANDLING AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 63130,
+    "photo": true
+   },
+   {
+    "name": "NX 450h+ LUXURY AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 62040,
+    "photo": true
+   },
+   {
+    "name": "NX 450h+ PREMIUM AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 58110,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 45175,
+  "msrpTo": 63130
+ },
+ {
+  "key": "lexus-rx",
+  "make": "Lexus",
+  "model": "RX",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 35,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "RX 350 F SPORT DESIGN",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 56230,
+    "photo": true
+   },
+   {
+    "name": "RX 350 F SPORT DESIGN AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 57830,
+    "photo": true
+   },
+   {
+    "name": "RX 350 F SPORT HANDLING AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 60500,
+    "photo": true
+   },
+   {
+    "name": "RX 350 LUXURY",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 62445,
+    "photo": true
+   },
+   {
+    "name": "RX 350 LUXURY AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 64045,
+    "photo": true
+   },
+   {
+    "name": "RX 350 PREMIUM",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 53900,
+    "photo": true
+   },
+   {
+    "name": "RX 350 PREMIUM AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 55500,
+    "photo": true
+   },
+   {
+    "name": "RX 350 PREMIUM+",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 57390,
+    "photo": true
+   },
+   {
+    "name": "RX 350 PREMIUM+ AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 58990,
+    "photo": true
+   },
+   {
+    "name": "RX 350h F SPORT DESIGN AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 58530,
+    "photo": true
+   },
+   {
+    "name": "RX 350h LUXURY AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 64745,
+    "photo": true
+   },
+   {
+    "name": "RX 350h PREMIUM AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 56200,
+    "photo": true
+   },
+   {
+    "name": "RX 350h PREMIUM+ AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 59690,
+    "photo": true
+   },
+   {
+    "name": "RX 450h+ LUXURY AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 71960,
+    "photo": true
+   },
+   {
+    "name": "RX 450h+ PREMIUM AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 65330,
+    "photo": true
+   },
+   {
+    "name": "RX 500h F SPORT PERFORMANCE AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 67400,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 53900,
+  "msrpTo": 71960
+ },
+ {
+  "key": "lexus-rz",
+  "make": "Lexus",
+  "model": "RZ",
+  "year": 2026,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 6,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "RZ 350e",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 46000,
+    "photo": true
+   },
+   {
+    "name": "RZ 350e PREMIUM",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 48200,
+    "photo": true
+   },
+   {
+    "name": "RZ 450e AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 49500,
+    "photo": true
+   },
+   {
+    "name": "RZ 450e LUXURY AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 57000,
+    "photo": true
+   },
+   {
+    "name": "RZ 450e PREMIUM AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 51700,
+    "photo": true
+   },
+   {
+    "name": "RZ 550e F SPORT AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 57000,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 46000,
+  "msrpTo": 57000
+ },
+ {
+  "key": "lexus-tx",
+  "make": "Lexus",
+  "model": "TX",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 18,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "TX 350",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 57340,
+    "photo": true
+   },
+   {
+    "name": "TX 350 AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 58940,
+    "photo": true
+   },
+   {
+    "name": "TX 350 F SPORT HANDLING AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 66610,
+    "photo": true
+   },
+   {
+    "name": "TX 350 LUXURY",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 62490,
+    "photo": true
+   },
+   {
+    "name": "TX 350 LUXURY AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 64090,
+    "photo": true
+   },
+   {
+    "name": "TX 350 PREMIUM",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 60140,
+    "photo": true
+   },
+   {
+    "name": "TX 350 PREMIUM AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 61740,
+    "photo": true
+   },
+   {
+    "name": "TX 500h F SPORT PERFORMANCE LUXURY AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 74010,
+    "photo": true
+   },
+   {
+    "name": "TX 500h F SPORT PERFORMANCE PREMIUM AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 70860,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 57340,
+  "msrpTo": 74010
+ },
+ {
+  "key": "lexus-tz",
+  "make": "Lexus",
+  "model": "TZ",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 3,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "TZ 450e Luxury AWD (Arriving early 2027)",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 79000,
+    "photo": true
+   },
+   {
+    "name": "TZ 450e Premium AWD (Available late 2026)",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 62500,
+    "photo": true
+   },
+   {
+    "name": "TZ 450e Premium Touring AWD (Arriving early 2027)",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 70500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 62500,
+  "msrpTo": 79000
+ },
+ {
+  "key": "lexus-ux",
+  "make": "Lexus",
+  "model": "UX",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 8,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "UX 300h",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 37655,
+    "photo": true
+   },
+   {
+    "name": "UX 300h AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 39225,
+    "photo": true
+   },
+   {
+    "name": "UX 300h F SPORT DESIGN",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 41490,
+    "photo": true
+   },
+   {
+    "name": "UX 300h F SPORT DESIGN AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 43060,
+    "photo": true
+   },
+   {
+    "name": "UX 300h F SPORT HANDLING",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 46075,
+    "photo": true
+   },
+   {
+    "name": "UX 300h F SPORT HANDLING AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 47645,
+    "photo": true
+   },
+   {
+    "name": "UX 300h PREMIUM",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 40925,
+    "photo": true
+   },
+   {
+    "name": "UX 300h PREMIUM AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 42495,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 37655,
+  "msrpTo": 47645
+ },
+ {
+  "key": "lincoln-aviator",
+  "make": "Lincoln",
+  "model": "Aviator",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 6,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Black Label",
+    "drive": [],
+    "msrp": 85910,
+    "photo": true
+   },
+   {
+    "name": "Premiere",
+    "drive": [],
+    "msrp": 57695,
+    "photo": true
+   },
+   {
+    "name": "Reserve",
+    "drive": [],
+    "msrp": 67495,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 57695,
+  "msrpTo": 85910
+ },
+ {
+  "key": "lincoln-corsair",
+  "make": "Lincoln",
+  "model": "Corsair",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "Premiere",
+    "drive": [],
+    "msrp": 46495,
+    "photo": true
+   },
+   {
+    "name": "Reserve",
+    "drive": [],
+    "msrp": 53495,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 46495,
+  "msrpTo": 53495
+ },
+ {
+  "key": "lincoln-nautilus",
+  "make": "Lincoln",
+  "model": "Nautilus",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 6,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Black Label",
+    "drive": [],
+    "msrp": 77695,
+    "photo": true
+   },
+   {
+    "name": "Premiere",
+    "drive": [],
+    "msrp": 54495,
+    "photo": true
+   },
+   {
+    "name": "Reserve",
+    "drive": [],
+    "msrp": 64495,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 54495,
+  "msrpTo": 77695
+ },
+ {
+  "key": "lincoln-navigator",
+  "make": "Lincoln",
+  "model": "Navigator",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 3,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Black Label",
+    "drive": [],
+    "msrp": 119525,
+    "photo": true
+   },
+   {
+    "name": "Premiere",
+    "drive": [],
+    "msrp": 91995,
+    "photo": true
+   },
+   {
+    "name": "Reserve",
+    "drive": [],
+    "msrp": 101995,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 91995,
+  "msrpTo": 119525
+ },
+ {
   "key": "mazda-cx-30",
   "make": "Mazda",
   "model": "CX-30",
@@ -5782,19 +10526,18 @@
   "key": "mazda-cx-5",
   "make": "Mazda",
   "model": "CX-5",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 5,
+  "configs": 10,
   "years": [
+   2027,
    2026
   ],
   "trims": [
    {
     "name": "2.5 S",
-    "drive": [
-     "AWD"
-    ],
+    "drive": [],
     "msrp": 29990,
     "photo": true,
     "lbMin": 3856,
@@ -5804,7 +10547,7 @@
    {
     "name": "2.5 S Preferred",
     "drive": [],
-    "msrp": 34250,
+    "msrp": 34550,
     "photo": true,
     "lbMin": 3856,
     "lbMax": 3856,
@@ -5813,7 +10556,7 @@
    {
     "name": "2.5 S Premium",
     "drive": [],
-    "msrp": 36900,
+    "msrp": 37450,
     "photo": true,
     "lbMin": 3856,
     "lbMax": 3856,
@@ -5822,7 +10565,7 @@
    {
     "name": "2.5 S Premium Plus",
     "drive": [],
-    "msrp": 38990,
+    "msrp": 39440,
     "photo": true,
     "lbMin": 3856,
     "lbMax": 3856,
@@ -5831,7 +10574,7 @@
    {
     "name": "2.5 S Select",
     "drive": [],
-    "msrp": 31990,
+    "msrp": 32140,
     "photo": true,
     "lbMin": 3856,
     "lbMax": 3856,
@@ -5839,7 +10582,7 @@
    }
   ],
   "msrpFrom": 29990,
-  "msrpTo": 38990
+  "msrpTo": 39440
  },
  {
   "key": "mazda-cx-50",
@@ -6034,18 +10777,19 @@
   "key": "mazda-cx-90",
   "make": "Mazda",
   "model": "CX-90",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": "Hybrid available",
-  "configs": 9,
+  "configs": 15,
   "years": [
+   2027,
    2026
   ],
   "trims": [
    {
     "name": "3.3 Turbo Preferred",
     "drive": [],
-    "msrp": 43450,
+    "msrp": 43850,
     "photo": true,
     "lbMin": 4846,
     "lbMax": 4846,
@@ -6054,7 +10798,7 @@
    {
     "name": "3.3 Turbo Premium Plus",
     "drive": [],
-    "msrp": 50270,
+    "msrp": 50670,
     "photo": true,
     "lbMin": 4846,
     "lbMax": 4846,
@@ -6063,7 +10807,7 @@
    {
     "name": "3.3 Turbo Premium Sport",
     "drive": [],
-    "msrp": 47480,
+    "msrp": 48080,
     "photo": true,
     "lbMin": 4846,
     "lbMax": 4846,
@@ -6072,7 +10816,7 @@
    {
     "name": "3.3 Turbo S Premium Plus",
     "drive": [],
-    "msrp": 57570,
+    "msrp": 57970,
     "photo": true,
     "lbMin": 4945,
     "lbMax": 4945,
@@ -6080,10 +10824,8 @@
    },
    {
     "name": "3.3 Turbo S Premium Sport",
-    "drive": [
-     "AWD"
-    ],
-    "msrp": 54140,
+    "drive": [],
+    "msrp": 54740,
     "photo": true,
     "lbMin": 4945,
     "lbMax": 4945,
@@ -6091,121 +10833,16 @@
    },
    {
     "name": "3.3 Turbo Select",
-    "drive": [
-     "AWD"
-    ],
-    "msrp": 39300,
+    "drive": [],
+    "msrp": 39700,
     "photo": true,
     "lbMin": 4846,
     "lbMax": 4846,
     "lbThird": true
-   },
-   {
-    "name": "PHEV Preferred",
-    "drive": [
-     "AWD"
-    ],
-    "msrp": 50695,
-    "photo": true,
-    "lbMin": 5243,
-    "lbMax": 5243,
-    "lbThird": false
-   },
-   {
-    "name": "PHEV Premium Plus",
-    "drive": [],
-    "msrp": 58700,
-    "photo": true,
-    "lbMin": 5243,
-    "lbMax": 5243,
-    "lbThird": false
-   },
-   {
-    "name": "PHEV Premium Sport",
-    "drive": [],
-    "msrp": 55500,
-    "photo": true,
-    "lbMin": 5243,
-    "lbMax": 5243,
-    "lbThird": false
    }
   ],
-  "msrpFrom": 39300,
-  "msrpTo": 58700
- },
- {
-  "key": "mazda-mazda3",
-  "make": "Mazda",
-  "model": "Mazda3",
-  "year": 2026,
-  "type": "Sedan",
-  "fuel": null,
-  "configs": 11,
-  "years": [
-   2026
-  ],
-  "trims": [
-   {
-    "name": "2.5 S",
-    "drive": [],
-    "msrp": 24650,
-    "photo": true,
-    "lbMin": 3111,
-    "lbMax": 3117,
-    "lbThird": false
-   },
-   {
-    "name": "2.5 S Carbon Edition",
-    "drive": [
-     "AWD"
-    ],
-    "msrp": 29815,
-    "photo": true,
-    "lbMin": 3247,
-    "lbMax": 3283,
-    "lbThird": false
-   },
-   {
-    "name": "2.5 S Preferred",
-    "drive": [],
-    "msrp": 27290,
-    "photo": true,
-    "lbMin": 3111,
-    "lbMax": 3117,
-    "lbThird": false
-   },
-   {
-    "name": "2.5 S Premium",
-    "drive": [],
-    "msrp": 31650,
-    "photo": true,
-    "lbMin": 3058,
-    "lbMax": 3058,
-    "lbThird": false
-   },
-   {
-    "name": "2.5 S Select Sport",
-    "drive": [],
-    "msrp": 25540,
-    "photo": true,
-    "lbMin": 3111,
-    "lbMax": 3117,
-    "lbThird": false
-   },
-   {
-    "name": "2.5 Turbo Premium Plus",
-    "drive": [
-     "AWD"
-    ],
-    "msrp": 36940,
-    "photo": true,
-    "lbMin": 3413,
-    "lbMax": 3417,
-    "lbThird": false
-   }
-  ],
-  "msrpFrom": 24650,
-  "msrpTo": 36940
+  "msrpFrom": 39700,
+  "msrpTo": 57970
  },
  {
   "key": "mazda-mx-5-miata",
@@ -6251,14 +10888,1033 @@
   "msrpTo": 36030
  },
  {
-  "key": "nissan-altima",
-  "make": "Nissan",
-  "model": "Altima",
-  "year": 2026,
+  "key": "mazda-mazda3",
+  "make": "Mazda",
+  "model": "Mazda3",
+  "year": 2027,
   "type": "Sedan",
+  "fuel": null,
+  "configs": 20,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "2.5 S",
+    "drive": [],
+    "msrp": 24750,
+    "photo": true,
+    "lbMin": 3111,
+    "lbMax": 3117,
+    "lbThird": false
+   },
+   {
+    "name": "2.5 S Preferred",
+    "drive": [],
+    "msrp": 27490,
+    "photo": true,
+    "lbMin": 3111,
+    "lbMax": 3117,
+    "lbThird": false
+   },
+   {
+    "name": "2.5 S Premium",
+    "drive": [],
+    "msrp": 30415,
+    "photo": true,
+    "lbMin": 3058,
+    "lbMax": 3058,
+    "lbThird": false
+   },
+   {
+    "name": "2.5 S Premium Plus",
+    "drive": [],
+    "msrp": 31950,
+    "photo": true
+   },
+   {
+    "name": "2.5 S Select Sport",
+    "drive": [],
+    "msrp": 25740,
+    "photo": true,
+    "lbMin": 3111,
+    "lbMax": 3117,
+    "lbThird": false
+   },
+   {
+    "name": "2.5 Turbo Premium Plus",
+    "drive": [],
+    "msrp": 37040,
+    "photo": true,
+    "lbMin": 3413,
+    "lbMax": 3417,
+    "lbThird": false
+   }
+  ],
+  "msrpFrom": 24750,
+  "msrpTo": 37040
+ },
+ {
+  "key": "mercedes-benz-c-class-sedan",
+  "make": "Mercedes-Benz",
+  "model": "C-Class Sedan",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 6,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "C 300 4MATIC Sedan",
+    "drive": [],
+    "msrp": 52050,
+    "photo": true
+   },
+   {
+    "name": "C 300 Sedan",
+    "drive": [],
+    "msrp": 50050,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 50050,
+  "msrpTo": 52050
+ },
+ {
+  "key": "mercedes-benz-cla-coupe",
+  "make": "Mercedes-Benz",
+  "model": "CLA Coupe",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 3,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AMG CLA 35 Coupe",
+    "drive": [],
+    "msrp": 56600,
+    "photo": true
+   },
+   {
+    "name": "CLA 250 4MATIC Coupe",
+    "drive": [],
+    "msrp": 44750,
+    "photo": true
+   },
+   {
+    "name": "CLA 250 Coupe",
+    "drive": [],
+    "msrp": 42750,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 42750,
+  "msrpTo": 56600
+ },
+ {
+  "key": "mercedes-benz-cla-sedan",
+  "make": "Mercedes-Benz",
+  "model": "CLA Sedan",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 5,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "CLA 220 Hybrid Sedan",
+    "drive": [],
+    "msrp": 43900,
+    "photo": true
+   },
+   {
+    "name": "CLA 250+ ELECTRIC Sedan",
+    "drive": [],
+    "msrp": 47950,
+    "photo": true
+   },
+   {
+    "name": "CLA 350 4MATIC ELECTRIC Sedan",
+    "drive": [],
+    "msrp": 50500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 43900,
+  "msrpTo": 50500
+ },
+ {
+  "key": "mercedes-benz-cle-cabriolet",
+  "make": "Mercedes-Benz",
+  "model": "CLE Cabriolet",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 6,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AMG CLE 53 Cabriolet",
+    "drive": [],
+    "msrp": 85700,
+    "photo": true
+   },
+   {
+    "name": "CLE 300 4MATIC Cabriolet",
+    "drive": [],
+    "msrp": 69400,
+    "photo": true
+   },
+   {
+    "name": "CLE 450 4MATIC Cabriolet",
+    "drive": [],
+    "msrp": 78900,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 69400,
+  "msrpTo": 85700
+ },
+ {
+  "key": "mercedes-benz-cle-coupe",
+  "make": "Mercedes-Benz",
+  "model": "CLE Coupe",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 6,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AMG CLE 53 Coupe",
+    "drive": [],
+    "msrp": 77400,
+    "photo": true
+   },
+   {
+    "name": "CLE 300 4MATIC Coupe",
+    "drive": [],
+    "msrp": 60900,
+    "photo": true
+   },
+   {
+    "name": "CLE 450 4MATIC Coupe",
+    "drive": [],
+    "msrp": 70500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 60900,
+  "msrpTo": 77400
+ },
+ {
+  "key": "mercedes-benz-e-class-sedan",
+  "make": "Mercedes-Benz",
+  "model": "E-Class Sedan",
+  "year": 2027,
+  "type": null,
   "fuel": null,
   "configs": 8,
   "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AMG E 53 HYBRID Sedan",
+    "drive": [],
+    "msrp": 91100,
+    "photo": true
+   },
+   {
+    "name": "E 350 4MATIC Sedan",
+    "drive": [],
+    "msrp": 67700,
+    "photo": true
+   },
+   {
+    "name": "E 350 Sedan",
+    "drive": [],
+    "msrp": 65200,
+    "photo": true
+   },
+   {
+    "name": "E 450 4MATIC Sedan",
+    "drive": [],
+    "msrp": 73700,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 65200,
+  "msrpTo": 91100
+ },
+ {
+  "key": "mercedes-benz-e-class-wagon",
+  "make": "Mercedes-Benz",
+  "model": "E-Class Wagon",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 4,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AMG E 53 HYBRID Wagon",
+    "drive": [],
+    "msrp": 95200,
+    "photo": true
+   },
+   {
+    "name": "E 450 4MATIC All-Terrain",
+    "drive": [],
+    "msrp": 80000,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 80000,
+  "msrpTo": 95200
+ },
+ {
+  "key": "mercedes-benz-eqe-suv",
+  "make": "Mercedes-Benz",
+  "model": "EQE SUV",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 4,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "EQE 320 4MATIC SUV",
+    "drive": [],
+    "msrp": 67450,
+    "photo": true
+   },
+   {
+    "name": "EQE 320+ SUV",
+    "drive": [],
+    "msrp": 64950,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 64950,
+  "msrpTo": 67450
+ },
+ {
+  "key": "mercedes-benz-eqe-sedan",
+  "make": "Mercedes-Benz",
+  "model": "EQE Sedan",
+  "year": 2026,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 3,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AMG EQE Sedan",
+    "drive": [],
+    "msrp": 96600,
+    "photo": true
+   },
+   {
+    "name": "EQE 320 4MATIC Sedan",
+    "drive": [],
+    "msrp": 67450,
+    "photo": true
+   },
+   {
+    "name": "EQE 320+ Sedan",
+    "drive": [],
+    "msrp": 64950,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 64950,
+  "msrpTo": 96600
+ },
+ {
+  "key": "mercedes-benz-eqs-suv",
+  "make": "Mercedes-Benz",
+  "model": "EQS SUV",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 4,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "EQS 400 4MATIC SUV",
+    "drive": [],
+    "msrp": 89950,
+    "photo": true
+   },
+   {
+    "name": "EQS 550 4MATIC SUV",
+    "drive": [],
+    "msrp": 112450,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 89950,
+  "msrpTo": 112450
+ },
+ {
+  "key": "mercedes-benz-eqs-sedan",
+  "make": "Mercedes-Benz",
+  "model": "EQS Sedan",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 5,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "EQS 450+ Sedan",
+    "drive": [],
+    "msrp": 101450,
+    "photo": true
+   },
+   {
+    "name": "EQS 500 4MATIC Sedan",
+    "drive": [],
+    "msrp": 104450,
+    "photo": true
+   },
+   {
+    "name": "EQS 580 4MATIC Sedan",
+    "drive": [],
+    "msrp": 123900,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 101450,
+  "msrpTo": 123900
+ },
+ {
+  "key": "mercedes-benz-g-class-suv",
+  "make": "Mercedes-Benz",
+  "model": "G-Class SUV",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 3,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AMG G 63 SUV",
+    "drive": [],
+    "msrp": 198750,
+    "photo": true
+   },
+   {
+    "name": "G 580 Electric SUV",
+    "drive": [],
+    "msrp": 163750,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 163750,
+  "msrpTo": 198750
+ },
+ {
+  "key": "mercedes-benz-gla-suv",
+  "make": "Mercedes-Benz",
+  "model": "GLA SUV",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 6,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AMG GLA 35 SUV",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "GLA 250 4MATIC SUV",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "GLA 250 SUV",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   }
+  ],
+  "msrpFrom": null,
+  "msrpTo": null
+ },
+ {
+  "key": "mercedes-benz-glb-suv",
+  "make": "Mercedes-Benz",
+  "model": "GLB SUV",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 3,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AMG GLB 35 SUV",
+    "drive": [],
+    "msrp": 60600,
+    "photo": true
+   },
+   {
+    "name": "GLB 250 4MATIC SUV",
+    "drive": [],
+    "msrp": 45800,
+    "photo": true
+   },
+   {
+    "name": "GLB 250 SUV",
+    "drive": [],
+    "msrp": 43800,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 43800,
+  "msrpTo": 60600
+ },
+ {
+  "key": "mercedes-benz-glc-coupe",
+  "make": "Mercedes-Benz",
+  "model": "GLC Coupe",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 3,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AMG GLC 53 4MATIC+ Coupe",
+    "drive": [],
+    "msrp": 75900,
+    "photo": true
+   },
+   {
+    "name": "GLC 300 4MATIC Coupe",
+    "drive": [],
+    "msrp": 62950,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 62950,
+  "msrpTo": 75900
+ },
+ {
+  "key": "mercedes-benz-glc-electric-suv",
+  "make": "Mercedes-Benz",
+  "model": "GLC Electric SUV",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "GLC 400 4MATIC Electric SUV",
+    "drive": [],
+    "msrp": 63500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 63500,
+  "msrpTo": 63500
+ },
+ {
+  "key": "mercedes-benz-glc-suv",
+  "make": "Mercedes-Benz",
+  "model": "GLC SUV",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 7,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AMG GLC 53 4MATIC+ SUV",
+    "drive": [],
+    "msrp": 69900,
+    "photo": true
+   },
+   {
+    "name": "GLC 300 4MATIC SUV",
+    "drive": [],
+    "msrp": 54400,
+    "photo": true
+   },
+   {
+    "name": "GLC 300 SUV",
+    "drive": [],
+    "msrp": 52400,
+    "photo": true
+   },
+   {
+    "name": "GLC 350e 4MATIC SUV",
+    "drive": [],
+    "msrp": 62700,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 52400,
+  "msrpTo": 69900
+ },
+ {
+  "key": "mercedes-benz-gle-coupe",
+  "make": "Mercedes-Benz",
+  "model": "GLE Coupe",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 4,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AMG GLE 53 HYBRID Coupe",
+    "drive": [],
+    "msrp": 98000,
+    "photo": true
+   },
+   {
+    "name": "AMG GLE 63 S 4MATIC+ Coupe",
+    "drive": [],
+    "msrp": 139100,
+    "photo": true
+   },
+   {
+    "name": "GLE 450 4MATIC Coupe",
+    "drive": [],
+    "msrp": 81200,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 81200,
+  "msrpTo": 139100
+ },
+ {
+  "key": "mercedes-benz-gle-suv",
+  "make": "Mercedes-Benz",
+  "model": "GLE SUV",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 10,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AMG GLE 53 HYBRID SUV",
+    "drive": [],
+    "msrp": 97000,
+    "photo": true
+   },
+   {
+    "name": "AMG GLE 63 S 4MATIC+ SUV",
+    "drive": [],
+    "msrp": 137100,
+    "photo": true
+   },
+   {
+    "name": "GLE 350 4MATIC SUV",
+    "drive": [],
+    "msrp": 68400,
+    "photo": true
+   },
+   {
+    "name": "GLE 450 4MATIC SUV",
+    "drive": [],
+    "msrp": 74800,
+    "photo": true
+   },
+   {
+    "name": "GLE 500e 4MATIC SUV",
+    "drive": [],
+    "msrp": 81000,
+    "photo": true
+   },
+   {
+    "name": "GLE 580 4MATIC SUV",
+    "drive": [],
+    "msrp": 96300,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 68400,
+  "msrpTo": 137100
+ },
+ {
+  "key": "mercedes-benz-gls-suv",
+  "make": "Mercedes-Benz",
+  "model": "GLS SUV",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 6,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AMG GLS 63 SUV",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "GLS 450 4MATIC SUV",
+    "drive": [],
+    "msrp": 93950,
+    "photo": true
+   },
+   {
+    "name": "GLS 580 4MATIC SUV",
+    "drive": [],
+    "msrp": 120950,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 93950,
+  "msrpTo": 120950
+ },
+ {
+  "key": "mercedes-benz-mercedes-amg-gt",
+  "make": "Mercedes-Benz",
+  "model": "Mercedes-AMG GT",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 5,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "AMG GT 43 Coupe",
+    "drive": [],
+    "msrp": 108850,
+    "photo": true
+   },
+   {
+    "name": "AMG GT 55 Coupe",
+    "drive": [],
+    "msrp": 137450,
+    "photo": true
+   },
+   {
+    "name": "AMG GT 63 Coupe",
+    "drive": [],
+    "msrp": 184000,
+    "photo": true
+   },
+   {
+    "name": "AMG GT 63 PRO 4MATIC+ Coupe",
+    "drive": [],
+    "msrp": 205000,
+    "photo": true
+   },
+   {
+    "name": "AMG GT 63 S E PERFORMANCE Coupe",
+    "drive": [],
+    "msrp": 205000,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 108850,
+  "msrpTo": 205000
+ },
+ {
+  "key": "mercedes-benz-mercedes-amg-gt-4-door-coupe",
+  "make": "Mercedes-Benz",
+  "model": "Mercedes-AMG GT 4-door Coupe",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 4,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AMG GT 43 4-door Coupe",
+    "drive": [],
+    "msrp": 102100,
+    "photo": true
+   },
+   {
+    "name": "AMG GT 53 4-door Coupe",
+    "drive": [],
+    "msrp": 113000,
+    "photo": true
+   },
+   {
+    "name": "AMG GT 63 4-door Coupe",
+    "drive": [],
+    "msrp": 158350,
+    "photo": true
+   },
+   {
+    "name": "AMG GT 63 S E PERFORMANCE 4-door Coupe",
+    "drive": [],
+    "msrp": 200500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 102100,
+  "msrpTo": 200500
+ },
+ {
+  "key": "mercedes-benz-mercedes-amg-gt-electric-4-door-coupe",
+  "make": "Mercedes-Benz",
+  "model": "Mercedes-AMG GT Electric 4-door Coupe",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "AMG GT 55 4-door Coupe",
+    "drive": [],
+    "msrp": 145000,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 145000,
+  "msrpTo": 145000
+ },
+ {
+  "key": "mercedes-benz-mercedes-amg-sl-roadster",
+  "make": "Mercedes-Benz",
+  "model": "Mercedes-AMG SL Roadster",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 5,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "AMG SL 43 Roadster",
+    "drive": [],
+    "msrp": 114900,
+    "photo": true
+   },
+   {
+    "name": "AMG SL 55 Roadster",
+    "drive": [],
+    "msrp": 147750,
+    "photo": true
+   },
+   {
+    "name": "AMG SL 63 Roadster",
+    "drive": [],
+    "msrp": 190500,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 114900,
+  "msrpTo": 190500
+ },
+ {
+  "key": "mercedes-benz-mercedes-maybach-eqs-suv",
+  "make": "Mercedes-Benz",
+  "model": "Mercedes-Maybach EQS SUV",
+  "year": 2026,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 1,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Mercedes-Maybach EQS 680 SUV",
+    "drive": [],
+    "msrp": 180000,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 180000,
+  "msrpTo": 180000
+ },
+ {
+  "key": "mercedes-benz-mercedes-maybach-gls-suv",
+  "make": "Mercedes-Benz",
+  "model": "Mercedes-Maybach GLS SUV",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "Mercedes-Maybach GLS 680 SUV",
+    "drive": [],
+    "msrp": 185000,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 185000,
+  "msrpTo": 185000
+ },
+ {
+  "key": "mercedes-benz-mercedes-maybach-s-class-sedan",
+  "make": "Mercedes-Benz",
+  "model": "Mercedes-Maybach S-Class Sedan",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "Mercedes-Maybach S 580 4MATIC",
+    "drive": [],
+    "msrp": 210200,
+    "photo": true
+   },
+   {
+    "name": "Mercedes-Maybach S 680 4MATIC",
+    "drive": [],
+    "msrp": 247450,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 210200,
+  "msrpTo": 247450
+ },
+ {
+  "key": "mercedes-benz-mercedes-maybach-sl-roadster",
+  "make": "Mercedes-Benz",
+  "model": "Mercedes-Maybach SL Roadster",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "Mercedes-Maybach SL 680 Monogram Series",
+    "drive": [],
+    "msrp": 225900,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 225900,
+  "msrpTo": 225900
+ },
+ {
+  "key": "mercedes-benz-s-class-sedan",
+  "make": "Mercedes-Benz",
+  "model": "S-Class Sedan",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 6,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "S 500 4MATIC Sedan",
+    "drive": [],
+    "msrp": 112550,
+    "photo": true
+   },
+   {
+    "name": "S 580 4MATIC Sedan",
+    "drive": [],
+    "msrp": 134600,
+    "photo": true
+   },
+   {
+    "name": "S 580e 4MATIC Sedan",
+    "drive": [],
+    "msrp": 134600,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 112550,
+  "msrpTo": 134600
+ },
+ {
+  "key": "nissan-altima",
+  "make": "Nissan",
+  "model": "Altima",
+  "year": 2027,
+  "type": "Sedan",
+  "fuel": null,
+  "configs": 12,
+  "years": [
+   2027,
    2026
   ],
   "trims": [
@@ -6267,7 +11923,7 @@
     "drive": [
      "FWD"
     ],
-    "msrp": 28980,
+    "msrp": 29190,
     "photo": true,
     "lbMin": 3322,
     "lbMax": 3322,
@@ -6278,29 +11934,7 @@
     "drive": [
      "AWD"
     ],
-    "msrp": 30480,
-    "photo": true,
-    "lbMin": 3440,
-    "lbMax": 3440,
-    "lbThird": false
-   },
-   {
-    "name": "SR Midnight Edition FWD",
-    "drive": [
-     "FWD"
-    ],
-    "msrp": 30980,
-    "photo": true,
-    "lbMin": 3322,
-    "lbMax": 3322,
-    "lbThird": false
-   },
-   {
-    "name": "SR Midnight Edition Intelligent AWD",
-    "drive": [
-     "AWD"
-    ],
-    "msrp": 32480,
+    "msrp": 30690,
     "photo": true,
     "lbMin": 3440,
     "lbMax": 3440,
@@ -6311,48 +11945,23 @@
     "drive": [
      "FWD"
     ],
-    "msrp": 27580,
+    "msrp": 27790,
     "photo": true,
     "lbMin": 3281,
     "lbMax": 3281,
     "lbThird": false
    },
    {
-    "name": "SV Intelligent AWD",
-    "drive": [
-     "AWD"
-    ],
-    "msrp": 29080,
-    "photo": true,
-    "lbMin": 3399,
-    "lbMax": 3399,
-    "lbThird": false
-   },
-   {
-    "name": "SV Special Edition FWD",
+    "name": "SV Premium FWD",
     "drive": [
      "FWD"
     ],
-    "msrp": 28880,
-    "photo": true,
-    "lbMin": 3281,
-    "lbMax": 3281,
-    "lbThird": false
-   },
-   {
-    "name": "SV Special Edition Intelligent AWD",
-    "drive": [
-     "AWD"
-    ],
-    "msrp": 30380,
-    "photo": true,
-    "lbMin": 3399,
-    "lbMax": 3399,
-    "lbThird": false
+    "msrp": 30790,
+    "photo": true
    }
   ],
-  "msrpFrom": 27580,
-  "msrpTo": 32480
+  "msrpFrom": 27790,
+  "msrpTo": 30790
  },
  {
   "key": "nissan-armada",
@@ -6874,18 +12483,19 @@
   "key": "nissan-pathfinder",
   "make": "Nissan",
   "model": "Pathfinder",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 7,
+  "configs": 16,
   "years": [
+   2027,
    2026
   ],
   "trims": [
    {
     "name": "Platinum 2WD",
     "drive": [],
-    "msrp": 49790,
+    "msrp": 49890,
     "photo": true,
     "lbMin": 4489,
     "lbMax": 4489,
@@ -6896,7 +12506,7 @@
     "drive": [
      "4WD"
     ],
-    "msrp": 51790,
+    "msrp": 51890,
     "photo": true,
     "lbMin": 4641,
     "lbMax": 4641,
@@ -6907,7 +12517,7 @@
     "drive": [
      "4WD"
     ],
-    "msrp": 45090,
+    "msrp": 45390,
     "photo": true,
     "lbMin": 4579,
     "lbMax": 4579,
@@ -6916,7 +12526,7 @@
    {
     "name": "SL 2WD",
     "drive": [],
-    "msrp": 42590,
+    "msrp": 42790,
     "photo": true,
     "lbMin": 4359,
     "lbMax": 4359,
@@ -6927,11 +12537,25 @@
     "drive": [
      "4WD"
     ],
-    "msrp": 44590,
+    "msrp": 44790,
     "photo": true,
     "lbMin": 4506,
     "lbMax": 4506,
     "lbThird": false
+   },
+   {
+    "name": "Special Edition 2WD",
+    "drive": [],
+    "msrp": 47390,
+    "photo": true
+   },
+   {
+    "name": "Special Edition 4WD",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 49390,
+    "photo": true
    },
    {
     "name": "SV 2WD",
@@ -6955,7 +12579,7 @@
    }
   ],
   "msrpFrom": 39990,
-  "msrpTo": 51790
+  "msrpTo": 51890
  },
  {
   "key": "nissan-rogue",
@@ -6964,9 +12588,10 @@
   "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 8,
+  "configs": 16,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
@@ -7060,6 +12685,46 @@
   ],
   "msrpFrom": 29690,
   "msrpTo": 39790
+ },
+ {
+  "key": "nissan-rogue-hybrid",
+  "make": "Nissan",
+  "model": "Rogue Hybrid",
+  "year": 2027,
+  "type": null,
+  "fuel": "Hybrid",
+  "configs": 3,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "Platinum Dual Motor AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 43490,
+    "photo": true
+   },
+   {
+    "name": "SR Dual Motor AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 37490,
+    "photo": true
+   },
+   {
+    "name": "SV Dual Motor AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 35490,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 35490,
+  "msrpTo": 43490
  },
  {
   "key": "nissan-rogue-plug-in-hybrid",
@@ -7170,6 +12835,231 @@
   ],
   "msrpFrom": 22990,
   "msrpTo": 27990
+ },
+ {
+  "key": "ram-ram-1500",
+  "make": "Ram",
+  "model": "1500",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 24,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Big Horn",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Express",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Laramie",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Limited",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Lone Star",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Longhorn",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Rebel",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "RHO",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Rumble Bee",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Tradesman",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "TRX SRT",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Tungsten",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Warlock",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   }
+  ],
+  "msrpFrom": null,
+  "msrpTo": null
+ },
+ {
+  "key": "ram-ram-2500",
+  "make": "Ram",
+  "model": "2500",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 20,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Big Horn",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Black Express",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Laramie",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Limited",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Lone Star",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Longhorn",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Power Wagon",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Rebel",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Tradesman",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Warlock",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   }
+  ],
+  "msrpFrom": null,
+  "msrpTo": null
+ },
+ {
+  "key": "ram-ram-3500",
+  "make": "Ram",
+  "model": "3500",
+  "year": 2027,
+  "type": null,
+  "fuel": null,
+  "configs": 12,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Big Horn",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Laramie",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Limited",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Lone Star",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Longhorn",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   },
+   {
+    "name": "Tradesman",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   }
+  ],
+  "msrpFrom": null,
+  "msrpTo": null
  },
  {
   "key": "subaru-ascent",
@@ -7290,11 +13180,12 @@
   "key": "subaru-crosstrek",
   "make": "Subaru",
   "model": "Crosstrek",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 7,
+  "configs": 13,
   "years": [
+   2027,
    2026
   ],
   "trims": [
@@ -7325,7 +13216,7 @@
     "drive": [
      "AWD"
     ],
-    "msrp": 34995,
+    "msrp": 35995,
     "photo": true,
     "lbMin": 3662,
     "lbMax": 3662,
@@ -7340,17 +13231,6 @@
     "photo": true,
     "lbMin": 3304,
     "lbMax": 3304,
-    "lbThird": false
-   },
-   {
-    "name": "Sport",
-    "drive": [
-     "AWD"
-    ],
-    "msrp": 30625,
-    "photo": true,
-    "lbMin": 3332,
-    "lbMax": 3332,
     "lbThird": false
    },
    {
@@ -7377,17 +13257,18 @@
    }
   ],
   "msrpFrom": 26995,
-  "msrpTo": 34995
+  "msrpTo": 35995
  },
  {
   "key": "subaru-forester",
   "make": "Subaru",
   "model": "Forester",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 10,
+  "configs": 19,
   "years": [
+   2027,
    2026
   ],
   "trims": [
@@ -7407,7 +13288,7 @@
     "drive": [
      "AWD"
     ],
-    "msrp": 35995,
+    "msrp": 37595,
     "photo": true,
     "lbMin": 3613,
     "lbMax": 3613,
@@ -7447,17 +13328,6 @@
     "lbThird": false
    },
    {
-    "name": "Sport",
-    "drive": [
-     "AWD"
-    ],
-    "msrp": 34795,
-    "photo": true,
-    "lbMin": 3611,
-    "lbMax": 3611,
-    "lbThird": false
-   },
-   {
     "name": "Sport Hybrid",
     "drive": [
      "AWD"
@@ -7466,17 +13336,6 @@
     "photo": true,
     "lbMin": 3913,
     "lbMax": 3913,
-    "lbThird": false
-   },
-   {
-    "name": "Touring",
-    "drive": [
-     "AWD"
-    ],
-    "msrp": 39995,
-    "photo": true,
-    "lbMin": 3664,
-    "lbMax": 3664,
     "lbThird": false
    },
    {
@@ -7495,11 +13354,19 @@
     "drive": [
      "AWD"
     ],
-    "msrp": 36995,
+    "msrp": 39495,
     "photo": true,
     "lbMin": 3675,
     "lbMax": 3675,
     "lbThird": false
+   },
+   {
+    "name": "Wilderness Hybrid",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 40495,
+    "photo": true
    }
   ],
   "msrpFrom": 29995,
@@ -7547,18 +13414,25 @@
   "key": "subaru-outback",
   "make": "Subaru",
   "model": "Outback",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 6,
+  "configs": 13,
   "years": [
+   2027,
    2026
   ],
   "trims": [
    {
+    "name": "Base",
+    "drive": [],
+    "msrp": 32995,
+    "photo": true
+   },
+   {
     "name": "Limited",
     "drive": [],
-    "msrp": 41715,
+    "msrp": 39995,
     "photo": true,
     "lbMin": 3799,
     "lbMax": 3799,
@@ -7567,7 +13441,7 @@
    {
     "name": "Limited XT",
     "drive": [],
-    "msrp": 44365,
+    "msrp": 43595,
     "photo": true,
     "lbMin": 3968,
     "lbMax": 3968,
@@ -7585,7 +13459,7 @@
    {
     "name": "Touring",
     "drive": [],
-    "msrp": 45395,
+    "msrp": 43495,
     "photo": true,
     "lbMin": 3812,
     "lbMax": 3812,
@@ -7594,7 +13468,7 @@
    {
     "name": "Touring XT",
     "drive": [],
-    "msrp": 47995,
+    "msrp": 46595,
     "photo": true,
     "lbMin": 3982,
     "lbMax": 3982,
@@ -7603,25 +13477,26 @@
    {
     "name": "Wilderness",
     "drive": [],
-    "msrp": 44995,
+    "msrp": 43995,
     "photo": true,
     "lbMin": 3973,
     "lbMax": 3973,
     "lbThird": false
    }
   ],
-  "msrpFrom": 34995,
-  "msrpTo": 47995
+  "msrpFrom": 32995,
+  "msrpTo": 46595
  },
  {
   "key": "subaru-solterra",
   "make": "Subaru",
   "model": "Solterra",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": "Electric",
-  "configs": 5,
+  "configs": 9,
   "years": [
+   2027,
    2026
   ],
   "trims": [
@@ -7654,15 +13529,6 @@
    },
    {
     "name": "Touring XT",
-    "drive": [],
-    "msrp": 45555,
-    "photo": true,
-    "lbMin": 4510,
-    "lbMax": 4510,
-    "lbThird": false
-   },
-   {
-    "name": "Touring XT Leather",
     "drive": [],
     "msrp": 45855,
     "photo": true,
@@ -7835,34 +13701,199 @@
   "msrpTo": 44995
  },
  {
+  "key": "tesla-cybertruck",
+  "make": "Tesla",
+  "model": "Cybertruck",
+  "year": 2026,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 3,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Base",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 79990,
+    "photo": true
+   },
+   {
+    "name": "Cyberbeast",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 99990,
+    "photo": true
+   },
+   {
+    "name": "Dual Motor",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 74990,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 74990,
+  "msrpTo": 99990
+ },
+ {
+  "key": "tesla-model-3",
+  "make": "Tesla",
+  "model": "Model 3",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 8,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Base",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 36990,
+    "photo": true
+   },
+   {
+    "name": "Performance",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 54990,
+    "photo": true
+   },
+   {
+    "name": "Premium AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 47490,
+    "photo": true
+   },
+   {
+    "name": "Premium RWD",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 42490,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 36990,
+  "msrpTo": 54990
+ },
+ {
+  "key": "tesla-model-y",
+  "make": "Tesla",
+  "model": "Model Y",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 11,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Base AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 41990,
+    "photo": true
+   },
+   {
+    "name": "Base RWD",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 39990,
+    "photo": true
+   },
+   {
+    "name": "Performance",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 57990,
+    "photo": true
+   },
+   {
+    "name": "Premium AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 49990,
+    "photo": true
+   },
+   {
+    "name": "Premium RWD",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 45990,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 39990,
+  "msrpTo": 57990
+ },
+ {
   "key": "toyota-4runner",
   "make": "Toyota",
   "model": "4Runner",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": "Hybrid available",
-  "configs": 10,
+  "configs": 32,
   "years": [
+   2027,
    2026
   ],
   "trims": [
    {
     "name": "Limited",
     "drive": [
+     "4WD",
      "RWD"
     ],
-    "msrp": 56900,
+    "msrp": 57090,
     "photo": true,
     "lbMin": 4730,
     "lbMax": 4970,
     "lbThird": false
    },
    {
+    "name": "Limited i-FORCE MAX",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 61890,
+    "photo": true
+   },
+   {
+    "name": "Platinum",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 64850,
+    "photo": true
+   },
+   {
     "name": "SR5",
     "drive": [
+     "4WD",
      "RWD"
     ],
-    "msrp": 42270,
+    "msrp": 43490,
     "photo": true,
     "lbMin": 4455,
     "lbMax": 4685,
@@ -7873,7 +13904,7 @@
     "drive": [
      "4WD"
     ],
-    "msrp": 68400,
+    "msrp": 68590,
     "photo": true,
     "lbMin": 5500,
     "lbMax": 5500,
@@ -7884,7 +13915,7 @@
     "drive": [
      "4WD"
     ],
-    "msrp": 50690,
+    "msrp": 51560,
     "photo": true,
     "lbMin": 4850,
     "lbMax": 4850,
@@ -7895,7 +13926,7 @@
     "drive": [
      "4WD"
     ],
-    "msrp": 53490,
+    "msrp": 54360,
     "photo": true,
     "lbMin": 5225,
     "lbMax": 5225,
@@ -7906,7 +13937,7 @@
     "drive": [
      "4WD"
     ],
-    "msrp": 56470,
+    "msrp": 56660,
     "photo": true,
     "lbMin": 4850,
     "lbMax": 4850,
@@ -7917,7 +13948,7 @@
     "drive": [
      "4WD"
     ],
-    "msrp": 59270,
+    "msrp": 59460,
     "photo": true,
     "lbMin": 5225,
     "lbMax": 5225,
@@ -7928,7 +13959,7 @@
     "drive": [
      "4WD"
     ],
-    "msrp": 68600,
+    "msrp": 68870,
     "photo": true,
     "lbMin": 5455,
     "lbMax": 5455,
@@ -7937,9 +13968,10 @@
    {
     "name": "TRD Sport",
     "drive": [
+     "4WD",
      "RWD"
     ],
-    "msrp": 48750,
+    "msrp": 49620,
     "photo": true,
     "lbMin": 4610,
     "lbMax": 4850,
@@ -7948,82 +13980,18 @@
    {
     "name": "TRD Sport Premium",
     "drive": [
+     "4WD",
      "RWD"
     ],
-    "msrp": 54110,
+    "msrp": 54300,
     "photo": true,
     "lbMin": 4610,
     "lbMax": 4850,
     "lbThird": false
    }
   ],
-  "msrpFrom": 42270,
-  "msrpTo": 68600
- },
- {
-  "key": "toyota-bz",
-  "make": "Toyota",
-  "model": "bZ",
-  "year": 2027,
-  "type": "SUV",
-  "fuel": "Electric",
-  "configs": 1,
-  "years": [
-   2027
-  ],
-  "trims": [
-   {
-    "name": "Limited",
-    "drive": [
-     "FWD"
-    ],
-    "msrp": 43380,
-    "photo": true,
-    "lbMin": 4233,
-    "lbMax": 4453,
-    "lbThird": false
-   }
-  ],
-  "msrpFrom": 43380,
-  "msrpTo": 43380
- },
- {
-  "key": "toyota-bz-woodland",
-  "make": "Toyota",
-  "model": "bZ Woodland",
-  "year": 2027,
-  "type": "SUV",
-  "fuel": "Electric",
-  "configs": 2,
-  "years": [
-   2027
-  ],
-  "trims": [
-   {
-    "name": "bZ Woodland",
-    "drive": [
-     "AWD"
-    ],
-    "msrp": 45380,
-    "photo": true,
-    "lbMin": 4442,
-    "lbMax": 4464,
-    "lbThird": false
-   },
-   {
-    "name": "bZ Woodland Premium",
-    "drive": [
-     "AWD"
-    ],
-    "msrp": 47480,
-    "photo": true,
-    "lbMin": 4497,
-    "lbMax": 4519,
-    "lbThird": false
-   }
-  ],
-  "msrpFrom": 45380,
-  "msrpTo": 47480
+  "msrpFrom": 43490,
+  "msrpTo": 68870
  },
  {
   "key": "toyota-c-hr",
@@ -8032,9 +14000,10 @@
   "year": 2027,
   "type": "SUV",
   "fuel": "Electric",
-  "configs": 2,
+  "configs": 4,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
@@ -8067,20 +14036,22 @@
   "key": "toyota-camry",
   "make": "Toyota",
   "model": "Camry",
-  "year": 2026,
+  "year": 2027,
   "type": "Sedan",
   "fuel": "Hybrid",
-  "configs": 8,
+  "configs": 20,
   "years": [
+   2027,
    2026
   ],
   "trims": [
    {
     "name": "LE",
     "drive": [
+     "AWD",
      "FWD"
     ],
-    "msrp": 29600,
+    "msrp": 29700,
     "photo": true,
     "lbMin": 3450,
     "lbMax": 3594,
@@ -8092,7 +14063,7 @@
      "AWD",
      "FWD"
     ],
-    "msrp": 33100,
+    "msrp": 33200,
     "photo": true,
     "lbMin": 3494,
     "lbMax": 3627,
@@ -8101,9 +14072,10 @@
    {
     "name": "SE",
     "drive": [
+     "AWD",
      "FWD"
     ],
-    "msrp": 32100,
+    "msrp": 32200,
     "photo": true,
     "lbMin": 3494,
     "lbMax": 3627,
@@ -8115,7 +14087,7 @@
      "AWD",
      "FWD"
     ],
-    "msrp": 34800,
+    "msrp": 34900,
     "photo": true,
     "lbMin": 3516,
     "lbMax": 3649,
@@ -8127,15 +14099,15 @@
      "AWD",
      "FWD"
     ],
-    "msrp": 36000,
+    "msrp": 36100,
     "photo": true,
     "lbMin": 3538,
     "lbMax": 3682,
     "lbThird": false
    }
   ],
-  "msrpFrom": 29600,
-  "msrpTo": 36000
+  "msrpFrom": 29700,
+  "msrpTo": 36100
  },
  {
   "key": "toyota-corolla",
@@ -8144,14 +14116,25 @@
   "year": 2027,
   "type": "Sedan",
   "fuel": "Hybrid available",
-  "configs": 3,
+  "configs": 16,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
+    "name": "Hybrid LE",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 25175,
+    "photo": true
+   },
+   {
     "name": "Hybrid SE",
     "drive": [
+     "AWD",
      "FWD"
     ],
     "msrp": 27615,
@@ -8159,6 +14142,14 @@
     "lbMin": 3140,
     "lbMax": 3250,
     "lbThird": false
+   },
+   {
+    "name": "Hybrid XLE",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 29540,
+    "photo": true
    },
    {
     "name": "LE",
@@ -8170,6 +14161,14 @@
     "lbMin": 2955,
     "lbMax": 2955,
     "lbThird": false
+   },
+   {
+    "name": "SE",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 25765,
+    "photo": true
    },
    {
     "name": "XSE",
@@ -8184,17 +14183,18 @@
    }
   ],
   "msrpFrom": 23325,
-  "msrpTo": 29040
+  "msrpTo": 29540
  },
  {
   "key": "toyota-corolla-cross",
   "make": "Toyota",
   "model": "Corolla Cross",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": "Hybrid available",
-  "configs": 5,
+  "configs": 16,
   "years": [
+   2027,
    2026
   ],
   "trims": [
@@ -8203,7 +14203,7 @@
     "drive": [
      "AWD"
     ],
-    "msrp": 31115,
+    "msrp": 31415,
     "photo": true,
     "lbMin": 3329,
     "lbMax": 3329,
@@ -8214,7 +14214,7 @@
     "drive": [
      "AWD"
     ],
-    "msrp": 33830,
+    "msrp": 34130,
     "photo": true,
     "lbMin": 3373,
     "lbMax": 3373,
@@ -8223,9 +14223,10 @@
    {
     "name": "L",
     "drive": [
+     "AWD",
      "FWD"
     ],
-    "msrp": 25335,
+    "msrp": 25535,
     "photo": true,
     "lbMin": 3097,
     "lbMax": 3274,
@@ -8234,9 +14235,10 @@
    {
     "name": "LE",
     "drive": [
+     "AWD",
      "FWD"
     ],
-    "msrp": 27665,
+    "msrp": 27865,
     "photo": true,
     "lbMin": 3086,
     "lbMax": 3263,
@@ -8245,17 +14247,18 @@
    {
     "name": "XLE",
     "drive": [
+     "AWD",
      "FWD"
     ],
-    "msrp": 30260,
+    "msrp": 30460,
     "photo": true,
     "lbMin": 3142,
     "lbMax": 3296,
     "lbThird": false
    }
   ],
-  "msrpFrom": 25335,
-  "msrpTo": 33830
+  "msrpFrom": 25535,
+  "msrpTo": 34130
  },
  {
   "key": "toyota-corolla-cross-hybrid",
@@ -8291,9 +14294,10 @@
   "year": 2027,
   "type": "Hatchback",
   "fuel": null,
-  "configs": 2,
+  "configs": 5,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
@@ -8329,7 +14333,7 @@
   "year": 2026,
   "type": "Hatchback",
   "fuel": null,
-  "configs": 3,
+  "configs": 5,
   "years": [
    2026
   ],
@@ -8378,7 +14382,7 @@
   "year": 2026,
   "type": "Coupe",
   "fuel": null,
-  "configs": 4,
+  "configs": 6,
   "years": [
    2026
   ],
@@ -8427,9 +14431,10 @@
   "year": 2027,
   "type": "Coupe",
   "fuel": null,
-  "configs": 2,
+  "configs": 10,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
@@ -8465,11 +14470,19 @@
   "year": 2026,
   "type": "SUV",
   "fuel": "Hybrid available",
-  "configs": 8,
+  "configs": 14,
   "years": [
    2026
   ],
   "trims": [
+   {
+    "name": "Hybrid LE",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 45610,
+    "photo": true
+   },
    {
     "name": "Hybrid Limited",
     "drive": [
@@ -8515,8 +14528,18 @@
     "lbThird": false
    },
    {
+    "name": "Hybrid XLE",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 46780,
+    "photo": true
+   },
+   {
     "name": "LE",
     "drive": [
+     "AWD",
      "FWD"
     ],
     "msrp": 42260,
@@ -8528,6 +14551,7 @@
    {
     "name": "Limited",
     "drive": [
+     "AWD",
      "FWD"
     ],
     "msrp": 49760,
@@ -8550,6 +14574,7 @@
    {
     "name": "XLE",
     "drive": [
+     "AWD",
      "FWD"
     ],
     "msrp": 45030,
@@ -8694,15 +14719,38 @@
   "msrpTo": 64155
  },
  {
+  "key": "toyota-mirai",
+  "make": "Toyota",
+  "model": "Mirai",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 1,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Mirai",
+    "drive": [],
+    "msrp": null,
+    "photo": true
+   }
+  ],
+  "msrpFrom": null,
+  "msrpTo": null
+ },
+ {
   "key": "toyota-prius",
   "make": "Toyota",
   "model": "Prius",
   "year": 2027,
   "type": "Hatchback",
   "fuel": "Hybrid",
-  "configs": 4,
+  "configs": 16,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
@@ -8717,6 +14765,14 @@
     "lbThird": false
    },
    {
+    "name": "LE AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 30155,
+    "photo": true
+   },
+   {
     "name": "Limited",
     "drive": [
      "FWD"
@@ -8726,6 +14782,14 @@
     "lbMin": 3219,
     "lbMax": 3340,
     "lbThird": false
+   },
+   {
+    "name": "Limited AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 37170,
+    "photo": true
    },
    {
     "name": "Nightshade",
@@ -8739,6 +14803,14 @@
     "lbThird": false
    },
    {
+    "name": "Nightshade AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 34405,
+    "photo": true
+   },
+   {
     "name": "XLE",
     "drive": [
      "FWD"
@@ -8748,10 +14820,18 @@
     "lbMin": 3164,
     "lbMax": 3285,
     "lbThird": false
+   },
+   {
+    "name": "XLE AWD",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 33600,
+    "photo": true
    }
   ],
   "msrpFrom": 28755,
-  "msrpTo": 35770
+  "msrpTo": 37170
  },
  {
   "key": "toyota-prius-plug-in-hybrid",
@@ -8760,9 +14840,10 @@
   "year": 2027,
   "type": "Hatchback",
   "fuel": "Hybrid",
-  "configs": 4,
+  "configs": 8,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
@@ -8820,7 +14901,7 @@
   "year": 2026,
   "type": "SUV",
   "fuel": "Hybrid",
-  "configs": 6,
+  "configs": 9,
   "years": [
    2026
   ],
@@ -8828,6 +14909,7 @@
    {
     "name": "LE",
     "drive": [
+     "AWD",
      "FWD"
     ],
     "msrp": 31900,
@@ -8850,6 +14932,7 @@
    {
     "name": "SE",
     "drive": [
+     "AWD",
      "FWD"
     ],
     "msrp": 34700,
@@ -8872,6 +14955,7 @@
    {
     "name": "XLE Premium",
     "drive": [
+     "AWD",
      "FWD"
     ],
     "msrp": 36100,
@@ -8959,11 +15043,12 @@
   "key": "toyota-sequoia",
   "make": "Toyota",
   "model": "Sequoia",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": "Hybrid",
-  "configs": 6,
+  "configs": 14,
   "years": [
+   2027,
    2026
   ],
   "trims": [
@@ -8972,7 +15057,7 @@
     "drive": [
      "4WD"
     ],
-    "msrp": 82550,
+    "msrp": 84400,
     "photo": true,
     "lbMin": 6150,
     "lbMax": 6150,
@@ -8983,7 +15068,7 @@
     "drive": [
      "4WD"
     ],
-    "msrp": 86135,
+    "msrp": 87900,
     "photo": true,
     "lbMin": 6150,
     "lbMax": 6150,
@@ -8992,9 +15077,9 @@
    {
     "name": "Limited",
     "drive": [
-     "RWD"
+     "4WD"
     ],
-    "msrp": 71495,
+    "msrp": 75500,
     "photo": true,
     "lbMin": 5830,
     "lbMax": 6185,
@@ -9005,7 +15090,7 @@
     "drive": [
      "4WD"
     ],
-    "msrp": 81735,
+    "msrp": 83400,
     "photo": true,
     "lbMin": 6150,
     "lbMax": 6150,
@@ -9014,9 +15099,9 @@
    {
     "name": "SR5",
     "drive": [
-     "RWD"
+     "4WD"
     ],
-    "msrp": 65725,
+    "msrp": 69900,
     "photo": true,
     "lbMin": 5635,
     "lbMax": 6030,
@@ -9027,15 +15112,15 @@
     "drive": [
      "4WD"
     ],
-    "msrp": 82465,
+    "msrp": 85925,
     "photo": true,
     "lbMin": 6140,
     "lbMax": 6140,
     "lbThird": false
    }
   ],
-  "msrpFrom": 65725,
-  "msrpTo": 86135
+  "msrpFrom": 69900,
+  "msrpTo": 87900
  },
  {
   "key": "toyota-sienna",
@@ -9044,7 +15129,7 @@
   "year": 2026,
   "type": "Minivan",
   "fuel": "Hybrid",
-  "configs": 6,
+  "configs": 11,
   "years": [
    2026
   ],
@@ -9052,6 +15137,7 @@
    {
     "name": "LE",
     "drive": [
+     "AWD",
      "FWD"
     ],
     "msrp": 41320,
@@ -9063,6 +15149,7 @@
    {
     "name": "Limited",
     "drive": [
+     "AWD",
      "FWD"
     ],
     "msrp": 52005,
@@ -9096,6 +15183,7 @@
    {
     "name": "XLE",
     "drive": [
+     "AWD",
      "FWD"
     ],
     "msrp": 46020,
@@ -9107,6 +15195,7 @@
    {
     "name": "XSE",
     "drive": [
+     "AWD",
      "FWD"
     ],
     "msrp": 49245,
@@ -9126,7 +15215,7 @@
   "year": 2026,
   "type": "Truck",
   "fuel": "Hybrid available",
-  "configs": 11,
+  "configs": 26,
   "years": [
    2026
   ],
@@ -9156,6 +15245,7 @@
    {
     "name": "SR",
     "drive": [
+     "4WD",
      "RWD"
     ],
     "msrp": 32545,
@@ -9175,6 +15265,14 @@
     "lbMin": 4145,
     "lbMax": 4600,
     "lbThird": false
+   },
+   {
+    "name": "Trailhunter",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 63750,
+    "photo": true
    },
    {
     "name": "TRD Off-Road",
@@ -9212,6 +15310,7 @@
    {
     "name": "TRD Sport",
     "drive": [
+     "4WD",
      "RWD"
     ],
     "msrp": 40415,
@@ -9269,9 +15368,10 @@
   "year": 2027,
   "type": "Sedan",
   "fuel": "Hybrid",
-  "configs": 3,
+  "configs": 8,
   "years": [
-   2027
+   2027,
+   2026
   ],
   "trims": [
    {
@@ -9284,6 +15384,14 @@
     "lbMin": 3980,
     "lbMax": 3980,
     "lbThird": false
+   },
+   {
+    "name": "Nightshade",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 48965,
+    "photo": true
    },
    {
     "name": "Platinum",
@@ -9353,11 +15461,12 @@
   "key": "toyota-tundra",
   "make": "Toyota",
   "model": "Tundra",
-  "year": 2026,
+  "year": 2027,
   "type": "Truck",
   "fuel": "Hybrid available",
-  "configs": 8,
+  "configs": 53,
   "years": [
+   2027,
    2026
   ],
   "trims": [
@@ -9367,11 +15476,27 @@
      "4WD",
      "RWD"
     ],
-    "msrp": 64380,
+    "msrp": 66005,
     "photo": true,
     "lbMin": 5435,
     "lbMax": 5830,
     "lbThird": false
+   },
+   {
+    "name": "1794 Edition i-FORCE MAX",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 73320,
+    "photo": true
+   },
+   {
+    "name": "Capstone",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 82925,
+    "photo": true
    },
    {
     "name": "Limited",
@@ -9379,29 +15504,47 @@
      "4WD",
      "RWD"
     ],
-    "msrp": 54860,
+    "msrp": 55790,
     "photo": true,
     "lbMin": 5355,
     "lbMax": 5730,
     "lbThird": false
    },
    {
+    "name": "Limited i-FORCE MAX",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 63090,
+    "photo": true
+   },
+   {
     "name": "Platinum",
     "drive": [
+     "4WD",
      "RWD"
     ],
-    "msrp": 63695,
+    "msrp": 65350,
     "photo": true,
     "lbMin": 5435,
     "lbMax": 5830,
     "lbThird": false
    },
    {
+    "name": "Platinum i-FORCE MAX",
+    "drive": [
+     "4WD"
+    ],
+    "msrp": 72650,
+    "photo": true
+   },
+   {
     "name": "SR",
     "drive": [
+     "4WD",
      "RWD"
     ],
-    "msrp": 41260,
+    "msrp": 42890,
     "photo": true,
     "lbMin": 5205,
     "lbMax": 5500,
@@ -9410,9 +15553,10 @@
    {
     "name": "SR5",
     "drive": [
+     "4WD",
      "RWD"
     ],
-    "msrp": 46510,
+    "msrp": 47150,
     "photo": true,
     "lbMin": 5205,
     "lbMax": 5645,
@@ -9423,15 +15567,15 @@
     "drive": [
      "4WD"
     ],
-    "msrp": 72565,
+    "msrp": 75400,
     "photo": true,
     "lbMin": 6050,
     "lbMax": 6050,
     "lbThird": false
    }
   ],
-  "msrpFrom": 41260,
-  "msrpTo": 72565
+  "msrpFrom": 42890,
+  "msrpTo": 82925
  },
  {
   "key": "toyota-tundra-i-force-max",
@@ -9440,7 +15584,7 @@
   "year": 2026,
   "type": "Truck",
   "fuel": "Hybrid",
-  "configs": 4,
+  "configs": 9,
   "years": [
    2026
   ],
@@ -9470,6 +15614,7 @@
    {
     "name": "Limited i-FORCE MAX",
     "drive": [
+     "4WD",
      "RWD"
     ],
     "msrp": 58560,
@@ -9494,35 +15639,102 @@
   "msrpTo": 80800
  },
  {
-  "key": "volkswagen-atlas",
-  "make": "Volkswagen",
-  "model": "Atlas",
-  "year": 2026,
+  "key": "toyota-bz",
+  "make": "Toyota",
+  "model": "bZ",
+  "year": 2027,
   "type": "SUV",
-  "fuel": null,
-  "configs": 7,
+  "fuel": "Electric",
+  "configs": 10,
   "years": [
+   2027,
    2026
   ],
   "trims": [
    {
-    "name": "Peak Edition",
+    "name": "Limited",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 43380,
+    "photo": true,
+    "lbMin": 4233,
+    "lbMax": 4453,
+    "lbThird": false
+   },
+   {
+    "name": "XLE",
+    "drive": [
+     "AWD",
+     "FWD"
+    ],
+    "msrp": 34980,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 34980,
+  "msrpTo": 43380
+ },
+ {
+  "key": "toyota-bz-woodland",
+  "make": "Toyota",
+  "model": "bZ Woodland",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": "Electric",
+  "configs": 4,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "bZ Woodland",
     "drive": [
      "AWD"
     ],
-    "msrp": 48060,
+    "msrp": 45380,
     "photo": true,
-    "lbMin": 4594,
-    "lbMax": 4594,
-    "lbThird": true
+    "lbMin": 4442,
+    "lbMax": 4464,
+    "lbThird": false
    },
+   {
+    "name": "bZ Woodland Premium",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 47480,
+    "photo": true,
+    "lbMin": 4497,
+    "lbMax": 4519,
+    "lbThird": false
+   }
+  ],
+  "msrpFrom": 45380,
+  "msrpTo": 47480
+ },
+ {
+  "key": "volkswagen-atlas",
+  "make": "Volkswagen",
+  "model": "Atlas",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 13,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
    {
     "name": "SE",
     "drive": [
      "AWD",
      "FWD"
     ],
-    "msrp": 39310,
+    "msrp": 41610,
     "photo": true,
     "lbMin": 4317,
     "lbMax": 4484,
@@ -9534,21 +15746,10 @@
      "AWD",
      "FWD"
     ],
-    "msrp": 43730,
+    "msrp": 45610,
     "photo": true,
     "lbMin": 4317,
     "lbMax": 4484,
-    "lbThird": true
-   },
-   {
-    "name": "SEL",
-    "drive": [
-     "AWD"
-    ],
-    "msrp": 49620,
-    "photo": true,
-    "lbMin": 4636,
-    "lbMax": 4636,
     "lbThird": true
    },
    {
@@ -9556,15 +15757,23 @@
     "drive": [
      "AWD"
     ],
-    "msrp": 54630,
+    "msrp": 56610,
     "photo": true,
     "lbMin": 4636,
     "lbMax": 4636,
     "lbThird": true
+   },
+   {
+    "name": "SEL R-Line",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 52110,
+    "photo": true
    }
   ],
-  "msrpFrom": 39310,
-  "msrpTo": 54630
+  "msrpFrom": 41610,
+  "msrpTo": 56610
  },
  {
   "key": "volkswagen-atlas-cross-sport",
@@ -9952,11 +16161,12 @@
   "key": "volkswagen-tiguan",
   "make": "Volkswagen",
   "model": "Tiguan",
-  "year": 2026,
+  "year": 2027,
   "type": "SUV",
   "fuel": null,
-  "configs": 7,
+  "configs": 14,
   "years": [
+   2027,
    2026
   ],
   "trims": [
@@ -9966,7 +16176,7 @@
      "AWD",
      "FWD"
     ],
-    "msrp": 30805,
+    "msrp": 31205,
     "photo": true,
     "lbMin": 3563,
     "lbMax": 3801,
@@ -9978,7 +16188,7 @@
      "AWD",
      "FWD"
     ],
-    "msrp": 33605,
+    "msrp": 33995,
     "photo": true,
     "lbMin": 3563,
     "lbMax": 3801,
@@ -10008,7 +16218,7 @@
     "lbThird": true
    }
   ],
-  "msrpFrom": 30805,
+  "msrpFrom": 31205,
   "msrpTo": 43085
  }
 ]
