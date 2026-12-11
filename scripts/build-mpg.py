@@ -35,19 +35,67 @@ BASE = {"mazda-mazda3": "3", "mazda-mx-5-miata": "MX-5", "toyota-gr86": "GR 86",
         "volkswagen-golf-gti": "Golf/GTI", "volkswagen-golf-r": "Golf/GTI", "volkswagen-jetta-gli": "GLI",
         "volkswagen-atlas-cross-sport": "Atlas", "kia-carnival-mpv": "Carnival", "kia-carnival-mpv-hybrid": "Carnival",
         "kia-k4-hatchback": "K4", "hyundai-ioniq-5-n": "Ioniq 5", "toyota-corolla-hatchback": "Corolla", "toyota-gr-corolla": "Corolla",
-        "toyota-bz-woodland": "bZ", "toyota-tacoma-i-force-max": "Tacoma", "toyota-tundra-i-force-max": "Tundra", "kia-niro-ev": "Niro"}
+        "toyota-bz-woodland": "bZ", "toyota-tacoma-i-force-max": "Tacoma", "toyota-tundra-i-force-max": "Tundra", "kia-niro-ev": "Niro",
+        # Brands added 2026-12-11 (GMC, BMW and Ram as in scripts/build-mpg-app-brands.py).
+        "gmc-sierra-1500": "Sierra", "gmc-sierra-ev": "Sierra", "gmc-yukon-xl": "Yukon", "bmw-m2": "M", "bmw-m3": "M",
+        "bmw-m4": "M", "bmw-m5": "M", "bmw-x6-m": "X6", "buick-encore-gx": "Encore", "cadillac-ct5-v-series": "CT5",
+        "genesis-electrified-gv70": "GV70", "genesis-gv60-magma": "GV60", "hyundai-elantra-n": "Elantra",
+        "audi-a6-sedan": "A6", "audi-a6-sportback-e-tron": "A6 e-tron", "audi-q5-sportback": "Q5",
+        "audi-q6-sportback-e-tron": "Q6 e-tron", "audi-rs-3": "RS", "audi-rs-q8-performance": "RS Q8",
+        "audi-rs-e-tron-gt": "RS e-tron", "audi-s-e-tron-gt": "S e-tron", "audi-s6-sportback-e-tron": "S6 e-tron",
+        "audi-sq5-sportback": "SQ5", "audi-sq6-sportback-e-tron": "SQ6 e-tron",
+        "mercedes-benz-c-class-sedan": "C-Class", "mercedes-benz-cle-cabriolet": "CLE-Class", "mercedes-benz-cle-coupe": "CLE-Class",
+        "mercedes-benz-e-class-sedan": "E-Class", "mercedes-benz-e-class-wagon": "E-Class", "mercedes-benz-eqe-suv": "EQE",
+        "mercedes-benz-eqe-sedan": "EQE", "mercedes-benz-eqs-suv": "EQS", "mercedes-benz-eqs-sedan": "EQS",
+        "mercedes-benz-mercedes-maybach-eqs-suv": "EQS", "mercedes-benz-g-class-suv": "G-Class", "mercedes-benz-gla-suv": "GLA-Class",
+        "mercedes-benz-glb-suv": "GLB-Class", "mercedes-benz-glc-coupe": "GLC-Class", "mercedes-benz-glc-suv": "GLC-Class",
+        "mercedes-benz-glc-electric-suv": "GLC-Class", "mercedes-benz-gle-coupe": "GLE-Class", "mercedes-benz-gle-suv": "GLE-Class",
+        "mercedes-benz-gls-suv": "GLS-Class", "mercedes-benz-mercedes-maybach-gls-suv": "GLS-Class",
+        "mercedes-benz-mercedes-amg-gt": "AMG GT", "mercedes-benz-mercedes-amg-gt-electric-4-door-coupe": "AMG GT",
+        "mercedes-benz-mercedes-amg-sl-roadster": "SL-Class", "mercedes-benz-mercedes-maybach-sl-roadster": "SL-Class",
+        "mercedes-benz-s-class-sedan": "S-Class", "mercedes-benz-mercedes-maybach-s-class-sedan": "S-Class"}
+# Not matched on purpose, because the EPA's names do not tell these apart from a sister model (no rating is shown):
+# Mercedes-Benz CLA Coupe and CLA Sedan, Mercedes-AMG GT 4-door Coupe, Buick Encore GX Limited, Cadillac Escalade ESV,
+# Genesis GV80 Coupe.
 # Which EPA versions belong to the site's model (matched against the EPA model name), where the base name alone is not enough.
 ONLY = {"chevrolet-corvette-stingray": r"^Corvette$", "chevrolet-corvette-grand-sport": r"^Corvette Grand Sport$",
         "volkswagen-golf-gti": r"GTI", "volkswagen-golf-r": r"Golf R", "volkswagen-atlas-cross-sport": r"Cross Sport",
         "kia-carnival-mpv": r"^Carnival$", "kia-carnival-mpv-hybrid": r"^Carnival Hybrid$", "kia-k4-hatchback": r"Hatchback",
         "hyundai-ioniq-5-n": r"^Ioniq 5 N$", "toyota-corolla-hatchback": r"^Corolla Hatchback", "toyota-gr-corolla": r"^GR Corolla",
-        "toyota-bz-woodland": r"Woodland", "kia-niro-ev": r"Electric"}
+        "toyota-bz-woodland": r"Woodland", "kia-niro-ev": r"Electric",
+        "gmc-yukon-xl": r"XL", "bmw-m2": r"^M2", "bmw-m3": r"^M3", "bmw-m4": r"^M4", "bmw-m5": r"^M5", "bmw-x6-m": r"^X6 M Comp",
+        "cadillac-ct5-v-series": r" V\b", "genesis-gv60-magma": r"Magma", "hyundai-elantra-n": r"^Elantra N$",
+        "audi-a6-sedan": r"Sedan", "audi-q5-sportback": r"Sportback", "audi-q6-sportback-e-tron": r"Sportback|\bSB\b",
+        "audi-rs-3": r"^RS 3", "audi-sq5-sportback": r"Sportback", "audi-sq6-sportback-e-tron": r"Sportback",
+        "mercedes-benz-cle-cabriolet": r"(?i)convertible", "mercedes-benz-cle-coupe": r"(?i)coupe",
+        "mercedes-benz-e-class-wagon": r"(?i)wagon", "mercedes-benz-eqe-suv": r"\(SUV\)", "mercedes-benz-eqs-suv": r"\(SUV\)",
+        "mercedes-benz-mercedes-maybach-eqs-suv": r"Maybach", "mercedes-benz-glc-coupe": r"(?i)coupe",
+        "mercedes-benz-gle-coupe": r"(?i)coupe", "mercedes-benz-mercedes-maybach-gls-suv": r"Maybach",
+        "mercedes-benz-mercedes-amg-gt": r"\(coupe\)", "mercedes-benz-mercedes-amg-gt-electric-4-door-coupe": r"4dr Coupe",
+        "mercedes-benz-mercedes-amg-sl-roadster": r"^AMG SL", "mercedes-benz-mercedes-maybach-sl-roadster": r"Maybach",
+        "mercedes-benz-mercedes-maybach-s-class-sedan": r"Maybach"}
 NOT = {"volkswagen-atlas": r"Cross Sport", "kia-k4": r"Hatchback", "hyundai-ioniq-5": r"\bN$|Robo taxi",
        "toyota-corolla": r"Hatchback|^GR ", "toyota-bz": r"Woodland", "chevrolet-silverado-1500": r"Cab Chassis",
-       "hyundai-elantra": r"^Elantra N$", "ford-f-150": r"RAPTOR R", "ford-mustang": r"GTD"}
+       "hyundai-elantra": r"^Elantra N$", "ford-f-150": r"RAPTOR R", "ford-mustang": r"GTD",
+       "gmc-yukon": r"XL", "gmc-sierra-1500": r"Cab Chassis|Municipal", "bmw-x6": r"^X6 M Comp", "cadillac-ct5": r" V\b",
+       "genesis-gv60": r"Magma", "audi-q5": r"Sportback", "audi-q6-e-tron": r"Sportback|\bSB\b", "audi-sq5": r"Sportback",
+       "audi-sq6-e-tron": r"Sportback", "mercedes-benz-e-class-sedan": r"(?i)wagon", "mercedes-benz-eqe-sedan": r"\(SUV\)",
+       "mercedes-benz-eqs-sedan": r"\(SUV\)", "mercedes-benz-eqs-suv": r"Maybach", "mercedes-benz-glc-suv": r"(?i)coupe",
+       "mercedes-benz-gle-suv": r"(?i)coupe", "mercedes-benz-gls-suv": r"Maybach", "mercedes-benz-s-class-sedan": r"Maybach"}
+# Models the EPA file lists only as plug-in hybrids, where the site's name does not say so.
+PLUG_IN_ONLY = {"bmw-xm", "bmw-m5"}
+# Brands added 2026-12-11: the catalog records no powertrain for them. A model that is not all-electric is matched
+# to the EPA's gas and hybrid versions only, so a configuration whose own name says it is electric or a plug-in
+# (Charger Daytona, ES 350e, CLA 250+ with EQ Technology, 550e ...) gets no figure rather than a gas one.
+ADDED_BRANDS = {"Acura", "Audi", "BMW", "Buick", "Cadillac", "Chrysler", "Dodge", "GMC", "Genesis", "Lexus", "Lincoln",
+                "Mercedes-Benz", "Ram", "Tesla"}
+OWN_POWER = re.compile(r"\belectric\b|EQ Technology|\bDaytona\b|\b[A-Za-z]*\d{2,3}e\b|PHEV|plug-in|e-tron|Electrified", re.I)
+def other_power(car, x):
+    return car["make"] in ADDED_BRANDS and kind_of(car) not in ("EV", "Plug-in Hybrid") and bool(OWN_POWER.search(x["trim"]))
 
 def kind_of(car):
     n = car["model"].lower()
+    if car["key"] in PLUG_IN_ONLY: return "Plug-in Hybrid"
     if car["fuel"] == "Electric" or re.search(r"\bev\b|electric", n): return "EV"
     if "plug-in" in n: return "Plug-in Hybrid"
     if "hybrid" in n or "i-force max" in n or car["fuel"] == "Hybrid": return "Hybrid"
@@ -67,7 +115,7 @@ def epa_for(car):
     if car["key"] in ONLY: found = [r for r in found if re.search(ONLY[car["key"]], r["model"])]
     if car["key"] in NOT: found = [r for r in found if not re.search(NOT[car["key"]], r["model"])]
     # Fuel-cell versions (for example the CR-V e:FCEV) are not sold as part of any model on the site.
-    found = [r for r in found if r["atvType"] != "eFCV"]
+    found = [r for r in found if r["atvType"] != "eFCV" and r["fuelType"] != "Hydrogen"]
     kind = kind_of(car)
     if kind: found = [r for r in found if r["atvType"] == kind]
     else:
@@ -161,7 +209,7 @@ for car in sorted(catalog, key=lambda c: c["key"]):
     for x in configs:
         if x["key"] != car["key"]: continue
         same_year = [q for q in found if q["year"] == str(x["year"])]
-        s = for_config(car, x, same_year)
+        s = None if other_power(car, x) else for_config(car, x, same_year)
         if s:
             by_config[f'{x["key"]}|{x["year"]}|{x["trim"]}|{x["drive"] or ""}|{x["body"] or ""}'] = s; exact += 1
     report.append(f"{car['key']} ({exact} configurations with one exact rating): " + "; ".join(f"{v['name']} {v.get('combined') or v.get('rangeMiles')}" for v in versions))
@@ -222,13 +270,14 @@ def owner_text(lines):
     return "Est. " + " / ".join(f'{v.replace("-", "–")} {k.lower()}' for k, v in first["parts"]) + f' ({first["name"]})'
 
 estimates = {}
+car_by_key = {c["key"]: c for c in catalog}
 for x in configs:
     sig = f'{x["key"]}|{x["year"]}|{x["trim"]}|{x["drive"] or ""}|{x["body"] or ""}'
     if sig in by_config: continue
     m_ = out.get(x["key"], {})
     if m_.get("estimate"):
         estimates[sig] = {"estimate": "owner", "text": owner_text(m_["estimate"])}
-    else:
+    elif not other_power(car_by_key[x["key"]], x):
         s = least_efficient(x["key"], x)
         if s: estimates[sig] = s
 no_figure = [x for x in configs if f'{x["key"]}|{x["year"]}|{x["trim"]}|{x["drive"] or ""}|{x["body"] or ""}' not in by_config and

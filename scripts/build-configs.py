@@ -1,14 +1,16 @@
 """Builds src/data/configs.json: one entry per configuration the app has (trim, model year, drivetrain, body).
 
-Inputs, both exported read-only from the catalog on 2026-11-23:
+Inputs, both written by scripts/export-catalog.py from a read-only export of the catalog:
   scripts/configs.txt        make|model|year|trim~msrp:drive:body:photo,...;trim~...
                              msrp is the verified current MSRP without destination (empty when none is verified);
                              drive is a/4/f/r or -; body is a one-letter code or -; photo is the first six
                              characters of the photo's id.
-  scripts/config-photos.txt  photo id (six characters)|path inside the public vehicle-images bucket after hero/hero_v1/
+  scripts/config-photos.txt  photo id (six characters)|path inside the public vehicle-images bucket after hero/
+                             (hero_v1/... or studio_v1/...)
 
 Photos are saved as public/img/cfg/<photo id>.webp (560x420) and <photo id>-lg.webp (1040x780, for sharp screens).
-Ones already saved are skipped, so this can be re-run; --redo id,id,... saves those again.
+Ones already saved are skipped, so this can be re-run; --redo id,id,... saves those again (export-catalog.py
+lists the ids whose photo changed in scripts/photo-redo.json).
 Most source photos are 1448x1086 (4:3). A few are another shape (the HR-V and Cherokee are 1672x941): those are trimmed
 evenly to 4:3 first, never squeezed (fixed 2026-11-29 after Jacob saw the HR-V looking compressed).
 Run scripts/build-catalog.py first: this script reads src/data/catalog.json for model keys and trim spellings.
@@ -19,12 +21,12 @@ import io, json, os, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 
-BASE = "https://fmuyjfhucjtjzkweeqyd.supabase.co/storage/v1/object/public/vehicle-images/hero/hero_v1/"
+BASE = "https://fmuyjfhucjtjzkweeqyd.supabase.co/storage/v1/object/public/vehicle-images/hero/"
 DRIVE = {"a": "AWD", "4": "4WD", "f": "FWD", "r": "RWD", "-": None}
 BODY = {"2": "2-door", "4": "4-door", "v": "Convertible", "c": "Coupe", "h": "Hatchback", "m": None, "R": "Retractable hardtop",
         "s": "Sedan", "t": "Soft top", "u": None, "k": None, "-": None}
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
-norm = lambda s: re.sub(r"\s+", " ", s.replace("®", "").upper()).strip()
+norm = lambda s: re.sub(r"\s+", " ", re.sub(r"<br\s*/?>", " ", s).replace("®", "").replace("™", "").upper()).strip()
 
 catalog = json.load(open("src/data/catalog.json"))
 by_key = {c["key"]: c for c in catalog}
@@ -35,9 +37,14 @@ def tidy(make, model, trim, known):
     short = model[len(make) + 1:] if model.lower().startswith(make.lower() + " ") else model
     for cand in (trim, re.sub("^" + re.escape(norm(model)) + " ", "", norm(trim)), re.sub("^" + re.escape(norm(short)) + " ", "", norm(trim))):
         if norm(cand) in known: return known[norm(cand)]
-    rest = re.sub("^(" + re.escape(norm(model)) + "|" + re.escape(norm(short)) + ") ", "", norm(trim)) if trim.isupper() else None
-    if rest is None: return trim.replace("®", "")
-    return " ".join(w if re.search(r"\d", w) else w.capitalize() for w in rest.split(" ")).replace("4X4", "4x4").replace("4X2", "4x2")
+    # Jeep and the Mazda CX-30 are written in capitals in the catalog; the site writes those in ordinary capitals
+    # (same rule as scripts/export-catalog.py). Other brands' names stay as the manufacturer wrote them.
+    clean = re.sub(r"\s+", " ", re.sub(r"<br\s*/?>", " ", trim).replace("®", "").replace("™", "")).strip()
+    if not (make == "Jeep" or (make, model) == ("Mazda", "CX-30")) or not clean.isupper(): return clean
+    rest = re.sub("^(" + re.escape(norm(model)) + "|" + re.escape(norm(short)) + ") ", "", clean)
+    if re.fullmatch(r"4X[24]", rest): rest = clean
+    cap = lambda w: w[:1] + w[1:].lower()
+    return " ".join("-".join(cap(p) for p in w.split("-")) for w in rest.split(" ")).replace("4X4", "4x4").replace("4X2", "4x2")
 
 out, need = [], {}
 for l in open("scripts/configs.txt").read().strip().split("\n"):

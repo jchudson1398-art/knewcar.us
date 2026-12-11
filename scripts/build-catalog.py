@@ -12,7 +12,7 @@ usage: python3 scripts/build-catalog.py rows.txt categories.json
 """
 import json, re, sys
 
-rows = [l.split("|") for l in open(sys.argv[1]).read().strip().split("\n")]
+rows = [l.split("|") for l in open(sys.argv[1]).read().strip().split("\n") if not l.startswith("#")]
 cats = json.load(open(sys.argv[2]))
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
@@ -21,16 +21,22 @@ ELECTRIC = {"Honda Prologue", "Hyundai IONIQ 5", "Hyundai IONIQ 5 N", "Hyundai I
             "Toyota C-HR", "Volkswagen ID.4",
             # Electric-only models whose powertrain the catalog does not record yet:
             "Chevrolet Bolt", "Nissan Nissan LEAF", "Ford Mustang Mach-E", "Subaru Solterra", "Subaru Trailseeker",
-            "Subaru Uncharted", "Jeep Jeep Recon"}
+            "Subaru Uncharted", "Jeep Jeep Recon",
+            # Brands added 2026-12-11. The catalog records no powertrain for them, so only electric-only models are
+            # listed: Tesla; models the EPA file (scripts/epa) lists only as electric; and Cadillac's Escalade IQ.
+            # Names that say it themselves (e-tron, EQE/EQS, Electric, Electrified, EV) are caught by the rule below.
+            "Tesla Cybertruck", "Tesla Model 3", "Tesla Model Y", "BMW i3", "BMW i4", "BMW i5", "BMW i7", "BMW iX3",
+            "Cadillac LYRIQ", "Cadillac OPTIQ", "Cadillac VISTIQ", "Cadillac ESCALADE IQ", "Cadillac ESCALADE IQL",
+            "Genesis GV60", "Genesis GV60 Magma", "Lexus RZ", "Lexus TZ"}
 HYBRID = {"Honda Prelude", "Toyota Camry", "Toyota Land Cruiser", "Toyota Prius", "Toyota RAV4", "Toyota Sequoia",
           "Toyota Sienna", "Toyota Toyota Crown", "Toyota Toyota Crown Signia"}
 HYBRID_AVAILABLE = {"Ford Maverick", "Honda Accord", "Honda Civic", "Honda CR-V", "Mazda CX-50", "Mazda CX-70",
                     "Mazda CX-90", "Toyota 4Runner", "Toyota Corolla", "Toyota Corolla Cross", "Toyota Grand Highlander",
-                    "Toyota Highlander", "Toyota Tacoma", "Toyota Tundra"}
+                    "Toyota Highlander", "Toyota Tacoma", "Toyota Tundra", "Hyundai SONATA"}
 
 def fuel(make, model):
     full = f"{make} {model}"
-    if full in ELECTRIC or re.search(r"(^| )EV\d*( |$)|^EV\d", model): return "Electric"
+    if full in ELECTRIC or re.search(r"(^| )EV\d*( |$)|^EV\d|e-tron|(^| )EQ[A-Z]( |$)|Electric|Electrified", model): return "Electric"
     if full in HYBRID or re.search(r"hybrid|i-force max", model, re.I): return "Hybrid"
     if full in HYBRID_AVAILABLE: return "Hybrid available"
     return None
@@ -73,7 +79,7 @@ for (make, model, year, _bs, ntrims, *_), cat in zip(rows, cats):
     key = f"{slug(make)}-{slug(model)}"
     # A trim has its own photo when scripts/fetch-trim-photos.py saved one for it.
     for trim in trims[(make, model)]["trims"]:
-        trim["photo"] = os.path.exists(f"public/img/trims/{key}--{slug(trim['name'])}.webp")
+        trim["photo"] = os.path.exists(f"public/img/trims/{key}--{slug(trim['name'].replace('+', ' plus '))}.webp")
         w = weights.get((make, model, trim["name"]))
         if w: trim["lbMin"], trim["lbMax"], trim["lbThird"] = min(w["lbs"]), max(w["lbs"]), w["third"]
     out.append({"key": key, "make": make, "model": display, "year": int(year),

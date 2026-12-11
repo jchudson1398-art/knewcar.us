@@ -1,5 +1,71 @@
 EPA versions matched to each model (EPA version name, then combined MPG, or range in miles for electric).
 
+acura-adx (6 configurations with one exact rating): ADX AWD 27; ADX FWD 28
+acura-integra (0 configurations with one exact rating): Integra A-Spec FWD 32; Integra A-Spec FWD 30; Integra FWD 32; Integra FWD 24
+acura-mdx (2 configurations with one exact rating): MDX AWD 21; MDX AWD Type-S 19; MDX FWD 22
+acura-rdx (0 configurations with one exact rating): RDX AWD 23; RDX AWD A-SPEC 23
+audi-a3 (2 configurations with one exact rating): A3 quattro AWD 28; A3 quattro AWD 28
+audi-a5 (2 configurations with one exact rating): A5 quattro AWD 26
+audi-a6-sedan (3 configurations with one exact rating): A6 Sedan AWD 23
+audi-a6-sportback-e-tron (0 configurations with one exact rating): A6 e-tron RWD 348; A6 e-tron quattro AWD 327; A6 e-tron quattro ultra AWD 360; A6 e-tron ultra RWD 395
+audi-a8 (2 configurations with one exact rating): A8 quattro AWD 22
+audi-q3 (2 configurations with one exact rating): Q3 AWD 24; Q3 AWD 25
+audi-q5 (2 configurations with one exact rating): Q5 TFSI quattro AWD 25; Q5 TFSI quattro AWD 24
+audi-q5-sportback (1 configurations with one exact rating): Q5 Sportback TFSI quattro AWD 25
+audi-q6-e-tron (0 configurations with one exact rating): Q6 e-tron quattro (19 inch Tires) AWD 325; Q6 e-tron quattro (20 inch Tires) AWD 301
+audi-q6-sportback-e-tron (0 configurations with one exact rating): Q6 Sportback e-tron quattro AWD 325; Q6 e-tron SB quattro (20 inch Tires) AWD 301
+audi-q7 (5 configurations with one exact rating): Q7 quattro AWD 19; Q7 AWD 22; Q7 quattro AWD 20
+audi-q8 (4 configurations with one exact rating): Q8 quattro AWD 19
+audi-q9 (3 configurations with one exact rating): Q9 quattro AWD 18
+audi-rs-3 (1 configurations with one exact rating): RS 3 AWD 22
+audi-rs-e-tron-gt (2 configurations with one exact rating): RS e-tron GT Performance AWD 278
+audi-rs-q8-performance (1 configurations with one exact rating): RS Q8 Performance AWD 16
+audi-s-e-tron-gt (0 configurations with one exact rating): S e-tron GT (20 inch wheels) AWD 300; S e-tron GT (21 inch wheels) AWD 294
+audi-s3 (2 configurations with one exact rating): S3 AWD 26
+audi-s5 (2 configurations with one exact rating): S5 Sport Sedan AWD 23; S5 Sport Sedan AWD 23
+audi-s6-sportback-e-tron (0 configurations with one exact rating): S6 e-tron (20 inch wheels) AWD 326; S6 e-tron (21 inch wheels) AWD 311
+audi-s8 (1 configurations with one exact rating): S8 AWD 18
+audi-sq5 (2 configurations with one exact rating): SQ5 AWD 23
+audi-sq5-sportback (1 configurations with one exact rating): SQ5 Sportback AWD 23
+audi-sq6-e-tron (0 configurations with one exact rating): SQ6 e-tron (20 inch Tires) AWD 285; SQ6 e-tron (21 inch Tires) AWD 264
+audi-sq6-sportback-e-tron (0 configurations with one exact rating): SQ6 Sportback e-tron (20 inch Tires) AWD 285; SQ6 Sportback e-tron (21 inch Tires) AWD 264
+audi-sq7 (1 configurations with one exact rating): SQ7 AWD 17
+audi-sq8 (2 configurations with one exact rating): SQ8 AWD 16
+audi-sq9 (1 configurations with one exact rating): SQ9 AWD 16
+bmw-2-series (1 configurations with one exact rating): 228 Gran Coupe FWD 31; 228 xDrive Gran Coupe AWD 30; M235 xDrive Gran Coupe AWD 27; 230i Coupe RWD 30; 230i xDrive Coupe AWD 28; M235 xDrive Gran Coupe AWD 27; M240i Coupe RWD 26; M240i xDrive Coupe AWD 26; M240i Coupe RWD 30; M240i xDrive Coupe AWD 29
+bmw-3-series (1 configurations with one exact rating): 330 Sedan RWD 32; 330 xDrive Sedan AWD 31; 330i Sedan RWD 31; 330i xDrive Sedan AWD 29; M340i Sedan RWD 29; M340i xDrive Sedan AWD 29
+bmw-4-series (0 configurations with one exact rating): 430i Convertible RWD 30; 430i Coupe RWD 31; 430i Gran Coupe RWD 30; 430i xDrive Convertible AWD 28; 430i xDrive Coupe AWD 30; 430i xDrive Gran Coupe AWD 29; M440i Convertible RWD 29; M440i Coupe RWD 30; M440i Gran Coupe RWD 28; M440i xDrive Convertible AWD 28; M440i xDrive Coupe AWD 29; M440i xDrive Gran Coupe AWD 27; M440i xDrive Convertible AWD 28
+bmw-5-series (1 configurations with one exact rating): 530i Sedan RWD 31; 530i xDrive Sedan AWD 30; 540i xDrive Sedan AWD 28
+bmw-7-series (2 configurations with one exact rating): 740 Sedan RWD 26; 740 xDrive Sedan AWD 26; 740i Sedan RWD 28; 740i xDrive Sedan AWD 27; 760i xDrive Sedan AWD 20
+bmw-8-series (1 configurations with one exact rating): 840i Convertible RWD 24; 840i Coupe RWD 24; 840i Gran Coupe RWD 24; 840i xDrive Convertible AWD 24; 840i xDrive Coupe AWD 24; 840i xDrive Gran Coupe AWD 24; M850i xDrive Convertible AWD 19; M850i xDrive Coupe AWD 19; M850i xDrive Gran Coupe AWD 19
+bmw-i3 (0 configurations with one exact rating): i3 50 xDrive Sedan (19 inch All-Season Tires) AWD 450; i3 50 xDrive Sedan (20 inch All-Season Tires) AWD 446; i3 50 xDrive Sedan (20 inch Summer Tires) AWD 468; i3 50 xDrive Sedan (21 inch Summer Tires) AWD 460
+bmw-i4 (0 configurations with one exact rating): i4 M60 xDrive Gran Coupe (19 inch Wheels) AWD 278; i4 M60 xDrive Gran Coupe (20 inch Wheels) AWD 232; i4 eDrive35 Gran Coupe (19 inch Wheels) RWD 251; i4 eDrive40 Gran Coupe (18 inch wheels) RWD 333; i4 eDrive40 Gran Coupe (19 inch Wheels) RWD 307; i4 xDrive40 Gran Coupe (18 inch Wheels) AWD 287; i4 xDrive40 Gran Coupe (19 inch Wheels) AWD 268
+bmw-i5 (0 configurations with one exact rating): i5 M60 xDrive Sedan (19 inch Wheels) AWD 277; i5 M60 xDrive Sedan (20 inch Wheels) AWD 266; i5 M60 xDrive Sedan (21 inch Wheels) AWD 259; i5 eDrive40 Sedan (19 inch Wheels) RWD 328; i5 eDrive40 Sedan (20 inch Wheels) RWD 299; i5 eDrive40 Sedan (21 inch Wheels) RWD 280; i5 xDrive40 Sedan (19 inch Wheels) AWD 283; i5 xDrive40 Sedan (20 inch Wheels) AWD 273; i5 xDrive40 Sedan (21 inch Wheels) AWD 262; i5 eDrive40 Sedan (19 inch Wheels) RWD 310; i5 eDrive40 Sedan (20 inch Wheels) RWD 300; i5 eDrive40 Sedan (21 inch Wheels) RWD 278; i5 xDrive40 Sedan (19 inch Wheels) AWD 278; i5 xDrive40 Sedan (20 inch Wheels) AWD 272; i5 xDrive40 Sedan (21 inch Wheels) AWD 259
+bmw-i7 (0 configurations with one exact rating): i7 xDrive50 Sedan (20 inch All-Season Tires) AWD 354; i7 xDrive50 Sedan (20 inch Summer Tires) AWD 373; i7 xDrive50 Sedan (21 inch All-Season Tires) AWD 354; i7 xDrive50 Sedan (21 inch Summer Tires) AWD 364; i7 xDrive60 Sedan (20 inch All-Season Tires) AWD 344; i7 xDrive60 Sedan (20 inch Summer Tires) AWD 362; i7 xDrive60 Sedan (21 inch All-Season Tires) AWD 344; i7 xDrive60 Sedan (21 inch Summer Tires) AWD 348
+bmw-ix3 (0 configurations with one exact rating): iX3 50 xDrive (20 inch All-Season Tires) AWD 383; iX3 50 xDrive (20 inch Summer Tires) AWD 434; iX3 50 xDrive (21 inch All-Season Tires) AWD 399; iX3 50 xDrive (21 inch Summer Tires) AWD 398; iX3 50 xDrive (22 inch Summer Tires) AWD 392
+bmw-m2 (2 configurations with one exact rating): M2 Coupe RWD 19; M2 M xDrive Coupe AWD 18
+bmw-m3 (2 configurations with one exact rating): M3 Competition M xDrive Sedan AWD 18; M3 Competition Sedan RWD 19; M3 Sedan RWD 19
+bmw-m4 (2 configurations with one exact rating): M4 Competition Coupe RWD 19; M4 Competition M xDrive Convertible AWD 18; M4 Competition M xDrive Coupe AWD 18; M4 Coupe RWD 19
+bmw-m5 (0 configurations with one exact rating): M5 Sedan AWD 14; M5 Touring AWD 13
+bmw-x1 (0 configurations with one exact rating): X1 M35i AWD 27; X1 xDrive28i AWD 28
+bmw-x2 (0 configurations with one exact rating): X2 M35i AWD 26; X2 xDrive28i AWD 28
+bmw-x3 (0 configurations with one exact rating): X3 M50 AWD 27; X3 xDrive30 AWD 29
+bmw-x5 (2 configurations with one exact rating): X5 40 RWD 27; X5 40 xDrive AWD 26; X5 M Competition AWD 15; X5 M60i xDrive AWD 19; X5 sDrive40i RWD 25; X5 xDrive40i AWD 25
+bmw-x6 (0 configurations with one exact rating): X6 M60i xDrive AWD 19; X6 xDrive40i AWD 23
+bmw-x6-m (1 configurations with one exact rating): X6 M Competition AWD 15
+bmw-x7 (0 configurations with one exact rating): X7 M60i xDrive AWD 19; X7 xDrive40i AWD 22
+bmw-xm (1 configurations with one exact rating): XM Label AWD 16
+buick-enclave (12 configurations with one exact rating): Enclave AWD 21; Enclave FWD 22
+buick-encore-gx (3 configurations with one exact rating): Encore GX AWD 27; Encore GX FWD 30; Encore GX FWD FFV 30
+buick-envision (3 configurations with one exact rating): Envision AWD 25
+buick-envista (3 configurations with one exact rating): Envista FFV FWD 30; Envista FWD 30
+cadillac-ct5 (0 configurations with one exact rating): CT5 AWD 21; CT5 AWD 24; CT5 RWD 22; CT5 RWD 26
+cadillac-ct5-v-series (1 configurations with one exact rating): CT5 V AWD 20; CT5 V RWD 21; CT5 V RWD 15
+cadillac-escalade (5 configurations with one exact rating): Escalade 2WD RWD 17; Escalade 4WD 16; Escalade V AWD 13
+cadillac-lyriq (4 configurations with one exact rating): LYRIQ 11kW Charger RWD 326; LYRIQ 19kW Charger RWD 326; LYRIQ AWD 11kW Charger 319; LYRIQ AWD 19kW Charger 303; LYRIQ AWD V SERIES 11kW Charger 285; LYRIQ AWD V SERIES 19kW Charger 285; LYRIQ Hearse RWD 273; LYRIQ (11 kW Charger) RWD 326; LYRIQ (19 kW Charger) RWD 326; LYRIQ AWD 303; LYRIQ PAWD 319; LYRIQ PAWD V SERIES (11 kW Charger) 285; LYRIQ PAWD V SERIES (19 kW Charger) 285
+cadillac-optiq (16 configurations with one exact rating): OPTIQ AWD 11kW Charger 303; OPTIQ AWD 19kW Charger 303; OPTIQ AWD V SERIES 11kW Charger 278; OPTIQ AWD V SERIES 19kW Charger 250; OPTIQ RWD 11kW Charger 317; OPTIQ RWD 19kW Charger 317; OPTIQ AWD (11 kW Charger) 303; OPTIQ AWD (19 kW Charger) 303; OPTIQ AWD V SERIES 11 kW Charger 278; OPTIQ AWD V SERIES 19 kW charger 250; OPTIQ RWD (11 kW Charger) 317; OPTIQ RWD (19 kW Charger) 317
+cadillac-vistiq (0 configurations with one exact rating): VISTIQ 11kW Charger AWD 305; VISTIQ 19kW Charger AWD 300
+cadillac-xt5 (0 configurations with one exact rating): XT5 AWD 21; XT5 AWD 23; XT5 FWD 21; XT5 FWD 24
 chevrolet-blazer (0 configurations with one exact rating): Blazer AWD 21; Blazer AWD 24; Blazer FWD 22; Blazer FWD 25
 chevrolet-blazer-ev (6 configurations with one exact rating): Blazer EV AWD 283; Blazer EV AWD SS 302; Blazer EV FWD 312; Blazer EV FWD 22 inch tire 283
 chevrolet-bolt (2 configurations with one exact rating): BOLT FWD 262
@@ -15,119 +81,183 @@ chevrolet-tahoe (0 configurations with one exact rating): Tahoe 2WD RWD 17; Taho
 chevrolet-trailblazer (4 configurations with one exact rating): Trailblazer AWD 27; Trailblazer FWD 31; Trailblazer FWD FFV 30
 chevrolet-traverse (14 configurations with one exact rating): Traverse AWD 21; Traverse FWD 22
 chevrolet-trax (0 configurations with one exact rating): Trax FFV FWD 30; Trax FWD 29
+chrysler-pacifica (6 configurations with one exact rating): Pacifica AWD 20; Pacifica FWD 22
+chrysler-voyager (1 configurations with one exact rating): Voyager FWD 22
+dodge-charger (8 configurations with one exact rating): Charger R/T AWD 20; Charger Scat Pack AWD 19
+dodge-durango (1 configurations with one exact rating): Durango AWD 20; Durango AWD 17; Durango AWD 13; Durango AWD 15; Durango RWD 20; Durango AWD 16
 ford-bronco (2 configurations with one exact rating): Bronco 4WD 20; Bronco 4WD 17; Bronco 4WD 19; Bronco Badlands 4WD 18; Bronco Badlands 4WD 17; Bronco Outer Banks 4WD 20; Bronco Raptor 4WD 15; Bronco Sasquatch 4WD 18
 ford-bronco-sport (0 configurations with one exact rating): Bronco Sport 4WD 23; Bronco Sport 4WD 27; Bronco Sport Sasquatch 4WD 24
 ford-expedition (0 configurations with one exact rating): Expedition 2WD RWD 18; Expedition 4WD 18; Expedition 2WD RWD 19
 ford-explorer (0 configurations with one exact rating): Explorer AWD 23; Explorer AWD 20; Explorer RWD 20; Explorer RWD 23; Explorer RWD 21; Explorer Tremor AWD 20; Explorer Tremor AWD 19; Explorer AWD 20; Explorer RWD 21; Explorer RWD 24; Explorer Tremor AWD 21
 ford-f-150 (1 configurations with one exact rating): F150 Pickup 2WD RWD 21; F150 Pickup 2WD RWD 20; F150 Pickup 2WD RWD 19; F150 Pickup 4WD 20; F150 Pickup 4WD 19; F150 Pickup 4WD 19; F150 Pickup Tremor 4WD 18; F150 Pickup Tremor 4WD 17; F150 RAPTOR 4WD 16; F150 Pickup 2WD HEV RWD 24; F150 Pickup 4WD HEV 23
-ford-maverick (3 configurations with one exact rating): Maverick AWD 25; Maverick FWD 26; Maverick Lobo AWD 24; Maverick Tremor AWD 23; Maverick HEV AWD 37; Maverick HEV FWD 38; Maverick Lariat HEV AWD 36
+ford-maverick (4 configurations with one exact rating): Maverick AWD 25; Maverick FWD 26; Maverick Lobo AWD 24; Maverick Tremor AWD 23; Maverick HEV AWD 37; Maverick HEV FWD 38; Maverick Lariat HEV AWD 36
 ford-mustang (0 configurations with one exact rating): Mustang Dark Horse RWD 17; Mustang Dark Horse SC RWD 14; Mustang Performance Package RWD 25; Mustang RWD 19; Mustang RWD 18; Mustang RWD 26
 ford-mustang-mach-e (2 configurations with one exact rating): Mustang Mach-E AWD 240; Mustang Mach-E AWD Extended 300; Mustang Mach-E GT AWD 280; Mustang Mach-E RWD 260; Mustang Mach-E RWD Extended 320; Mustang Mach-E Rally AWD 255
 ford-ranger (1 configurations with one exact rating): Ranger 2WD RWD 23; Ranger 4WD 21; Ranger 4WD 20; Ranger RAPTOR 4WD 17
+genesis-electrified-gv70 (3 configurations with one exact rating): Electrified GV70 AWD 250
+genesis-g70 (7 configurations with one exact rating): G70 AWD 23; G70 RWD 24; G70 AWD 19; G70 RWD 20
+genesis-g80 (0 configurations with one exact rating): G80 AWD 23; G80 AWD 18
+genesis-g90 (3 configurations with one exact rating): G90 AWD 21; G90 MHEV AWD 20
+genesis-gv60 (3 configurations with one exact rating): GV60 AWD (19 inch Wheels) 282; GV60 AWD Prestige (20 inch Wheels) 267; GV60 RWD 306
+genesis-gv60-magma (1 configurations with one exact rating): GV60 Magma AWD 222
+genesis-gv70 (0 configurations with one exact rating): GV70 AWD 22; GV70 AWD 21
+genesis-gv80 (2 configurations with one exact rating): GV80 AWD 21; GV80 AWD 19; GV80 RWD 22; GV80 AWD 19; GV80 MHEV AWD 19
+gmc-acadia (14 configurations with one exact rating): Acadia AWD 21; Acadia FWD 22
+gmc-canyon (3 configurations with one exact rating): Canyon 2WD RWD 21; Canyon 4WD 19; Canyon AT4X 4WD 17; Canyon AT4X AEV 4WD 15; Canyon 2WD RWD 20; Canyon 4WD 19; Canyon AT4X 4WD 17; Canyon AT4X AEV 4WD 16; Canyon Mud Terrain Tires 4WD 18
+gmc-sierra-1500 (0 configurations with one exact rating): Sierra 2WD RWD 17; Sierra 2WD RWD 24; Sierra 4WD 16; Sierra 4WD 15; Sierra 4WD 21; Sierra 4WD AT4X 14; Sierra 4WD AT4X 21; Sierra Mud Terrain Tires 4WD 14; Sierra Mud Terrain Tires 4WD 20; Sierra 2WD RWD 20; Sierra 2WD RWD 17; Sierra 2WD RWD 25; Sierra 2WD with Sport Mode RWD 19; Sierra 2WD with Sport Mode RWD 18; Sierra 4WD 18; Sierra 4WD 16; Sierra 4WD AT4X 15; Sierra 4WD AT4X with Sport Mode 19; Sierra 4WD FFV 17; Sierra 4WD with Sport Mode 17; Sierra 4WD with Sport Mode 17; Sierra 4WD with Sport Mode 24; Sierra Mud Terrain Tires 4WD 17; Sierra Mud Terrain Tires 4WD 15; Sierra Mud Terrain Tires 4WD 16; Sierra Mud Terrain Tires 4WD (Sport Mode) 16; Sierra Mud Terrain Tires 4WD FFV 17; Sierra Mud Terrain Tires with Sport Mode 4WD 23
+gmc-sierra-ev (6 configurations with one exact rating): Sierra EV Ext Range (11kW Chgr) 4WD 396; SIERRA EV Ext Range (11kW Charger) 4WD 410; SIERRA EV Ext Range (19kW Charger) 4WD 385; SIERRA EV Std Range (11kW Charger) 4WD 283
+gmc-terrain (8 configurations with one exact rating): Terrain AWD 25; Terrain AWD Denali/AT4 25; Terrain FWD 26; Terrain FWD 27
+gmc-yukon (0 configurations with one exact rating): Yukon 2WD RWD 17; Yukon 2WD RWD 23; Yukon 4WD 16; Yukon 4WD 17; Yukon 4WD 22
+gmc-yukon-xl (0 configurations with one exact rating): Yukon XL 2WD RWD 16; Yukon XL 2WD RWD 17; Yukon XL 2WD RWD 23; Yukon XL 4WD 16; Yukon XL 4WD 16; Yukon XL 4WD 22
 honda-accord (6 configurations with one exact rating): Accord FWD 32; Accord SE FWD 31; Accord Hybrid FWD 48; Accord Hybrid Sport/Touring FWD 44
 honda-civic (0 configurations with one exact rating): Civic 4Dr FWD 31; Civic 4Dr FWD 36; Civic 4Dr FWD 34; Civic 5Dr FWD 34; Civic 5Dr FWD 24; Civic 4Dr FWD 49; Civic 5Dr FWD 48
-honda-cr-v (19 configurations with one exact rating): CR-V AWD 29; CR-V FWD 30; CR-V AWD 37; CR-V AWD TrailSport 35; CR-V FWD 40
-honda-hr-v (6 configurations with one exact rating): HR-V AWD 27; HR-V FWD 28
-honda-odyssey (7 configurations with one exact rating): Odyssey FWD 22
+honda-cr-v (24 configurations with one exact rating): CR-V AWD 29; CR-V FWD 30; CR-V AWD 37; CR-V AWD TrailSport 35; CR-V FWD 40
+honda-hr-v (12 configurations with one exact rating): HR-V AWD 27; HR-V FWD 28
+honda-odyssey (8 configurations with one exact rating): Odyssey FWD 22
 honda-passport (13 configurations with one exact rating): Passport AWD 21; Passport AWD Trailsport 20; Passport AWD Trailsport 20
 honda-pilot (9 configurations with one exact rating): Pilot AWD 21; Pilot AWD Touring/Elite/Black 21; Pilot AWD TrailSport 20; Pilot FWD 22
-honda-prelude (2 configurations with one exact rating): Prelude FWD 44
+honda-prelude (4 configurations with one exact rating): Prelude FWD 44
 honda-prologue (4 configurations with one exact rating): Prologue AWD Elite 283; Prologue AWD Touring 294; Prologue FWD 308
 honda-ridgeline (6 configurations with one exact rating): Ridgeline AWD 21; Ridgeline AWD TrailSport 20
 hyundai-elantra (0 configurations with one exact rating): Elantra FWD 31; Elantra non-ISG FWD 34; Elantra w/Stop-Start FWD 35
-hyundai-elantra-hybrid (3 configurations with one exact rating): Elantra Hybrid Blue FWD 54; Elantra Hybrid FWD 50
-hyundai-ioniq-5 (5 configurations with one exact rating): Ioniq 5 AWD (19inch Wheels) 290; Ioniq 5 AWD (20inch Wheels) 269; Ioniq 5 AWD XRT 259; Ioniq 5 RWD 318; Ioniq 5 Standard range RWD 245
+hyundai-elantra-hybrid (4 configurations with one exact rating): Elantra Hybrid Blue FWD 54; Elantra Hybrid FWD 50
+hyundai-elantra-n (0 configurations with one exact rating): Elantra N FWD 23; Elantra N FWD 24
+hyundai-ioniq-5 (10 configurations with one exact rating): Ioniq 5 AWD (19inch Wheels) 290; Ioniq 5 AWD (20inch Wheels) 269; Ioniq 5 AWD XRT 259; Ioniq 5 RWD 318; Ioniq 5 Standard range RWD 245
 hyundai-ioniq-5-n (1 configurations with one exact rating): Ioniq 5 N AWD 221
 hyundai-ioniq-9 (1 configurations with one exact rating): Ioniq 9 AWD 320; Ioniq 9 AWD Performance 311; Ioniq 9 RWD 335
 hyundai-kona (0 configurations with one exact rating): Kona AWD 26; Kona AWD 27; Kona FWD 28; Kona FWD 31; Kona AWD SX2 1.6T 8AT AWD 26; Kona AWD w/Stop-Start 28; Kona FWD SX2 1.6T 8AT FWD 28; Kona FWD w/Stop-Start 31
 hyundai-palisade (24 configurations with one exact rating): Palisade AWD 20; Palisade FWD 22; Palisade XRT Pro AWD 19; Palisade FWD 21
 hyundai-palisade-hybrid (9 configurations with one exact rating): Palisade Hybrid AWD 30; Palisade Hybrid FWD 31; Palisade Hybrid FWD Blue 34; Palisade Hybrid AWD 29
-hyundai-santa-cruz (3 configurations with one exact rating): Santa Cruz AWD NX4 OB 2.5 AWD 8AT 24; Santa Cruz AWD NX4 OB 2.5T AWD 8AT 20; Santa Cruz FWD 25; Santa Cruz XRT AWD 20
-hyundai-santa-fe (13 configurations with one exact rating): Santa Fe AWD 23; Santa Fe AWD XRT 21; Santa Fe FWD 24
-hyundai-santa-fe-hybrid (12 configurations with one exact rating): Santa Fe Hybrid AWD 35; Santa Fe Hybrid FWD 36; Santa Fe Hybrid AWD 34
-hyundai-tucson (11 configurations with one exact rating): Tucson AWD 26; Tucson FWD 28
+hyundai-santa-cruz (5 configurations with one exact rating): Santa Cruz AWD 24; Santa Cruz FWD 25; Santa Cruz XRT AWD 20; Santa Cruz AWD NX4 OB 2.5 AWD 8AT 24; Santa Cruz AWD NX4 OB 2.5T AWD 8AT 20
+hyundai-santa-fe (18 configurations with one exact rating): Santa Fe AWD 23; Santa Fe AWD XRT 21; Santa Fe FWD 24
+hyundai-santa-fe-hybrid (16 configurations with one exact rating): Santa Fe Hybrid AWD 35; Santa Fe Hybrid FWD 36; Santa Fe Hybrid AWD 34
+hyundai-sonata (4 configurations with one exact rating): Sonata AWD 27; Sonata FWD 29; Sonata FWD 27; Sonata FWD w/Stop-Start 32; Sonata Hybrid Blue FWD 51; Sonata Hybrid FWD 47
+hyundai-tucson (12 configurations with one exact rating): Tucson AWD 26; Tucson FWD 28
 hyundai-tucson-hybrid (2 configurations with one exact rating): Tucson Hybrid AWD 36; Tucson Hybrid Blue AWD 38; Tucson Hybrid FWD 38
 hyundai-tucson-plug-in-hybrid (2 configurations with one exact rating): Tucson Plug-in Hybrid AWD 35
 hyundai-venue (3 configurations with one exact rating): Venue FWD 31
 jeep-cherokee (6 configurations with one exact rating): Cherokee AWD 37
-jeep-compass (6 configurations with one exact rating): Compass 4WD 26
+jeep-compass (11 configurations with one exact rating): Compass 4WD 24; Compass 4WD 26
 jeep-gladiator (13 configurations with one exact rating): Gladiator 4WD 19; Gladiator 4WD 18
 jeep-grand-cherokee (0 configurations with one exact rating): Grand Cherokee 2WD RWD 23; Grand Cherokee 2WD RWD 22; Grand Cherokee 4WD 22; Grand Cherokee 4WD 22; Grand Cherokee L 2WD RWD 23; Grand Cherokee L 2WD RWD 21; Grand Cherokee L 4WD 22; Grand Cherokee L 4WD 21; Grand Cherokee 2WD RWD 23
 jeep-grand-wagoneer (0 configurations with one exact rating): Grand Wagoneer 2WD RWD 19; Grand Wagoneer 4WD 18; Grand Wagoneer L 2WD RWD 19; Grand Wagoneer L 4WD 18; Grand Wagoneer 2WD RWD 19; Grand Wagoneer 4WD 19; Grand Wagoneer L 2WD RWD 19; Grand Wagoneer L 4WD 18
 jeep-jeep-recon (1 configurations with one exact rating): Recon MOAB 4WD 222
 jeep-wrangler (0 configurations with one exact rating): Wrangler 2dr 4WD 21; Wrangler 2dr 4WD 19; Wrangler 2dr 4WD 18; Wrangler 4dr 4WD 21; Wrangler 4dr 4WD 19; Wrangler 4dr 4WD 19; Wrangler 4dr 4WD 14; Wrangler 4dr 4WD 18; Wrangler 4dr 4WD 20
-kia-carnival-mpv (5 configurations with one exact rating): Carnival FWD 21
-kia-carnival-mpv-hybrid (4 configurations with one exact rating): Carnival Hybrid FWD 33
+kia-carnival-mpv (10 configurations with one exact rating): Carnival FWD 21; Carnival FWD 21
+kia-carnival-mpv-hybrid (8 configurations with one exact rating): Carnival Hybrid FWD 33; Carnival Hybrid FWD 32
 kia-ev3 (4 configurations with one exact rating): EV3 Long Range AWD 280; EV3 Long Range FWD 321; EV3 Long Range GT AWD 280; EV3 Standard Range FWD 221
 kia-ev6 (1 configurations with one exact rating): EV6 AWD GT 231; EV6 Long Range AWD (19 inch Wheels) 295; EV6 Long Range AWD (20 inch Wheels) 270; EV6 Long Range RWD 319; EV6 Standard Range RWD 237
 kia-ev9 (0 configurations with one exact rating): EV9 GT AWD 260; EV9 Long Range AWD 283; EV9 Long Range AWD GT-Line 280; EV9 Long Range RWD 305; EV9 Standard Range RWD 230
-kia-k4 (0 configurations with one exact rating): K4 4DR w/ DMS FWD 33; K4 FWD 28; K4 without DMS FWD 33
+kia-k4 (0 configurations with one exact rating): K4 4DR with DMS FWD 33; K4 FWD 28; K4 without DMS FWD 33; K4 4DR w/ DMS FWD 33
 kia-k4-hatchback (0 configurations with one exact rating): K4 Hatchback FWD 30; K4 Hatchback FWD 28
-kia-k5 (1 configurations with one exact rating): K5 AWD 27; K5 FWD 27; K5 FWD 29; K5 w/Stop-Start FWD 30
-kia-niro (5 configurations with one exact rating): Niro FWD 50
+kia-k5 (2 configurations with one exact rating): K5 AWD 27; K5 FWD 27; K5 FWD 29; K5 w/Stop-Start FWD 30; K5 AWD 27
+kia-niro (5 configurations with one exact rating): Niro FWD 50; Niro FE FWD 53; Niro FWD 49
 kia-niro-ev (2 configurations with one exact rating): Niro Electric FWD 253
 kia-seltos (3 configurations with one exact rating): Seltos AWD 26; Seltos AWD 28; Seltos FWD 30; Seltos Hybrid AWD 40; Seltos Hybrid FWD 43
 kia-sorento (0 configurations with one exact rating): Sorento AWD 25; Sorento AWD 23; Sorento FWD 26; Sorento FWD 23
-kia-sorento-hybrid (3 configurations with one exact rating): Sorento Hybrid AWD 34; Sorento Hybrid FWD 37
+kia-sorento-hybrid (7 configurations with one exact rating): Sorento Hybrid AWD 34; Sorento Hybrid FWD 37
 kia-sorento-plug-in-hybrid (2 configurations with one exact rating): Sorento Plug-in Hybrid AWD 33
-kia-sportage (9 configurations with one exact rating): Sportage AWD 26; Sportage FWD 28; Sportage X-pro AWD 24
-kia-sportage-hybrid (7 configurations with one exact rating): Sportage Hybrid AWD 35; Sportage Hybrid FWD 41
-kia-sportage-plug-in-hybrid (2 configurations with one exact rating): Sportage Plug-in Hybrid AWD 36
+kia-sportage (18 configurations with one exact rating): Sportage AWD 26; Sportage FWD 28; Sportage X-pro AWD 24
+kia-sportage-hybrid (12 configurations with one exact rating): Sportage Hybrid AWD 35; Sportage Hybrid FWD 41; Sportage Hybrid FWD 42
+kia-sportage-plug-in-hybrid (4 configurations with one exact rating): Sportage Plug-in Hybrid AWD 36
 kia-telluride (12 configurations with one exact rating): Telluride AWD 20; Telluride FWD 22; Telluride X-Pro AWD 19
 kia-telluride-hybrid (4 configurations with one exact rating): Telluride FE Hybrid FWD 35; Telluride Hybrid AWD 31; Telluride Hybrid FWD 33
+lexus-es (8 configurations with one exact rating): ES 350h AWD 44; ES 350h FWD 46
+lexus-gx (12 configurations with one exact rating): GX 550 4WD 17
+lexus-is (12 configurations with one exact rating): IS 350 AWD 22; IS 350 RWD 22
+lexus-lx (14 configurations with one exact rating): LX 600 AWD 19; LX 700h AWD 20
+lexus-nx (15 configurations with one exact rating): NX 350 AWD 24; NX 350 AWD F Sport 24; NX 350h AWD 39; NX 350h FWD 40
+lexus-rx (35 configurations with one exact rating): RX 350 AWD 24; RX 350 FWD 25; RX 350h AWD 36; RX 500h AWD 27
+lexus-rz (0 configurations with one exact rating): RZ 350e FWD (18 inch wheels) 301; RZ 350e FWD (20 inch wheels) 284; RZ 450e AWD (18 inch wheels) 264; RZ 450e AWD (20 inch wheels - 235/50R20) 257; RZ 450e AWD (20 inch wheels - 235/50R20,255/45R20) 228; RZ 550e AWD 229
+lexus-tx (18 configurations with one exact rating): TX 350 AWD 23; TX 350 FWD 23; TX 500h AWD 27
+lexus-tz (0 configurations with one exact rating): TZ 450e 11kW (20 inch Wheels) AWD 253; TZ 450e 19kW (20 inch Wheels) AWD 255
+lexus-ux (8 configurations with one exact rating): UX 300h AWD 42; UX 300h FWD 43
+lincoln-aviator (0 configurations with one exact rating): Aviator AWD 20; Aviator RWD 20; Aviator AWD 20; Aviator RWD 21
+lincoln-corsair (2 configurations with one exact rating): Corsair HEV AWD 32
+lincoln-nautilus (3 configurations with one exact rating): Nautilus AWD 24; Nautilus HEV AWD 30
+lincoln-navigator (3 configurations with one exact rating): Navigator 4WD 17
 mazda-cx-30 (0 configurations with one exact rating): CX-30 4WD 27; CX-30 4WD 25
-mazda-cx-5 (4 configurations with one exact rating): CX-5 4WD 26
+mazda-cx-5 (9 configurations with one exact rating): CX-5 4WD 26
 mazda-cx-50 (3 configurations with one exact rating): CX-50 4WD 25; CX-50 4WD 26; CX-50 4WD 38
 mazda-cx-70 (0 configurations with one exact rating): CX-70 Hybrid Boost High Power 4WD 25; CX-70 Hybrid Boost Low Power 4WD 25
-mazda-cx-90 (6 configurations with one exact rating): CX-90 4WD 25
+mazda-cx-90 (12 configurations with one exact rating): CX-90 4WD 25
 mazda-mazda3 (0 configurations with one exact rating): 3 4-Door 2WD FWD 30; 3 4-Door 4WD 29; 3 4-Door 4WD 27; 3 5-Door 2WD FWD 28; 3 5-Door 2WD FWD 29; 3 5-Door 4WD 28; 3 5-Door 4WD 26
 mazda-mx-5-miata (0 configurations with one exact rating): MX-5 RWD 29; MX-5 RWD 29
-nissan-altima (8 configurations with one exact rating): Altima AWD 28; Altima FWD 30
+mercedes-benz-c-class-sedan (5 configurations with one exact rating): C300 4matic AWD 27; C300 RWD 29; AMG C43 4matic AWD 22
+mercedes-benz-cle-cabriolet (2 configurations with one exact rating): AMG CLE53 4matic Plus (convertible) AWD 22; CLE300 4matic (Convertible) AWD 27; CLE450 4matic (Convertible) AWD 26; CLE300 4matic (Convertible) AWD 26
+mercedes-benz-cle-coupe (0 configurations with one exact rating): AMG CLE53 4matic Plus (coupe) AWD 23; CLE300 4matic (Coupe) AWD 27; CLE450 4matic (Coupe) AWD 26
+mercedes-benz-e-class-sedan (4 configurations with one exact rating): E350 4matic AWD 27; E350 RWD 28; E450 4matic AWD 25
+mercedes-benz-e-class-wagon (4 configurations with one exact rating): E450 4matic All-Terrain (wagon) AWD 25
+mercedes-benz-eqe-sedan (0 configurations with one exact rating): AMG EQE 4matic Plus AWD 220; EQE 320 4matic AWD 267; EQE 320 Plus RWD 308
+mercedes-benz-eqe-suv (0 configurations with one exact rating): EQE 320 4matic (SUV) AWD 253; EQE 320 Plus (SUV) RWD 302; AMG EQE 4matic Plus (SUV) AWD 230
+mercedes-benz-eqs-sedan (0 configurations with one exact rating): EQS 500 4matic AWD 443; EQS 580 4matic AWD 434; EQS 450 4matic AWD 367; EQS 450 Plus RWD 390; EQS 580 4matic AWD 371
+mercedes-benz-eqs-suv (0 configurations with one exact rating): EQS 400 4matic (SUV) AWD 312; EQS 550 4matic (SUV) AWD 317
+mercedes-benz-g-class-suv (2 configurations with one exact rating): AMG G63 4WD 15; G550 4WD 19; G550 4WD 18
+mercedes-benz-gla-suv (4 configurations with one exact rating): AMG GLA35 4matic AWD 25; GLA250 4matic AWD 28; GLA250 FWD 29
+mercedes-benz-glb-suv (2 configurations with one exact rating): AMG GLB35 4matic AWD 23; GLB250 4matic AWD 27; GLB250 FWD 28
+mercedes-benz-glc-coupe (0 configurations with one exact rating): AMG GLC53 4matic Plus (coupe) AWD 22; GLC300 4matic (coupe) AWD 26; AMG GLC43 4matic Coupe AWD 22
+mercedes-benz-glc-electric-suv (0 configurations with one exact rating): GLC400 4matic electric (ST) AWD 350; GLC400 4matic electric AWD 331
+mercedes-benz-glc-suv (3 configurations with one exact rating): AMG GLC53 4matic Plus AWD 22; GLC300 4matic AWD 26; GLC300 RWD 27; AMG GLC43 4matic AWD 22
+mercedes-benz-gle-coupe (0 configurations with one exact rating): AMG GLE63 S 4matic Plus Coupe AWD 17; GLE450 4matic (coupe) AWD 21; AMG GLE53 4matic Plus Coupe AWD 20; AMG GLE63 S 4matic Plus Coupe AWD 17; GLE450 4matic (coupe) AWD 21
+mercedes-benz-gle-suv (2 configurations with one exact rating): AMG GLE63 S 4matic Plus AWD 17; GLE350 4matic AWD 23; GLE450 4matic AWD 21; GLE580 4matic AWD 18; AMG GLE53 4matic Plus AWD 20; GLE350 4matic AWD 22; GLE350 RWD 23; GLE450 4matic AWD 21; GLE580 4matic AWD 18
+mercedes-benz-gls-suv (2 configurations with one exact rating): AMG GLS63 4matic Plus AWD 16; GLS450 4matic AWD 21; GLS580 4matic AWD 17; AMG GLS63 4matic Plus AWD 17; GLS580 4matic AWD 16
+mercedes-benz-mercedes-amg-gt (5 configurations with one exact rating): AMG GT 55 4matic Plus (coupe) AWD 16; AMG GT 63 4matic Plus (coupe) AWD 16; AMG GT 63 PRO 4matic Plus (coupe) AWD 16; AMG GT 43 (coupe) RWD 22
+mercedes-benz-mercedes-amg-gt-electric-4-door-coupe (1 configurations with one exact rating): AMG GT 55 4dr Coupe AWD 320; AMG GT 63 4dr Coupe AWD 320
+mercedes-benz-mercedes-amg-sl-roadster (5 configurations with one exact rating): AMG SL55 4matic Plus AWD 16; AMG SL63 4matic Plus AWD 16; AMG SL43 RWD 23; AMG SL43 RWD 22
+mercedes-benz-mercedes-maybach-eqs-suv (1 configurations with one exact rating): EQS 680 4matic Maybach (SUV) AWD 300
+mercedes-benz-mercedes-maybach-s-class-sedan (2 configurations with one exact rating): Maybach S680 4matic AWD 14; S580 4matic Maybach AWD 18
+mercedes-benz-mercedes-maybach-sl-roadster (1 configurations with one exact rating): SL680 Maybach AWD 16
+mercedes-benz-s-class-sedan (0 configurations with one exact rating): S500 4matic AWD 23; S580 4matic AWD 19; S500 4matic AWD 23; S580 4matic AWD 20
+nissan-altima (12 configurations with one exact rating): Altima AWD 28; Altima FWD 30
 nissan-armada (14 configurations with one exact rating): Armada 2WD RWD 18; Armada 4WD 17; Armada 4WD PRO-4X 16
 nissan-frontier (0 configurations with one exact rating): Frontier 2WD RWD 21; Frontier 4WD 19; Frontier 4WD PRO4X 18
 nissan-kicks (12 configurations with one exact rating): Kicks AWD 30; Kicks FWD 31
 nissan-murano (6 configurations with one exact rating): Murano AWD 23
 nissan-nissan-leaf (0 configurations with one exact rating): LEAF 75kWh (18 inch alloy Wheels) FWD 288; LEAF 75kWh (18 inch steel Wheels) FWD 303; LEAF 75kWh (19 inch Wheels) FWD 259
 nissan-nissan-z (1 configurations with one exact rating): Z NISMO RWD 19; Z NISMO RWD 18; Z RWD 20; Z RWD 22
-nissan-pathfinder (5 configurations with one exact rating): Pathfinder 2WD FWD 23; Pathfinder 4WD 23; Pathfinder 4WD Platinum 22; Pathfinder 4WD Rock Creek 21
-nissan-rogue (8 configurations with one exact rating): Rogue AWD 29; Rogue AWD Rock Creek 28; Rogue FWD 30
+nissan-pathfinder (11 configurations with one exact rating): Pathfinder 2WD FWD 23; Pathfinder 4WD 23; Pathfinder 4WD Platinum 22; Pathfinder 4WD Rock Creek 21
+nissan-rogue (16 configurations with one exact rating): Rogue AWD 29; Rogue AWD Rock Creek 28; Rogue FWD 30; Rogue AWD 31; Rogue AWD Rock Creek 29; Rogue FWD 32
 nissan-sentra (9 configurations with one exact rating): Sentra SR FWD 32; Sentra with Normal/Eco Modes FWD 33; Sentra with Sport/Normal/Eco Modes FWD 33; Sentra (2-mode) FWD 33; Sentra (3-mode) FWD 33; Sentra SL/SR FWD 32
+ram-ram-1500 (2 configurations with one exact rating): 1500 2WD RWD 20; 1500 2WD RWD 17; 1500 4WD 12; 1500 4WD 19; 1500 4WD 17; 1500 HO 4WD 17; 1500 RHO 4WD 15; 1500 2WD RWD 21; 1500 4WD 20; 1500 2WD RWD 22; 1500 2WD RWD 19; 1500 4WD 21; 1500 4WD 18; 1500 Warlock 4WD 17
 subaru-ascent (14 configurations with one exact rating): Ascent AWD 22; Ascent Limited/Touring/Onyx AWD 21
 subaru-brz (0 configurations with one exact rating): BRZ RWD 22; BRZ RWD 25
-subaru-crosstrek (7 configurations with one exact rating): Crosstrek AWD 29; Crosstrek Wilderness AWD 26; Crosstrek Hybrid AWD 36
-subaru-forester (10 configurations with one exact rating): Forester AWD 29; Forester Sport/Touring AWD 28; Forester Wilderness AWD 26; Forester Hybrid AWD 35
+subaru-crosstrek (13 configurations with one exact rating): Crosstrek AWD 29; Crosstrek Wilderness AWD 26; Crosstrek Hybrid AWD 38; Crosstrek Hybrid AWD 36
+subaru-forester (19 configurations with one exact rating): Forester AWD 29; Forester Wilderness AWD 26; Forester Sport/Touring AWD 28; Forester Hybrid AWD 36; Forester Wilderness Hybrid AWD 31; Forester Hybrid AWD 35
 subaru-impreza (0 configurations with one exact rating): Impreza AWD 29; Impreza AWD 29
-subaru-outback (1 configurations with one exact rating): Outback AWD 27; Outback AWD 24; Outback Wilderness AWD 23
+subaru-outback (2 configurations with one exact rating): Outback AWD 27; Outback AWD 24; Outback Wilderness AWD 23
 subaru-solterra (0 configurations with one exact rating): Solterra 20 AWD 278; Solterra AWD 288
 subaru-trailseeker (0 configurations with one exact rating): Trailseeker 20 inch AWD 274; Trailseeker AWD 281
 subaru-uncharted (2 configurations with one exact rating): Uncharted 20 inch AWD 273; Uncharted AWD 287; Uncharted FWD 308
 subaru-wrx (0 configurations with one exact rating): WRX AWD 22; WRX AWD 21
+tesla-cybertruck (3 configurations with one exact rating): Cybertruck AWD 325; Cybertruck Dual Motor AWD 325; Cybertruck Long Range (20in Cyber wheels) RWD 335
+tesla-model-3 (7 configurations with one exact rating): Model 3 Performance AWD 316; Model 3 Premium AWD 346; Model 3 Premium RWD 363; Model 3 RWD 321; Model 3 Performance AWD 309; Model 3 Performance AWD 314; Model 3 Premium RWD 363; Model 3 Standard RWD 321
+tesla-model-y (4 configurations with one exact rating): Model Y AWD 294; Model Y L (20in Wheels) AWD 328; Model Y Performance AWD 306; Model Y Premium AWD 327; Model Y Premium RWD 355; Model Y RWD 321; Model Y RWD 348; Model Y Long Range AWD 327; Model Y Long Range RWD 357; Model Y Standard AWD 294; Model Y Standard RWD (18in Wheels) 321; Model Y Standard RWD (19in Wheels) 303
 toyota-4runner (0 configurations with one exact rating): 4Runner 2WD RWD 22; 4Runner 2WD RWD 22; 4Runner 4WD 21; 4Runner 4WD 21; 4Runner Hybrid 4WD 23; 4Runner Hybrid 4WD 23
-toyota-bz (1 configurations with one exact rating): bZ (energy capacity 191 Ah) FWD 314; bZ (energy capacity 200 Ah) FWD 236; bZ AWD 288; bZ AWD LIMITED 278; bZ LIMITED FWD 299
+toyota-bz (5 configurations with one exact rating): bZ (energy capacity 191 Ah) FWD 314; bZ (energy capacity 200 Ah) FWD 236; bZ AWD 288; bZ AWD LIMITED 278; bZ LIMITED FWD 299; bZ LIMITED (energy capacity 191 Ah) FWD 299; bZ LIMITED (energy capacity 200 Ah) FWD 296
 toyota-bz-woodland (0 configurations with one exact rating): bZ Woodland AWD 235/60R18 281; bZ Woodland AWD 235/65R18 260
-toyota-c-hr (2 configurations with one exact rating): C-HR AWD 18inch 287
-toyota-camry (14 configurations with one exact rating): Camry HEV AWD LE 50; Camry HEV AWD SE/XLE 46; Camry HEV AWD XSE 43; Camry HEV FF LE FWD 51; Camry HEV FF SE/XLE/XSE FWD 46
-toyota-corolla (2 configurations with one exact rating): Corolla (1-mode transmission) FWD 35; Corolla (3-mode transmission) FWD 33; Corolla FWD 33; Corolla (1-mode TM) FWD 35; Corolla (3-mode TM) FWD 34; Corolla FWD 34; Corolla Hybrid (Normal/Eco Modes) FWD 50; Corolla Hybrid (Sport/Normal/Eco Modes) FWD 47; Corolla Hybrid AWD (Normal/Eco Modes) 48; Corolla Hybrid AWD (Sport/Normal/Eco Modes) 44; Corolla Hybrid AWD 48; Corolla Hybrid FWD 50; Corolla Hybrid SE AWD 44; Corolla Hybrid SE FWD 47
-toyota-corolla-cross (13 configurations with one exact rating): Corolla Cross AWD 30; Corolla Cross FWD 31; Corolla Cross FWD 32; Corolla Cross Hybrid AWD 42
+toyota-c-hr (2 configurations with one exact rating): C-HR AWD 18inch 287; C-HR AWD 20inch 273
+toyota-camry (16 configurations with one exact rating): Camry HEV AWD LE 50; Camry HEV AWD SE/XLE 46; Camry HEV AWD XSE 43; Camry HEV FF LE FWD 51; Camry HEV FF SE/XLE/XSE FWD 46
+toyota-corolla (5 configurations with one exact rating): Corolla (1-mode transmission) FWD 35; Corolla (3-mode transmission) FWD 33; Corolla FWD 33; Corolla (1-mode TM) FWD 35; Corolla (3-mode TM) FWD 34; Corolla FWD 34; Corolla Hybrid (Normal/Eco Modes) FWD 50; Corolla Hybrid (Sport/Normal/Eco Modes) FWD 47; Corolla Hybrid AWD (Normal/Eco Modes) 48; Corolla Hybrid AWD (Sport/Normal/Eco Modes) 44; Corolla Hybrid AWD 48; Corolla Hybrid FWD 50; Corolla Hybrid SE AWD 44; Corolla Hybrid SE FWD 47
+toyota-corolla-cross (16 configurations with one exact rating): Corolla Cross AWD 30; Corolla Cross FWD 31; Corolla Cross FWD 32; Corolla Cross Hybrid AWD 42
 toyota-corolla-cross-hybrid (1 configurations with one exact rating): Corolla Cross Hybrid AWD 42
-toyota-corolla-hatchback (2 configurations with one exact rating): Corolla Hatchback FWD 35; Corolla Hatchback XSE FWD 33
+toyota-corolla-hatchback (3 configurations with one exact rating): Corolla Hatchback FWD 35; Corolla Hatchback XSE FWD 33; Corolla Hatchback FX FWD 33
 toyota-gr-corolla (0 configurations with one exact rating): GR Corolla AWD 24; GR Corolla AWD 22
 toyota-gr-supra (0 configurations with one exact rating): GR Supra RWD 27; GR Supra RWD 25; GR Supra RWD 21
 toyota-gr86 (0 configurations with one exact rating): GR 86 RWD 24; GR 86 RWD 22
-toyota-grand-highlander (4 configurations with one exact rating): Grand Highlander AWD LE/XLE 23; Grand Highlander AWD Limited/Platinum 22; Grand Highlander LE/XLE FWD 24; Grand Highlander Limited FWD 24; Grand Highlander Hybrid AWD 34; Grand Highlander Hybrid AWD 27; Grand Highlander Hybrid FWD 36
+toyota-grand-highlander (8 configurations with one exact rating): Grand Highlander AWD LE/XLE 23; Grand Highlander AWD Limited/Platinum 22; Grand Highlander LE/XLE FWD 24; Grand Highlander Limited FWD 24; Grand Highlander Hybrid AWD 34; Grand Highlander Hybrid AWD 27; Grand Highlander Hybrid FWD 36
 toyota-highlander (4 configurations with one exact rating): Highlander AWD 24; Highlander Hybrid AWD 35; Highlander Hybrid AWD LTD/PLAT 35
 toyota-land-cruiser (2 configurations with one exact rating): Land Cruiser 4WD 23
-toyota-prius (4 configurations with one exact rating): Prius AWD 53; Prius AWD XLE/LTD 48; Prius FWD 55; Prius XLE/LTD FWD 51
-toyota-rav4 (6 configurations with one exact rating): RAV4 AWD Limited & XSE 41; RAV4 AWD SE & LE 42; RAV4 AWD XLE 41; RAV4 FWD 43; RAV4 Hybrid AWD Woodland Edition 38
-toyota-sequoia (6 configurations with one exact rating): Sequoia 2WD RWD 22; Sequoia 4WD 20
-toyota-sienna (6 configurations with one exact rating): Sienna 2WD FWD 36; Sienna AWD 35
-toyota-tacoma (3 configurations with one exact rating): Tacoma 2WD RWD 23; Tacoma 4WD 21; Tacoma 4WD MT 20; Tacoma SR5/Sport/Off-Road/Limited 4WD 21; Tacoma SR5/Sport/Off-Road/Limited 4WD 21; Tacoma SR5/Sport/Off-Road/Limited 4WD 21; Tacoma SR5/Sport/PreRunner 2WD RWD 22; Tacoma SR5/Sport/PreRunner 2WD RWD 23; Tacoma Hybrid 4WD 23
+toyota-prius (16 configurations with one exact rating): Prius AWD 53; Prius AWD XLE/LTD 48; Prius FWD 55; Prius XLE/LTD FWD 51; Prius AWD 54; Prius AWD XLE/LTD 49; Prius FWD 57; Prius XLE/LTD FWD 52
+toyota-rav4 (9 configurations with one exact rating): RAV4 AWD Limited & XSE 41; RAV4 AWD SE & LE 42; RAV4 AWD XLE 41; RAV4 FWD 43; RAV4 Hybrid AWD Woodland Edition 38
+toyota-sequoia (14 configurations with one exact rating): Sequoia 4WD 20; Sequoia 2WD RWD 22
+toyota-sienna (11 configurations with one exact rating): Sienna 2WD FWD 36; Sienna AWD 35
+toyota-tacoma (4 configurations with one exact rating): Tacoma 2WD RWD 23; Tacoma 4WD 21; Tacoma 4WD MT 20; Tacoma SR5/Sport/Off-Road/Limited 4WD 21; Tacoma SR5/Sport/Off-Road/Limited 4WD 21; Tacoma SR5/Sport/Off-Road/Limited 4WD 21; Tacoma SR5/Sport/PreRunner 2WD RWD 22; Tacoma SR5/Sport/PreRunner 2WD RWD 23; Tacoma Hybrid 4WD 23
 toyota-tacoma-i-force-max (1 configurations with one exact rating): Tacoma Hybrid 4WD 23
-toyota-toyota-crown (0 configurations with one exact rating): Crown AWD 40; Crown AWD 30
+toyota-toyota-crown (0 configurations with one exact rating): Crown AWD 40; Crown AWD 30; Crown Hybrid AWD 41
 toyota-toyota-crown-signia (2 configurations with one exact rating): Crown Signia AWD 38
-toyota-tundra (8 configurations with one exact rating): Tundra 2WD RWD 20; Tundra 2WD TRD Perf RWD 20; Tundra 4WD 19; Tundra 4WD TRD Perf 19; Tundra Hybrid 2WD RWD 22; Tundra Hybrid 2WD TRD Perf RWD 22; Tundra Hybrid 4WD 20; Tundra Hybrid 4WD PRO 19; Tundra Hybrid 4WD PRO TRD Perf 19; Tundra Hybrid 4WD TRD Per 20
-toyota-tundra-i-force-max (1 configurations with one exact rating): Tundra Hybrid 2WD RWD 22; Tundra Hybrid 2WD TRD Perf RWD 22; Tundra Hybrid 4WD 20; Tundra Hybrid 4WD PRO 19; Tundra Hybrid 4WD PRO TRD Perf 19; Tundra Hybrid 4WD TRD Per 20
-volkswagen-atlas (7 configurations with one exact rating): Atlas 4motion Peak Edition 21; Atlas FWD 23; Atlas SE 4motion 22; Atlas SEL 4motion 21
+toyota-tundra (53 configurations with one exact rating): Tundra 2WD (1 drive mode) RWD 20; Tundra 2WD (3 drive mode) RWD 20; Tundra 2WD RWD 20; Tundra 4WD 19; Tundra 4WD (1 drive mode) 19; Tundra 4WD (3 drive mode) 19; Tundra 2WD TRD Perf RWD 20; Tundra 4WD TRD Perf 19; Tundra 4WD 20; Tundra 4WD PRO 19; Tundra Hybrid 2WD RWD 22; Tundra Hybrid 2WD TRD Perf RWD 22; Tundra Hybrid 4WD 20; Tundra Hybrid 4WD PRO 19; Tundra Hybrid 4WD PRO TRD Perf 19; Tundra Hybrid 4WD TRD Per 20
+toyota-tundra-i-force-max (2 configurations with one exact rating): Tundra Hybrid 2WD RWD 22; Tundra Hybrid 2WD TRD Perf RWD 22; Tundra Hybrid 4WD 20; Tundra Hybrid 4WD PRO 19; Tundra Hybrid 4WD PRO TRD Perf 19; Tundra Hybrid 4WD TRD Per 20
+volkswagen-atlas (13 configurations with one exact rating): Atlas 4motion 23; Atlas FWD 25; Atlas 4motion Peak Edition 21; Atlas FWD 23; Atlas SE 4motion 22; Atlas SEL 4motion 21
 volkswagen-atlas-cross-sport (7 configurations with one exact rating): Atlas Cross Sport 4motion 22; Atlas Cross Sport FWD 23
 volkswagen-golf-gti (3 configurations with one exact rating): GTI FWD 27
 volkswagen-golf-r (1 configurations with one exact rating): Golf R AWD 25
@@ -135,9 +265,9 @@ volkswagen-id-4 (5 configurations with one exact rating): ID.4 AWD 263; ID.4 RWD
 volkswagen-jetta (4 configurations with one exact rating): Jetta FWD 34; Jetta Sport/SE/SEL FWD 33
 volkswagen-jetta-gli (1 configurations with one exact rating): GLI FWD 29
 volkswagen-taos (4 configurations with one exact rating): Taos 4motion 28; Taos FWD 30
-volkswagen-tiguan (4 configurations with one exact rating): Tiguan 4motion 25; Tiguan FWD 28; Tiguan S FWD 29; Tiguan SEL 4Motion 25
+volkswagen-tiguan (8 configurations with one exact rating): Tiguan 4motion 26; Tiguan FWD 28; Tiguan S FWD 29; Tiguan SEL 4Motion 25; Tiguan 4motion 25; Tiguan FWD 28; Tiguan S FWD 29; Tiguan SEL 4Motion 25
 toyota-rav4-plug-in-hybrid (from Toyota, not the EPA file): SE; XSE; Woodland; GR SPORT
 toyota-prius-plug-in-hybrid (from Toyota, not the EPA file): 2026 SE; 2026 XSE, XSE Premium; 2027 SE; 2027 XSE, XSE Premium, Nightshade
 nissan-rogue-plug-in-hybrid (from Nissan, not the EPA file): Rogue Plug-in Hybrid
 
-No EPA record found (no MPG shown): 
+No EPA record found (no MPG shown): buick-encore-gx-limited, cadillac-escalade-esv, cadillac-escalade-iq, cadillac-escalade-iql, genesis-gv80-coupe, gmc-hummer-ev-pickup, gmc-hummer-ev-suv, gmc-savana-cargo, gmc-savana-passenger, gmc-sierra-2500-hd, gmc-sierra-3500-hd, mercedes-benz-cla-coupe, mercedes-benz-cla-sedan, mercedes-benz-mercedes-amg-gt-4-door-coupe, mercedes-benz-mercedes-maybach-gls-suv, nissan-rogue-hybrid, ram-ram-2500, ram-ram-3500, toyota-mirai
