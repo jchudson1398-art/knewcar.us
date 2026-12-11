@@ -33,4 +33,6 @@
   paint();
   // The home grid swaps its cars after load; repaint so hearts match the new cars.
   window.addEventListener("load", paint);
+  // Explore draws its cards in the browser and says so each time it adds some.
+  document.addEventListener("kc:cards", paint);
 </script>
