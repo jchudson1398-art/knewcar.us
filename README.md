@@ -38,12 +38,19 @@ To refresh after the catalog changes:
    `configs.txt` and `config-photos.txt` in `scripts/`, and lists saved photos that changed in
    `scripts/photo-redo.json` (pass those to the `--redo` option of the photo scripts).
 3. `python3 scripts/body-categories.py path/to/body_category_registry.ts` (the app repository's list) writes
-   `scripts/catalog-categories.json`. A model the app's list has no rule for gets no body type.
+   `scripts/catalog-categories.json` and `scripts/body-type-sources.txt` (which source typed each model). Where the
+   app's list has no rule it uses, in order: the manufacturer's body style in the catalog
+   (`scripts/catalog-body-attributes.txt`, a read-only export) or a body word in the model name; the EPA version
+   names; then `scripts/body-types-reviewed.txt`, one line per model with its basis, kept by hand. A model none of
+   these settles gets no body type.
 4. `python3 scripts/build-catalog.py scripts/catalog-rows.txt scripts/catalog-categories.json`, then
    `python3 scripts/build-configs.py`, `python3 scripts/fetch-trim-photos.py`,
    `python3 scripts/fetch-model-photos.py --prune`, then `build-catalog.py` once more (it notes which trims have a photo).
 5. `python3 scripts/build-mpg.py` for fuel economy. New electric-only or hybrid models go in the lists at the top of
    `scripts/build-catalog.py`; EPA name differences go in the tables at the top of `scripts/build-mpg.py`.
+
+Explore does not put every card in the page. It loads `/explore-data.json` (built by `src/pages/explore-data.json.ts`
+from the same snapshot) once and draws cards in the browser, 12 at first and 24 more as you scroll or press "Show more".
 
 ## Free site and website upgrade
 
