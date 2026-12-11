@@ -1,0 +1,76 @@
+# Body types for models that neither the app's list, the catalog nor the EPA file settles. One line per model:
+# make|model|type|basis
+# FOR JACOB TO CHECK. Written 2026-12-11 from general knowledge of how each manufacturer presents the model; the
+# manufacturers' sites could not be opened from the build machine that day, so no page was read or saved. Delete a
+# line to leave that model without a type. Types are the site's own: SUV, Truck, Sedan, Hatchback, Minivan, Coupe,
+# Convertible, Van. A line starting with "=" maps a manufacturer's own body-style word in the catalog to a site type.
+=|Sports Activity Vehicle|SUV|BMW's own name for its SUVs (X1, X3, X5, X7, iX3, XM)
+=|Sports Activity Coupe|SUV|BMW's own name for its coupe-roofed SUVs (X2, X6)
+=|SDN|Sedan|Mercedes-Benz body-style code for Sedan
+=|CPE|Coupe|Mercedes-Benz body-style code for Coupe
+=|CAB|Convertible|Mercedes-Benz body-style code for Cabriolet (soft-top convertible)
+=|RDS|Convertible|Mercedes-Benz body-style code for Roadster (two-seat convertible)
+Acura|ADX|SUV|Acura sells the ADX as a compact SUV
+Acura|MDX|SUV|Acura sells the MDX as a three-row SUV
+Acura|RDX|SUV|Acura sells the RDX as a compact SUV
+Audi|A3|Sedan|Sold in the U.S. only as the A3 Sedan
+Audi|A5|Sedan|Audi USA sells this generation as the A5 Sedan; the EPA lists its sister as "S5 Sport Sedan"
+Audi|A8|Sedan|Audi's flagship sedan
+Audi|Q3|SUV|Audi lists the Q models as SUVs
+Audi|Q5|SUV|Audi lists the Q models as SUVs
+Audi|Q5 Sportback|SUV|Audi lists the Q5 Sportback with its SUVs
+Audi|Q6 e-tron|SUV|Audi lists the Q models as SUVs
+Audi|Q6 Sportback e-tron|SUV|Audi lists the Q6 Sportback e-tron with its SUVs
+Audi|Q7|SUV|Audi lists the Q models as SUVs
+Audi|Q8|SUV|Audi lists the Q models as SUVs
+Audi|Q9|SUV|Audi lists the Q models as SUVs
+Audi|RS 3|Sedan|Sold in the U.S. only as a sedan
+Audi|RS Q8 performance|SUV|Audi lists the Q models as SUVs
+Audi|S3|Sedan|Sold in the U.S. only as a sedan
+Audi|S8|Sedan|Audi's flagship sedan, S version
+Audi|SQ5|SUV|Audi lists the Q models as SUVs
+Audi|SQ5 Sportback|SUV|Audi lists the SQ5 Sportback with its SUVs
+Audi|SQ6 e-tron|SUV|Audi lists the Q models as SUVs
+Audi|SQ6 Sportback e-tron|SUV|Audi lists the SQ6 Sportback e-tron with its SUVs
+Audi|SQ7|SUV|Audi lists the Q models as SUVs
+Audi|SQ8|SUV|Audi lists the Q models as SUVs
+Audi|SQ9|SUV|Audi lists the Q models as SUVs
+Buick|Enclave|SUV|Buick sells only SUVs; Enclave is its three-row SUV
+Buick|Encore GX|SUV|Buick sells only SUVs
+Buick|Encore GX Limited|SUV|Buick sells only SUVs
+Buick|Envision|SUV|Buick sells only SUVs
+Buick|Envista|SUV|Buick sells only SUVs
+Cadillac|CT5|Sedan|Cadillac sells the CT5 as a sedan
+Cadillac|CT5 V-SERIES|Sedan|Cadillac sells the CT5-V as a sedan
+Cadillac|ESCALADE|SUV|Cadillac sells the Escalade as a full-size SUV
+Cadillac|ESCALADE ESV|SUV|Long Escalade, a full-size SUV
+Cadillac|ESCALADE IQ|SUV|Cadillac sells the Escalade IQ as an electric SUV
+Cadillac|ESCALADE IQL|SUV|Long Escalade IQ, an electric SUV
+Cadillac|LYRIQ|SUV|Cadillac sells the LYRIQ as an electric SUV
+Cadillac|OPTIQ|SUV|Cadillac sells the OPTIQ as an electric SUV
+Cadillac|VISTIQ|SUV|Cadillac sells the VISTIQ as a three-row electric SUV
+Cadillac|XT5|SUV|Cadillac sells the XT5 as an SUV
+Chrysler|Pacifica|Minivan|Chrysler sells the Pacifica as a minivan
+Chrysler|Voyager|Minivan|Chrysler sells the Voyager as a minivan
+Dodge|Durango|SUV|Dodge sells the Durango as a three-row SUV
+Genesis|Electrified GV70|SUV|Genesis lists the GV models as SUVs
+Genesis|G70|Sedan|Genesis lists the G models as sedans
+Genesis|G80|Sedan|Genesis lists the G models as sedans
+Genesis|G90|Sedan|Genesis lists the G models as sedans
+Genesis|GV60|SUV|Genesis lists the GV models as SUVs
+Genesis|GV60 Magma|SUV|Genesis lists the GV models as SUVs
+Genesis|GV70|SUV|Genesis lists the GV models as SUVs
+Genesis|GV80|SUV|Genesis lists the GV models as SUVs
+Genesis|GV80 Coupe|SUV|Genesis lists the GV80 Coupe with its SUVs (a coupe-roofed SUV)
+Lincoln|Aviator|SUV|Lincoln sells only SUVs
+Lincoln|Corsair|SUV|Lincoln sells only SUVs
+Lincoln|Nautilus|SUV|Lincoln sells only SUVs
+Lincoln|Navigator|SUV|Lincoln sells only SUVs
+Nissan|Rogue Hybrid|SUV|Hybrid version of the Rogue, which the app's list has as an SUV
+Ram|Ram 1500|Truck|Ram sells the 1500 as a pickup truck
+Ram|Ram 2500|Truck|Ram sells the 2500 as a heavy-duty pickup truck
+Ram|Ram 3500|Truck|Ram sells the 3500 as a heavy-duty pickup truck
+Tesla|Cybertruck|Truck|Tesla sells the Cybertruck as a pickup truck
+Tesla|Model 3|Sedan|Tesla sells the Model 3 as a sedan
+Tesla|Model Y|SUV|Tesla sells the Model Y as an SUV
+Toyota|Mirai|Sedan|Toyota sells the Mirai as a sedan

@@ -4,7 +4,7 @@
   "make": "Acura",
   "model": "ADX",
   "year": 2026,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 6,
   "years": [
@@ -95,7 +95,7 @@
   "make": "Acura",
   "model": "MDX",
   "year": 2026,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 8,
   "years": [
@@ -161,7 +161,7 @@
   "make": "Acura",
   "model": "RDX",
   "year": 2026,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 5,
   "years": [
@@ -217,7 +217,7 @@
   "make": "Audi",
   "model": "A3",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 2,
   "years": [
@@ -240,7 +240,7 @@
   "make": "Audi",
   "model": "A5",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 2,
   "years": [
@@ -263,7 +263,7 @@
   "make": "Audi",
   "model": "A6 Sedan",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 3,
   "years": [
@@ -310,7 +310,7 @@
   "make": "Audi",
   "model": "A8",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 2,
   "years": [
@@ -333,7 +333,7 @@
   "make": "Audi",
   "model": "Q3",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 2,
   "years": [
@@ -356,7 +356,7 @@
   "make": "Audi",
   "model": "Q5",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 2,
   "years": [
@@ -379,7 +379,7 @@
   "make": "Audi",
   "model": "Q5 Sportback",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 1,
   "years": [
@@ -401,7 +401,7 @@
   "make": "Audi",
   "model": "Q6 Sportback e-tron",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 3,
   "years": [
@@ -435,7 +435,7 @@
   "make": "Audi",
   "model": "Q6 e-tron",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 3,
   "years": [
@@ -469,7 +469,7 @@
   "make": "Audi",
   "model": "Q7",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 5,
   "years": [
@@ -504,7 +504,7 @@
   "make": "Audi",
   "model": "Q8",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 4,
   "years": [
@@ -539,7 +539,7 @@
   "make": "Audi",
   "model": "Q9",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 3,
   "years": [
@@ -573,7 +573,7 @@
   "make": "Audi",
   "model": "RS 3",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 1,
   "years": [
@@ -595,7 +595,7 @@
   "make": "Audi",
   "model": "RS Q8 performance",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 1,
   "years": [
@@ -668,7 +668,7 @@
   "make": "Audi",
   "model": "S3",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 2,
   "years": [
@@ -691,7 +691,7 @@
   "make": "Audi",
   "model": "S5",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 2,
   "years": [
@@ -742,7 +742,7 @@
   "make": "Audi",
   "model": "S8",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 1,
   "years": [
@@ -764,7 +764,7 @@
   "make": "Audi",
   "model": "SQ5",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 2,
   "years": [
@@ -787,7 +787,7 @@
   "make": "Audi",
   "model": "SQ5 Sportback",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 1,
   "years": [
@@ -809,7 +809,7 @@
   "make": "Audi",
   "model": "SQ6 Sportback e-tron",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 2,
   "years": [
@@ -837,7 +837,7 @@
   "make": "Audi",
   "model": "SQ6 e-tron",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 2,
   "years": [
@@ -865,7 +865,7 @@
   "make": "Audi",
   "model": "SQ7",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 1,
   "years": [
@@ -887,7 +887,7 @@
   "make": "Audi",
   "model": "SQ8",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 2,
   "years": [
@@ -915,7 +915,7 @@
   "make": "Audi",
   "model": "SQ9",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 1,
   "years": [
@@ -992,7 +992,7 @@
   "make": "BMW",
   "model": "3 Series",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 7,
   "years": [
@@ -1029,7 +1029,7 @@
   "make": "BMW",
   "model": "4 Series",
   "year": 2027,
-  "type": null,
+  "type": "Convertible",
   "fuel": null,
   "configs": 16,
   "years": [
@@ -1142,7 +1142,7 @@
   "make": "BMW",
   "model": "5 Series",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 4,
   "years": [
@@ -1188,7 +1188,7 @@
   "make": "BMW",
   "model": "7 Series",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 4,
   "years": [
@@ -1261,7 +1261,7 @@
   "make": "BMW",
   "model": "M2",
   "year": 2027,
-  "type": null,
+  "type": "Coupe",
   "fuel": null,
   "configs": 2,
   "years": [
@@ -1293,7 +1293,7 @@
   "make": "BMW",
   "model": "M3",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 3,
   "years": [
@@ -1331,7 +1331,7 @@
   "make": "BMW",
   "model": "M4",
   "year": 2027,
-  "type": null,
+  "type": "Coupe",
   "fuel": null,
   "configs": 4,
   "years": [
@@ -1375,7 +1375,7 @@
   "make": "BMW",
   "model": "M5",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 2,
   "years": [
@@ -1403,7 +1403,7 @@
   "make": "BMW",
   "model": "X1",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 4,
   "years": [
@@ -1436,7 +1436,7 @@
   "make": "BMW",
   "model": "X2",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 4,
   "years": [
@@ -1469,7 +1469,7 @@
   "make": "BMW",
   "model": "X3",
   "year": 2026,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 2,
   "years": [
@@ -1501,7 +1501,7 @@
   "make": "BMW",
   "model": "X5",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 5,
   "years": [
@@ -1526,7 +1526,7 @@
   "make": "BMW",
   "model": "X6",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 2,
   "years": [
@@ -1558,7 +1558,7 @@
   "make": "BMW",
   "model": "X6 M",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 1,
   "years": [
@@ -1580,7 +1580,7 @@
   "make": "BMW",
   "model": "X7",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 2,
   "years": [
@@ -1612,7 +1612,7 @@
   "make": "BMW",
   "model": "XM",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 1,
   "years": [
@@ -1634,7 +1634,7 @@
   "make": "BMW",
   "model": "i3",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": "Electric",
   "configs": 1,
   "years": [
@@ -1692,7 +1692,7 @@
   "make": "BMW",
   "model": "i5",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": "Electric",
   "configs": 4,
   "years": [
@@ -1731,7 +1731,7 @@
   "make": "BMW",
   "model": "i7",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": "Electric",
   "configs": 2,
   "years": [
@@ -1763,7 +1763,7 @@
   "make": "BMW",
   "model": "iX3",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 1,
   "years": [
@@ -1785,7 +1785,7 @@
   "make": "Buick",
   "model": "Enclave",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 12,
   "years": [
@@ -1829,7 +1829,7 @@
   "make": "Buick",
   "model": "Encore GX",
   "year": 2026,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 7,
   "years": [
@@ -1872,7 +1872,7 @@
   "make": "Buick",
   "model": "Encore GX Limited",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 6,
   "years": [
@@ -1915,7 +1915,7 @@
   "make": "Buick",
   "model": "Envision",
   "year": 2026,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 3,
   "years": [
@@ -1955,7 +1955,7 @@
   "make": "Buick",
   "model": "Envista",
   "year": 2026,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 3,
   "years": [
@@ -1995,7 +1995,7 @@
   "make": "Cadillac",
   "model": "CT5",
   "year": 2026,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 4,
   "years": [
@@ -2029,7 +2029,7 @@
   "make": "Cadillac",
   "model": "CT5 V-SERIES",
   "year": 2026,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 4,
   "years": [
@@ -2062,7 +2062,7 @@
   "make": "Cadillac",
   "model": "ESCALADE",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 18,
   "years": [
@@ -2119,7 +2119,7 @@
   "make": "Cadillac",
   "model": "ESCALADE ESV",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 18,
   "years": [
@@ -2176,7 +2176,7 @@
   "make": "Cadillac",
   "model": "ESCALADE IQ",
   "year": 2026,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 4,
   "years": [
@@ -2224,7 +2224,7 @@
   "make": "Cadillac",
   "model": "ESCALADE IQL",
   "year": 2026,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 4,
   "years": [
@@ -2272,7 +2272,7 @@
   "make": "Cadillac",
   "model": "LYRIQ",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 28,
   "years": [
@@ -2359,7 +2359,7 @@
   "make": "Cadillac",
   "model": "OPTIQ",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 18,
   "years": [
@@ -2420,7 +2420,7 @@
   "make": "Cadillac",
   "model": "VISTIQ",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 4,
   "years": [
@@ -2468,7 +2468,7 @@
   "make": "Cadillac",
   "model": "XT5",
   "year": 2026,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 7,
   "years": [
@@ -3630,7 +3630,7 @@
   "make": "Chrysler",
   "model": "Pacifica",
   "year": 2027,
-  "type": null,
+  "type": "Minivan",
   "fuel": null,
   "configs": 13,
   "years": [
@@ -3677,7 +3677,7 @@
   "make": "Chrysler",
   "model": "Voyager",
   "year": 2026,
-  "type": null,
+  "type": "Minivan",
   "fuel": null,
   "configs": 1,
   "years": [
@@ -3756,7 +3756,7 @@
   "make": "Dodge",
   "model": "Durango",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 21,
   "years": [
@@ -5189,7 +5189,7 @@
   "make": "Genesis",
   "model": "Electrified GV70",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 3,
   "years": [
@@ -5229,7 +5229,7 @@
   "make": "Genesis",
   "model": "G70",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 15,
   "years": [
@@ -5302,7 +5302,7 @@
   "make": "Genesis",
   "model": "G80",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 5,
   "years": [
@@ -5358,7 +5358,7 @@
   "make": "Genesis",
   "model": "G90",
   "year": 2026,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 3,
   "years": [
@@ -5398,7 +5398,7 @@
   "make": "Genesis",
   "model": "GV60",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 3,
   "years": [
@@ -5438,7 +5438,7 @@
   "make": "Genesis",
   "model": "GV60 Magma",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 1,
   "years": [
@@ -5462,7 +5462,7 @@
   "make": "Genesis",
   "model": "GV70",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 6,
   "years": [
@@ -5526,7 +5526,7 @@
   "make": "Genesis",
   "model": "GV80",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 16,
   "years": [
@@ -5607,7 +5607,7 @@
   "make": "Genesis",
   "model": "GV80 Coupe",
   "year": 2027,
-  "type": null,
+  "type": "Coupe",
   "fuel": null,
   "configs": 6,
   "years": [
@@ -9469,7 +9469,7 @@
   "make": "Lexus",
   "model": "ES",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 16,
   "years": [
@@ -9550,7 +9550,7 @@
   "make": "Lexus",
   "model": "GX",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 12,
   "years": [
@@ -9615,7 +9615,7 @@
   "make": "Lexus",
   "model": "IS",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 12,
   "years": [
@@ -9680,7 +9680,7 @@
   "make": "Lexus",
   "model": "LX",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 14,
   "years": [
@@ -9753,7 +9753,7 @@
   "make": "Lexus",
   "model": "NX",
   "year": 2026,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 15,
   "years": [
@@ -9889,7 +9889,7 @@
   "make": "Lexus",
   "model": "RX",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 35,
   "years": [
@@ -10034,7 +10034,7 @@
   "make": "Lexus",
   "model": "RZ",
   "year": 2026,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 6,
   "years": [
@@ -10098,7 +10098,7 @@
   "make": "Lexus",
   "model": "TX",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 18,
   "years": [
@@ -10187,7 +10187,7 @@
   "make": "Lexus",
   "model": "TZ",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 3,
   "years": [
@@ -10227,7 +10227,7 @@
   "make": "Lexus",
   "model": "UX",
   "year": 2026,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 8,
   "years": [
@@ -10307,7 +10307,7 @@
   "make": "Lincoln",
   "model": "Aviator",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 6,
   "years": [
@@ -10342,7 +10342,7 @@
   "make": "Lincoln",
   "model": "Corsair",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 2,
   "years": [
@@ -10370,7 +10370,7 @@
   "make": "Lincoln",
   "model": "Nautilus",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 6,
   "years": [
@@ -10405,7 +10405,7 @@
   "make": "Lincoln",
   "model": "Navigator",
   "year": 2026,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 3,
   "years": [
@@ -10960,7 +10960,7 @@
   "make": "Mercedes-Benz",
   "model": "C-Class Sedan",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 6,
   "years": [
@@ -10989,7 +10989,7 @@
   "make": "Mercedes-Benz",
   "model": "CLA Coupe",
   "year": 2026,
-  "type": null,
+  "type": "Coupe",
   "fuel": null,
   "configs": 3,
   "years": [
@@ -11023,7 +11023,7 @@
   "make": "Mercedes-Benz",
   "model": "CLA Sedan",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 5,
   "years": [
@@ -11058,7 +11058,7 @@
   "make": "Mercedes-Benz",
   "model": "CLE Cabriolet",
   "year": 2027,
-  "type": null,
+  "type": "Convertible",
   "fuel": null,
   "configs": 6,
   "years": [
@@ -11093,7 +11093,7 @@
   "make": "Mercedes-Benz",
   "model": "CLE Coupe",
   "year": 2027,
-  "type": null,
+  "type": "Coupe",
   "fuel": null,
   "configs": 6,
   "years": [
@@ -11128,7 +11128,7 @@
   "make": "Mercedes-Benz",
   "model": "E-Class Sedan",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 8,
   "years": [
@@ -11198,7 +11198,7 @@
   "make": "Mercedes-Benz",
   "model": "EQE SUV",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 4,
   "years": [
@@ -11227,7 +11227,7 @@
   "make": "Mercedes-Benz",
   "model": "EQE Sedan",
   "year": 2026,
-  "type": null,
+  "type": "Sedan",
   "fuel": "Electric",
   "configs": 3,
   "years": [
@@ -11261,7 +11261,7 @@
   "make": "Mercedes-Benz",
   "model": "EQS SUV",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 4,
   "years": [
@@ -11290,7 +11290,7 @@
   "make": "Mercedes-Benz",
   "model": "EQS Sedan",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": "Electric",
   "configs": 5,
   "years": [
@@ -11325,7 +11325,7 @@
   "make": "Mercedes-Benz",
   "model": "G-Class SUV",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 3,
   "years": [
@@ -11354,7 +11354,7 @@
   "make": "Mercedes-Benz",
   "model": "GLA SUV",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 6,
   "years": [
@@ -11389,7 +11389,7 @@
   "make": "Mercedes-Benz",
   "model": "GLB SUV",
   "year": 2026,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 3,
   "years": [
@@ -11423,7 +11423,7 @@
   "make": "Mercedes-Benz",
   "model": "GLC Coupe",
   "year": 2027,
-  "type": null,
+  "type": "Coupe",
   "fuel": null,
   "configs": 3,
   "years": [
@@ -11452,7 +11452,7 @@
   "make": "Mercedes-Benz",
   "model": "GLC Electric SUV",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 1,
   "years": [
@@ -11474,7 +11474,7 @@
   "make": "Mercedes-Benz",
   "model": "GLC SUV",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 7,
   "years": [
@@ -11515,7 +11515,7 @@
   "make": "Mercedes-Benz",
   "model": "GLE Coupe",
   "year": 2027,
-  "type": null,
+  "type": "Coupe",
   "fuel": null,
   "configs": 4,
   "years": [
@@ -11550,7 +11550,7 @@
   "make": "Mercedes-Benz",
   "model": "GLE SUV",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 10,
   "years": [
@@ -11603,7 +11603,7 @@
   "make": "Mercedes-Benz",
   "model": "GLS SUV",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 6,
   "years": [
@@ -11638,7 +11638,7 @@
   "make": "Mercedes-Benz",
   "model": "Mercedes-AMG GT",
   "year": 2027,
-  "type": null,
+  "type": "Coupe",
   "fuel": null,
   "configs": 5,
   "years": [
@@ -11684,7 +11684,7 @@
   "make": "Mercedes-Benz",
   "model": "Mercedes-AMG GT 4-door Coupe",
   "year": 2026,
-  "type": null,
+  "type": "Coupe",
   "fuel": null,
   "configs": 4,
   "years": [
@@ -11724,7 +11724,7 @@
   "make": "Mercedes-Benz",
   "model": "Mercedes-AMG GT Electric 4-door Coupe",
   "year": 2027,
-  "type": null,
+  "type": "Coupe",
   "fuel": "Electric",
   "configs": 1,
   "years": [
@@ -11746,7 +11746,7 @@
   "make": "Mercedes-Benz",
   "model": "Mercedes-AMG SL Roadster",
   "year": 2027,
-  "type": null,
+  "type": "Convertible",
   "fuel": null,
   "configs": 5,
   "years": [
@@ -11781,7 +11781,7 @@
   "make": "Mercedes-Benz",
   "model": "Mercedes-Maybach EQS SUV",
   "year": 2026,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 1,
   "years": [
@@ -11803,7 +11803,7 @@
   "make": "Mercedes-Benz",
   "model": "Mercedes-Maybach GLS SUV",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": null,
   "configs": 1,
   "years": [
@@ -11825,7 +11825,7 @@
   "make": "Mercedes-Benz",
   "model": "Mercedes-Maybach S-Class Sedan",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 2,
   "years": [
@@ -11853,7 +11853,7 @@
   "make": "Mercedes-Benz",
   "model": "Mercedes-Maybach SL Roadster",
   "year": 2027,
-  "type": null,
+  "type": "Convertible",
   "fuel": null,
   "configs": 1,
   "years": [
@@ -11875,7 +11875,7 @@
   "make": "Mercedes-Benz",
   "model": "S-Class Sedan",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": null,
   "configs": 6,
   "years": [
@@ -12691,7 +12691,7 @@
   "make": "Nissan",
   "model": "Rogue Hybrid",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": "Hybrid",
   "configs": 3,
   "years": [
@@ -12841,7 +12841,7 @@
   "make": "Ram",
   "model": "1500",
   "year": 2027,
-  "type": null,
+  "type": "Truck",
   "fuel": null,
   "configs": 24,
   "years": [
@@ -12936,7 +12936,7 @@
   "make": "Ram",
   "model": "2500",
   "year": 2027,
-  "type": null,
+  "type": "Truck",
   "fuel": null,
   "configs": 20,
   "years": [
@@ -13013,7 +13013,7 @@
   "make": "Ram",
   "model": "3500",
   "year": 2027,
-  "type": null,
+  "type": "Truck",
   "fuel": null,
   "configs": 12,
   "years": [
@@ -13705,7 +13705,7 @@
   "make": "Tesla",
   "model": "Cybertruck",
   "year": 2026,
-  "type": null,
+  "type": "Truck",
   "fuel": "Electric",
   "configs": 3,
   "years": [
@@ -13745,7 +13745,7 @@
   "make": "Tesla",
   "model": "Model 3",
   "year": 2027,
-  "type": null,
+  "type": "Sedan",
   "fuel": "Electric",
   "configs": 8,
   "years": [
@@ -13794,7 +13794,7 @@
   "make": "Tesla",
   "model": "Model Y",
   "year": 2027,
-  "type": null,
+  "type": "SUV",
   "fuel": "Electric",
   "configs": 11,
   "years": [
