@@ -27,6 +27,11 @@ model's make, latest model year, body type, powertrain, the trims of that year w
 configurations the app has for the model. `public/img/cars/<key>.webp` is each model's published card photo at
 560px. The site shows MSRP only; no offers.
 
+Price wording is in `src/lib/catalog.ts`: a model shows its low and high verified MSRP (the high is the dearest priced
+configuration of the newest model year), a configuration shows its own, a configuration without one shows the range
+of the model's other versions worded as a range, and a model with none says "MSRP not yet verified". Nothing is
+estimated. Explore gets the same ranges through `/explore-data.json`.
+
 `src/data/configs.json` holds every configuration (trim, model year, drivetrain, body) with its own photo in
 `public/img/cfg/`. Only cars that are active, belong to a brand the app shows, and have a published photo are listed.
 
