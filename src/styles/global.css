@@ -62,6 +62,12 @@ h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
 .btn-ghost:hover { background: rgba(92, 235, 196, 0.1); }
 .btn-sm { height: 42px; padding: 0 18px; font-size: 15px; border-radius: 12px; }
 
+/* A two-way switch (Configurations / Models). The chosen side is a soft mint tint with a mint outline: solid mint
+   is kept for the one main button on a screen. */
+.seg { display: inline-flex; padding: 4px; border-radius: 12px; border: 1px solid rgba(232, 243, 238, 0.28); background: rgba(4, 20, 15, 0.6); }
+.seg button { min-height: 42px; padding: 0 22px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--text); font: 600 15px var(--font); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--mint-soft); border-color: var(--mint); color: var(--mint); }
+
 /* Cards */
 .card { background: var(--card); border: 1px solid var(--edge); border-radius: var(--radius); padding: 28px; backdrop-filter: blur(8px); }
 .grid { display: grid; gap: 20px; }
