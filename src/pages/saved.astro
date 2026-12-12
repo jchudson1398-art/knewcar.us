@@ -27,9 +27,11 @@ import Base from "../layouts/Base.astro";
   .rows :global(.row h2) { font-size: 19px; }
   .rows :global(.row h2 a) { color: inherit; }
   .rows :global(.row p) { margin: 4px 0 0; color: var(--sub); font-size: 15px; }
+  .rows :global(.row p strong) { color: var(--text); font-weight: 800; }
+  .rows :global(.row p .none) { color: var(--faint); }
   .rows :global(.acts) { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
   .rows :global(.acts button) { height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(232, 243, 238, 0.25); background: transparent; color: var(--text); font: 600 14px var(--font); cursor: pointer; }
-  .rows :global(.acts button[aria-pressed="true"]) { background: var(--mint); color: var(--mint-ink); border-color: var(--mint); }
+  .rows :global(.acts button[aria-pressed="true"]) { background: var(--mint-soft); color: var(--mint); border-color: var(--mint); }
   .bar { display: flex; align-items: center; gap: 14px; color: var(--sub); }
   .empty { text-align: center; }
   .empty .btn { margin-top: 16px; }
@@ -57,7 +59,11 @@ import Base from "../layouts/Base.astro";
       const mine = saved().map((k) => cars.find((c) => c.key === k)).filter((c): c is Car => !!c);
       rows.innerHTML = mine.map((c) => {
         const name = esc(`${c.year} ${c.make} ${c.model}`);
-        const price = c.msrpFrom ? `From $${c.msrpFrom.toLocaleString("en-US")} MSRP` : "MSRP in the app";
+        // The model's low and high verified MSRP (lib/catalog.ts modelPrice), or that none is verified, in the faint colour.
+        // Written out here, not imported, so this page does not carry the whole catalog in its script.
+        const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+        const r = c.msrpFrom ? { low: c.msrpFrom, high: c.msrpTo ?? c.msrpFrom, year: undefined } : c.msrpOther;
+        const price = r ? `<strong>${r.low === r.high ? usd(r.low) : `${usd(r.low)} to ${usd(r.high)}`}</strong> MSRP${r.year ? ` (${r.year})` : ""}` : `<span class="none">MSRP not yet verified</span>`;
         const inCmp = cmp.includes(c.key);
         return `<article class="row">
           <a href="/cars/${c.key}/"><img src="/img/cars/${c.key}.webp" alt="${name}" width="560" height="420" loading="lazy"></a>

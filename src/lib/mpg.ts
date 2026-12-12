@@ -68,3 +68,23 @@ export function stickerLine(s: Sticker): string {
   if (s.kind === "plugIn" && !mpg) return [s.electricRangeMiles && `${s.electricRangeMiles} mi electric`, s.mpge && `${s.mpge} MPGe`].filter(Boolean).join(" / ");
   return s.kind === "plugIn" && s.electricRangeMiles ? `${s.electricRangeMiles} mi electric, then ${mpg} MPG` : `${mpg} MPG`;
 }
+
+/** One column of the fuel economy table on a model page: its heading, the unit named once above it, and the number. */
+export interface StickerColumn { label: string; unit: string; value: (s: Sticker) => number | null | undefined }
+const MPG_COLUMNS: StickerColumn[] = [
+  { label: "City", unit: "MPG", value: (s) => s.city },
+  { label: "Highway", unit: "MPG", value: (s) => s.highway },
+  { label: "Combined", unit: "MPG", value: (s) => s.combined },
+];
+/**
+ * The columns for a set of versions, with the same numbers stickerParts gives: city, highway and combined MPG for
+ * gas and hybrid; range and combined MPGe for electric; electric miles and MPGe first for plug-in hybrids, then
+ * whichever MPG figures at least one version has.
+ */
+export function stickerColumns(rows: Sticker[]): StickerColumn[] {
+  const kind = rows[0]?.kind;
+  if (kind === "electric") return [{ label: "Range", unit: "Miles", value: (s) => s.rangeMiles }, { label: "Combined", unit: "MPGe", value: (s) => s.mpge }];
+  if (kind !== "plugIn") return MPG_COLUMNS;
+  const plug: StickerColumn[] = [{ label: "Electric", unit: "Miles", value: (s) => s.electricRangeMiles }, { label: "Combined", unit: "MPGe", value: (s) => s.mpge }, ...MPG_COLUMNS];
+  return plug.filter((c) => rows.some((s) => c.value(s)));
+}

@@ -3,9 +3,9 @@
 // payments or offers.
 import Base from "../../layouts/Base.astro";
 import CarTile from "../../components/CarTile.astro";
-import { CATALOG, CONFIGS, carImage, carName, configsLabel, money, type Car } from "../../lib/catalog";
+import { CATALOG, CONFIGS, carImage, carName, configPrice, configsLabel, modelPrice, type Car } from "../../lib/catalog";
 import { APP_STORE_URL } from "../../site";
-import { EPA_CREDIT, KIND_LABEL, epaVersions, extraFor, stickerParts } from "../../lib/mpg";
+import { EPA_CREDIT, KIND_LABEL, epaVersions, extraFor, stickerColumns } from "../../lib/mpg";
 import { aboutModel } from "../../lib/about";
 
 export function getStaticPaths() {
@@ -25,6 +25,12 @@ const about = aboutModel(car);
 const versions = epaVersions(car.key);
 const extra = extraFor(car.key);
 const groups = (["gas", "hybrid", "plugIn", "electric"] as const).map((k) => ({ k, rows: versions.filter((s) => s.kind === k) })).filter((g) => g.rows.length);
+// One table: Version, then the numbers, with the unit (MPG, miles, MPGe) named once above its columns.
+const columns = stickerColumns(versions);
+const units = columns.reduce<{ unit: string; span: number }[]>((u, c) => (u.at(-1)?.unit === c.unit ? (u.at(-1)!.span++, u) : [...u, { unit: c.unit, span: 1 }]), []);
+// Owner-reported estimates come as words ("13-15 MPG"): the same table, with only the columns some line has.
+const estColumns = ["City", "Highway", "Combined"].filter((k) => extra?.estimate?.some((l) => l.parts.some(([p]) => p === k)));
+const price = modelPrice(car);
 ---
 
 <Base title={`${name} trims`} description={`Every ${name} trim in one place: ${car.trims.slice(0, 5).map((t) => t.name).join(", ")}${car.trims.length > 5 ? " and more" : ""}. ${configsLabel(mine.length)}.`}>
@@ -44,28 +50,42 @@ const groups = (["gas", "hybrid", "plugIn", "electric"] as const).map((k) => ({ 
         {car.fuel && <span class="fuel">{car.fuel}</span>}
         <span>{car.trims.length} {car.trims.length === 1 ? "trim" : "trims"}</span>
       </div>
-      <p class="msrp">{car.msrpFrom ? (car.msrpFrom === car.msrpTo ? money(car.msrpFrom) : `${money(car.msrpFrom)} to ${money(car.msrpTo!)}`) : "MSRP in the app"} {car.msrpFrom && <span>MSRP</span>}</p>
+      <p class={price.amount ? "msrp" : "msrp none"}>{price.amount} <span>{price.unit}</span></p>
       <p class="about">{about.join(" ")}</p>
       {versions.length > 0 && (
         <div class="epa">
           <p class="epa-head">{extra?.source ? `Fuel economy, from ${extra.source}` : "EPA fuel economy"}</p>
-          {groups.map((g) => (
-            <div class="epa-group">
-              {groups.length > 1 && <p class="epa-kind">{KIND_LABEL[g.k]}</p>}
-              <ul>{g.rows.map((s) => (
-                <li><span class="v">{s.name}</span><span class="n">{stickerParts(s).map(([k, x]) => <span><b>{x}</b> {k.toLowerCase()}</span>)}</span></li>
-              ))}</ul>
-            </div>
-          ))}
+          <table>
+            <thead>
+              <tr class="units"><td></td>{units.map((u) => <th colspan={u.span} scope="colgroup"><span>{u.unit}</span></th>)}</tr>
+              <tr><th scope="col">Version</th>{columns.map((c) => <th scope="col" class="num">{c.label}</th>)}</tr>
+            </thead>
+            {groups.map((g) => (
+              <tbody>
+                {groups.length > 1 && <tr class="epa-kind"><th colspan={columns.length + 1} scope="rowgroup">{KIND_LABEL[g.k]}</th></tr>}
+                {g.rows.map((s) => (
+                  <tr><th scope="row">{s.name}</th>{columns.map((c) => <td class="num">{c.value(s) || ""}</td>)}</tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
           <p class="credit">{extra?.source ? <>{extra.note} Source: <a href={extra.sourceUrl!.split(" and ")[0]} rel="noopener">{extra.source}'s website</a>.</> : <>Each line is one version as the EPA lists it. {EPA_CREDIT}</>}</p>
         </div>
       )}
       {extra?.estimate && (
         <div class="epa est">
           <p class="epa-head">Estimated fuel economy <span>(Est.)</span></p>
-          <ul>{extra.estimate.map((l) => (
-            <li><span class="v">{l.name}</span><span class="n">{l.parts.map(([k, x]) => <span><b>Est. {x.replace(/-/g, "–")}</b> {k.toLowerCase()}</span>)}</span></li>
-          ))}</ul>
+          <table>
+            <thead>
+              <tr class="units"><td></td><th colspan={estColumns.length} scope="colgroup"><span>Est. MPG</span></th></tr>
+              <tr><th scope="col">Version</th>{estColumns.map((k) => <th scope="col" class="num">{k}</th>)}</tr>
+            </thead>
+            <tbody>
+              {extra.estimate.map((l) => (
+                <tr><th scope="row">{l.name}</th>{estColumns.map((k) => <td class="num">{(l.parts.find(([p]) => p === k)?.[1] ?? "").replace(/ MPG$/, "").replace(/-/g, "–")}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
           <p class="credit">Not rated by the EPA. These are owner-reported figures for an unloaded vehicle, not official ratings; fuel economy drops with load and towing.</p>
         </div>
       )}
@@ -90,7 +110,7 @@ const groups = (["gas", "hybrid", "plugIn", "electric"] as const).map((k) => ({ 
         {mine.filter((c) => c.year === year).map((c) => (
           <li>
             <img src={`/img/cfg/${c.img}.webp`} srcset={`/img/cfg/${c.img}.webp 560w, /img/cfg/${c.img}-lg.webp 1040w`} sizes="(max-width: 420px) 100vw, (max-width: 720px) 50vw, 390px" alt={`${year} ${car.make} ${car.model} ${c.trim}${c.drive ? `, ${c.drive}` : ""}${c.body ? `, ${c.body}` : ""}`} width="560" height="420" loading="lazy" />
-            <div class="tn"><strong>{c.trim}</strong><span class="tp">{c.msrp ? `${money(c.msrp)} MSRP` : "MSRP in the app"}</span></div>
+            <div class="tn"><strong>{c.trim}</strong><span class={configPrice(c).amount ? "tp" : "tp none"}>{configPrice(c).amount && <b>{configPrice(c).amount}</b>} {configPrice(c).unit}</span></div>
             <span class="drive">
               {c.drive && <i>{c.drive}</i>}
               {c.body && <i class="alt">{c.body}</i>}
@@ -113,33 +133,45 @@ const groups = (["gas", "hybrid", "plugIn", "electric"] as const).map((k) => ({ 
 <style>
   .page-head { padding-bottom: 8px; }
   .crumbs { color: var(--faint); font-size: 15px; }
-  .top { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 48px; align-items: center; padding-top: 16px; padding-bottom: 56px; }
-  .photo { padding: 28px; border-radius: 24px; background: #0b221c; border: 1px solid rgba(160, 230, 205, 0.12); box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5), 0 0 80px rgba(92, 235, 196, 0.08); }
-  .photo img { width: 100%; height: auto; border-radius: 14px; }
-  .about { margin: 14px 0 0; font-size: 17px; line-height: 1.55; color: #e8f3ee; max-width: 60ch; }
-  .epa { margin: 16px 0 4px; padding: 14px 16px; border-radius: 14px; background: #0b221c; border: 1px solid rgba(160, 230, 205, 0.16); max-width: 520px; }
-  .epa-head { margin: 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mint); }
-  .epa.est { border-style: dashed; }
-  .epa-head span { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--sub); }
-  .epa-kind { margin: 10px 0 4px; font-size: 12px; font-weight: 700; color: var(--text); }
-  .epa ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-  .epa ul li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; font-size: 13px; padding: 5px 0; margin: 0; border: 0; border-radius: 0; background: none; border-bottom: 1px solid rgba(160, 230, 205, 0.1); }
-  .epa ul li:last-child { border-bottom: 0; }
-  .epa .v { color: var(--sub); }
-  .epa .n { display: flex; gap: 12px; white-space: nowrap; }
-  .epa .n span { color: var(--sub); }
-  .epa .n b { color: var(--text); }
-  .credit { margin: 8px 0 0; font-size: 11px; color: var(--sub); }
+  /* The photo and the facts start on the same line; the photo has one frame and stays in view beside a long column. */
+  .top { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 48px; align-items: start; padding-top: 16px; padding-bottom: 56px; }
+  .photo { position: sticky; top: 96px; border-radius: 20px; overflow: hidden; background: #0b221c; border: 1px solid rgba(160, 230, 205, 0.16); box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5); }
+  .photo img { width: 100%; height: auto; }
+  .facts .eyebrow { margin-bottom: 8px; }
+  /* Name, tags and price sit together; the description starts after a wider gap. */
   h1 { font-size: clamp(38px, 5vw, 60px); letter-spacing: -0.03em; overflow-wrap: anywhere; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .tags span { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(160, 230, 205, 0.22); color: var(--sub); }
   .tags .fuel { color: var(--mint); border-color: rgba(92, 235, 196, 0.4); }
-  .msrp { margin: 18px 0 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
-  .msrp span { font-size: 15px; font-weight: 600; color: var(--sub); }
+  .msrp { margin: 12px 0 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+  .msrp span { font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--sub); }
+  .msrp.none span { font-size: 18px; color: var(--faint); }
+  .about { margin: 32px 0 0; font-size: 17px; line-height: 1.55; color: #e8f3ee; max-width: 65ch; }
+  .epa { margin: 24px 0 4px; padding: 14px 16px; border-radius: 14px; background: #0b221c; border: 1px solid rgba(160, 230, 205, 0.16); max-width: 560px; }
+  .epa-head { margin: 0 0 6px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mint); }
+  .epa.est { border-style: dashed; }
+  .epa-head span { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--sub); }
+  /* Fuel economy is a table: the version on the left, numbers lined up on the right, the unit named once on top. */
+  .epa table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+  .epa th, .epa td { padding: 7px 0 7px 14px; text-align: left; font-weight: 400; vertical-align: baseline; }
+  .epa th:first-child, .epa td:first-child { padding-left: 0; }
+  .epa .num { text-align: right; white-space: nowrap; width: 1%; }
+  .epa thead th { padding-top: 0; padding-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--faint); }
+  .epa thead .units th { padding-bottom: 4px; font-weight: 700; color: var(--sub); }
+  .epa thead .units span { display: block; padding-bottom: 3px; text-align: center; border-bottom: 1px solid rgba(160, 230, 205, 0.22); }
+  .epa thead .units td { padding: 0; }
+  .epa tbody tr { border-top: 1px solid rgba(160, 230, 205, 0.1); }
+  .epa tbody th[scope="row"] { color: var(--sub); overflow-wrap: anywhere; }
+  .epa tbody td { color: var(--text); font-weight: 700; }
+  .epa .epa-kind th { padding-top: 12px; padding-bottom: 5px; font-size: 12px; font-weight: 700; color: var(--text); }
+  .epa.est .num { width: auto; }
+  .credit { margin: 8px 0 0; font-size: 11px; color: var(--sub); }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .links { margin: 14px 0 0; font-size: 15px; }
   .tn { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .tp { font-size: 14px; color: var(--sub); }
+  .tp b { color: var(--text); font-weight: 700; }
+  .tp.none { color: var(--faint); }
   .count { margin: 12px 0 0; font-size: 20px; font-weight: 600; }
   .count strong { font-size: 44px; font-weight: 800; color: var(--mint); letter-spacing: -0.03em; margin-right: 6px; }
   .sub { color: var(--sub); margin: 6px 0 24px; max-width: 460px; font-size: 16px; }
@@ -159,6 +191,8 @@ const groups = (["gas", "hybrid", "plugIn", "electric"] as const).map((k) => ({ 
   .trims + .trims { padding-top: 0; }
   .moregrid { padding-bottom: 72px; }
   .car-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 22px 16px; }
-  @media (max-width: 900px) { .top { grid-template-columns: 1fr; gap: 28px; } .car-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .top { grid-template-columns: 1fr; gap: 28px; } .photo { position: static; } .car-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 420px) { .car-grid { grid-template-columns: 1fr; } li { flex-wrap: wrap; } }
+  /* Phones: tighter table columns, and a wide table (plug-in hybrids have five numbers) scrolls inside its box. */
+  @media (max-width: 520px) { .epa { overflow-x: auto; padding: 12px; } .epa table { font-size: 13px; } .epa th, .epa td { padding-left: 9px; } .epa thead th { font-size: 11px; } }
 </style>

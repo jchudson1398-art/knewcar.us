@@ -3,9 +3,12 @@
 // repeated string (make, type, fuel, drivetrain, body, fuel-economy line) is stored once and referred to by number.
 //   m: one row per model   [key, make, model, year, type, fuel, trims, msrpFrom, msrpTo, configurations]
 //   c: one row per build   [model, year, trim, drive, body, msrp, photo id, mpg label, mpg text, mpg kind]
+//   r: the MSRP range to show where there is no MSRP of its own, as [low, high, model year or 0]: under "model|year"
+//      for the unpriced builds of that model year (the verified MSRPs of the model's other versions), and under
+//      "model" for a model whose newest model year has no verified MSRP but another year does (lib/catalog.ts).
 // Numbers that point into a list are -1 when there is none; a missing MSRP is 0. mpg kind: 0 none, 1 the exact EPA
 // sticker for the build, 2 an estimate (lib/mpg.ts mpgLine).
-import { CATALOG, CONFIGS } from "../lib/catalog";
+import { CATALOG, CONFIGS, siblingRange } from "../lib/catalog";
 import { epaFor, mpgLine } from "../lib/mpg";
 
 export const GET = () => {
@@ -18,10 +21,14 @@ export const GET = () => {
   };
   const index = new Map(CATALOG.map((c, i) => [c.key, i]));
   const m = CATALOG.map((c) => [c.key, at("makes", c.make), c.model, c.year, at("types", c.type), at("fuels", c.fuel), c.trims.length, c.msrpFrom ?? 0, c.msrpTo ?? 0, c.configs]);
+  const r: Record<string, number[]> = {};
+  CATALOG.forEach((car, i) => { if (car.msrpOther) r[i] = [car.msrpOther.low, car.msrpOther.high, car.msrpOther.year ?? 0]; });
   const c = CONFIGS.map(({ car, config }) => {
     const line = mpgLine(car.key, config);
+    const others = config.msrp ? null : siblingRange(config);
+    if (others) r[`${index.get(car.key)}|${config.year}`] = [others.low, others.high, others.year ?? 0];
     return [index.get(car.key), config.year, config.trim, at("drives", config.drive), at("bodies", config.body), config.msrp ?? 0, config.img,
       at("s", line?.label), at("s", line?.text), epaFor(car.key, config) ? 1 : line?.estimated ? 2 : 0];
   });
-  return new Response(JSON.stringify({ ...lists, m, c }), { headers: { "Content-Type": "application/json" } });
+  return new Response(JSON.stringify({ ...lists, m, c, r }), { headers: { "Content-Type": "application/json" } });
 };

@@ -1,10 +1,11 @@
 ---
 // One card in the grid. With a configuration it shows that exact build (trim, year, drivetrain, body) with its own
-// photo and MSRP; with a trim, that trim; with neither, the model and its lowest verified MSRP. No payments or offers.
+// photo and MSRP; with a trim, that trim; with neither, the model and its low and high verified MSRP. A build with no
+// verified MSRP of its own shows the range of the model's other versions, worded as a range. No payments or offers.
 // Clicking a model card opens the model's page. Clicking a configuration card flips it over to show that build's
 // details, with a link on the back to the model's page (Jacob, 2026-11-29). Without JavaScript every card is a link.
 import { epaFor, mpgLine } from "../lib/mpg";
-import { CONFIGS, carImage, carName, carSearchText, carUrl, money, priceLabel, trimImage, type Car, type Config } from "../lib/catalog";
+import { CONFIGS, carImage, carName, carSearchText, carUrl, configPrice, modelPrice, modelRange, money, othersWord, priceText, rangeText, siblingRange, trimImage, type Car, type Config } from "../lib/catalog";
 interface Props { car: Car; trim?: Car["trims"][number]; config?: Config; eager?: boolean; hide?: boolean }
 const { car, trim, config, eager = false, hide = false } = Astro.props;
 const year = config?.year ?? car.year;
@@ -17,19 +18,19 @@ const price = config ? config.msrp : trim ? trim.msrp : car.msrpFrom;
 // A model marked "Hybrid available" has hybrid and non-hybrid builds: a single build says which it is by its trim name.
 const oneName = config?.trim ?? trim?.name;
 const fuel = oneName && car.fuel === "Hybrid available" ? (/hybrid|phev|plug-in|i-force max/i.test(oneName) ? "Hybrid" : null) : car.fuel;
-const one = config ?? trim;
 // The drivetrains a card can match in the drivetrain filter: the build's own, or for a model every one it comes in.
 const drives = config ? config.drive ?? "" : trim ? trim.drive.join(" ") : [...new Set([...car.trims.flatMap((t) => t.drive), ...CONFIGS.filter((c) => c.car.key === car.key).map((c) => c.config.drive).filter(Boolean)])].join(" ");
-const label = one ? (one.msrp ? `${money(one.msrp)} MSRP` : "MSRP in the app") : priceLabel(car);
+const label = config ? configPrice(config) : trim ? (trim.msrp ? priceText({ low: trim.msrp, high: trim.msrp }, true) : priceText(modelRange(car), false)) : modelPrice(car);
+const others = config && !config.msrp ? siblingRange(config) : null;
 const text = config ? `${carSearchText(car)} ${config.year} ${config.trim} ${config.drive ?? ""} ${config.body ?? ""}`.toLowerCase() : trim ? `${carSearchText(car)} ${trim.name.toLowerCase()} ${trim.drive.join(" ").toLowerCase()}` : carSearchText(car);
 // Configuration photos come in two sizes; sharp screens and phones pick the larger one.
 const srcset = config ? `/img/cfg/${config.img}.webp 560w, /img/cfg/${config.img}-lg.webp 1040w` : undefined;
 const image = config ? `/img/cfg/${config.img}.webp` : trim ? trimImage(car, trim) : carImage(car);
 // The back of a configuration card: only facts the site already holds for that build and its model.
-const range = car.msrpFrom && car.msrpTo ? (car.msrpFrom === car.msrpTo ? money(car.msrpFrom) : `${money(car.msrpFrom)} to ${money(car.msrpTo)}`) : null;
+const range = car.msrpFrom && car.msrpTo ? rangeText(car.msrpFrom, car.msrpTo) : null;
 const facts: [string, string][] = config
   ? ([
-      ["MSRP", config.msrp ? money(config.msrp) : "In the app"],
+      config.msrp ? ["MSRP", money(config.msrp)] : others ? [`${othersWord(others)}${others.year ? ` (${others.year})` : ""}`, rangeText(others.low, others.high)] : ["MSRP", "Not yet verified"],
       ["Drivetrain", config.drive ?? ""],
       // Body when the build has one that says more than the type (a "Sedan" type with a "Sedan" body says it once).
       [config.body && config.body !== car.type ? "Body" : "Type", config.body && config.body !== car.type ? config.body : car.type ?? ""],
@@ -55,7 +56,7 @@ const facts: [string, string][] = config
     </div>
     <p class="sub">{sub}</p>
     <div class="row">
-      <p class="price">{label}</p>
+      <p class={label.amount ? "price" : "price none"}><span class="amt">{label.amount}</span> <span class="unit">{label.unit}</span></p>
       <button type="button" class="cmp" data-compare={car.key} data-compare-short aria-pressed="false">Compare</button>
     </div>
   </div>
@@ -133,18 +134,24 @@ const facts: [string, string][] = config
   .fuel { position: absolute; left: 8px; top: 8px; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(4, 20, 15, 0.82); color: var(--mint); }
   .info { padding: 0 4px; display: grid; gap: 1px; }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
-  h3 { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; min-width: 0; overflow-wrap: anywhere; }
+  /* The price is the boldest line on a card; the name is a step lighter. */
+  h3 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; min-width: 0; overflow-wrap: anywhere; }
   h3 a { color: var(--text); }
-  .sub { margin: 0; font-size: 13px; color: var(--sub); overflow-wrap: anywhere; }
-  .price { margin: 0; font-size: 15px; font-weight: 800; white-space: nowrap; }
+  .sub { margin: 0 0 4px; font-size: 14px; line-height: 1.4; color: var(--sub); overflow-wrap: anywhere; }
+  .price { margin: 0; min-width: 0; font-size: 18px; line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; }
+  .price .amt { white-space: nowrap; }
+  .price .unit { font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--faint); white-space: nowrap; }
+  .price.none .unit { font-size: 13px; }
   .save, .cmp { flex: none; border: 0; background: none; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
   .save { width: 44px; height: 44px; margin: -6px -12px -6px 0; }
   .save:hover, .cmp:hover { color: var(--mint); }
   .save[aria-pressed="true"] { color: var(--mint); }
   .save[aria-pressed="true"] svg { fill: currentColor; }
-  .cmp { min-height: 44px; margin: -4px 0; padding: 0 0 0 8px; font: 600 12px var(--font); color: var(--sub); gap: 5px; white-space: nowrap; }
-  .cmp::before { content: "\21C6"; font-size: 13px; }
-  .cmp[aria-pressed="true"] { color: var(--mint); }
+  /* Compare is a small outlined button. Its tap area reaches past the outline to 44px. */
+  .cmp { position: relative; height: 32px; padding: 0 12px; border: 1px solid rgba(160, 230, 205, 0.35); border-radius: 999px; font: 600 13px var(--font); color: var(--text); gap: 5px; white-space: nowrap; transition: border-color .15s ease, color .15s ease; }
+  .cmp::after { content: ""; position: absolute; inset: -6px -4px; }
+  .cmp:hover { border-color: var(--mint); }
+  .cmp[aria-pressed="true"] { background: var(--mint-soft); border-color: var(--mint); color: var(--mint); }
   @media (prefers-reduced-motion: reduce) { .frame, .frame img, .face { transition: none; } }
   /* Small phones: the card is short, so the back drops its footnote to fit. */
   @media (max-width: 380px) { .b-note { display: none; } }

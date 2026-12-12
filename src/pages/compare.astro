@@ -35,7 +35,7 @@ import Base from "../layouts/Base.astro";
   import type { Car } from "../lib/catalog";
 
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
-  const usd = (n: number | null) => (n ? `$${n.toLocaleString("en-US")}` : "In the app");
+  const usd = (n: number | null) => (n ? `$${n.toLocaleString("en-US")}` : "Not yet verified");
 
   async function start() {
     const host = document.querySelector<HTMLElement>("[data-table]")!;

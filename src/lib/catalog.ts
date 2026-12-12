@@ -1,5 +1,5 @@
 // The cars the website shows: a snapshot of the KnewCar catalog (scripts/build-catalog.py). One entry per model,
-// with its body type and powertrain. No prices, payments or offers: those live in the app.
+// with its body type and powertrain. Verified MSRP only; no payments or offers: those live in the app.
 import data from "../data/catalog.json";
 import configData from "../data/configs.json";
 
@@ -17,12 +17,37 @@ export interface Car {
   /** Trims of the newest model year, with the drivetrains each comes in when the catalog records them. */
   /** lbMin/lbMax: lightest and heaviest published curb weight in pounds. lbThird: from a third-party source. */
   trims: { name: string; drive: string[]; msrp: number | null; photo?: boolean; lbMin?: number; lbMax?: number; lbThird?: boolean }[];
-  /** Lowest and highest verified MSRP across those trims (destination excluded); null when none is verified. */
+  /**
+   * Lowest and highest verified MSRP of the newest model year (destination excluded); null when none is verified.
+   * The snapshot gives each trim's lowest MSRP, so the high is raised here to the dearest priced configuration.
+   */
   msrpFrom: number | null;
   msrpTo: number | null;
+  /** Only when the newest model year has no verified MSRP but another model year does: that range, and its year. */
+  msrpOther?: Range;
 }
+/** A low and a high verified MSRP. `year` is set when every price in it is from one model year other than the one shown. */
+export interface Range { low: number; high: number; year?: number }
 
-export const CATALOG = data as Car[];
+const span = (list: { msrp: number | null; year: number }[], shownYear: number): Range | null => {
+  const priced = list.filter((c) => c.msrp);
+  if (!priced.length) return null;
+  const years = [...new Set(priced.map((c) => c.year))];
+  const prices = priced.map((c) => c.msrp!);
+  return { low: Math.min(...prices), high: Math.max(...prices), ...(years.length === 1 && years[0] !== shownYear ? { year: years[0] } : {}) };
+};
+const configsOf = new Map<string, Config[]>();
+for (const c of configData as Config[]) configsOf.set(c.key, [...(configsOf.get(c.key) ?? []), c]);
+
+export const CATALOG: Car[] = (data as Car[]).map((car): Car => {
+  const mine = configsOf.get(car.key) ?? [];
+  if (car.msrpFrom) {
+    const top = Math.max(car.msrpTo ?? car.msrpFrom, ...mine.filter((c) => c.year === car.year && c.msrp).map((c) => c.msrp!));
+    return { ...car, msrpTo: top };
+  }
+  const other = span(mine, car.year);
+  return other ? { ...car, msrpOther: other } : car;
+});
 
 /** One configuration the app has: a trim in a model year, with its drivetrain and body where the catalog records them. */
 export interface Config {
@@ -45,7 +70,32 @@ export const CONFIG_TOTAL = CATALOG.reduce((n, c) => n + c.configs, 0);
 export const carUrl = (c: Car) => `/cars/${c.key}/`;
 export const configsLabel = (n: number) => `${n} ${n === 1 ? "configuration" : "configurations"} in the app`;
 export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
-export const priceLabel = (c: Car) => (c.msrpFrom ? `From ${money(c.msrpFrom)} MSRP` : "MSRP in the app");
+
+/** A price as shown: the bold amount and the small word after it. With no amount, `unit` is the whole line, shown faint. */
+export interface PriceText { amount: string; unit: string }
+export const NO_MSRP = "MSRP not yet verified";
+export const rangeText = (low: number, high: number) => (low === high ? money(low) : `${money(low)} to ${money(high)}`);
+/** What to call the prices of a model's other versions: a range, or one figure when they all share it. */
+export const othersWord = (r: Range) => (r.low === r.high ? "MSRP of other versions" : "MSRP range");
+/** `own` is a price of the car itself; otherwise it is the range of the model's other versions and says so. */
+export const priceText = (r: Range | null | undefined, own: boolean): PriceText =>
+  r ? { amount: rangeText(r.low, r.high), unit: `${own ? "MSRP" : othersWord(r)}${r.year ? ` (${r.year})` : ""}` } : { amount: "", unit: NO_MSRP };
+/** A model: the low and high verified MSRP of its newest model year, or of the model year that has prices. */
+export const modelRange = (c: Car): Range | null => (c.msrpFrom ? { low: c.msrpFrom, high: c.msrpTo ?? c.msrpFrom } : c.msrpOther ?? null);
+export const modelPrice = (c: Car): PriceText => priceText(modelRange(c), true);
+/**
+ * A version without a verified MSRP of its own: the low and high verified MSRP of the model's other versions, from
+ * the same model year when any is priced there, otherwise from the model overall. Null when the model has none.
+ * Never an estimate: only verified prices of real versions go in.
+ */
+export function siblingRange(config: Config): Range | null {
+  const mine = configsOf.get(config.key) ?? [];
+  return span(mine.filter((c) => c.year === config.year), config.year) ?? span(mine, config.year);
+}
+export const configPrice = (config: Config): PriceText =>
+  config.msrp ? priceText({ low: config.msrp, high: config.msrp }, true) : priceText(siblingRange(config), false);
+/** One line of plain text, for labels and sentences. */
+export const priceLine = (p: PriceText) => [p.amount, p.unit].filter(Boolean).join(" ");
 export const carImage = (c: Car) => `/img/cars/${c.key}.webp`;
 // A "+" is kept as "plus", so "PREMIUM" and "PREMIUM+" have their own photos (same rule as scripts/fetch-trim-photos.py).
 const trimSlug = (s: string) => s.toLowerCase().replace(/\+/g, " plus ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
