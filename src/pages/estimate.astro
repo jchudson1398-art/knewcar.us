@@ -1,5 +1,5 @@
 ---
-// Tax, fee and payment estimator (website upgrade) for purchases in Texas, California, Virginia, New York and
+// Tax, fee and payment estimator (part of Premium) for purchases in Texas, California, Virginia, New York and
 // Florida. The rules live in src/lib/estimate.ts and the county tables and fees in src/data/state-rates.json.
 // State tax is included; local tax is assumed from the shopper's county and labeled; anything not confirmed from
 // official sources is listed as not included instead of being guessed.
@@ -13,7 +13,7 @@ const states = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
 <Base title="Tax, fee and payment estimator" description="Estimate sales tax, government fees, the dealer documentary fee and a monthly payment for a new car in Texas, California, Virginia, New York or Florida.">
   <section class="page-head">
     <div class="wrap">
-      <p class="eyebrow">Website upgrade</p>
+      <p class="eyebrow">Premium</p>
       <h1>Estimate tax, fees <span class="mint">and your payment.</span></h1>
       <p class="lead">State tax is included. Local tax is assumed from your county, not verified. These are estimates; the dealer, the state and the lender set the final numbers.</p>
     </div>
@@ -75,29 +75,30 @@ const states = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
 </Base>
 
 <style>
-  .est { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding-top: 8px; padding-bottom: 80px; align-items: start; }
+  .est { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-24); align-items: start; }
   .est[hidden], [hidden] { display: none !important; }
-  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  h2 { font-size: 22px; margin-bottom: 16px; }
-  h3 { font-size: 16px; margin: 22px 0 8px; }
-  label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--sub); }
-  input, select { height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(232, 243, 238, 0.25); background: var(--card-solid); color: var(--text); font: 500 16px var(--font); min-width: 0; width: 100%; }
-  .check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 12px; font-size: 15px; color: var(--text); cursor: pointer; }
-  .check input { width: 22px; height: 22px; flex: none; padding: 0; accent-color: var(--mint); }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-16); }
+  h2 { font-size: var(--fs-24); margin-bottom: var(--sp-16); }
+  h3 { font-size: var(--fs-16); margin: var(--sp-24) 0 var(--sp-8); }
+  label { display: grid; gap: var(--sp-8); font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--sub); align-content: end; }
+  input, select { height: 48px; padding: 0 var(--sp-12); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); color: var(--text); font: var(--fw-body) var(--fs-16) var(--font); min-width: 0; width: 100%; }
+  .check { display: flex; align-items: center; gap: var(--sp-12); min-height: 44px; margin-top: var(--sp-12); font-size: var(--fs-16); font-weight: var(--fw-body); color: var(--text); cursor: pointer; }
+  .check input { width: 24px; height: 24px; flex: none; padding: 0; accent-color: var(--mint); }
   dl { margin: 0; display: grid; }
-  dl :global(div) { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--edge); font-size: 16px; }
+  dl :global(div) { display: flex; justify-content: space-between; gap: var(--sp-16); padding: var(--sp-12) 0; border-bottom: 1px solid var(--rule); font-size: var(--fs-16); }
   dl :global(dt) { color: var(--sub); min-width: 0; }
-  dl :global(dt small) { display: block; margin-top: 3px; font-size: 13px; color: var(--faint); }
-  dl :global(dd) { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  dl :global(.total dt), dl :global(.total dd) { color: var(--text); font-weight: 800; font-size: 18px; }
-  dl :global(.tag) { display: inline-block; margin-left: 6px; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255, 196, 92, 0.5); color: #ffe2a8; white-space: nowrap; }
-  dl :global(.tag.ok) { border-color: rgba(92, 235, 196, 0.5); color: var(--mint); }
-  .pay { margin: 18px 0 0 !important; font-size: 28px; font-weight: 800; color: var(--text) !important; }
-  .pay :global(small) { font-size: 15px; font-weight: 600; color: var(--sub); }
+  dl :global(dt small) { display: block; margin-top: var(--sp-4); font-size: var(--fs-14); color: var(--faint); }
+  dl :global(dd) { margin: 0; font-weight: var(--fw-label); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  dl :global(.total dt), dl :global(.total dd) { color: var(--text); font-weight: var(--fw-head); font-size: var(--fs-18); }
+  /* "Verified" is a plain pill; "Assumed", "Estimate" and "Not included" are amber, so a guess never looks checked. */
+  dl :global(.tag) { margin-left: var(--sp-8); padding: 0 var(--sp-8); border-color: var(--warn); color: var(--warn); }
+  dl :global(.tag.ok) { border-color: var(--line); color: var(--sub); }
+  .pay { margin: var(--sp-16) 0 0 !important; font-size: var(--fs-32); line-height: 1.25; font-weight: var(--fw-head); color: var(--text) !important; }
+  .pay :global(small) { display: block; margin-top: var(--sp-4); font-size: var(--fs-14); line-height: 1.5; font-weight: var(--fw-body); color: var(--sub); }
   .hold { margin: 0 !important; }
-  .skipped { margin: 0; padding-left: 18px; color: var(--sub); font-size: 14px; display: grid; gap: 8px; }
+  .skipped { margin: 0; padding-left: var(--sp-16); color: var(--sub); font-size: var(--fs-14); display: grid; gap: var(--sp-8); }
   .skipped :global(strong) { color: var(--text); }
-  .fine { margin: 18px 0 0; padding-left: 18px; color: var(--faint); font-size: 13px; display: grid; gap: 6px; }
+  .out .fine { margin: var(--sp-16) 0 0; padding-left: var(--sp-16); display: grid; gap: var(--sp-8); }
   .fine:empty { display: none; }
   @media (max-width: 900px) { .est { grid-template-columns: 1fr; } }
   @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }

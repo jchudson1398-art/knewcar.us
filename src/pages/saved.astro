@@ -1,12 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
 ---
 
 <Base title="Saved cars" description="Your saved KnewCar shortlist.">
-  <section class="page-head"><div class="wrap"><h1>Saved <span class="mint">cars</span></h1><p class="lead">Your shortlist, kept in this browser.</p></div></section>
+  <section class="page-head"><div class="wrap"><p class="eyebrow">Premium</p><h1>Saved <span class="mint">cars</span></h1><p class="lead">Your shortlist, kept in this browser.</p></div></section>
   <section class="wrap list">
     <div class="rows" data-rows></div>
-    <div class="empty card" data-empty hidden>
+    <div class="empty-state" data-empty hidden>
+      <span class="ico"><Icon name="heart" size={32} /></span>
       <h2>Nothing saved yet</h2>
       <p>Tap the heart on any car to keep it here.</p>
       <a class="btn btn-primary" href="/explore">Explore all your options</a>
@@ -19,25 +21,23 @@ import Base from "../layouts/Base.astro";
 </Base>
 
 <style>
-  .list { padding-top: 8px; padding-bottom: 80px; display: grid; gap: 20px; }
-  .rows { display: grid; gap: 12px; }
+  .list { display: grid; gap: var(--sp-24); }
+  .rows { display: grid; gap: var(--sp-12); }
   [hidden] { display: none !important; }
-  .rows :global(.row) { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--edge); }
-  .rows :global(.row img) { width: 150px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
-  .rows :global(.row h2) { font-size: 19px; }
+  .rows :global(.row) { display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; gap: var(--sp-16); align-items: center; padding: var(--sp-12); border-radius: var(--r-18); background: var(--card); }
+  .rows :global(.row img) { width: 160px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-8); }
+  .rows :global(.row h2) { font-size: var(--fs-20); line-height: 1.25; }
   .rows :global(.row h2 a) { color: inherit; }
-  .rows :global(.row p) { margin: 4px 0 0; color: var(--sub); font-size: 15px; }
-  .rows :global(.row p strong) { color: var(--text); font-weight: 800; }
+  .rows :global(.row p) { margin: var(--sp-4) 0 0; color: var(--sub); font-size: var(--fs-14); }
+  .rows :global(.row p strong) { color: var(--text); font-weight: var(--fw-head); }
   .rows :global(.row p .none) { color: var(--faint); }
-  .rows :global(.acts) { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-  .rows :global(.acts button) { height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(232, 243, 238, 0.25); background: transparent; color: var(--text); font: 600 14px var(--font); cursor: pointer; }
+  .rows :global(.acts) { display: flex; flex-wrap: wrap; gap: var(--sp-8); justify-content: flex-end; }
+  .rows :global(.acts button) { height: 44px; padding: 0 var(--sp-16); border-radius: var(--r-12); border: 1px solid var(--line); background: transparent; color: var(--text); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; }
   .rows :global(.acts button[aria-pressed="true"]) { background: var(--mint-soft); color: var(--mint); border-color: var(--mint); }
-  .bar { display: flex; align-items: center; gap: 14px; color: var(--sub); }
-  .empty { text-align: center; }
-  .empty .btn { margin-top: 16px; }
+  .bar { display: flex; align-items: center; gap: var(--sp-16); color: var(--sub); }
   @media (max-width: 640px) {
-    .rows :global(.row) { grid-template-columns: 100px minmax(0, 1fr); }
-    .rows :global(.row img) { width: 100px; }
+    .rows :global(.row) { grid-template-columns: 96px minmax(0, 1fr); }
+    .rows :global(.row img) { width: 96px; }
     .rows :global(.acts) { grid-column: 1 / -1; justify-content: flex-start; }
   }
 </style>

@@ -34,7 +34,7 @@ const price = modelPrice(car);
 ---
 
 <Base title={`${name} trims`} description={`Every ${name} trim in one place: ${car.trims.slice(0, 5).map((t) => t.name).join(", ")}${car.trims.length > 5 ? " and more" : ""}. ${configsLabel(mine.length)}.`}>
-  <section class="page-head">
+  <section class="crumb-band">
     <div class="wrap wide">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/explore">Explore</a> / <a href={`/explore?q=${encodeURIComponent(car.make)}`}>{car.make}</a> / {car.model}</nav>
     </div>
@@ -46,12 +46,12 @@ const price = modelPrice(car);
       <p class="eyebrow">{car.make} · {car.year}</p>
       <h1>{car.model}</h1>
       <div class="tags">
-        {car.type && <span>{car.type}</span>}
-        {car.fuel && <span class="fuel">{car.fuel}</span>}
-        <span>{car.trims.length} {car.trims.length === 1 ? "trim" : "trims"}</span>
+        {car.type && <span class="tag">{car.type}</span>}
+        {car.fuel && <span class="tag">{car.fuel}</span>}
+        <span class="tag">{car.trims.length} {car.trims.length === 1 ? "trim" : "trims"}</span>
       </div>
       <p class={price.amount ? "msrp" : "msrp none"}>{price.amount} <span>{price.unit}</span></p>
-      <p class="about">{about.join(" ")}</p>
+      <p class="lead">{about.join(" ")}</p>
       {versions.length > 0 && (
         <div class="epa">
           <p class="epa-head">{extra?.source ? `Fuel economy, from ${extra.source}` : "EPA fuel economy"}</p>
@@ -99,7 +99,7 @@ const price = modelPrice(car);
         <button type="button" class="btn btn-ghost" data-compare={car.key} aria-pressed="false">Add to compare</button>
       </div>
       <p class="links"><a href={`/estimate?car=${car.key}`}>Estimate tax, fees and payment</a> · <a href={APP_STORE_URL}>See offers in the app</a></p>
-      <p class="fine">MSRP excludes destination, taxes and fees. Saving, comparing and estimates are part of the website upgrade. Offers in the app are for Texas shoppers.</p>
+      <p class="fine">MSRP excludes destination, taxes and fees. Saving, comparing and estimates are part of Premium. Offers in the app are for Texas shoppers.</p>
     </div>
   </section>
 
@@ -112,9 +112,9 @@ const price = modelPrice(car);
             <img src={`/img/cfg/${c.img}.webp`} srcset={`/img/cfg/${c.img}.webp 560w, /img/cfg/${c.img}-lg.webp 1040w`} sizes="(max-width: 420px) 100vw, (max-width: 720px) 50vw, 390px" alt={`${year} ${car.make} ${car.model} ${c.trim}${c.drive ? `, ${c.drive}` : ""}${c.body ? `, ${c.body}` : ""}`} width="560" height="420" loading="lazy" />
             <div class="tn"><strong>{c.trim}</strong><span class={configPrice(c).amount ? "tp" : "tp none"}>{configPrice(c).amount && <b>{configPrice(c).amount}</b>} {configPrice(c).unit}</span></div>
             <span class="drive">
-              {c.drive && <i>{c.drive}</i>}
-              {c.body && <i class="alt">{c.body}</i>}
-              {car.fuel === "Hybrid available" && hybridOnly(c.trim) && <i class="alt">Hybrid</i>}
+              {c.drive && <i class="tag">{c.drive}</i>}
+              {c.body && <i class="tag">{c.body}</i>}
+              {car.fuel === "Hybrid available" && hybridOnly(c.trim) && <i class="tag">Hybrid</i>}
             </span>
           </li>
         ))}
@@ -131,68 +131,59 @@ const price = modelPrice(car);
 </Base>
 
 <style>
-  .page-head { padding-bottom: 8px; }
-  .crumbs { color: var(--faint); font-size: 15px; }
-  /* The photo and the facts start on the same line; the photo has one frame and stays in view beside a long column. */
-  .top { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 48px; align-items: start; padding-top: 16px; padding-bottom: 56px; }
-  .photo { position: sticky; top: 96px; border-radius: 20px; overflow: hidden; background: #0b221c; border: 1px solid rgba(160, 230, 205, 0.16); box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5); }
+  .crumb-band { padding-top: calc(var(--header-h) + var(--sp-32)); }
+  .crumbs { color: var(--faint); font-size: var(--fs-14); }
+  /* The photo and the facts start on the same line; the photo stays in view beside a long column. */
+  .top { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: var(--sp-48); align-items: start; padding-top: var(--sp-16); }
+  .photo { position: sticky; top: 96px; border-radius: var(--r-18); overflow: hidden; background: var(--card); box-shadow: var(--shadow); }
   .photo img { width: 100%; height: auto; }
-  .facts .eyebrow { margin-bottom: 8px; }
-  /* Name, tags and price sit together; the description starts after a wider gap. */
-  h1 { font-size: clamp(38px, 5vw, 60px); letter-spacing: -0.03em; overflow-wrap: anywhere; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .tags span { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(160, 230, 205, 0.22); color: var(--sub); }
-  .tags .fuel { color: var(--mint); border-color: rgba(92, 235, 196, 0.4); }
-  .msrp { margin: 12px 0 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
-  .msrp span { font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--sub); }
-  .msrp.none span { font-size: 18px; color: var(--faint); }
-  .about { margin: 32px 0 0; font-size: 17px; line-height: 1.55; color: #e8f3ee; max-width: 65ch; }
-  .epa { margin: 24px 0 4px; padding: 14px 16px; border-radius: 14px; background: #0b221c; border: 1px solid rgba(160, 230, 205, 0.16); max-width: 560px; }
-  .epa-head { margin: 0 0 6px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mint); }
-  .epa.est { border-style: dashed; }
-  .epa-head span { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--sub); }
-  /* Fuel economy is a table: the version on the left, numbers lined up on the right, the unit named once on top. */
-  .epa table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.35; font-variant-numeric: tabular-nums; }
-  .epa th, .epa td { padding: 7px 0 7px 14px; text-align: left; font-weight: 400; vertical-align: baseline; }
+  /* The heading pattern: label, name, then tags and price close under it; the description is the one sentence. */
+  h1 { overflow-wrap: anywhere; }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--sp-8); margin-top: var(--sp-12); }
+  .msrp { margin: var(--sp-12) 0 0; font-size: var(--fs-24); line-height: 1.25; font-weight: var(--fw-head); letter-spacing: -0.02em; }
+  .msrp span { font-size: var(--fs-14); font-weight: var(--fw-body); letter-spacing: 0; color: var(--faint); }
+  .msrp.none span { font-size: var(--fs-18); }
+  .facts .lead { margin-top: var(--sp-24); }
+  /* Fuel economy is a tinted box with no outline: the version on the left, numbers lined up on the right, the unit
+     named once on top, and a light line between rows. */
+  .epa { margin: var(--sp-24) 0 0; padding: var(--sp-16); border-radius: var(--r-18); background: var(--card); max-width: var(--w-text); }
+  .epa-head { margin: 0 0 var(--sp-8); font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--text); }
+  .epa-head span { font-weight: var(--fw-body); color: var(--sub); }
+  .epa table { width: 100%; border-collapse: collapse; font-size: var(--fs-14); line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .epa th, .epa td { padding: var(--sp-8) 0 var(--sp-8) var(--sp-16); text-align: left; font-weight: var(--fw-body); vertical-align: baseline; }
   .epa th:first-child, .epa td:first-child { padding-left: 0; }
   .epa .num { text-align: right; white-space: nowrap; width: 1%; }
-  .epa thead th { padding-top: 0; padding-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--faint); }
-  .epa thead .units th { padding-bottom: 4px; font-weight: 700; color: var(--sub); }
-  .epa thead .units span { display: block; padding-bottom: 3px; text-align: center; border-bottom: 1px solid rgba(160, 230, 205, 0.22); }
+  .epa thead th { padding-top: 0; padding-bottom: var(--sp-8); font-size: var(--fs-12); font-weight: var(--fw-label); color: var(--faint); }
+  .epa thead .units th { padding-bottom: var(--sp-4); color: var(--sub); }
+  .epa thead .units span { display: block; padding-bottom: var(--sp-4); text-align: center; border-bottom: 1px solid var(--line); }
   .epa thead .units td { padding: 0; }
-  .epa tbody tr { border-top: 1px solid rgba(160, 230, 205, 0.1); }
+  .epa tbody tr { border-top: 1px solid var(--rule); }
   .epa tbody th[scope="row"] { color: var(--sub); overflow-wrap: anywhere; }
-  .epa tbody td { color: var(--text); font-weight: 700; }
-  .epa .epa-kind th { padding-top: 12px; padding-bottom: 5px; font-size: 12px; font-weight: 700; color: var(--text); }
+  .epa tbody td { color: var(--text); font-weight: var(--fw-label); }
+  .epa .epa-kind th { padding-top: var(--sp-12); padding-bottom: var(--sp-4); font-size: var(--fs-12); font-weight: var(--fw-label); color: var(--text); }
   .epa.est .num { width: auto; }
-  .credit { margin: 8px 0 0; font-size: 11px; color: var(--sub); }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .links { margin: 14px 0 0; font-size: 15px; }
-  .tn { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .tp { font-size: 14px; color: var(--sub); }
-  .tp b { color: var(--text); font-weight: 700; }
+  .credit { margin: var(--sp-8) 0 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
+  .count { margin: var(--sp-32) 0 0; font-size: var(--fs-20); line-height: 1.25; font-weight: var(--fw-label); }
+  .count strong { font-weight: var(--fw-head); }
+  .sub { color: var(--sub); margin: var(--sp-8) 0 var(--sp-24); max-width: var(--w-text); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--sp-12); }
+  .links { margin: var(--sp-16) 0 0; }
+  .facts .fine { margin: var(--sp-12) 0 0; max-width: var(--w-text); }
+  .trims, .moregrid { margin-top: var(--section-gap); }
+  .trims h2, .moregrid h2 { margin-bottom: var(--sp-24); }
+  /* Each configuration is a card: no outline, a lighter green. */
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--sp-16); }
+  li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-12); padding: var(--sp-12) var(--sp-12) var(--sp-16); border-radius: var(--r-18); background: var(--card); }
+  li img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-8); background: var(--ground-2); }
+  li .tn, li .drive { padding: 0 var(--sp-4); }
+  .tn { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+  li strong { font-size: var(--fs-16); font-weight: var(--fw-label); line-height: 1.25; min-width: 0; overflow-wrap: anywhere; }
+  .tp { font-size: var(--fs-14); line-height: 1.4; color: var(--sub); }
+  .tp b { color: var(--text); font-weight: var(--fw-head); }
   .tp.none { color: var(--faint); }
-  .count { margin: 12px 0 0; font-size: 20px; font-weight: 600; }
-  .count strong { font-size: 44px; font-weight: 800; color: var(--mint); letter-spacing: -0.03em; margin-right: 6px; }
-  .sub { color: var(--sub); margin: 6px 0 24px; max-width: 460px; font-size: 16px; }
-  .fine { color: var(--faint); font-size: 13px; margin: 12px 0 0; }
-  .trims { padding-bottom: 64px; }
-  .trims h2, .moregrid h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 20px; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
-  li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--edge); }
-  li img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: #0b221c; }
-  li .tn, li .drive { padding: 0 6px; }
-  li strong { font-size: 16px; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
-  .drive { display: flex; gap: 6px; flex: none; }
-  .drive i { font-style: normal; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 6px; background: var(--mint-soft); color: var(--mint); }
-  .drive em { font-style: normal; font-size: 12px; color: var(--faint); }
-  .drive { flex-wrap: wrap; justify-content: flex-end; }
-  .drive .alt { background: transparent; border: 1px solid rgba(160, 230, 205, 0.25); color: var(--sub); }
-  .trims + .trims { padding-top: 0; }
-  .moregrid { padding-bottom: 72px; }
-  .car-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 22px 16px; }
-  @media (max-width: 900px) { .top { grid-template-columns: 1fr; gap: 28px; } .photo { position: static; } .car-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 420px) { .car-grid { grid-template-columns: 1fr; } li { flex-wrap: wrap; } }
+  .drive { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-8); flex: none; }
+  .drive i { font-style: normal; }
+  @media (max-width: 900px) { .top { grid-template-columns: 1fr; gap: var(--sp-32); } .photo { position: static; } }
   /* Phones: tighter table columns, and a wide table (plug-in hybrids have five numbers) scrolls inside its box. */
-  @media (max-width: 520px) { .epa { overflow-x: auto; padding: 12px; } .epa table { font-size: 13px; } .epa th, .epa td { padding-left: 9px; } .epa thead th { font-size: 11px; } }
+  @media (max-width: 520px) { .epa { overflow-x: auto; padding: var(--sp-12); } .epa th, .epa td { padding-left: var(--sp-8); } }
 </style>

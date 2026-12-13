@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import Icon from "../components/Icon.astro";
 
 const faqs = [
   {
@@ -48,44 +47,44 @@ const faqs = [
       <p class="eyebrow">How the KnewCar app works · Texas</p>
       <h1>Payment first. <span class="mint">Assumptions shown.</span></h1>
       <p class="lead">KnewCar starts with your monthly budget and credit range, then works backward to the new cars that fit, including any manufacturer offers that may help.</p>
-      <p class="lead">Not in Texas, or just looking? <a href="/explore">Browse every model and trim free on the website</a>.</p>
+      <p class="also">Not in Texas, or just looking? <a href="/explore">Browse every model and trim free on the website</a>.</p>
     </div>
   </section>
 
-  <section class="section tight">
+  <section class="section">
     <div class="wrap steps">
       <div class="step">
-        <div class="icon-badge"><Icon name="wallet" /></div>
+        <span class="step-n">1</span>
         <div>
-          <h3>1. Tell us your budget</h3>
+          <h3>Tell us your budget</h3>
           <p>A few quick questions: the monthly range you're comfortable with, your estimated credit range, down payment, trade-in and what you still owe on it, finance or lease, yearly mileage, and your ZIP code.</p>
         </div>
       </div>
       <div class="step">
-        <div class="icon-badge"><Icon name="tag" /></div>
+        <span class="step-n">2</span>
         <div>
-          <h3>2. We estimate a realistic payment</h3>
+          <h3>We estimate a realistic payment</h3>
           <p>We use a rate that matches your credit range, then check manufacturers' current cash, special APR, and lease programs for your ZIP code and apply the ones that may fit what you told us.</p>
         </div>
       </div>
       <div class="step">
-        <div class="icon-badge"><Icon name="car" /></div>
+        <span class="step-n">3</span>
         <div>
-          <h3>3. See only cars that fit your budget</h3>
+          <h3>See only cars that fit your budget</h3>
           <p>Browse or swipe through the new vehicles whose estimated payment lands in your range. Save the ones you like. Each saved car keeps the exact payment setup you saw.</p>
         </div>
       </div>
       <div class="step">
-        <div class="icon-badge"><Icon name="list" /></div>
+        <span class="step-n">4</span>
         <div>
-          <h3>4. Walk in prepared</h3>
+          <h3>Walk in prepared</h3>
           <p>Every estimate shows how it was calculated: price, offers applied, rate or money factor, term, taxes and fees assumed, and what the dealer and lender still need to confirm.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section tight">
+  <section class="section">
     <div class="wrap">
       <div class="card example">
         <p class="eyebrow">What an estimate looks like</p>
@@ -96,7 +95,7 @@ const faqs = [
           <li>We couldn't verify a dealer discount, so this estimate doesn't include one.</li>
           <li>To confirm at the dealership: final price, rate approval, taxes, and fees.</li>
         </ul>
-        <p class="fineprint">Example for illustration only.</p>
+        <p class="fine">Example for illustration only.</p>
       </div>
     </div>
   </section>
@@ -104,7 +103,8 @@ const faqs = [
   <section class="section" id="faq">
     <div class="wrap faq">
       <p class="eyebrow">FAQ</p>
-      <h2>Questions, answered.</h2>
+      <h2>Questions, <span class="mint">answered.</span></h2>
+      <p class="lead">Short answers about payments, credit, offers and your account.</p>
       <div class="list">
         {faqs.map((f) => (
           <details>
@@ -118,21 +118,21 @@ const faqs = [
 </Base>
 
 <style>
-  .steps { display: grid; gap: 18px; max-width: 860px; }
-  .step { display: flex; gap: 22px; align-items: flex-start; padding: 26px 28px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--edge); }
-  .step .icon-badge { margin: 0; flex: none; }
-  .step p { color: var(--sub); margin: 8px 0 0; }
-  .example { max-width: 860px; }
-  .example .big { font-size: 24px; margin: 0; }
-  .example strong { color: var(--mint); }
-  .example ul { color: var(--sub); margin: 18px 0 0; padding-left: 22px; display: grid; gap: 6px; }
-  .fineprint { color: var(--faint) !important; font-size: 13px; margin-top: 16px !important; }
-  .faq { max-width: 860px; }
-  .list { margin-top: 32px; display: grid; gap: 12px; }
-  details { border-radius: 16px; background: var(--card); border: 1px solid var(--edge); padding: 0 24px; }
-  summary { cursor: pointer; list-style: none; padding: 22px 0; font-weight: 700; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; }
+  .also { color: var(--sub); margin: var(--sp-16) 0 0; max-width: var(--w-text); }
+  .steps { display: grid; gap: var(--sp-16); }
+  .step { display: flex; gap: var(--sp-16); align-items: flex-start; max-width: var(--w-text); padding: var(--sp-24); border-radius: var(--r-18); background: var(--card); }
+  .step p { color: var(--sub); margin: var(--sp-8) 0 0; }
+  .step h3 { line-height: 32px; }
+  .example { max-width: var(--w-text); }
+  .example .big { font-size: var(--fs-24); line-height: 1.25; margin: 0; color: var(--text); }
+  .example strong { font-weight: var(--fw-head); }
+  .example ul { color: var(--sub); margin: var(--sp-16) 0 0; padding-left: var(--sp-24); display: grid; gap: var(--sp-8); }
+  .example .fine { color: var(--faint); margin-top: var(--sp-16); }
+  .list { margin-top: var(--sp-32); display: grid; gap: var(--sp-12); max-width: var(--w-text); }
+  details { border-radius: var(--r-18); background: var(--card); padding: 0 var(--sp-24); }
+  summary { cursor: pointer; list-style: none; padding: var(--sp-24) 0; font-weight: var(--fw-label); font-size: var(--fs-18); line-height: 1.4; display: flex; justify-content: space-between; gap: var(--sp-16); }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--mint); font-size: 24px; line-height: 1; }
+  summary::after { content: "+"; color: var(--sub); font-size: var(--fs-24); line-height: 1; }
   details[open] summary::after { content: "–"; }
-  details p { color: var(--sub); margin: 0 0 22px; }
+  details p { color: var(--sub); margin: 0 0 var(--sp-24); }
 </style>

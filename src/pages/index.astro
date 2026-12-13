@@ -24,7 +24,7 @@ const makes = [...new Set(CATALOG.map((c) => c.make))].sort();
 const slides = [
   { clip: "intro", alt: "A sedan, a pickup truck and an SUV parked side by side under the words: Looking for a new car? truck? SUV? All your options. One easy place.", img: "rav4", car: "2026 Toyota RAV4 Limited", h: ["All your new car options,", "One easy place."], lead: `${CONFIGS.length.toLocaleString("en-US")} configurations from ${new Set(CATALOG.map((c) => c.make)).size} brands. Free to browse.`, cta: "Explore your options", href: "/explore" },
   { clip: "trims", alt: "A Jeep Wrangler on a display stage under the words Every model, every trim, changing through four trims with each one's MSRP. Real MSRP.", img: "telluride", car: "2027 Kia Telluride SX Prestige", h: ["Every model, every trim.", "Real MSRP."], lead: "Every trim of every model, with its manufacturer price.", cta: "Search by price", href: "/explore?sort=low" },
-  { clip: "cost", alt: "A Toyota RAV4 in a studio under the words Know the real cost in your state, with an example estimate of price, sales tax, fees and total that changes for Texas, Florida and California.", img: "cx-50", car: "2026 Mazda CX-50 2.5 Turbo", h: ["Know the real cost", "in your state."], lead: `Estimate your tax, fees and payment. From ${WEB_PLAN.monthly} a month.`, cta: "See the upgrade", href: "/upgrade" },
+  { clip: "cost", alt: "A Toyota RAV4 in a studio under the words Know the real cost in your state, with an example estimate of price, sales tax, fees and total that changes for Texas, Florida and California.", img: "cx-50", car: "2026 Mazda CX-50 2.5 Turbo", h: ["Know the real cost", "in your state."], lead: `Estimate your tax, fees and payment. From ${WEB_PLAN.monthly} a month.`, cta: "See Premium", href: "/upgrade" },
   { clip: "app", alt: "A phone standing in a warm amber studio under the words Live in Texas? Get the app, showing the KnewCar app: setting a budget, browsing cars with current offers, the numbers behind a payment, swiping through matches and saved cars.", img: "rav4", car: "2026 Toyota RAV4 Limited", h: ["Live in Texas?", "Get the app."], lead: "Browse current offers, incentives and special rates.", cta: "Download on the App Store", href: APP_STORE_URL },
 ];
 // Three priced models of different types for the MSRP slide.
@@ -63,7 +63,7 @@ const steps = [
             ? <h1 class="sr">Looking for a new car, truck or SUV? All your options, one easy place.</h1>
             : s.clip
               ? <h2 class="sr">{s.h[0]} {s.h[1]}</h2>
-              : <h2 class="h">{s.h[0]} <span class="grad">{s.h[1]}</span></h2>}
+              : <h2 class="h">{s.h[0]} <span class="mint">{s.h[1]}</span></h2>}
           <p class="lead">{s.lead}</p>
           <a class="btn btn-ghost" href={s.href}>{s.cta} <span aria-hidden="true">→</span></a>
         </div>
@@ -85,12 +85,13 @@ const steps = [
   <section class="wrap wide listings" id="cars">
     <SearchBar />
     <nav class="brands" aria-label="Browse by brand">
-      {makes.map((mk) => <a class="brand" href={`/explore?make=${encodeURIComponent(mk)}`}>{mk}</a>)}
+      {makes.map((mk) => <a class="chip" href={`/explore?make=${encodeURIComponent(mk)}`}>{mk}</a>)}
     </nav>
     <div class="list-head">
       <div>
+        <p class="eyebrow">New cars</p>
         <h2>Available <span class="mint">now</span></h2>
-        <p class="tally">{CONFIGS.length.toLocaleString("en-US")} configurations across {CATALOG.length} models. MSRP excludes destination, taxes and fees.</p>
+        <p class="lead">{CONFIGS.length.toLocaleString("en-US")} configurations across {CATALOG.length} models. MSRP excludes destination, taxes and fees.</p>
       </div>
       <div class="seg" role="group" aria-label="Show"><button type="button" data-view="config" aria-pressed="true">Configurations</button><button type="button" data-view="model" aria-pressed="false">Models</button></div>
     </div>
@@ -112,16 +113,19 @@ const steps = [
              below them moves when the slider passes step 4. -->
         <div class="copies">
         <div class="copy-a" data-copy="a">
-          <h2>Live in Texas? <span class="mint">Get the app</span> and explore all your options based on <span class="grad">YOUR situation.</span></h2>
+          <p class="eyebrow">The KnewCar app</p>
+          <h2>Live in Texas? <span class="mint">Get the app</span> and explore all your options based on your situation.</h2>
+          <p class="lead">Set a budget and see the cars that fit it.</p>
         </div>
         <div class="copy-b" data-copy="b" hidden>
+          <p class="eyebrow">The KnewCar app</p>
           <h2>Browse <span class="mint">offers, incentives, special rates and rebates</span> before making your final decision.</h2>
-          <p class="afford">Find options you may not have thought you could afford.</p>
+          <p class="lead">Find options you may not have thought you could afford.</p>
         </div>
         </div>
         <ol class="steps">
           {steps.map((s, i) => (
-            <li><button type="button" data-step={i} aria-current={i === 0 ? "true" : "false"}><span>{String(i + 1).padStart(2, "0")}</span>{s.text}</button></li>
+            <li><button type="button" data-step={i} aria-current={i === 0 ? "true" : "false"}><span class="step-n">{i + 1}</span>{s.text}</button></li>
           ))}
         </ol>
         <a class="btn btn-primary" href={APP_STORE_URL}>Download on the App Store</a>
@@ -150,9 +154,11 @@ const steps = [
   </section>
 
   <!-- Launch video -->
-  <section class="section tight">
-    <div class="wrap center">
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Watch</p>
       <h2>See it in <span class="mint">40 seconds.</span></h2>
+      <p class="lead">A short video of how KnewCar works.</p>
       <div class="video" data-video>
         <video src="/video/knewcar-launch.mp4" poster="/video/knewcar-launch-poster.jpg" muted loop playsinline preload="none" aria-label="KnewCar launch video"></video>
         <button type="button" class="sound" data-sound aria-pressed="false">Turn sound on</button>
@@ -161,11 +167,13 @@ const steps = [
   </section>
 
   <!-- CTA -->
-  <section class="section tight">
+  <section class="section">
     <div class="wrap">
       <div class="card cta">
+        <p class="eyebrow">Start here</p>
         <h2>All your new car options. <span class="mint">One easy place.</span></h2>
-        <div class="hero-cta">
+        <p class="lead">{CONFIGS.length.toLocaleString("en-US")} configurations from {brands} brands. Free to browse.</p>
+        <div class="cta-row">
           <a class="btn btn-primary" href="/explore">Explore all your options</a>
           <a class="btn btn-ghost" href={APP_STORE_URL}>Download on the App Store</a>
         </div>
@@ -175,10 +183,8 @@ const steps = [
 </Base>
 
 <style>
-  .grad { background: linear-gradient(90deg, #5cebc4 0%, #a6f5df 55%, #ffc45c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-
   /* Hero: a full-width photo slideshow with the message over each photo */
-  .hero { position: relative; margin-top: 72px; height: min(calc(100vw / 2.16 + 92px), 86vh); min-height: 300px; overflow: hidden; background: #04140f; }
+  .hero { position: relative; margin-top: var(--header-h); height: min(calc(100vw / 2.16 + 92px), 86vh); min-height: 300px; overflow: hidden; background: var(--ground); }
   .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s .7s; }
   .slide[aria-hidden="false"] { opacity: 1; visibility: visible; transition: opacity .7s ease; }
   /* The photo fills the right two thirds and fades into the dark ground on the left, so the whole car stays in view. */
@@ -189,149 +195,100 @@ const steps = [
   .intro-stage img, .intro-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .intro-stage .phone { display: none; }
   .slide.clip .shade { display: none; }
-  .slide.clip .copy { justify-content: flex-end; flex-direction: row; align-items: flex-end; gap: 22px; padding-bottom: 20px; height: 100%; }
-  .slide.clip .lead { padding-bottom: 14px; }
-  .slide.clip .lead { max-width: none; margin-right: auto; }
+  .slide.clip .copy { justify-content: flex-end; flex-direction: row; align-items: flex-end; gap: var(--sp-24); padding-bottom: var(--sp-24); height: 100%; }
+  .slide.clip .lead { max-width: none; margin-right: auto; padding-bottom: var(--sp-12); }
   .slide.clip .btn { margin: 0; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .intro-stage video { display: none !important; } }
   .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #04140f 0%, #04140f 32%, rgba(4, 20, 15, 0.55) 46%, rgba(4, 20, 15, 0) 62%), linear-gradient(0deg, rgba(4, 20, 15, 0.75) 0%, rgba(4, 20, 15, 0) 24%); }
-  .copy { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; padding-bottom: 28px; }
-  .hero h1, .hero .h { font-size: clamp(32px, 3.9vw, 52px); line-height: 1.06; letter-spacing: -0.035em; font-weight: 800; max-width: min(100%, 540px); text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5); }
-  .hero h1 .grad, .hero .h .grad { display: block; }
-  .hero .lead { max-width: min(100%, 460px); margin: 0; font-size: clamp(16px, 1.5vw, 19px); color: #e8f3ee; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6); }
-  .hero .btn { margin-top: 6px; }
-  .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(232, 243, 238, 0.35); background: rgba(4, 20, 15, 0.7); color: var(--text); font-size: 24px; line-height: 1; cursor: pointer; z-index: 2; }
-  .arrow:hover { border-color: var(--mint); color: var(--mint); }
+  .copy { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--sp-16); padding: 0 var(--sp-96) var(--sp-32); }
+  .hero .h { max-width: var(--w-text); text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5); }
+  .hero .h .mint { display: block; }
+  .hero .lead { margin: 0; font-size: clamp(var(--fs-16), 1.5vw, var(--fs-18)); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6); }
+  .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: var(--r-pill); border: 1px solid var(--line); background: rgba(4, 20, 15, 0.7); color: var(--text); font-size: var(--fs-24); line-height: 1; cursor: pointer; z-index: 2; }
+  .arrow:hover { border-color: var(--text); }
   .arrow.prev { left: 16px; }
   .arrow.next { right: 16px; }
-  .hero-nav { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 6px; z-index: 2; }
-  .scroll-hint { display: block; position: absolute; left: 50%; bottom: 0; z-index: 2; padding: 6px 16px; color: #fff; line-height: 0; transform: translateX(-50%); opacity: 0.8; animation: hint 2.2s ease-in-out infinite; }
-  .scroll-hint:hover { color: var(--mint); }
+  .hero-nav { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; align-items: center; justify-content: center; gap: var(--sp-8); z-index: 2; }
+  .scroll-hint { display: block; position: absolute; left: 50%; bottom: 0; z-index: 2; padding: var(--sp-8) var(--sp-16); color: var(--text); line-height: 0; transform: translateX(-50%); opacity: 0.8; animation: hint 2.2s ease-in-out infinite; }
   @keyframes hint { 0%, 100% { transform: translate(-50%, 0); opacity: 0.65; } 50% { transform: translate(-50%, 5px); opacity: 1; } }
   .pips { display: flex; }
   .pips button { width: 30px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
-  .pips button::before { content: ""; width: 9px; height: 9px; border-radius: 999px; background: rgba(232, 243, 238, 0.45); transition: background .3s ease, transform .3s ease; }
-  .pips button[aria-current="true"]::before { background: var(--mint); transform: scale(1.25); }
+  .pips button::before { content: ""; width: 9px; height: 9px; border-radius: var(--r-pill); background: var(--faint); transition: background .3s ease, transform .3s ease; }
+  .pips button[aria-current="true"]::before { background: var(--text); transform: scale(1.25); }
   .pause { width: 44px; height: 44px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
   .pause span { width: 12px; height: 14px; border-left: 4px solid #fff; border-right: 4px solid #fff; }
   .pause[aria-pressed="true"] span { width: 0; height: 0; border: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 13px solid #fff; }
-  .copy { padding-left: 84px; padding-right: 84px; }
-
-  /* Browser window */
-  .window { border-radius: 16px; overflow: hidden; border: 1px solid rgba(160, 230, 205, 0.22); background: var(--ground); box-shadow: 0 50px 100px rgba(0, 0, 0, 0.6), 0 0 80px rgba(92, 235, 196, 0.12); }
-  .chrome { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #0a1a15; border-bottom: 1px solid rgba(160, 230, 205, 0.12); }
-  .dots { display: flex; gap: 7px; }
-  .dots i { width: 11px; height: 11px; border-radius: 50%; background: #ff6159; }
-  .dots i:nth-child(2) { background: #ffbd2e; }
-  .dots i:nth-child(3) { background: #28c940; }
-  .url { flex: 1; text-align: center; font-size: 12px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 47px; }
-  .viewport { position: relative; height: 360px; overflow: hidden; }
-  .scroller { animation: up 50s linear infinite; }
-  .window:hover .scroller { animation-play-state: paused; }
-  @keyframes up { to { transform: translateY(-50%); } }
-  .mini { padding: 16px 16px 0; display: flex; flex-direction: column; gap: 14px; }
-  .mini-search { display: flex; align-items: center; justify-content: space-between; padding: 7px 7px 7px 14px; border-radius: 999px; border: 1px solid rgba(92, 235, 196, 0.35); background: rgba(12, 38, 32, 0.85); font-size: 12px; color: var(--faint); }
-  .mini-search b { font-size: 11px; padding: 6px 12px; border-radius: 999px; background: var(--mint); color: var(--mint-ink); }
-  .mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 12px; }
-  .mini-tile { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .mini-pic { border-radius: 12px; background: #0b221c; border: 1px solid rgba(160, 230, 205, 0.1); padding: 9px; }
-  .mini-pic img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
-  .mini-tile small { font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
-  .mini-tile strong { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: -3px; }
-  .fade { position: absolute; inset: auto 0 0 0; height: 90px; background: linear-gradient(180deg, transparent, var(--ground)); }
-  .cursor { position: absolute; left: 62%; top: 40%; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5)); animation: cursor 9s ease-in-out infinite; }
-  @keyframes cursor { 25% { transform: translate(-160px, 60px); } 45% { transform: translate(-160px, 60px) scale(.85); } 50% { transform: translate(-160px, 60px); } 75% { transform: translate(40px, 140px); } }
 
   /* Listings */
-  .listings { display: flex; flex-direction: column; gap: 22px; padding-top: 24px; padding-bottom: 40px; scroll-margin-top: 90px; }
-  .list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-  .list-head h2 { font-size: clamp(26px, 3vw, 34px); }
-  .tally { margin: 6px 0 0; color: var(--sub); font-size: 15px; }
-  .list-head .btn { height: 48px; border-radius: 999px; }
-  .car-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 22px 16px; }
-  .brands { display: flex; flex-wrap: wrap; gap: 8px; }
-  .brand { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(232, 243, 238, 0.22); color: var(--text); font-size: 15px; font-weight: 600; }
-  .brand:hover { border-color: rgba(92, 235, 196, 0.6); text-decoration: none; }
-  @media (max-width: 720px) { .brands { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; } .brands::-webkit-scrollbar { display: none; } .brand { flex: none; } }
-  .only-toggle { position: relative; flex: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer; white-space: nowrap; }
-  .only-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .only-toggle .rail { position: relative; width: 46px; height: 26px; border-radius: 999px; background: rgba(232, 243, 238, 0.2); transition: background .2s ease; flex: none; }
-  .only-toggle .rail::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s ease; }
-  .only-toggle input:checked + .rail { background: var(--mint); }
-  .only-toggle input:checked + .rail::after { transform: translateX(20px); }
-  .only-toggle input:focus-visible + .rail { outline: 2px solid var(--mint); outline-offset: 3px; }
-  .more { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .listings { display: flex; flex-direction: column; gap: var(--sp-24); padding-top: var(--sp-24); scroll-margin-top: 90px; }
+  .list-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-16); margin-top: var(--sp-24); }
+  .list-head .lead { max-width: none; }
+  .brands { display: flex; flex-wrap: wrap; gap: var(--sp-8); }
+  @media (max-width: 720px) { .brands { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--sp-16) * -1); padding: 0 var(--sp-16) var(--sp-4); scrollbar-width: none; } .brands::-webkit-scrollbar { display: none; } .brands .chip { flex: none; } }
+  .more { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-12); }
   .more [hidden] { display: none; }
-  .hero-car { position: relative; display: block; border-radius: 24px; overflow: hidden; border: 1px solid rgba(160, 230, 205, 0.2); box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55), 0 0 80px rgba(92, 235, 196, 0.12); }
-  .hero-car img { display: block; width: 100%; height: 400px; object-fit: cover; object-position: center 62%; }
-  .hero-cap { position: absolute; left: 16px; bottom: 16px; display: grid; gap: 2px; padding: 12px 16px; border-radius: 14px; background: rgba(4, 20, 15, 0.82); border: 1px solid rgba(160, 230, 205, 0.25); backdrop-filter: blur(6px); }
-  .hero-cap strong { font-size: 16px; color: var(--text); }
-  .hero-cap span { font-size: 14px; font-weight: 600; color: var(--mint); }
-  .more { display: flex; justify-content: center; padding-top: 12px; }
 
-  /* App slider */
-  .app-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
-  .app-copy h2 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.08; }
+  /* App slider: a window that walks through the app's screens. No outline or glow: a lighter green and a shadow. */
+  .window { border-radius: var(--r-18); overflow: hidden; background: var(--card); box-shadow: var(--shadow); }
+  .chrome { display: flex; align-items: center; gap: var(--sp-12); padding: var(--sp-12) var(--sp-16); }
+  .dots { display: flex; gap: var(--sp-8); }
+  .dots i { width: 11px; height: 11px; border-radius: var(--r-pill); background: #ff6159; }
+  .dots i:nth-child(2) { background: #ffbd2e; }
+  .dots i:nth-child(3) { background: #28c940; }
+  .url { flex: 1; text-align: center; font-size: var(--fs-12); color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: var(--sp-48); }
+  .viewport { position: relative; height: 600px; overflow: hidden; background: var(--ground-2); }
+  .app-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--sp-48); align-items: center; }
   .copies { display: grid; }
   .copy-a, .copy-b { grid-area: 1 / 1; }
   .app-copy .copies > [hidden] { display: block; visibility: hidden; }
-  .afford { color: var(--mint); font-weight: 600; font-size: 19px; margin: 12px 0 0; }
-  .steps { list-style: none; margin: 18px 0 22px; padding: 0; display: grid; gap: 4px; }
+  /* The steps: the numbered-step style, as a list of buttons. The step on screen has the soft mint tint. */
+  .steps { list-style: none; margin: var(--sp-24) 0; padding: 0; display: grid; gap: var(--sp-4); }
   .steps button {
-    width: 100%; min-height: 44px; display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 12px;
-    border: 1px solid transparent; background: transparent; color: var(--sub); font: 500 16px var(--font); text-align: left; cursor: pointer;
+    width: 100%; min-height: 48px; display: flex; align-items: center; gap: var(--sp-12); padding: var(--sp-8) var(--sp-12); border-radius: var(--r-12);
+    border: 1px solid transparent; background: transparent; color: var(--sub); font: var(--fw-body) var(--fs-16) var(--font); text-align: left; cursor: pointer;
   }
-  .steps button span { font-size: 12px; font-weight: 700; color: var(--faint); }
   .steps button:hover { color: var(--text); }
-  .steps button[aria-current="true"] { border-color: rgba(92, 235, 196, 0.35); background: rgba(92, 235, 196, 0.08); color: var(--text); font-weight: 600; }
-  .steps button[aria-current="true"] span { color: var(--mint); }
-  .fine { color: var(--faint); font-size: 13px; margin: 14px 0 0; max-width: 420px; }
-  .viewport.tall { height: 600px; background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(92, 235, 196, 0.1), transparent); }
-  .track { position: absolute; top: 30px; left: 50%; display: flex; gap: 36px; margin-left: -125px; transition: transform .9s cubic-bezier(.65, 0, .35, 1); }
-  .shot { flex: 0 0 250px; margin: 0; padding: 7px; border-radius: 38px; background: #070d0b; border: 1px solid rgba(160, 230, 205, 0.25); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55); transition: transform .9s cubic-bezier(.65, 0, .35, 1), opacity .9s ease; transform: scale(.86); opacity: .35; }
+  .steps button[aria-current="true"] { border-color: var(--mint); background: var(--mint-soft); color: var(--text); font-weight: var(--fw-label); }
+  .steps button[aria-current="true"] .step-n { border-color: var(--mint); color: var(--mint); }
+  .app-copy .fine { margin: var(--sp-16) 0 0; max-width: var(--w-text); }
+  .track { position: absolute; top: 32px; left: calc(50% - 125px); display: flex; gap: var(--sp-32); transition: transform .9s cubic-bezier(.65, 0, .35, 1); }
+  /* A phone outline around each screen: the one place with device-shaped corners. */
+  .shot { flex: 0 0 250px; margin: 0; padding: var(--sp-8); border-radius: calc(var(--r-18) * 2); background: #070d0b; border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .9s cubic-bezier(.65, 0, .35, 1), opacity .9s ease; transform: scale(.86); opacity: .35; }
   .shot[aria-hidden="false"] { transform: none; opacity: 1; }
-  .shot img { width: 100%; height: auto; border-radius: 31px; }
-  .controls { position: absolute; right: 16px; bottom: 14px; display: flex; gap: 8px; }
-  .controls button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(160, 230, 205, 0.3); background: rgba(4, 20, 15, 0.7); color: var(--text); font-size: 24px; line-height: 1; cursor: pointer; }
-  .controls .next { background: var(--mint); border-color: var(--mint); color: var(--mint-ink); }
+  .shot img { width: 100%; height: auto; border-radius: calc(var(--r-18) * 2 - var(--sp-8)); }
+  .controls { position: absolute; right: 16px; bottom: 16px; display: flex; gap: var(--sp-8); }
+  .controls button { width: 44px; height: 44px; border-radius: var(--r-pill); border: 1px solid var(--line); background: rgba(4, 20, 15, 0.7); color: var(--text); font-size: var(--fs-24); line-height: 1; cursor: pointer; }
+  .controls button:hover { border-color: var(--text); }
 
   /* Video */
-  .video { position: relative; margin: 32px auto 0; max-width: 960px; border-radius: 18px; overflow: hidden; border: 1px solid var(--edge); box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55); background: #000; }
+  .video { position: relative; margin-top: var(--sp-32); border-radius: var(--r-18); overflow: hidden; box-shadow: var(--shadow); background: #000; }
   .video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
-  .sound { position: absolute; right: 14px; bottom: 14px; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(160, 230, 205, 0.35); background: rgba(4, 20, 15, 0.8); color: var(--text); font: 600 14px var(--font); cursor: pointer; }
+  .sound { position: absolute; right: 16px; bottom: 16px; height: 44px; padding: 0 var(--sp-16); border-radius: var(--r-pill); border: 1px solid var(--line); background: rgba(4, 20, 15, 0.8); color: var(--text); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; }
   .sound[aria-pressed="true"] { background: linear-gradient(var(--mint-soft), var(--mint-soft)), rgba(4, 20, 15, 0.9); color: var(--mint); border-color: var(--mint); }
 
-  .cta { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 56px 28px; }
-  .cta .hero-cta { justify-content: center; }
-
+  .cta { display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--sp-48) var(--sp-24); }
+  .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-12); margin-top: var(--sp-24); }
 
   @media (max-width: 900px) {
-    .app-grid { grid-template-columns: 1fr; gap: 28px; }
-    .viewport { height: 260px; }
-    .stack { height: 300px; }
-    .phones { height: 300px; }
-    .ph { width: 140px; }
+    .app-grid { grid-template-columns: 1fr; gap: var(--sp-32); }
   }
   @media (max-width: 640px) {
     /* On a phone the first screen is the slideshow, filling everything under the top bar. */
-    .hero { margin-top: 64px; height: calc(100vh - 64px); height: calc(100svh - 64px); min-height: 480px; }
+    .hero { height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); min-height: 480px; }
     .shade { background: linear-gradient(0deg, rgba(4, 20, 15, 0.95) 0%, rgba(4, 20, 15, 0.82) 46%, rgba(4, 20, 15, 0.1) 78%); }
     .bg { width: 100%; height: 54%; object-position: center 55%; }
     .intro-stage { inset: 0; left: 0; transform: none; width: 100%; height: 100%; aspect-ratio: auto; }
     .intro-stage img, .intro-stage video { object-position: center 45%; }
     .intro-stage .wide { display: none; }
     .intro-stage .phone { display: block; }
-    .slide.clip .copy { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 8px; padding: 0 16px 76px; background: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.55) 18%, rgba(0, 0, 0, 0) 32%); }
-    .slide.clip .lead { margin: 0; padding: 0; font-size: 14px; text-align: center; }
+    .slide.clip .copy { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: var(--sp-8); padding: 0 var(--sp-16) var(--sp-64); background: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.55) 18%, rgba(0, 0, 0, 0) 32%); }
+    .slide.clip .lead { margin: 0; padding: 0; font-size: var(--fs-14); text-align: center; }
     .slide.clip .btn { justify-content: center; }
-    .copy { justify-content: flex-end; padding: 0 16px 78px; gap: 8px; }
-    .hero-nav { bottom: 24px; }
-    .scroll-hint { bottom: 2px; padding: 8px 16px; }
-    .hero h1, .hero .h { font-size: 28px; }
-    .hero .lead { font-size: 15px; }
+    .copy { justify-content: flex-end; padding: 0 var(--sp-16) var(--sp-64); gap: var(--sp-8); }
+    .hero-nav { bottom: 12px; }
+    .scroll-hint { bottom: 0; padding: var(--sp-4) var(--sp-16); }
     /* On phones the slide arrows sit down beside the dots, clear of the lettering in the clip. */
-    .arrow { top: auto; bottom: 26px; transform: none; width: 40px; height: 40px; }
+    .arrow { top: auto; bottom: 14px; transform: none; width: 40px; height: 40px; }
     .arrow.prev { left: 8px; }
     .arrow.next { right: 8px; }
   }
@@ -339,9 +296,8 @@ const steps = [
   @media (max-width: 640px) and (max-height: 700px) {
     .slide.clip .lead { display: none; }
   }
-  @media (max-width: 720px) { .car-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; } }
-  @media (max-width: 420px) { .car-grid { grid-template-columns: 1fr; } .viewport.tall { height: 560px; } }
-  @media (prefers-reduced-motion: reduce) { .scroller, .cursor { animation: none; } .track, .shot, .slide { transition: none; } .scroll-hint { animation: none; } }
+  @media (max-width: 420px) { .viewport { height: 560px; } }
+  @media (prefers-reduced-motion: reduce) { .track, .shot, .slide { transition: none; } .scroll-hint { animation: none; } }
 </style>
 
 <script>
@@ -442,7 +398,7 @@ const steps = [
     let paused = false;
     const show = (i: number) => {
       at = (i + n) % n;
-      track.style.transform = `translateX(-${at * (250 + 36)}px)`;
+      track.style.transform = `translateX(-${at * (250 + 32)}px)`;   // a screen is 250px wide with a 32px gap
       shots.forEach((s, k) => s.setAttribute("aria-hidden", String(k !== at)));
       steps.forEach((s, k) => s.setAttribute("aria-current", String(k === at)));
       label.textContent = `KnewCar app · ${steps[at].lastChild?.textContent ?? ""}`;

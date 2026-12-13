@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 ---
 
 <Base title="Sign in" description="Sign in to KnewCar with the same account you use in the app.">
-  <section class="page-head"><div class="wrap"><h1>Sign in</h1><p class="lead">Use the same email and password as the KnewCar app.</p></div></section>
+  <section class="page-head"><div class="wrap"><p class="eyebrow">Account</p><h1>Sign <span class="mint">in</span></h1><p class="lead">Use the same email and password as the KnewCar app.</p></div></section>
   <section class="wrap box">
     <form class="card" data-auth novalidate>
       <div class="signed" data-signed hidden>
@@ -24,13 +24,15 @@ import Base from "../layouts/Base.astro";
 </Base>
 
 <style>
-  .box { max-width: 520px; padding-top: 8px; padding-bottom: 80px; }
-  .fields, .signed { display: grid; gap: 10px; }
+  .box .card { max-width: var(--w-text); }
+  .fields, .signed { display: grid; gap: var(--sp-8); }
   [hidden] { display: none !important; }
-  label { font-size: 14px; font-weight: 600; color: var(--sub); margin-top: 6px; }
-  input { height: 50px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(232, 243, 238, 0.25); background: #fff; color: #0b1a15; font: 500 17px var(--font); }
-  .btn { margin-top: 8px; }
-  .msg { margin: 14px 0 0 !important; min-height: 1.5em; }
+  label { font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--sub); margin-top: var(--sp-8); }
+  label:first-child { margin-top: 0; }
+  input { height: 48px; padding: 0 var(--sp-12); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); color: var(--text); font: var(--fw-body) var(--fs-16) var(--font); }
+  input:focus { outline: none; border-color: var(--mint); box-shadow: 0 0 0 1px var(--mint); }
+  .btn { margin-top: var(--sp-8); }
+  .msg { margin: var(--sp-16) 0 0 !important; min-height: 1.5em; }
 </style>
 
 <script>

@@ -1,33 +1,32 @@
 ---
 import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
 ---
 
 <Base title="Compare" description="Compare new cars side by side on KnewCar.">
-  <section class="page-head"><div class="wrap"><h1>Compare <span class="mint">side by side</span></h1><p class="lead">Up to four cars. MSRP excludes destination, taxes and fees.</p></div></section>
+  <section class="page-head"><div class="wrap"><p class="eyebrow">Premium</p><h1>Compare <span class="mint">side by side</span></h1><p class="lead">Up to four cars. MSRP excludes destination, taxes and fees.</p></div></section>
   <section class="wrap cmp">
     <div class="scroll" data-table tabindex="0" aria-label="Comparison table"></div>
-    <div class="empty card" data-empty hidden>
+    <div class="empty-state" data-empty hidden>
+      <span class="ico"><Icon name="compare" size={32} /></span>
       <h2>Pick at least two cars</h2>
-      <p>Open a car and choose “Add to compare”, or pick from your saved cars.</p>
+      <p>Press Compare on a car, or pick from your saved cars, and they line up here.</p>
       <a class="btn btn-primary" href="/explore">Explore all your options</a>
     </div>
   </section>
 </Base>
 
 <style>
-  .cmp { padding-top: 8px; padding-bottom: 80px; }
   [hidden] { display: none !important; }
   .scroll { overflow-x: auto; }
   .scroll :global(table) { border-collapse: collapse; width: 100%; min-width: 640px; }
-  .scroll :global(th), .scroll :global(td) { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--edge); font-size: 16px; }
-  .scroll :global(th[scope="row"]) { color: var(--sub); font-weight: 600; width: 150px; }
-  .scroll :global(td img) { width: 100%; max-width: 240px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
-  .scroll :global(td h2) { font-size: 18px; margin-top: 10px; }
-  .scroll :global(.best) { color: var(--mint); font-weight: 700; }
-  .scroll :global(td button) { margin-top: 8px; min-height: 44px; background: none; border: 0; padding: 0; color: var(--mint); font: 600 14px var(--font); cursor: pointer; }
-  .scroll :global(ul) { margin: 6px 0 0; padding-left: 18px; color: var(--sub); font-size: 14px; }
-  .empty { text-align: center; }
-  .empty .btn { margin-top: 16px; }
+  .scroll :global(th), .scroll :global(td) { text-align: left; vertical-align: top; padding: var(--sp-16); border-bottom: 1px solid var(--rule); font-size: var(--fs-16); font-weight: var(--fw-body); }
+  .scroll :global(th[scope="row"]) { color: var(--sub); font-weight: var(--fw-label); font-size: var(--fs-14); width: 150px; padding-left: 0; }
+  .scroll :global(td img) { width: min(100%, 240px); height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-12); }
+  .scroll :global(td h2) { font-size: var(--fs-18); line-height: 1.25; margin-top: var(--sp-12); }
+  .scroll :global(.best) { font-weight: var(--fw-head); }
+  .scroll :global(td button) { margin-top: var(--sp-8); min-height: 44px; background: none; border: 0; padding: 0; color: var(--mint); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; }
+  .scroll :global(ul) { margin: var(--sp-8) 0 0; padding-left: var(--sp-16); color: var(--sub); font-size: var(--fs-14); }
 </style>
 
 <script>

@@ -24,9 +24,9 @@ export const PRICES = {
   yearly: "$99.99",
 } as const;
 
-/** Website upgrade plan (owner, 2026-11-16; yearly price changed to $19.99 on 2026-11-18). Separate from the app's plans in PRICES. */
+/** Premium, the website's paid plan, once called the website upgrade (owner, 2026-11-16; yearly price changed to $19.99 on 2026-11-18). Separate from the app's plans in PRICES. */
 export const WEB_PLAN = { monthly: "$2.99", yearly: "$19.99" } as const;
-/** False until RevenueCat web checkout is connected: the upgrade page then offers a test unlock, no charge. */
+/** False until RevenueCat web checkout is connected: the Premium page (/upgrade) then offers a test unlock, no charge. */
 export const PAYMENTS_LIVE = false;
 
 export const NAV = [

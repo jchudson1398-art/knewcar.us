@@ -1,6 +1,6 @@
-// Browser-side state for the website upgrade: whether this visitor has it, and their saved and compare lists.
+// Browser-side state for Premium (the website's paid plan): whether this visitor has it, and their saved and compare lists.
 //
-// TEMPORARY while payments are not connected (PAYMENTS_LIVE = false in src/site.ts): the upgrade is a flag in this
+// TEMPORARY while payments are not connected (PAYMENTS_LIVE = false in src/site.ts): Premium is a flag in this
 // browser set by the test unlock on /upgrade, and lists are kept in this browser only. When RevenueCat checkout
 // and server-side entitlements exist, isPlus() must ask the server and the lists must move to the account.
 const PLUS = "kc_plus";
@@ -32,7 +32,7 @@ export const toggleSaved = (key: string) => toggle("kc_saved", key);
 /** Compare holds at most four cars; adding a fifth drops the oldest. */
 export const toggleCompared = (key: string) => toggle("kc_compare", key, 4);
 
-/** Send a visitor without the upgrade to the upgrade page, remembering where they were. */
+/** Send a visitor without Premium to the Premium page (/upgrade), remembering where they were. */
 export const requirePlus = (feature: string): boolean => {
   if (isPlus()) return true;
   location.href = `/upgrade?for=${encodeURIComponent(feature)}&back=${encodeURIComponent(location.pathname + location.search)}`;
