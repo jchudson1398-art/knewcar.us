@@ -70,7 +70,7 @@ const facts: [string, string][] = config
       <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <p class="b-note">MSRP excludes destination.{config && (epaFor(car.key, config) ? " EPA fuel economy for this build." : mpgLine(car.key, config)?.estimated ? " Est. = estimated: the least efficient EPA version of this model, or owner figures where the EPA does not rate it." : "")}</p>
       <div class="b-actions">
-        <a class="b-link" href={carUrl(car)}>All {car.configs} {car.model} configurations <span aria-hidden="true">→</span></a>
+        <a class="b-link" href={carUrl(car)}>See all {car.configs} configurations <span aria-hidden="true">→</span></a>
         <button type="button" class="b-back" data-unflip aria-label={`Back to the photo of ${full}`}>Back</button>
       </div>
     </div>
@@ -110,49 +110,53 @@ const facts: [string, string][] = config
   .tile { min-width: 0; }
   .faces { position: relative; perspective: 1400px; }
   .face { min-width: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .55s cubic-bezier(.4, 0, .2, 1); }
-  .front { display: flex; flex-direction: column; gap: 8px; }
-  /* The back sits exactly over the front, so a card never changes size. */
-  .back { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 10px; overflow-y: auto; border-radius: 12px; background: #0b221c; border: 1px solid rgba(92, 235, 196, 0.45); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); overflow: hidden; }
+  .front { display: flex; flex-direction: column; gap: var(--sp-8); }
+  /* The back sits exactly over the front, so a card never changes size. No outline: a lighter green and a shadow. */
+  .back { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-12) var(--sp-16) 0; border-radius: var(--r-18); background: var(--card); box-shadow: var(--shadow); overflow-y: auto; scrollbar-width: none; }
+  .back::-webkit-scrollbar { display: none; }
   .tile.flipped .front { transform: rotateY(-180deg); }
   .tile.flipped .back { transform: rotateY(0deg); }
-  .b-title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
-  .b-sub { margin: 0; font-size: 13px; color: var(--sub); }
-  .back dl { margin: 0; display: grid; gap: 2px; }
-  .back dl div { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; line-height: 1.35; border-bottom: 1px solid rgba(160, 230, 205, 0.1); padding-bottom: 2px; }
+  .b-title { margin: 0; font-size: var(--fs-16); font-weight: var(--fw-head); line-height: 1.25; letter-spacing: -0.01em; }
+  .b-sub { margin: 0; font-size: var(--fs-14); line-height: 1.4; color: var(--sub); }
+  .back dl { margin: 0; display: grid; }
+  .back dl div { display: flex; justify-content: space-between; gap: var(--sp-12); font-size: var(--fs-14); line-height: 1.5; border-top: 1px solid var(--rule); }
   .back dt { color: var(--sub); }
-  .back dd { margin: 0; font-weight: 700; text-align: right; }
-  .b-note { margin: 0; font-size: 11px; color: var(--sub); }
-  .b-actions { margin-top: auto; padding-top: 2px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .b-link { font-size: 13px; font-weight: 700; color: var(--mint); }
-  .b-back { flex: none; min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(160, 230, 205, 0.35); background: none; color: var(--text); font: 600 13px var(--font); cursor: pointer; }
-  .b-back:hover { border-color: var(--mint); color: var(--mint); }
+  .back dd { margin: 0; font-weight: var(--fw-label); text-align: right; }
+  .b-note { margin: 0; font-size: var(--fs-12); line-height: 1.4; color: var(--faint); }
+  /* The link and Back stay in view at the bottom; on a very small card the facts scroll under them. */
+  .b-actions { position: sticky; bottom: 0; margin-top: auto; padding: var(--sp-8) 0 var(--sp-12); background: var(--card); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); }
+  .b-link { font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--mint); }
+  .b-back { flex: none; min-height: 32px; padding: 0 var(--sp-16); border-radius: var(--r-pill); border: 1px solid var(--line); background: none; color: var(--text); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; }
+  .b-back:hover { border-color: var(--text); }
   .tile[hidden] { display: none; }
-  .frame { position: relative; display: block; border-radius: 12px; overflow: hidden; background: #0b221c; border: 1px solid rgba(160, 230, 205, 0.12); transition: border-color .2s ease, box-shadow .2s ease; }
+  /* The photo has no outline: the picture is its own edge. */
+  .frame { position: relative; display: block; border-radius: var(--r-18); overflow: hidden; background: var(--card); transition: box-shadow .2s ease; }
   .frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 58%; transition: transform .5s ease; }
-  .frame:hover, .frame:focus-visible { border-color: rgba(92, 235, 196, 0.6); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); text-decoration: none; }
+  .frame:hover, .frame:focus-visible { box-shadow: var(--shadow); text-decoration: none; }
   .frame:hover img { transform: scale(1.04); }
-  .fuel { position: absolute; left: 8px; top: 8px; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(4, 20, 15, 0.82); color: var(--mint); }
-  .info { padding: 0 4px; display: grid; gap: 1px; }
-  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+  .fuel { position: absolute; left: var(--sp-8); top: var(--sp-8); font-size: var(--fs-12); font-weight: var(--fw-label); line-height: 1.4; padding: var(--sp-4) var(--sp-8); border-radius: var(--r-pill); background: rgba(4, 20, 15, 0.82); color: var(--text); }
+  .info { padding: 0 var(--sp-4); display: grid; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8); min-width: 0; }
   /* The price is the boldest line on a card; the name is a step lighter. */
-  h3 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; min-width: 0; overflow-wrap: anywhere; }
+  h3 { font-size: var(--fs-16); font-weight: var(--fw-label); line-height: 1.25; letter-spacing: -0.01em; min-width: 0; overflow-wrap: anywhere; }
   h3 a { color: var(--text); }
-  .sub { margin: 0 0 4px; font-size: 14px; line-height: 1.4; color: var(--sub); overflow-wrap: anywhere; }
-  .price { margin: 0; min-width: 0; font-size: 18px; line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; }
+  .sub { margin: 0 0 var(--sp-4); font-size: var(--fs-14); line-height: 1.4; color: var(--sub); overflow-wrap: anywhere; }
+  .price { margin: 0; min-width: 0; font-size: var(--fs-18); line-height: 1.25; font-weight: var(--fw-head); letter-spacing: -0.01em; }
   .price .amt { white-space: nowrap; }
-  .price .unit { font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--faint); white-space: nowrap; }
-  .price.none .unit { font-size: 13px; }
+  .price .unit { font-size: var(--fs-12); font-weight: var(--fw-body); letter-spacing: 0; color: var(--faint); white-space: nowrap; }
+  .price.none .unit { font-size: var(--fs-14); }
   .save, .cmp { flex: none; border: 0; background: none; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-  .save { width: 44px; height: 44px; margin: -6px -12px -6px 0; }
+  .save { width: 44px; height: 44px; margin: calc(var(--sp-8) * -1) calc(var(--sp-12) * -1) calc(var(--sp-8) * -1) 0; }
   .save:hover, .cmp:hover { color: var(--mint); }
   .save[aria-pressed="true"] { color: var(--mint); }
   .save[aria-pressed="true"] svg { fill: currentColor; }
-  /* Compare is a small outlined button. Its tap area reaches past the outline to 44px. */
-  .cmp { position: relative; height: 32px; padding: 0 12px; border: 1px solid rgba(160, 230, 205, 0.35); border-radius: 999px; font: 600 13px var(--font); color: var(--text); gap: 5px; white-space: nowrap; transition: border-color .15s ease, color .15s ease; }
+  /* Compare is a small outlined pill. Its tap area reaches past the outline to 44px. */
+  .cmp { position: relative; height: 32px; padding: 0 var(--sp-12); border: 1px solid var(--line); border-radius: var(--r-pill); font: var(--fw-label) var(--fs-14) var(--font); color: var(--text); white-space: nowrap; transition: border-color .15s ease, color .15s ease; }
   .cmp::after { content: ""; position: absolute; inset: -6px -4px; }
   .cmp:hover { border-color: var(--mint); }
   .cmp[aria-pressed="true"] { background: var(--mint-soft); border-color: var(--mint); color: var(--mint); }
   @media (prefers-reduced-motion: reduce) { .frame, .frame img, .face { transition: none; } }
-  /* Small phones: the card is short, so the back drops its footnote to fit. */
-  @media (max-width: 380px) { .b-note { display: none; } }
+  /* Narrow cards (two across on a large phone, or a small phone): the back uses the smallest size and drops its footnote to fit. */
+  @media (max-width: 720px) { .back { padding: var(--sp-12) var(--sp-12) 0; } .b-sub, .back dl div, .b-link { font-size: var(--fs-12); } }
+  @media (min-width: 421px) and (max-width: 720px), (max-width: 380px) { .b-note { display: none; } }
 </style>

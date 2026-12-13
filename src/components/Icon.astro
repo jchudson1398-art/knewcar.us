@@ -1,6 +1,6 @@
 ---
 // Simple line icons (24px grid, stroke = currentColor).
-interface Props { name: "wallet" | "car" | "list" | "tag" | "shield" | "phone" | "question" | "heart" | "bookmark" | "check"; size?: number }
+interface Props { name: "wallet" | "car" | "list" | "tag" | "shield" | "phone" | "question" | "heart" | "bookmark" | "check" | "compare" | "search"; size?: number }
 const { name, size = 24 } = Astro.props;
 const paths: Record<Props["name"], string> = {
   wallet: "M3 7a2 2 0 0 1 2-2h12v4M3 7v10a2 2 0 0 0 2 2h14V9H5a2 2 0 0 1-2-2Zm13 6h.01",
@@ -13,6 +13,8 @@ const paths: Record<Props["name"], string> = {
   heart: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z",
   bookmark: "M7 3h10v18l-5-4-5 4V3Z",
   check: "M5 12.5l4.5 4.5L19 7.5",
+  compare: "M4 5h6v14H4V5Zm10 0h6v14h-6V5Z",
+  search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm9 2-4-4",
 };
 ---
 

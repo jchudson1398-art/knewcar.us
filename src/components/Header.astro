@@ -20,30 +20,31 @@ import Wordmark from "./Wordmark.astro";
   .top {
     position: fixed; inset: 0 0 auto 0; z-index: 50;
     background: rgba(4, 20, 15, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(160, 230, 205, 0.1);
+    border-bottom: 1px solid var(--rule);
   }
-  .bar { display: flex; align-items: center; gap: 40px; height: 72px; }
+  .bar { display: flex; align-items: center; gap: var(--sp-32); height: var(--header-h); }
   .home { display: flex; text-decoration: none; }
-  nav { display: flex; gap: 30px; }
-  nav a { color: var(--text); font-weight: 600; font-size: 15px; padding: 12px 0; }
+  nav { display: flex; gap: var(--sp-32); }
+  nav a { color: var(--text); font-weight: var(--fw-label); font-size: var(--fs-16); padding: var(--sp-12) 0; }
   nav a:hover { color: var(--mint); text-decoration: none; }
   .account {
-    margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px;
-    border: 1px solid rgba(232, 243, 238, 0.3); color: var(--text); font-weight: 600; font-size: 15px;
+    margin-left: auto; display: inline-flex; align-items: center; gap: var(--sp-8); min-height: 44px; padding: 0 var(--sp-16); border-radius: var(--r-12);
+    border: 1px solid var(--line); color: var(--text); font-weight: var(--fw-label); font-size: var(--fs-16);
   }
-  .account:hover { border-color: var(--mint); text-decoration: none; }
+  .account:hover { border-color: var(--text); text-decoration: none; }
   @media (max-width: 720px) {
-    .bar { gap: 14px; height: 64px; }
-    nav { gap: 16px; overflow-x: auto; scrollbar-width: none; }
+    .bar { gap: var(--sp-16); }
+    nav { gap: var(--sp-16); overflow-x: auto; scrollbar-width: none; }
     nav::-webkit-scrollbar { display: none; }
-    nav a { font-size: 14px; white-space: nowrap; }
+    nav a { font-size: var(--fs-14); white-space: nowrap; }
     nav a:nth-child(n + 3) { display: none; }
+    .account { font-size: var(--fs-14); }
   }
   @media (max-width: 420px) {
     nav a:nth-child(n + 2) { display: none; }
   }
   @media (max-width: 350px) {
     nav { display: none; }
-    .account { padding: 0 12px; }
+    .account { padding: 0 var(--sp-12); }
   }
 </style>

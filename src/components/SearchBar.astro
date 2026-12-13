@@ -24,20 +24,19 @@ const CAPS = [25000, 30000, 40000, 50000, 60000, 80000];
 
 <style>
   .search {
-    display: grid; grid-template-columns: minmax(0, 1fr) 220px auto; gap: 12px; width: 100%; padding: 12px; border-radius: 16px;
-    background: rgba(12, 38, 32, 0.9); border: 1px solid rgba(160, 230, 205, 0.16);
+    display: grid; grid-template-columns: minmax(0, 1fr) 220px auto; gap: var(--sp-12); width: 100%; padding: var(--sp-12); border-radius: var(--r-18);
+    background: var(--card);
   }
-  .field { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(232, 243, 238, 0.28); background: rgba(4, 20, 15, 0.6); color: var(--text); }
+  .field { display: flex; align-items: center; gap: var(--sp-12); min-height: 48px; padding: 0 var(--sp-16); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); color: var(--text); }
   .field:focus-within { border-color: var(--mint); box-shadow: 0 0 0 1px var(--mint); }
   .what svg { flex: none; color: var(--sub); }
-  input { flex: 1; min-width: 0; height: 50px; border: 0; background: transparent; color: var(--text); font: 500 16px var(--font); }
+  input { flex: 1; min-width: 0; height: 46px; border: 0; background: transparent; color: var(--text); font: var(--fw-body) var(--fs-16) var(--font); }
   input::placeholder { color: var(--sub); }
   input:focus, select:focus { outline: none; }
   .cap { flex-direction: column; align-items: stretch; justify-content: center; gap: 0; cursor: pointer; }
-  .cap span { font-size: 11px; font-weight: 600; color: var(--sub); line-height: 1.2; }
-  select { width: 100%; border: 0; background: transparent; color: var(--text); font: 600 16px var(--font); padding: 0; margin-left: -4px; cursor: pointer; }
-  select option { color: #04140f; }
-  .btn { min-height: 52px; border-radius: 10px; padding: 0 28px; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  @media (max-width: 720px) { .search { grid-template-columns: minmax(0, 1fr) auto; } .what { grid-column: 1 / -1; } }
+  .cap span { font-size: var(--fs-12); font-weight: var(--fw-label); color: var(--sub); line-height: 1.2; }
+  select { width: 100%; border: 0; background: transparent; color: var(--text); font: var(--fw-label) var(--fs-16) var(--font); padding: 0; margin-left: calc(var(--sp-4) * -1); cursor: pointer; }
+  select option { color: var(--ground); }
+  .btn { padding: 0 var(--sp-32); }
+  @media (max-width: 720px) { .search { grid-template-columns: minmax(0, 1fr) auto; } .what { grid-column: 1 / -1; } .btn { padding: 0 var(--sp-24); } }
 </style>
