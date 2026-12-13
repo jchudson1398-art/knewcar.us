@@ -109,6 +109,8 @@ h3 { font-size: var(--fs-20); line-height: 1.25; letter-spacing: -0.01em; }
 /* Page heading band for inner pages. */
 .page-head { padding: calc(var(--header-h) + var(--sp-32)) 0 var(--sp-32); }
 .page-head + .section { margin-top: 0; }
+.page-head.compact { padding: calc(var(--header-h) + var(--sp-16)) 0 var(--sp-16); }
+.page-head.compact .lead { max-width: none; }
 .fine { color: var(--faint); font-size: var(--fs-14); line-height: 1.5; }
 
 /* Buttons. One solid mint button on a screen; the rest are outlined. Only the solid one glows. */
