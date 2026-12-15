@@ -1,6 +1,7 @@
 // Official EPA fuel economy and electric range, from src/data/mpg.json (built by scripts/build-mpg.py from
 // fueleconomy.gov). Shown like a window sticker: one set of numbers per version, never a range (Jacob, 2026-11-29).
 import data from "../data/mpg.json";
+import byIdData from "../data/mpg-by-id.json";
 import type { Config } from "./catalog";
 
 export interface Sticker {
@@ -18,6 +19,8 @@ const D = data as unknown as {
   configs: Record<string, Sticker>;
   estimates: Record<string, (Sticker & { estimate: "leastEfficient" }) | { estimate: "owner"; text: string }>;
 };
+/** Lines by configuration id for the configurations mpg.json leaves out (scripts/build-mpg-by-id.py). */
+const BY_ID = byIdData as unknown as Record<string, (Sticker & { estimate?: "leastEfficient" | "sameCar" }) | { estimate: "owner"; text: string }>;
 /** Where a model's numbers come from, when not the EPA file. */
 export const extraFor = (key: string): Extra | null => (D.models[key] && !D.models[key].years ? D.models[key] : null);
 
@@ -39,11 +42,22 @@ export const epaFor = (key: string, c: Config): Sticker | null => D.configs[`${k
 export function mpgLine(key: string, c: Config): { label: string; text: string; estimated: boolean } | null {
   const exact = epaFor(key, c);
   if (exact) return { label: exact.source ? `${exact.source} EPA est.` : "EPA", text: stickerLine(exact), estimated: false };
-  const e = D.estimates?.[`${key}|${c.year}|${c.trim}|${c.drive ?? ""}|${c.body ?? ""}`];
+  const e = D.estimates?.[`${key}|${c.year}|${c.trim}|${c.drive ?? ""}|${c.body ?? ""}`] ?? BY_ID[c.id];
   if (!e) return null;
+  if (!e.estimate) return { label: "EPA", text: stickerLine(e), estimated: false };
   if (e.estimate === "owner") return { label: "MPG", text: e.text, estimated: true };
   return { label: "MPG", text: `Est. ${stickerLine(e)}`, estimated: true };
 }
+
+/** Shown where a configuration has no figure of any kind. */
+export const NO_MPG = "No EPA rating yet";
+/** The one fuel economy line on the front of a configuration card and in a configuration row: "EPA 29 city / 37 hwy / 32 combined MPG", "Est. …", or NO_MPG. */
+export function mpgFront(key: string, c: Config): string {
+  const line = mpgLine(key, c);
+  return !line ? NO_MPG : line.estimated ? line.text : `${line.label} ${line.text}`;
+}
+/** 1: the configuration's own EPA figure; 2: an estimate labelled "Est."; 0: none. */
+export const mpgKind = (key: string, c: Config): 0 | 1 | 2 => { const line = mpgLine(key, c); return !line ? 0 : line.estimated ? 2 : 1; };
 
 /** Sticker numbers as short pairs, for example [["City", "29 MPG"], ["Highway", "37 MPG"], ["Combined", "32 MPG"]]. */
 export function stickerParts(s: Sticker): [string, string][] {

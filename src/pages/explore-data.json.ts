@@ -14,7 +14,7 @@
 // Numbers that point into a list are -1 when there is none; a missing MSRP is 0. mpg kind: 0 none, 1 the exact EPA
 // sticker for the build, 2 an estimate (lib/mpg.ts mpgLine).
 import { CATALOG, CONFIGS, id8, siblingRange } from "../lib/catalog";
-import { epaFor, mpgLine } from "../lib/mpg";
+import { mpgLine } from "../lib/mpg";
 
 export const GET = () => {
   const lists: Record<string, string[]> = { makes: [], types: [], fuels: [], drives: [], bodies: [], s: [] };
@@ -33,9 +33,13 @@ export const GET = () => {
     const others = config.msrp ? null : siblingRange(config);
     if (others) r[`${index.get(car.key)}|${config.year}`] = [others.low, others.high, others.year ?? 0];
     return [index.get(car.key), config.year, config.trim, at("drives", config.drive), at("bodies", config.body), config.msrp ?? 0, config.img,
-      at("s", line?.label), at("s", line?.text), epaFor(car.key, config) ? 1 : line?.estimated ? 2 : 0,
+      at("s", line?.label), at("s", line?.text), !line ? 0 : line.estimated ? 2 : 1,
       id8(config), config.dest ?? 0, ...(config.prov ? [1] : [])];
   });
+  // The count of each kind of fuel economy line, printed by the build. They add up to every configuration.
+  const kinds = [0, 0, 0];
+  for (const row of c) kinds[row[9] as number]++;
+  console.log(`\nfuel economy lines: ${kinds[1]} EPA + ${kinds[2]} "Est." + ${kinds[0]} with none = ${c.length} configurations`);
   const n = Object.fromEntries(CONFIGS.filter(({ config }) => config.note).map(({ config }) => ["i" + id8(config), config.note]));
   return new Response(JSON.stringify({ ...lists, m, c, r, n }), { headers: { "Content-Type": "application/json" } });
 };

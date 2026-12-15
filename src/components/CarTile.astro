@@ -4,7 +4,7 @@
 // verified MSRP of its own shows the range of the model's other versions, worded as a range. No payments or offers.
 // Clicking a model card opens the model's page. Clicking a configuration card flips it over to show that build's
 // details, with a link on the back to the model's page (Jacob, 2026-11-29). Without JavaScript every card is a link.
-import { epaFor, mpgLine } from "../lib/mpg";
+import { mpgFront, mpgKind, mpgLine } from "../lib/mpg";
 import { CONFIGS, carImage, carName, carSearchText, carUrl, configPrice, modelPrice, modelRange, money, othersWord, priceText, rangeText, siblingRange, trimImage, type Car, type Config } from "../lib/catalog";
 interface Props { car: Car; trim?: Car["trims"][number]; config?: Config; eager?: boolean; hide?: boolean }
 const { car, trim, config, eager = false, hide = false } = Astro.props;
@@ -55,6 +55,7 @@ const facts: [string, string][] = config
       <button type="button" class="save" data-save={car.key} aria-pressed="false" aria-label={`Save ${carName(car)}`}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg></button>
     </div>
     <p class="sub">{sub}</p>
+    <p class="mpg" hidden={!config}>{config ? mpgFront(car.key, config) : ""}</p>
     <div class="row">
       <p class={label.amount ? "price" : "price none"}><span class="amt">{label.amount}</span> <span class="unit">{label.unit}</span></p>
       <button type="button" class="cmp" data-compare={car.key} data-compare-short aria-pressed="false">Compare</button>
@@ -68,7 +69,7 @@ const facts: [string, string][] = config
         <p class="b-sub">{sub}</p>
       </div>
       <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      <p class="b-note">MSRP excludes destination.{config && (epaFor(car.key, config) ? " EPA fuel economy for this build." : mpgLine(car.key, config)?.estimated ? " Est. = estimated: the least efficient EPA version of this model, or owner figures where the EPA does not rate it." : "")}</p>
+      <p class="b-note">MSRP excludes destination.{config && (mpgKind(car.key, config) === 1 ? " EPA fuel economy for this build." : mpgKind(car.key, config) === 2 ? " Est. = estimated: the least efficient EPA version of this model, or owner figures where the EPA does not rate it." : "")}</p>
       <div class="b-actions">
         <a class="b-link" href={carUrl(car)}>See all {car.configs} configurations <span aria-hidden="true">→</span></a>
         <button type="button" class="b-back" data-unflip aria-label={`Back to the photo of ${full}`}>Back</button>
@@ -141,6 +142,9 @@ const facts: [string, string][] = config
   h3 { font-size: var(--fs-16); font-weight: var(--fw-label); line-height: 1.25; letter-spacing: -0.01em; min-width: 0; overflow-wrap: anywhere; }
   h3 a { color: var(--text); }
   .sub { margin: 0 0 var(--sp-4); font-size: var(--fs-14); line-height: 1.4; color: var(--sub); overflow-wrap: anywhere; }
+  /* Fuel economy on the front of a configuration card: fine print, free to wrap, never cut short. */
+  .mpg { margin: 0 0 var(--sp-4); font-size: var(--fs-12); line-height: 1.4; color: var(--faint); }
+  .mpg[hidden] { display: none; }
   .price { margin: 0; min-width: 0; font-size: var(--fs-18); line-height: 1.25; font-weight: var(--fw-head); letter-spacing: -0.01em; }
   .price .amt { white-space: nowrap; }
   .price .unit { font-size: var(--fs-12); font-weight: var(--fw-body); letter-spacing: 0; color: var(--faint); white-space: nowrap; }

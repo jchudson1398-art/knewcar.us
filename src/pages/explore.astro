@@ -294,6 +294,10 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       const cmp = t.querySelector<HTMLElement>("[data-compare]")!;
       cmp.dataset.compare = it.key; cmp.setAttribute("aria-pressed", "false");
       set(t.querySelector(".sub"), it.sub);
+      // Fuel economy on the front of a configuration card (the same line as lib/mpg.ts mpgFront).
+      const mpg = t.querySelector<HTMLElement>(".mpg")!;
+      mpg.hidden = it.kind !== "config";
+      set(mpg, it.kind !== "config" ? "" : !it.mpgText ? "No EPA rating yet" : it.mpgKind === 1 ? `${it.mpgLabel} ${it.mpgText}` : it.mpgText);
       // The price line (the same wording as lib/catalog.ts): a build's own MSRP; a model's low and high; for a build
       // with no verified MSRP, the range of the model's other versions, worded as a range; or that none is verified.
       const span = (low: number, high: number) => (low === high ? money(low) : `${money(low)} to ${money(high)}`);

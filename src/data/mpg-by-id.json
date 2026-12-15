@@ -1,0 +1,705 @@
+{
+"008d2e73-1ba0-1920-0423-5784a9e5e240": {
+"estimate": "owner",
+"text": "Est. 12\u201313 MPG combined / 16\u201317 MPG highway (6.6L gas V8, unloaded)"
+},
+"0206f4bb-9808-0803-57dd-bc03082ef658": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"0270f8cf-16ce-5872-a4ac-ccf844a98afa": {
+"city": 14,
+"combined": 16,
+"estimate": "leastEfficient",
+"highway": 18,
+"kind": "gas",
+"name": "Escalade 4WD"
+},
+"0403ed01-8389-5f8c-8788-df90c7f75928": {
+"city": 26,
+"combined": 27,
+"estimate": "sameCar",
+"highway": 28,
+"kind": "gas",
+"name": "Encore GX AWD"
+},
+"0934bd45-fe01-5acc-9377-1c02641f0a0b": {
+"city": 19,
+"combined": 21,
+"estimate": "sameCar",
+"highway": 24,
+"kind": "hybrid",
+"name": "AMG GT 43 4matic Plus"
+},
+"0b2aa00c-d0c4-5872-825b-a74cadebcf2a": {
+"estimate": "leastEfficient",
+"kind": "electric",
+"mpge": 112,
+"name": "ES 500e AWD (21 inch Wheels)",
+"rangeMiles": 272
+},
+"0c8f1d7f-2194-5914-b277-8f740a3e1549": {
+"city": 29,
+"combined": 30,
+"estimate": "sameCar",
+"highway": 31,
+"kind": "gas",
+"name": "Encore GX FWD"
+},
+"0e6d7ddf-45dd-88b8-727f-cd2095fae24b": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"0f43a57c-2c07-7d1c-c620-7776df8e3b17": {
+"estimate": "owner",
+"text": "Est. 13\u201315 MPG combined (Unloaded)"
+},
+"10a72281-1cf5-9567-a9e3-3316d1e9af85": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"11ea8022-f728-522e-93bb-c97c004fbef2": {
+"estimate": "leastEfficient",
+"kind": "electric",
+"mpge": 121,
+"name": "ES 350e (21 inch Wheels)",
+"rangeMiles": 292
+},
+"11fb66ef-f712-fb1f-983f-8728f21273b1": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"1e761a01-8161-26e8-c876-61ec8c0c63d5": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"21e2bafc-3f0b-cb04-6556-1be6c4c64aff": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"2b68babb-00ea-5687-9bd9-26b9b6d85893": {
+"city": 22,
+"combined": 25,
+"electricRangeMiles": 34,
+"highway": 28,
+"kind": "plugIn",
+"mpge": 68
+},
+"2cfdde2e-77b2-5770-bb9f-78cb9409cbcb": {
+"city": 15,
+"combined": 17,
+"estimate": "sameCar",
+"highway": 19,
+"kind": "gas",
+"name": "Escalade 2WD"
+},
+"2e90483a-161a-5c91-b5a8-72b465087a97": {
+"cityMpge": 58,
+"estimate": "leastEfficient",
+"highwayMpge": 46,
+"kind": "electric",
+"kwhPer100Miles": 65.1464,
+"mpge": 52,
+"name": "Hummer EV Pickup 3X AWD (2025)",
+"rangeMiles": 312
+},
+"2eb5b204-6449-4aac-f7dd-d1b17176a053": {
+"estimate": "owner",
+"text": "Est. 12\u201313 MPG combined / 16\u201317 MPG highway (6.6L gas V8, unloaded)"
+},
+"304eeed6-4b30-d180-1c2a-1e97c7c762e7": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"30dfcc4f-ac3b-50d5-a7d9-e24889050d35": {
+"estimate": "leastEfficient",
+"kind": "electric",
+"mpge": 112,
+"name": "ES 500e AWD (21 inch Wheels)",
+"rangeMiles": 272
+},
+"3166aab9-e127-e7e3-df86-cdac101dc9c1": {
+"estimate": "owner",
+"text": "Est. 13\u201315 MPG combined (Unloaded)"
+},
+"323ea1be-0d6d-564c-9188-18d17f927985": {
+"estimate": "leastEfficient",
+"kind": "electric",
+"mpge": 72,
+"name": "Charger Daytona Scat Pack AWD 325/35ZR20 Rear",
+"rangeMiles": 223
+},
+"3264fdbc-7370-4409-89d3-5a41cdbe49a8": {
+"fuel": "hydrogen",
+"kind": "electric",
+"mpge": 72,
+"name": "Mirai",
+"rangeMiles": 402
+},
+"34898269-4ce7-bbac-c426-681cac70c3b7": {
+"estimate": "owner",
+"text": "Est. 12\u201313 MPG combined / 16\u201317 MPG highway (6.6L gas V8, unloaded)"
+},
+"34cd0639-3889-5a7b-a2c2-aa770672d390": {
+"city": 17,
+"combined": 19,
+"estimate": "sameCar",
+"highway": 22,
+"kind": "hybrid",
+"name": "GV80 MHEV"
+},
+"37e3a422-e6cb-5ba7-8bf7-55cc609d7e04": {
+"estimate": "leastEfficient",
+"kind": "electric",
+"mpge": 121,
+"name": "ES 350e (21 inch Wheels)",
+"rangeMiles": 292
+},
+"3d9a366c-9705-b4d3-6828-e81e15e3f065": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"3f9bb278-3b46-dec7-7c66-59fb18841145": {
+"estimate": "owner",
+"text": "Est. 13\u201315 MPG combined (Unloaded)"
+},
+"3fd02b7f-f98a-8889-fbb3-a6014afb4ca1": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"405d79bd-e921-0365-0fb2-c8b98c3551b0": {
+"estimate": "owner",
+"text": "Est. 12\u201313 MPG combined / 16\u201317 MPG highway (6.6L gas V8, unloaded)"
+},
+"4073f3ed-ab56-b345-b0e2-c7753f7c3ed9": {
+"estimate": "owner",
+"text": "Est. 12\u201313 MPG combined / 16\u201317 MPG highway (6.6L gas V8, unloaded)"
+},
+"4113846c-1b01-ceca-1946-36316bb9180a": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"484d99b3-5f0b-553e-ab7b-4e06a6fb0582": {
+"estimate": "leastEfficient",
+"kind": "electric",
+"mpge": 112,
+"name": "ES 500e AWD (21 inch Wheels)",
+"rangeMiles": 272
+},
+"4af79961-f680-55a6-8b72-39d723ba0460": {
+"estimate": "leastEfficient",
+"kind": "electric",
+"mpge": 72,
+"name": "Charger Daytona Scat Pack AWD 325/35ZR20 Rear",
+"rangeMiles": 223
+},
+"4d110578-a665-5bb1-9f1b-1d8f6ac93462": {
+"city": 23,
+"combined": 24,
+"electricRangeMiles": 35,
+"highway": 26,
+"kind": "plugIn",
+"mpge": 70
+},
+"53412998-3430-4bf3-20e8-0ea3d27d9719": {
+"estimate": "owner",
+"text": "Est. 13\u201315 MPG combined (Unloaded)"
+},
+"582d737b-58c7-29cb-4b89-b1bf035e6234": {
+"estimate": "owner",
+"text": "Est. 12\u201313 MPG combined / 16\u201317 MPG highway (6.6L gas V8, unloaded)"
+},
+"5aacae5d-fd59-b115-e9ce-7d6fdfdce9c8": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"5b26682f-c1f9-74b9-13c4-ca9ddc566478": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"5bae3494-281d-52cc-bf99-0503cde31375": {
+"estimate": "leastEfficient",
+"kind": "electric",
+"mpge": 72,
+"name": "Charger Daytona Scat Pack AWD 325/35ZR20 Rear",
+"rangeMiles": 223
+},
+"5da439fb-9e3d-506e-945a-b4c484f0f262": {
+"estimate": "leastEfficient",
+"kind": "electric",
+"mpge": 75,
+"name": "Charger Daytona Scat Pack AWD 325/35ZR20 Rear",
+"rangeMiles": 231
+},
+"6269dfa7-4985-a99e-d0e5-c6b5a39cbbb0": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"6303b67e-d1bc-5bcc-bda6-ae3f3a85d577": {
+"estimate": "leastEfficient",
+"kind": "electric",
+"mpge": 121,
+"name": "ES 350e (21 inch Wheels)",
+"rangeMiles": 292
+},
+"65e132a4-4b53-85a1-a4c7-5fbb1d7efef4": {
+"estimate": "owner",
+"text": "Est. 12\u201313 MPG combined / 16\u201317 MPG highway (6.6L gas V8, unloaded)"
+},
+"67c9a684-2156-5772-9ea9-e14ab094067f": {
+"city": 26,
+"combined": 30,
+"estimate": "sameCar",
+"highway": 36,
+"kind": "hybrid",
+"name": "CLA250"
+},
+"69cb889b-59c9-579c-8686-7791b755c36e": {
+"city": 14,
+"combined": 16,
+"estimate": "sameCar",
+"highway": 18,
+"kind": "gas",
+"name": "Escalade 4WD"
+},
+"6bf5b008-d35a-5dbc-ad4b-707e8700345b": {
+"city": 17,
+"combined": 19,
+"estimate": "sameCar",
+"highway": 22,
+"kind": "hybrid",
+"name": "GV80 MHEV"
+},
+"6bf6c7b6-6f6b-51c9-812d-15620760dd2c": {
+"city": 21,
+"combined": 22,
+"electricRangeMiles": 40,
+"highway": 23,
+"kind": "plugIn",
+"mpge": 60
+},
+"6c746993-6bdf-964e-9070-9080bea459c2": {
+"estimate": "owner",
+"text": "Est. 12\u201313 MPG combined / 16\u201317 MPG highway (6.6L gas V8, unloaded)"
+},
+"6ff40315-3a38-fe9e-488b-244e40eff660": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"73bcb206-d661-e2a9-05b2-fba41c8ff3d0": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"75762546-98fa-be09-1c91-c1b5ba0f8328": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"79858894-00c6-8ce8-956d-51359695e38e": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"7b780146-ee61-5065-04ff-807888c13c07": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"7cd9e9b7-b9b8-5dfd-be8a-d373a48de025": {
+"city": 17,
+"combined": 19,
+"estimate": "sameCar",
+"highway": 22,
+"kind": "hybrid",
+"name": "GV80 MHEV"
+},
+"7f3c88ad-2b8f-5919-905f-ca79a0aca157": {
+"city": 14,
+"combined": 16,
+"estimate": "sameCar",
+"highway": 18,
+"kind": "gas",
+"name": "Escalade 4WD"
+},
+"807f4b96-72c7-5efe-8171-da4cbc024dd9": {
+"city": 22,
+"combined": 25,
+"estimate": "sameCar",
+"highway": 29,
+"kind": "hybrid",
+"name": "AMG CLA35 4matic"
+},
+"80d16596-39e5-570e-8a8a-293b241a135f": {
+"estimate": "leastEfficient",
+"kind": "electric",
+"mpge": 121,
+"name": "ES 350e (21 inch Wheels)",
+"rangeMiles": 292
+},
+"8280acd9-598a-0afd-5b03-1eb4335a1784": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"828e9a19-b3fd-5e29-9101-1349408b4986": {
+"estimate": "sameCar",
+"kind": "electric",
+"mpge": 118,
+"name": "CLA350 4matic with EQ Tech",
+"rangeMiles": 312
+},
+"8af28760-e562-50c3-9ebf-52f2fcc50766": {
+"city": 14,
+"combined": 16,
+"estimate": "sameCar",
+"highway": 18,
+"kind": "gas",
+"name": "Escalade 4WD"
+},
+"8f917b2e-7892-5575-a04d-5faad3832d18": {
+"city": 11,
+"combined": 13,
+"estimate": "sameCar",
+"highway": 17,
+"kind": "gas",
+"name": "Escalade V AWD"
+},
+"929c9e07-4fd8-f1b1-e605-6fb7fed4cf27": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"93bcf170-9f69-75a4-e324-e186fcb4badf": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"992b4d3b-f0fd-5a2d-9e35-2998796136ce": {
+"city": 19,
+"combined": 21,
+"estimate": "sameCar",
+"highway": 24,
+"kind": "hybrid",
+"name": "AMG GT 53 4matic Plus"
+},
+"9f36f031-5446-50f0-8f8c-4acccad6d47b": {
+"city": 15,
+"combined": 17,
+"estimate": "sameCar",
+"highway": 19,
+"kind": "gas",
+"name": "Escalade 2WD"
+},
+"a1d00f0d-1975-59f7-b8cd-35e6ed6c0695": {
+"city": 14,
+"combined": 16,
+"estimate": "sameCar",
+"highway": 18,
+"kind": "gas",
+"name": "Escalade 4WD"
+},
+"a21998d6-0308-5546-a282-17bede5d0c4e": {
+"cityMpge": 58,
+"estimate": "leastEfficient",
+"highwayMpge": 46,
+"kind": "electric",
+"kwhPer100Miles": 65.1464,
+"mpge": 52,
+"name": "Hummer EV SUV 3X AWD (2025)",
+"rangeMiles": 312
+},
+"a42cf4bd-2dca-2e83-5ed4-7d21d558c608": {
+"estimate": "owner",
+"text": "Est. 12\u201313 MPG combined / 16\u201317 MPG highway (6.6L gas V8, unloaded)"
+},
+"a48304ae-582e-51e3-b748-5fa4bffcfef7": {
+"cityMpge": 58,
+"estimate": "leastEfficient",
+"highwayMpge": 46,
+"kind": "electric",
+"kwhPer100Miles": 65.1464,
+"mpge": 52,
+"name": "Hummer EV SUV 3X AWD (2025)",
+"rangeMiles": 312
+},
+"a5b59742-b0a8-7e86-eda9-52f0ba07cb3a": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"a8cbe8e5-8fa3-3321-8f66-01f97e5de813": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"a9a44529-e754-528a-4547-6125dbeaed9e": {
+"estimate": "owner",
+"text": "Est. 12\u201313 MPG combined / 16\u201317 MPG highway (6.6L gas V8, unloaded)"
+},
+"aaf781a3-cce2-5b68-af26-06c183555001": {
+"city": 29,
+"combined": 30,
+"estimate": "sameCar",
+"highway": 31,
+"kind": "gas",
+"name": "Encore GX FWD"
+},
+"ae0ffa3f-f61e-5566-98b6-aef99576bfc8": {
+"city": 14,
+"combined": 16,
+"estimate": "sameCar",
+"highway": 18,
+"kind": "gas",
+"name": "Escalade 4WD"
+},
+"b31baf7c-7b47-56d5-9e99-eb0bb8162003": {
+"estimate": "leastEfficient",
+"kind": "electric",
+"mpge": 112,
+"name": "ES 500e AWD (21 inch Wheels)",
+"rangeMiles": 272
+},
+"b3227c5a-6d16-a579-7a60-350835ef4caf": {
+"estimate": "owner",
+"text": "Est. 12\u201313 MPG combined / 16\u201317 MPG highway (6.6L gas V8, unloaded)"
+},
+"b5c55dc4-e716-55f8-a8f6-9128448c0008": {
+"kind": "electric",
+"mpge": 71,
+"name": "G 580 with EQ Technology",
+"rangeMiles": 249
+},
+"b79cd68d-0eb7-21f2-c3b1-85c34eb3b46f": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"b80e8241-45e7-60c3-7988-c01071aa4261": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"b85279af-d247-530a-9f00-15dbb6c1e243": {
+"city": 16,
+"combined": 19,
+"estimate": "leastEfficient",
+"highway": 22,
+"kind": "gas",
+"name": "GV80 AWD"
+},
+"b900d224-ea14-5a23-a284-3f7037031938": {
+"city": 15,
+"combined": 17,
+"estimate": "sameCar",
+"highway": 19,
+"kind": "gas",
+"name": "Escalade 2WD"
+},
+"bd87ee9d-a5a2-5f8c-b28e-7ebe918740f3": {
+"city": 15,
+"combined": 17,
+"estimate": "sameCar",
+"highway": 19,
+"kind": "gas",
+"name": "Escalade 2WD"
+},
+"be1d8c46-9651-5de9-9b1d-03a5272cfeb1": {
+"city": 14,
+"combined": 16,
+"estimate": "leastEfficient",
+"highway": 18,
+"kind": "gas",
+"name": "Escalade 4WD"
+},
+"bf01b018-120f-ad0f-c6f3-e08d40741e1e": {
+"estimate": "owner",
+"text": "Est. 12\u201313 MPG combined / 16\u201317 MPG highway (6.6L gas V8, unloaded)"
+},
+"c0b6c204-914d-5e61-9b77-5f1dcac0fbaf": {
+"city": 17,
+"combined": 19,
+"estimate": "sameCar",
+"highway": 22,
+"kind": "hybrid",
+"name": "GV80 MHEV"
+},
+"c1aaf77f-8a7b-f1f6-9b76-047ca46a6f04": {
+"estimate": "owner",
+"text": "Est. 13\u201315 MPG combined (Unloaded)"
+},
+"c822c338-6c2b-d92d-837a-5b017a99559a": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"c891c008-92d9-531f-9973-4f6570a6f24f": {
+"estimate": "sameCar",
+"kind": "electric",
+"mpge": 118,
+"name": "CLA350 4matic with EQ Tech",
+"rangeMiles": 312
+},
+"c9761340-4917-be8e-a30c-a4199acf36e6": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"c97d6d62-6a0b-5a6a-873e-508b8028f11f": {
+"estimate": "leastEfficient",
+"kind": "electric",
+"mpge": 109,
+"name": "CLA250 Plus with EQ Tech",
+"rangeMiles": 317
+},
+"c98f5061-f27d-590c-f3f5-b9135bc2b148": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"caa396bf-62ab-3109-a00e-0dcf46578a9e": {
+"estimate": "owner",
+"text": "Est. 13\u201315 MPG combined (Unloaded)"
+},
+"cbdabf0b-b31b-57b1-a051-e8c0ac2b48a7": {
+"city": 14,
+"combined": 16,
+"estimate": "sameCar",
+"highway": 18,
+"kind": "gas",
+"name": "Escalade 4WD"
+},
+"cbdb09df-5cde-e93b-3a43-51144d567d0e": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"d29df558-ff96-5bad-a2f4-1959b4efd623": {
+"estimate": "leastEfficient",
+"kind": "electric",
+"mpge": 72,
+"name": "Charger Daytona Scat Pack AWD 325/35ZR20 Rear",
+"rangeMiles": 223
+},
+"d3a899a0-2083-27fb-c891-f060dadf1fed": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"d417412f-6316-5979-bbf2-06bcc9d6268c": {
+"city": 26,
+"combined": 27,
+"estimate": "sameCar",
+"highway": 28,
+"kind": "gas",
+"name": "Encore GX AWD"
+},
+"d4bfc6b0-87ba-1118-457c-9df728e8f786": {
+"estimate": "owner",
+"text": "Est. 12\u201313 MPG combined / 16\u201317 MPG highway (6.6L gas V8, unloaded)"
+},
+"d717fabd-5b95-56a3-a03f-373bdb041e2f": {
+"city": 15,
+"combined": 17,
+"estimate": "sameCar",
+"highway": 21,
+"kind": "gas",
+"name": "AMG GT 63 4matic Plus"
+},
+"dcde9349-ee17-52f7-978e-a5107055d4b2": {
+"city": 15,
+"combined": 17,
+"estimate": "sameCar",
+"highway": 19,
+"kind": "gas",
+"name": "Escalade 2WD"
+},
+"dd574841-8d62-5331-9e17-0bcbb5353804": {
+"city": 25,
+"combined": 29,
+"estimate": "sameCar",
+"highway": 34,
+"kind": "hybrid",
+"name": "CLA250 4matic"
+},
+"e18f6cf5-967e-5cf2-87d9-c9888ab23a7f": {
+"city": 29,
+"combined": 33,
+"estimate": "sameCar",
+"highway": 39,
+"kind": "hybrid",
+"name": "CLA 220"
+},
+"e27618bc-dd83-58cd-a5d7-707dc3cef833": {
+"city": 11,
+"combined": 13,
+"estimate": "sameCar",
+"highway": 17,
+"kind": "gas",
+"name": "Escalade V AWD"
+},
+"e68af16a-3b80-567f-fa60-2c26b0a7539e": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"e6ce02c0-80cf-5d86-985e-33e91073d0a0": {
+"city": 14,
+"combined": 16,
+"estimate": "sameCar",
+"highway": 18,
+"kind": "gas",
+"name": "Escalade 4WD"
+},
+"e89c293d-ec18-5eef-a588-488e7c3c6acf": {
+"estimate": "leastEfficient",
+"kind": "electric",
+"mpge": 75,
+"name": "Charger Daytona Scat Pack AWD 325/35ZR20 Rear",
+"rangeMiles": 231
+},
+"ea106686-8aed-5131-97c0-0e5f44168d47": {
+"cityMpge": 58,
+"estimate": "leastEfficient",
+"highwayMpge": 46,
+"kind": "electric",
+"kwhPer100Miles": 65.1464,
+"mpge": 52,
+"name": "Hummer EV Pickup 3X AWD (2025)",
+"rangeMiles": 312
+},
+"eac8791a-7a18-5491-a6e5-44d1c422d7cd": {
+"city": 29,
+"combined": 30,
+"estimate": "sameCar",
+"highway": 31,
+"kind": "gas",
+"name": "Encore GX FWD"
+},
+"ed5d2eb0-3148-52b2-b0a3-342c2a922b15": {
+"city": 14,
+"combined": 16,
+"estimate": "sameCar",
+"highway": 18,
+"kind": "gas",
+"name": "Escalade 4WD"
+},
+"ee0b5656-40fd-56e5-9d46-2765b514e581": {
+"estimate": "leastEfficient",
+"kind": "electric",
+"mpge": 109,
+"name": "CLA250 Plus with EQ Tech",
+"rangeMiles": 317
+},
+"f37dc039-111d-6ac0-40ec-fc4394b16f28": {
+"estimate": "owner",
+"text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"f54a255c-4521-52bc-a00c-1727bccb23c2": {
+"city": 14,
+"combined": 16,
+"estimate": "sameCar",
+"highway": 18,
+"kind": "gas",
+"name": "Escalade 4WD"
+},
+"f668fd78-fd2e-5d76-84d2-5013791b6245": {
+"city": 17,
+"combined": 19,
+"estimate": "leastEfficient",
+"highway": 22,
+"kind": "gas",
+"name": "GV80 AWD"
+},
+"f681e0fd-4a58-54d7-a2af-7fb3a8fe47b8": {
+"city": 26,
+"combined": 27,
+"estimate": "sameCar",
+"highway": 28,
+"kind": "gas",
+"name": "Encore GX AWD"
+}
+}
