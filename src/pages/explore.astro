@@ -87,6 +87,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       <button type="button" class="clear" data-clear hidden>Clear search</button>
     </div>
 
+    <p class="fine pay-note" data-pay-note hidden><span data-pay-note-text></span> <button type="button" data-my-numbers>Change my numbers</button></p>
     <div class="car-grid" data-grid></div>
     <!-- Patterns for the script to copy. A hidden block, not a template element, so the card's own script still runs. -->
     <div hidden aria-hidden="true">
@@ -123,6 +124,8 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
 
 <style>
   .results { display: flex; flex-direction: column; gap: var(--sp-16); }
+  .pay-note { margin: 0; }
+  .pay-note button { padding: 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
   .filters { display: grid; gap: var(--sp-8); }
   .frow { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
   .flabel { font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--faint); line-height: 40px; }
@@ -187,14 +190,18 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
 <script>
   // Search, filters, sort and the cards themselves. The cars come from /explore-data.json (see explore-data.json.ts),
   // loaded once; only the cards on screen exist in the page, and more are added as the shopper scrolls.
+  import { isPlus } from "../lib/plus";
+  import { payer } from "../lib/card-pay";
   type Row = (string | number)[];
-  interface Data { makes: string[]; types: string[]; fuels: string[]; drives: string[]; bodies: string[]; s: string[]; m: Row[]; c: Row[]; r: Record<string, number[]> }
+  interface Data { makes: string[]; types: string[]; fuels: string[]; drives: string[]; bodies: string[]; s: string[]; m: Row[]; c: Row[]; r: Record<string, number[]>; n?: Record<string, string>; f?: Record<string, number> }
   /** One card's worth of facts, for a build or for a model. */
   interface Item {
     kind: "config" | "model"; key: string; make: string; model: string; year: number; type: string; fuel: string;
     drives: string[]; price: number; sub: string; text: string; nameSort: string; luck: number;
     trim?: string; drive?: string; body?: string; img?: string; mpgLabel?: string; mpgText?: string; mpgKind?: number; id8?: string;
     from: number; to: number; configs: number;
+    /** A build's destination charge (0 when none is recorded), and the highest MSRP among the builds folded into its card, if any. */
+    dest?: number; top?: number;
     /** With no MSRP of its own: the low, high and model year (or 0) of the range to show instead. See explore-data.json.ts. */
     alt?: number[];
   }
@@ -260,7 +267,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
         const fuel = car.fuel === "Hybrid available" ? (/hybrid|phev|plug-in|i-force max/i.test(trim) ? "Hybrid" : "") : car.fuel;
         out.push({ kind: "config", key: car.key, make: car.make, model: car.model, year, type: car.type, fuel, drives: dr ? [dr] : [], price: Number(r[5]), sub,
           text: `${car.search} ${year} ${trim} ${dr} ${body}`.toLowerCase(), nameSort: `${car.make} ${car.model} ${9999 - year} ${sub}`, luck: Math.random(),
-          trim, drive: dr, body, img: String(r[6]), mpgLabel: pick(d.s, r[7]), mpgText: pick(d.s, r[8]), mpgKind: Number(r[9]), id8: String(r[10]), from: car.from, to: car.to, configs: car.configs,
+          trim, drive: dr, body, img: String(r[6]), mpgLabel: pick(d.s, r[7]), mpgText: pick(d.s, r[8]), mpgKind: Number(r[9]), id8: String(r[10]), dest: Number(r[11]) || 0, top: d.f?.["i" + r[10]], from: car.from, to: car.to, configs: car.configs,
           alt: Number(r[5]) ? undefined : d.r[`${r[0]}|${year}`] });
       }
       models.forEach((car, i) => {
@@ -272,6 +279,28 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     }
 
     const set = (el: Element | null, text: string) => { if (el) el.textContent = text; };
+    // A Premium member sees an estimated monthly payment on the front of every configuration card, worked out
+    // with their My Numbers answers (lib/card-pay.ts). The sums load once, and only for a member.
+    const shown = new WeakMap<HTMLElement, Item>();
+    let pay: Awaited<ReturnType<typeof payer>> | undefined;
+    const paintPay = (t: HTMLElement) => {
+      const el = t.querySelector<HTMLElement>("[data-pay]"), it = shown.get(t);
+      if (!el || !it) return;
+      const line = pay && isPlus() ? pay.line({ price: it.price, dest: it.dest ?? 0, type: it.type, electric: it.fuel === "Electric" }, !!it.top) : null;
+      el.hidden = !line;
+      el.textContent = line?.text ?? "";
+      el.classList.toggle("fits", line?.fits === true);
+      el.classList.toggle("over", line?.fits === false);
+    };
+    const payNote = root.querySelector<HTMLElement>("[data-pay-note]")!;
+    const paintAllPay = async () => {
+      if (isPlus()) pay ??= await payer();
+      payNote.hidden = !(pay && isPlus());
+      if (pay) set(payNote.querySelector("[data-pay-note-text]"), `Monthly payments are estimates: MSRP and destination, ${pay.stateName()} state tax and fees, and your My Numbers answers, at the average rate for your credit range. "From" uses a trim's lowest-priced build.`);
+      grid.querySelectorAll<HTMLElement>("[data-tile]").forEach(paintPay);
+    };
+    document.addEventListener("kc:numbers", paintAllPay);
+    document.addEventListener("kc:plus", paintAllPay);
     function card(it: Item, eager: boolean): HTMLElement {
       const t = patterns[it.kind].cloneNode(true) as HTMLElement;
       const title = `${it.year} ${it.make} ${it.model}`;
@@ -306,7 +335,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       const inYear = it.alt?.[2] ? ` (${it.alt[2]})` : "";
       const othersWord = it.alt && it.alt[0] === it.alt[1] ? "MSRP of other versions" : "MSRP range";
       const [amount, unit] =
-        it.kind === "config" && it.price ? [money(it.price), "MSRP"] :
+        it.kind === "config" && it.price ? [it.top ? `From ${money(it.price)}` : money(it.price), "MSRP"] :
         it.kind === "model" && it.from ? [span(it.from, it.to || it.from), "MSRP"] :
         it.alt ? [span(it.alt[0], it.alt[1]), `${it.kind === "config" ? othersWord : "MSRP"}${inYear}`] : ["", "MSRP not yet verified"];
       t.querySelector(".price")!.classList.toggle("none", !amount);
@@ -319,7 +348,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
         // Body when the build has one that says more than the type (a "Sedan" type with a "Sedan" body says it once).
         const bodySays = !!it.body && it.body !== it.type;
         const facts: [string, string][] = ([
-          it.price ? ["MSRP", money(it.price)] : it.alt ? [`${othersWord}${inYear}`, span(it.alt[0], it.alt[1])] : ["MSRP", "Not yet verified"], ["Drivetrain", it.drive ?? ""], [bodySays ? "Body" : "Type", bodySays ? it.body! : it.type],
+          it.price ? ["MSRP", it.top ? `${money(it.price)} to ${money(it.top)}` : money(it.price)] : it.alt ? [`${othersWord}${inYear}`, span(it.alt[0], it.alt[1])] : ["MSRP", "Not yet verified"], ["Drivetrain", it.drive ?? ""], [bodySays ? "Body" : "Type", bodySays ? it.body! : it.type],
           ["Fuel", it.fuel], [`All ${it.model}`, range ? `${range} MSRP` : ""], [it.mpgLabel || "MPG", it.mpgText ?? ""],
         ] as [string, string][]).filter(([, v]) => v);
         const dl = t.querySelector("dl")!;
@@ -336,6 +365,8 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
         // Opens the model page on this configuration's slide.
         t.querySelector<HTMLAnchorElement>(".b-this")!.href = `${url}#${it.id8}`;
         t.querySelector(".b-back")!.setAttribute("aria-label", `Back to the photo of ${full}`);
+        shown.set(t, it);
+        paintPay(t);
       }
       return t;
     }
@@ -438,7 +469,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     root.querySelector<HTMLButtonElement>("[data-more]")!.addEventListener("click", () => draw());
     new IntersectionObserver((seen) => { if (seen.some((e) => e.isIntersecting) && drawn < list.length) draw(); }, { rootMargin: "600px" }).observe(moreRow);
 
-    fetch("/explore-data.json").then((r) => r.json()).then((d: Data) => { load(d); apply(false); })
+    fetch("/explore-data.json").then((r) => r.json()).then((d: Data) => { load(d); apply(false); paintAllPay(); })
       .catch(() => { count.textContent = "The cars could not be loaded. Reload the page, or use the list of models below."; });
   }
 </script>

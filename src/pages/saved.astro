@@ -67,7 +67,7 @@ import Icon from "../components/Icon.astro";
         const sub = [pick(raw.drives, c!.drive), pick(raw.bodies, c!.body), raw.n?.["i" + c!.id8]].filter(Boolean).join(" · ");
         // The configuration's own verified MSRP; without one, what its card shows: the range of the model's other versions.
         const alt = raw.r?.[`${c!.model}|${c!.year}`] as number[] | undefined;
-        const price = c!.msrp ? `<strong>${usd(c!.msrp)}</strong> MSRP`
+        const price = c!.msrp ? `<strong>${raw.f?.["i" + c!.id8] ? "From " : ""}${usd(c!.msrp)}</strong> MSRP`
           : alt ? `<strong>${alt[0] === alt[1] ? usd(alt[0]) : `${usd(alt[0])} to ${usd(alt[1])}`}</strong> MSRP of other versions${alt[2] ? ` (${alt[2]})` : ""}`
           : `<span class="none">MSRP not yet verified</span>`;
         const mpg = !pick(raw.s, c!.mpgText) ? "No EPA rating yet" : c!.mpgKind === 1 ? `${pick(raw.s, c!.mpgLabel)} ${pick(raw.s, c!.mpgText)}` : pick(raw.s, c!.mpgText);

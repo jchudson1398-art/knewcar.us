@@ -10,6 +10,9 @@ import { STATE_NAMES } from "../../lib/estimate";
 import { APP_STORE_URL } from "../../site";
 import { EPA_CREDIT, KIND_LABEL, epaVersions, extraFor, mpgFront, stickerColumns } from "../../lib/mpg";
 import { aboutModel } from "../../lib/about";
+import cardBuilds from "../../data/card-builds.json";
+// For a card that folds several builds (a truck trim): each build's own words and verified MSRP, cheapest first.
+const buildsOf = (c: Config) => (cardBuilds as Record<string, [string, number, number, number][]>)[c.id] ?? [];
 
 export function getStaticPaths() {
   return CATALOG.map((car) => ({ params: { key: car.key }, props: { car } }));
@@ -146,7 +149,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
       <h2>{year} {car.model} <span class="mint">configurations</span></h2>
       <ul data-type={car.type ?? ""} data-fuel={car.fuel ?? ""}>
         {mine.filter((c) => c.year === year).map((c) => (
-          <li class="cfg" data-cfg data-msrp={c.msrp ?? ""} data-dest={c.dest ?? ""}>
+          <li class="cfg" data-cfg data-msrp={c.msrp ?? ""} data-dest={c.dest ?? ""} data-from={c.to ? "1" : undefined}>
             <div class="cface cfront">
             <img src={`/img/cfg/${c.img}.webp`} srcset={`/img/cfg/${c.img}.webp 560w, /img/cfg/${c.img}-lg.webp 1040w`} sizes="(max-width: 420px) 100vw, (max-width: 720px) 50vw, 390px" alt={`${year} ${car.make} ${car.model} ${c.trim}${c.drive ? `, ${c.drive}` : ""}${c.body ? `, ${c.body}` : ""}${c.note ? `, ${c.note}` : ""}`} width="560" height="420" loading="lazy" />
             <div class="tn"><strong><a href={`#${id8(c)}`} data-goto>{c.trim}</a></strong><span class={configPrice(c).amount ? "tp" : "tp none"}>{configPrice(c).amount && <b>{configPrice(c).amount}</b>} {configPrice(c).unit}</span></div>
@@ -165,7 +168,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
                 <select data-state aria-label="Your state">{STATES.map(([code, name]) => <option value={code}>{name}</option>)}</select>
               </label>
               <dl>
-                <div><dt>MSRP</dt><dd>{c.msrp ? money(c.msrp) : "Not yet verified"}</dd></div>
+                <div><dt>{c.to ? "MSRP, lowest-priced build" : "MSRP"}</dt><dd>{c.msrp ? money(c.msrp) : "Not yet verified"}</dd></div>
                 <div><dt>Destination charge</dt><dd>{c.dest ? money(c.dest) : "Not recorded"}</dd></div>
                 <div data-line="tax"><dt>Sales tax</dt><dd></dd></div>
                 <div data-line="fees"><dt>Title, registration and dealer fees</dt><dd></dd></div>
@@ -178,6 +181,16 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
               </dl>
               <p class="cb-goal" data-goal hidden></p>
               <p class="cb-note" data-note></p>
+              {buildsOf(c).length > 1 && (
+                <details class="cb-builds">
+                  <summary>{c.builds} builds of this trim, {money(c.msrp!)} to {money(c.to ?? c.msrp!)} MSRP</summary>
+                  <dl>
+                    {buildsOf(c).map(([label, low, high, n]) => (
+                      <div><dt>{label}{n > 1 && <small> ({n} builds)</small>}</dt><dd>{low === high ? money(low) : `${money(low)} to ${money(high)}`}</dd></div>
+                    ))}
+                  </dl>
+                </details>
+              )}
               <div class="cb-acts">
                 <a class="cb-link" href={`/estimate?car=${car.key}`} data-more>Add your county or your own rate <span aria-hidden="true">→</span></a>
                 <button type="button" class="cb-back" data-turn-back aria-label={`Close the numbers for the ${year} ${car.make} ${car.model} ${c.trim}`}>Close</button>
@@ -319,6 +332,8 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
   .cb-goal { margin: 0; padding: var(--sp-8) var(--sp-12); border-radius: var(--r-8); font-size: var(--fs-14); line-height: 1.4; font-weight: var(--fw-label); background: var(--mint-soft); color: var(--mint); }
   .cb-goal.over { background: var(--warn-soft); color: var(--warn); }
   .cb-note :global(button) { padding: 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
+  .cb-builds summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--mint); }
+  .cb-builds dt small { color: var(--faint); font-size: var(--fs-12); }
   .cb-note { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
   .cb-acts { margin-top: var(--sp-8); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); padding-top: var(--sp-8); }
   .cb-link { font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--mint); }
@@ -496,7 +511,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     }
     // How this state treats a trade-in, in the estimator's own words.
     const tradeRule = mine.trade ? e.notes.filter((t: string) => /trade-in/.test(t)).join(" ") : "";
-    note.textContent = `Estimates. ${tradeRule ? `${tradeRule} ` : ""}State tax only: county or city tax is not included${dest ? "" : ", and neither is a destination charge, because none is recorded for this car"}. ${many ? "Payments are" : "Payment is"} ${all.map((x) => `${x.term} months at ${x.apr.toFixed(2)}%`).join(", ")} (average for ${d.creditLabel.replace(/ \(.*/, "").toLowerCase()} credit)${d.down ? "" : ", nothing down"}. The dealer, the state and the lender set the final numbers. `;
+    note.textContent = `Estimates. ${li.dataset.from ? "These numbers use this trim's lowest-priced build; other cabs, beds, engines and drives cost more. " : ""}${tradeRule ? `${tradeRule} ` : ""}State tax only: county or city tax is not included${dest ? "" : ", and neither is a destination charge, because none is recorded for this car"}. ${many ? "Payments are" : "Payment is"} ${all.map((x) => `${x.term} months at ${x.apr.toFixed(2)}%`).join(", ")} (average for ${d.creditLabel.replace(/ \(.*/, "").toLowerCase()} credit)${d.down ? "" : ", nothing down"}. The dealer, the state and the lender set the final numbers. `;
     const change = document.createElement("button");
     change.type = "button"; change.dataset.myNumbers = ""; change.textContent = "Change my numbers";
     note.append(change);

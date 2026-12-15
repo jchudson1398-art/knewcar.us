@@ -29,11 +29,11 @@ export interface Car {
 /** A low and a high verified MSRP. `year` is set when every price in it is from one model year other than the one shown. */
 export interface Range { low: number; high: number; year?: number }
 
-const span = (list: { msrp: number | null; year: number }[], shownYear: number): Range | null => {
+const span = (list: { msrp: number | null; to?: number; year: number }[], shownYear: number): Range | null => {
   const priced = list.filter((c) => c.msrp);
   if (!priced.length) return null;
   const years = [...new Set(priced.map((c) => c.year))];
-  const prices = priced.map((c) => c.msrp!);
+  const prices = priced.flatMap((c) => [c.msrp!, c.to ?? c.msrp!]);
   return { low: Math.min(...prices), high: Math.max(...prices), ...(years.length === 1 && years[0] !== shownYear ? { year: years[0] } : {}) };
 };
 const configsOf = new Map<string, Config[]>();
@@ -42,9 +42,13 @@ for (const c of configData as Config[]) configsOf.set(c.key, [...(configsOf.get(
 export const CATALOG: Car[] = (data as Car[]).map((car): Car => {
   const mine = configsOf.get(car.key) ?? [];
   if (car.msrpFrom) {
-    const top = Math.max(car.msrpTo ?? car.msrpFrom, ...mine.filter((c) => c.year === car.year && c.msrp).map((c) => c.msrp!));
+    const top = Math.max(car.msrpTo ?? car.msrpFrom, ...mine.filter((c) => c.year === car.year && c.msrp).map((c) => c.to ?? c.msrp!));
     return { ...car, msrpTo: top };
   }
+  // The snapshot has no price for a model whose cards take their MSRP from the builds folded into them (GM and
+  // Ram trucks, vans and big SUVs): its range is then the low and high of its newest model year's cards.
+  const own = span(mine.filter((c) => c.year === car.year), car.year);
+  if (own) return { ...car, msrpFrom: own.low, msrpTo: own.high };
   const other = span(mine, car.year);
   return other ? { ...car, msrpOther: other } : car;
 });
@@ -57,8 +61,13 @@ export interface Config {
   trim: string;
   drive: string | null;
   body: string | null;
-  /** Verified current MSRP without destination, or null. */
+  /** Verified current MSRP without destination, or null. On a card with `builds`, the lowest of its builds. */
   msrp: number | null;
+  /** Only on a card that folds several builds with different prices (a truck trim with its cabs, beds, engines and
+   *  drives): the highest verified MSRP among them. The card then reads "From $X MSRP". See scripts/build-configs.py. */
+  to?: number;
+  /** How many priced builds are folded into the card, when its MSRP comes from them. */
+  builds?: number;
   /** Photo id: the picture is /img/cfg/<img>.webp. Configurations that look the same share one photo. */
   img: string;
   /** The configuration's id in the catalog (a uuid). It never changes while the catalog keeps the row. */
@@ -110,7 +119,7 @@ export function siblingRange(config: Config): Range | null {
  * the model's other versions (Jacob, 2026-12-15: a card must not show two MSRPs).
  */
 export const configPrice = (config: Config): PriceText =>
-  config.msrp ? priceText({ low: config.msrp, high: config.msrp }, true) : priceText(null, false);
+  !config.msrp ? priceText(null, false) : config.to ? { amount: `From ${money(config.msrp)}`, unit: "MSRP" } : priceText({ low: config.msrp, high: config.msrp }, true);
 /** One line of plain text, for labels and sentences. */
 export const priceLine = (p: PriceText) => [p.amount, p.unit].filter(Boolean).join(" ");
 /** A brand's page: /brands/toyota, /brands/mercedes-benz. */

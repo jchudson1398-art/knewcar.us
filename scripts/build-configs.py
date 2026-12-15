@@ -84,6 +84,37 @@ for l in open("scripts/configs.txt").read().strip().split("\n"):
                         "id": cid, "dest": int(dest) if dest else None, **({"prov": True} if status == "p" else {}),
                         **({"note": notes[cid]} if cid in notes else {})})
 
+# Trucks, vans, big SUVs and Corvettes from GM and Ram are one card per trim in the catalog (the app's rule, ADR-0009):
+# the card's own price is provisional, and the verified prices are on the builds folded into it (cab, bed, engine
+# and drive). scripts/card-builds.txt lists those builds with their verified MSRP, read-only from the catalog. A card
+# with no verified MSRP of its own takes the lowest of them as "msrp", the highest as "to" (only when higher),
+# the count as "builds", and the cheapest build's destination charge. Verified prices only; nothing is estimated.
+# src/data/card-builds.json keeps the list for the model page: id -> [[label, low, high, count], ...], cheapest first.
+tm = lambda t: re.sub(r"\s+", " ", t.replace("®", "").replace("™", "")).strip()
+card_builds, folded = {}, 0
+for l in open("scripts/card-builds.txt").read().strip().split("\n"):
+    if l.startswith("#"): continue
+    cid, items = l.split("|", 1)
+    rows = []
+    for item in items.split(";"):
+        _, price, dest, drive, cab, bed, engine = item.split(",")
+        rows.append((int(price), int(dest) if dest else None, ", ".join(x for x in (tm(cab), tm(bed), tm(engine), drive) if x)))
+    card_builds[cid] = sorted(rows, key=lambda r: r[0])
+lists = {}
+for c in out:
+    rows = card_builds.get(c["id"])
+    if c["msrp"] or not rows: continue
+    c["msrp"] = rows[0][0]
+    if rows[-1][0] > rows[0][0]: c["to"] = rows[-1][0]
+    c["builds"] = len(rows)
+    if c["dest"] is None: c["dest"] = rows[0][1]
+    groups = {}
+    for price, _, label in rows: groups.setdefault(label, []).append(price)
+    lists[c["id"]] = [[label, min(v), max(v), len(v)] for label, v in sorted(groups.items(), key=lambda kv: min(kv[1]))]
+    folded += 1
+json.dump(lists, open("src/data/card-builds.json", "w"), separators=(",", ":"), ensure_ascii=False)
+print(folded, "cards take their MSRP from the verified builds folded into them")
+
 REDO = set(sys.argv[sys.argv.index("--redo") + 1].split(",")) if "--redo" in sys.argv else set()
 
 def four_by_three(im):

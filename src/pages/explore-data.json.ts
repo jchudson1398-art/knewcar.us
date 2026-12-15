@@ -8,6 +8,8 @@
 //      Read rows through lib/explore-data.ts, not by position.
 //   n: under a build's id8, the note that tells it apart from a build with the same trim, drivetrain and body
 //      (only those look-alikes have one; scripts/config-notes.txt).
+//   f: under a build's id8, the highest MSRP among the builds folded into the card, when it folds several with
+//      different prices (a truck trim): the card's own MSRP is then the lowest and reads "From $X MSRP".
 //   r: for a model with no verified MSRP in its newest model year, the range to show from another model year,
 //      as [low, high, model year or 0], under the model's position in m. Configurations have no entry: a
 //      configuration shows its own MSRP or says none is verified (Jacob, 2026-12-15).
@@ -39,5 +41,6 @@ export const GET = () => {
   for (const row of c) kinds[row[9] as number]++;
   console.log(`\nfuel economy lines: ${kinds[1]} EPA + ${kinds[2]} "Est." + ${kinds[0]} with none = ${c.length} configurations`);
   const n = Object.fromEntries(CONFIGS.filter(({ config }) => config.note).map(({ config }) => ["i" + id8(config), config.note]));
-  return new Response(JSON.stringify({ ...lists, m, c, r, n }), { headers: { "Content-Type": "application/json" } });
+  const f = Object.fromEntries(CONFIGS.filter(({ config }) => config.to).map(({ config }) => ["i" + id8(config), config.to]));
+  return new Response(JSON.stringify({ ...lists, m, c, r, n, f }), { headers: { "Content-Type": "application/json" } });
 };

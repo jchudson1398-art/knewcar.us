@@ -31,7 +31,7 @@ const image = config ? `/img/cfg/${config.img}.webp` : trim ? trimImage(car, tri
 const range = car.msrpFrom && car.msrpTo ? rangeText(car.msrpFrom, car.msrpTo) : null;
 const facts: [string, string][] = config
   ? ([
-      config.msrp ? ["MSRP", money(config.msrp)] : others ? [`${othersWord(others)}${others.year ? ` (${others.year})` : ""}`, rangeText(others.low, others.high)] : ["MSRP", "Not yet verified"],
+      config.msrp ? ["MSRP", config.to ? `${money(config.msrp)} to ${money(config.to)}` : money(config.msrp)] : others ? [`${othersWord(others)}${others.year ? ` (${others.year})` : ""}`, rangeText(others.low, others.high)] : ["MSRP", "Not yet verified"],
       ["Drivetrain", config.drive ?? ""],
       // Body when the build has one that says more than the type (a "Sedan" type with a "Sedan" body says it once).
       [config.body && config.body !== car.type ? "Body" : "Type", config.body && config.body !== car.type ? config.body : car.type ?? ""],
@@ -61,6 +61,7 @@ const facts: [string, string][] = config
       <p class={label.amount ? "price" : "price none"}><span class="amt">{label.amount}</span> <span class="unit">{label.unit}</span></p>
       <button type="button" class="cmp" data-compare={car.key} data-compare-short aria-pressed="false">Compare</button>
     </div>
+    <p class="pay" data-pay hidden></p>
   </div>
   </div>
   {config && (
@@ -151,6 +152,11 @@ const facts: [string, string][] = config
   /* Fuel economy on the front of a configuration card: fine print, free to wrap, never cut short. */
   .mpg { margin: 0 0 var(--sp-4); font-size: var(--fs-12); line-height: 1.4; color: var(--faint); }
   .mpg[hidden] { display: none; }
+  /* A Premium member's estimated monthly payment (lib/card-pay.ts). Mint when it fits their goal, amber when over. */
+  .pay { margin: var(--sp-4) 0 0; font-size: var(--fs-14); line-height: 1.4; font-weight: var(--fw-label); color: var(--sub); }
+  .pay[hidden] { display: none; }
+  .pay.fits { color: var(--mint); }
+  .pay.over { color: var(--warn); }
   .price { margin: 0; min-width: 0; font-size: var(--fs-18); line-height: 1.25; font-weight: var(--fw-head); letter-spacing: -0.01em; }
   .price .amt { white-space: nowrap; }
   .price .unit { font-size: var(--fs-12); font-weight: var(--fw-body); letter-spacing: 0; color: var(--faint); white-space: nowrap; }
