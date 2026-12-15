@@ -92,7 +92,11 @@ for l in open("scripts/configs.txt").read().strip().split("\n"):
 # src/data/card-builds.json keeps the list for the model page: id -> [[label, low, high, count], ...], cheapest first.
 # Verified prices the catalog gained since the export (scripts/price-updates.txt): only for configurations the
 # export left without an MSRP. An existing price is never overwritten here.
-updates = dict((l.split("|")[0], l.split("|")) for l in open("scripts/price-updates.txt").read().strip().split("\n") if not l.startswith("#"))
+# scripts/price-research.txt holds the few the catalog has no verified price for at all, looked up by hand; the
+# catalog's own figures win over it.
+updates = {}
+for f in ("scripts/price-research.txt", "scripts/price-updates.txt"):
+    updates.update((l.split("|")[0], l.split("|")) for l in open(f).read().strip().split("\n") if not l.startswith("#"))
 late = 0
 for c in out:
     u = updates.get(c["id"])
@@ -101,7 +105,7 @@ for c in out:
     if c["dest"] is None and u[2]: c["dest"] = int(u[2])
     c.pop("prov", None)
     late += 1
-print(late, "configurations take a verified MSRP the catalog gained after the export")
+print(late, "configurations take an MSRP from price-updates.txt or price-research.txt")
 tm = lambda t: re.sub(r"\s+", " ", t.replace("®", "").replace("™", "")).strip()
 card_builds, folded = {}, 0
 for l in open("scripts/card-builds.txt").read().strip().split("\n"):

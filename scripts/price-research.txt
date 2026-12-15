@@ -1,0 +1,20 @@
+# MSRPs the catalog does not hold as verified yet, looked up on 2026-12-15 at Jacob's direction ("get all of them").
+# Manufacturer pages could not be opened from the build machine, so each figure comes from web search results that
+# quote the manufacturer or agree across sources. The website shows them; the catalog (and so the app) is NOT changed.
+# When the catalog gains a verified price for one of these, delete its line: scripts/price-updates.txt or the export wins.
+# configuration id|MSRP without destination|destination charge|where it comes from
+7f764b35-5e0d-5fa2-9b64-72c9bbfd5c9a|105175|1795|CT5-V Blackwing automatic. U.S. News lists $105,175; equals the catalog's own unverified figure ($106,970 with destination). Manual is $98,900 verified.
+f90fc7a8-2f6c-593f-aef9-a2a67af0e1a5|64700|1895|Lyriq 2027 Premium Sport RWD. Verified AWD price $68,200 less Cadillac's $3,500 AWD step (GM Authority, Nov 2026); equals the catalog's unverified $66,595 with destination.
+a84e0111-5285-560d-8307-8e694ce6650a|67500|1895|Lyriq 2027 Signature Luxury RWD. Verified AWD price $71,000 less the $3,500 AWD step; equals the catalog's unverified $69,395 with destination.
+b849006c-fee9-5a8c-8830-14bd805c4d42|39900|2095|Canyon 2027 Elevation 2WD. gmc.com "starting at $39,900"; Pickup Truck Talk and GM Authority $41,995 with destination.
+52bbb243-75d6-5b2d-8483-9cfda6a12cb4|43400|2095|Canyon 2027 Elevation 4WD. GM Authority $45,495 with $2,095 destination.
+eed246e9-3259-5dda-bcc7-55fa3bf8bb9b|48890|1995|Bronco 2026 Badlands 4-door. ford.com lists Badlands, 2-door or 4-door, from $48,890; same as the verified 2-door.
+25f8352a-9975-59c4-8279-094ae0469383|30645|1845|Maverick 2026 XLT EcoBoost AWD. Cars.com $32,490 with $1,845 destination; Pickup Truck Talk $30,645.
+6e2a3758-6c2d-533d-a4a1-68f06eb7bc49|29645|1845|Maverick 2026 XLT EcoBoost FWD. Cars.com $31,490 with $1,845 destination; Pickup Truck Talk $29,645.
+e3aeae1a-fe27-516a-a16e-b1d3eb115238|54620|1995|Wrangler 2026 4-Door America250. Jeep publishes no starting price; several dealers list the same window-sticker MSRP of $56,615 including destination. WEAKEST of the set.
+aebbdd3d-a081-5738-a659-79991b889edf|58900|1450|AMG GLA 35 2027. Cars.com and Capital One $58,900. Destination is Mercedes' usual 2027 charge in the catalog, not confirmed for this model.
+b70d5b65-81d8-510d-91db-edc7f8a0ab14|43750|1450|GLA 250 4MATIC 2027. Capital One and a dealer page $43,750. Destination as above.
+9cef2498-0a5d-5e59-8c5d-cca18250959a|41750|1450|GLA 250 2027. Cars.com and Capital One $41,750. Destination as above.
+def15fbc-56bd-5ecd-8403-09c0dc8e88b6|155250|1550|AMG GLS 63 2027. Test Miles and CarBuzz $155,250, $1,550 destination; dealers list $156,800 with destination. Matches the 2027 GLS destination in the catalog.
+dc1edac4-1485-503f-bb7a-3f137dd4697c|37900|1655|bZ 2026 XLE, taken to be the XLE FWD Plus (the grade between the verified XLE FWD $34,900 and XLE AWD $39,900). Cars.com $39,350 with $1,450 destination at launch. Destination as on the verified bZ cards.
+3264fdbc-7370-4409-89d3-5a41cdbe49a8|51795|1295|Mirai 2026 XLE. Toyota pressroom $51,795. Destination is Toyota's current car charge in the catalog; the release said $1,195.
