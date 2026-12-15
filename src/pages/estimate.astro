@@ -289,7 +289,8 @@ const states = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     if (mine.trade) f("trade").value = String(mine.trade);
     if (mine.owed) f("payoff").value = String(mine.owed);
     if (mine.down) f("down").value = String(mine.down);
-    if (hasAny(mine)) { f("credit").value = mine.credit; f("term").value = String(mine.term); fillRate(); }
+    // This page works one loan length at a time: it starts on the shortest one chosen.
+    if (hasAny(mine)) { f("credit").value = mine.credit; f("term").value = String(mine.terms[0]); fillRate(); }
     form.addEventListener("input", calc);
     form.addEventListener("submit", (ev) => ev.preventDefault());
     calc();

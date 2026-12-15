@@ -176,6 +176,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
                 <div data-line="down" hidden><dt>Down payment</dt><dd></dd></div>
                 <div class="total" data-line="financed" hidden><dt>Left to finance</dt><dd></dd></div>
                 <div data-line="pay"><dt>Est. monthly payment</dt><dd></dd></div>
+                {[1, 2, 3, 4].map(() => <div data-line-more hidden><dt></dt><dd></dd></div>)}
               </dl>
               <p class="cb-goal" data-goal hidden></p>
               <p class="cb-note" data-note></p>
@@ -401,7 +402,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
   // (src/lib/numbers.ts) go into the sums: the trade-in lowers the taxed amount where the state allows it, the
   // trade-in and down payment come off what is financed, and the payment uses their credit range and loan length.
   import { isPlus } from "../../lib/plus";
-  import { deal, getNumbers } from "../../lib/numbers";
+  import { deals, getNumbers } from "../../lib/numbers";
   const STATE_KEY = "kc_state";
   const myState = () => { try { return localStorage.getItem(STATE_KEY) || "TX"; } catch { return "TX"; } };
   const usd = (cents: number) => `$${Math.round(cents / 100).toLocaleString("en-US")}`;
@@ -423,6 +424,9 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     const line = (name: string) => li.querySelector<HTMLElement>(`[data-line="${name}"]`)!;
     const goal = li.querySelector<HTMLElement>("[data-goal]")!;
     for (const name of ["trade", "down", "financed"]) line(name).hidden = true;
+    const moreRows = [...li.querySelectorAll<HTMLElement>("[data-line-more]")];
+    moreRows.forEach((r) => { r.hidden = true; });
+    line("pay").querySelector("dt")!.textContent = "Est. monthly payment";
     goal.hidden = true;
     if (!isPlus()) {
       for (const name of ["tax", "fees", "total", "pay"]) put(name, "Premium", true);
@@ -447,8 +451,10 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     };
     const e = lib.estimate(input, lib.feesFor(input, stateRates, null));
     // Standard rates only (src/data/rates.json): the average for the member's credit range and loan length.
-    // With no answers that is prime credit, 60 months, nothing down.
-    const d = deal(e.outTheDoor, mine, rates);
+    // With no answers that is prime credit, 60 months, nothing down. A member can choose more than one loan
+    // length (Jacob, 2026-12-15): each gets its own payment row, shortest first, at its own rate.
+    const all = deals(e.outTheDoor, mine, rates);
+    const d = all[0], many = all.length > 1;
     const signed = (cents: number) => `${cents > 0 ? "−" : "+"}${usd(Math.abs(cents))}`;
     put("tax", usd(e.taxTotal));
     put("fees", usd(e.feesTotal));
@@ -461,15 +467,28 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     line("financed").hidden = d.equity === 0 && d.down === 0;
     put("financed", usd(d.financed));
     put("pay", `${usd(d.payment)}/mo`);
+    if (many) line("pay").querySelector("dt")!.textContent = `Est. payment, ${d.term} months`;
+    all.slice(1).forEach((x, i) => {
+      moreRows[i].hidden = false;
+      moreRows[i].querySelector("dt")!.textContent = `Est. payment, ${x.term} months`;
+      moreRows[i].querySelector("dd")!.textContent = `${usd(x.payment)}/mo`;
+    });
     li.querySelector<HTMLElement>('[data-line="tax"] dt')!.textContent = `${lib.STATE_NAMES[state]} sales tax`;
     if (d.overGoal !== null) {
+      const g = `$${mine.goal.toLocaleString("en-US")}`;
+      const fits = all.filter((x) => x.overGoal! <= 0), closest = all[all.length - 1];
+      const words = (ts: number[]) => (ts.length < 3 ? ts.join(" and ") : `${ts.slice(0, -1).join(", ")} and ${ts[ts.length - 1]}`);
       goal.hidden = false;
-      goal.classList.toggle("over", d.overGoal > 0);
-      goal.textContent = d.overGoal > 0 ? `${usd(d.overGoal)} a month over your $${mine.goal.toLocaleString("en-US")} goal` : `Fits your $${mine.goal.toLocaleString("en-US")} a month goal`;
+      goal.classList.toggle("over", fits.length === 0);
+      goal.textContent = !many
+        ? (fits.length ? `Fits your ${g} a month goal` : `${usd(d.overGoal)} a month over your ${g} goal`)
+        : fits.length === all.length ? `Fits your ${g} a month goal at every length you chose`
+        : fits.length ? `Fits your ${g} a month goal at ${words(fits.map((x) => x.term))} months`
+        : `Over your ${g} a month goal at every length you chose. Closest: ${closest.term} months, ${usd(closest.overGoal!)} over`;
     }
     // How this state treats a trade-in, in the estimator's own words.
     const tradeRule = mine.trade ? e.notes.filter((t: string) => /trade-in/.test(t)).join(" ") : "";
-    note.textContent = `Estimates. ${tradeRule ? `${tradeRule} ` : ""}State tax only: county or city tax is not included${dest ? "" : ", and neither is a destination charge, because none is recorded for this car"}. Payment is ${d.term} months at ${d.apr.toFixed(2)}% (average for ${d.creditLabel.replace(/ \(.*/, "").toLowerCase()} credit)${d.down ? "" : ", nothing down"}. The dealer, the state and the lender set the final numbers. `;
+    note.textContent = `Estimates. ${tradeRule ? `${tradeRule} ` : ""}State tax only: county or city tax is not included${dest ? "" : ", and neither is a destination charge, because none is recorded for this car"}. ${many ? "Payments are" : "Payment is"} ${all.map((x) => `${x.term} months at ${x.apr.toFixed(2)}%`).join(", ")} (average for ${d.creditLabel.replace(/ \(.*/, "").toLowerCase()} credit)${d.down ? "" : ", nothing down"}. The dealer, the state and the lender set the final numbers. `;
     const change = document.createElement("button");
     change.type = "button"; change.dataset.myNumbers = ""; change.textContent = "Change my numbers";
     note.append(change);

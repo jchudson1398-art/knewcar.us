@@ -15,11 +15,11 @@ export interface Numbers {
   down: number;
   /** A credit range id from rates.json. */
   credit: string;
-  /** Loan length in months. */
-  term: number;
+  /** The loan lengths to show, in months, shortest first. At least one (Jacob, 2026-12-15: more than one can be chosen). */
+  terms: number[];
 }
 
-export const DEFAULTS: Numbers = { trade: 0, owed: 0, goal: 0, down: 0, credit: "prime", term: 60 };
+export const DEFAULTS: Numbers = { trade: 0, owed: 0, goal: 0, down: 0, credit: "prime", terms: [60] };
 export const TERMS = [36, 48, 60, 72, 84];
 
 export interface RateTable {
@@ -42,10 +42,10 @@ export interface Deal {
   overGoal: number | null;
 }
 
-/** The loan sums for one car: what is left to finance after the trade-in and down payment, and its payment. */
-export function deal(outTheDoor: number, n: Numbers, rates: RateTable): Deal {
+/** The loan sums for one car and one loan length: what is left to finance after the trade-in and down payment, and its payment. */
+export function deal(outTheDoor: number, n: Numbers, rates: RateTable, months: number = n.terms[0]): Deal {
   const band = rates.bands.find((b) => b.id === n.credit) ?? rates.bands.find((b) => b.id === DEFAULTS.credit)!;
-  const term = TERMS.includes(n.term) ? n.term : DEFAULTS.term;
+  const term = TERMS.includes(months) ? months : DEFAULTS.terms[0];
   const apr = Math.round((band.rate + (rates.termAdjust[String(term)] ?? 0)) * 100) / 100;
   const equity = Math.round((n.trade - n.owed) * 100);
   const down = Math.round(n.down * 100);
@@ -61,6 +61,15 @@ export const dollars = (s: string): number => {
   return Number.isFinite(v) && v > 0 ? Math.min(Math.round(v), 9_999_999) : 0;
 };
 
+/** The chosen loan lengths, shortest first, without repeats. With none chosen it is 60 months. */
+export const cleanTerms = (list: unknown[]): number[] => {
+  const picked = TERMS.filter((t) => list.includes(t));
+  return picked.length ? picked : [...DEFAULTS.terms];
+};
+
+/** One deal per chosen loan length, shortest first. */
+export const deals = (outTheDoor: number, n: Numbers, rates: RateTable): Deal[] => n.terms.map((t) => deal(outTheDoor, n, rates, t));
+
 /** Cleans whatever was stored, so a damaged or hand-edited entry can never break a page. */
 export function clean(raw: unknown): Numbers {
   const o = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
@@ -68,7 +77,7 @@ export function clean(raw: unknown): Numbers {
   return {
     trade: num("trade"), owed: num("owed"), goal: num("goal"), down: num("down"),
     credit: typeof o.credit === "string" ? o.credit : DEFAULTS.credit,
-    term: TERMS.includes(o.term as number) ? (o.term as number) : DEFAULTS.term,
+    terms: cleanTerms(Array.isArray(o.terms) ? o.terms : [o.term]),   // "term" is how one length was stored at first
   };
 }
 
@@ -77,7 +86,7 @@ const KEY = "kc_numbers";
 const ASKED = "kc_numbers_asked";
 
 export const getNumbers = (): Numbers => {
-  try { return clean(JSON.parse(localStorage.getItem(KEY) ?? "{}")); } catch { return { ...DEFAULTS }; }
+  try { return clean(JSON.parse(localStorage.getItem(KEY) ?? "{}")); } catch { return clean(null); }
 };
 /** Saves the answers and tells the page, so open card backs redo their sums. */
 export const setNumbers = (n: Numbers) => {
@@ -87,4 +96,4 @@ export const setNumbers = (n: Numbers) => {
 /** True once the two questions have been shown (answered or skipped), so they do not pop up again by themselves. */
 export const wasAsked = (): boolean => { try { return localStorage.getItem(ASKED) === "1"; } catch { return true; } };
 export const markAsked = () => { try { localStorage.setItem(ASKED, "1"); } catch { /* ignore */ } };
-export const hasAny = (n: Numbers): boolean => n.trade > 0 || n.owed > 0 || n.goal > 0 || n.down > 0 || n.credit !== DEFAULTS.credit || n.term !== DEFAULTS.term;
+export const hasAny = (n: Numbers): boolean => n.trade > 0 || n.owed > 0 || n.goal > 0 || n.down > 0 || n.credit !== DEFAULTS.credit || n.terms.join() !== DEFAULTS.terms.join();

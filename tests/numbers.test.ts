@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { DEFAULTS, clean, deal, dollars } from "../src/lib/numbers.ts";
+import { DEFAULTS, clean, deal, deals, dollars } from "../src/lib/numbers.ts";
 
 const rates = JSON.parse(readFileSync(new URL("../src/data/rates.json", import.meta.url), "utf8"));
 
@@ -33,7 +33,7 @@ test("financed never goes below zero", () => {
 });
 
 test("credit range and loan length pick the rate: super prime, 72 months", () => {
-  const d = deal(3000000, { ...DEFAULTS, credit: "super_prime", term: 72 }, rates);
+  const d = deal(3000000, { ...DEFAULTS, credit: "super_prime", terms: [72] }, rates);
   assert.equal(d.apr, 4.63);
   assert.equal(d.term, 72);
 });
@@ -47,6 +47,9 @@ test("the goal: over and under", () => {
 
 test("stored answers are cleaned", () => {
   assert.deepEqual(clean({ trade: -5, owed: "x", goal: 450.4, term: 61, credit: 7 }), { ...DEFAULTS, goal: 450 });
+  assert.deepEqual(clean({ term: 72 }).terms, [72]);                       // one length, as first stored
+  assert.deepEqual(clean({ terms: [84, 60, 60, 13] }).terms, [60, 84]);    // sorted, no repeats, only real lengths
+  assert.deepEqual(clean({ terms: [] }).terms, [60]);
   assert.deepEqual(clean(null), DEFAULTS);
   assert.equal(deal(3000000, clean({ credit: "nonsense" }), rates).apr, 6.15);
 });
@@ -56,4 +59,12 @@ test("typed amounts", () => {
   assert.equal(dollars(""), 0);
   assert.equal(dollars("abc"), 0);
   assert.equal(dollars("-4"), 0);
+});
+
+test("more than one loan length: one deal each, shortest first, each at its own rate", () => {
+  const ds = deals(3537000, { ...DEFAULTS, terms: [60, 72, 84], goal: 600 }, rates);
+  assert.deepEqual(ds.map((d) => d.term), [60, 72, 84]);
+  assert.deepEqual(ds.map((d) => d.apr), [6.15, 6.37, 7.75]);
+  assert.ok(ds[0].payment > ds[1].payment && ds[1].payment > ds[2].payment);
+  assert.deepEqual(ds.map((d) => d.overGoal! > 0), [true, false, false]);
 });

@@ -35,13 +35,12 @@ import { TERMS, DEFAULTS } from "../lib/numbers";
       <p class="mn-lead">Tell us what you want to pay each month and every car's numbers will show whether it fits.</p>
       <label>Monthly payment goal <span class="mn-money"><input class="input" name="goal" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
       <label>Down payment <span class="mn-money"><input class="input" name="down" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
-      <div class="mn-two">
-        <label>Credit range
-          <select class="input" name="credit">{rates.bands.map((b) => <option value={b.id} selected={b.id === DEFAULTS.credit}>{b.label}</option>)}</select>
-        </label>
-        <label>Loan length
-          <select class="input" name="term">{TERMS.map((t) => <option value={t} selected={t === DEFAULTS.term}>{t} months</option>)}</select>
-        </label>
+      <label>Credit range
+        <select class="input" name="credit">{rates.bands.map((b) => <option value={b.id} selected={b.id === DEFAULTS.credit}>{b.label}</option>)}</select>
+      </label>
+      <div class="mn-terms" role="group" aria-labelledby="mn-terms-label">
+        <p id="mn-terms-label">Loan length, in months <span>Pick one or more to see them side by side</span></p>
+        <div>{TERMS.map((t) => <label><input type="checkbox" name="terms" value={t} checked={DEFAULTS.terms.includes(t)} /><span>{t}</span></label>)}</div>
       </div>
       <div class="mn-acts">
         <button type="button" class="btn btn-ghost" data-mn-back>Back</button>
@@ -75,23 +74,36 @@ import { TERMS, DEFAULTS } from "../lib/numbers";
   .mn-money { position: relative; display: block; }
   .mn-money::before { content: "$"; position: absolute; left: var(--sp-12); top: 50%; transform: translateY(-50%); color: var(--faint); font-size: var(--fs-16); font-weight: var(--fw-body); }
   .mn-money .input { padding-left: var(--sp-24); }
-  .mn-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); }
+  .mn-terms { display: grid; gap: var(--sp-8); }
+  .mn-terms p { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--sub); }
+  .mn-terms p span { display: block; font-size: var(--fs-12); font-weight: var(--fw-body); color: var(--faint); }
+  .mn-terms > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-8); }
+  .mn-terms label { display: block; position: relative; }
+  .mn-terms input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .mn-terms label span { display: grid; place-items: center; height: 48px; border: 1px solid var(--line); border-radius: var(--r-12); background: var(--ground-2); color: var(--text); font-size: var(--fs-16); font-weight: var(--fw-label); }
+  .mn-terms input:checked + span { border-color: var(--mint); background: var(--mint-soft); color: var(--mint); }
+  .mn-terms input:focus-visible + span { box-shadow: 0 0 0 2px var(--mint); }
   .mn-acts { display: flex; justify-content: flex-end; gap: var(--sp-12); margin-top: var(--sp-8); }
   .mn-acts .btn { padding: 0 var(--sp-16); }
   .mn-acts .btn-primary { flex: 1; }
   .mn-fine { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
   .mn-clear { padding: 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
-  @media (max-width: 420px) { .mn-two { grid-template-columns: 1fr; } }
 </style>
 
 <script>
   import { isPlus } from "../lib/plus";
-  import { DEFAULTS, dollars, getNumbers, hasAny, markAsked, setNumbers, wasAsked, type Numbers } from "../lib/numbers";
+  import { DEFAULTS, cleanTerms, dollars, getNumbers, hasAny, markAsked, setNumbers, wasAsked, type Numbers } from "../lib/numbers";
 
   const fab = document.querySelector<HTMLButtonElement>("[data-mn-open]")!;
   const box = document.querySelector<HTMLDialogElement>("[data-mn]")!;
   const form = box.querySelector<HTMLFormElement>("[data-mn-form]")!;
   const f = (n: string) => form.elements.namedItem(n) as HTMLInputElement & HTMLSelectElement;
+  const termBoxes = [...form.querySelectorAll<HTMLInputElement>("[name=terms]")];
+  // At least one loan length stays chosen: the last one cannot be switched off.
+  form.addEventListener("change", (e) => {
+    const b = e.target as HTMLInputElement;
+    if (b.name === "terms" && !termBoxes.some((x) => x.checked)) b.checked = true;
+  });
   const steps = [...box.querySelectorAll<HTMLElement>("[data-mn-step]")];
   const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
@@ -102,7 +114,7 @@ import { TERMS, DEFAULTS } from "../lib/numbers";
   };
   const load = (n: Numbers) => {
     for (const k of ["trade", "owed", "goal", "down"] as const) f(k).value = n[k] ? n[k].toLocaleString("en-US") : "";
-    f("credit").value = n.credit; f("term").value = String(n.term);
+    f("credit").value = n.credit; termBoxes.forEach((b) => { b.checked = n.terms.includes(Number(b.value)); });
     if (!f("credit").value) f("credit").value = DEFAULTS.credit;
   };
   // The button says what is set, so the member can see their numbers are in use without opening it.
@@ -124,7 +136,7 @@ import { TERMS, DEFAULTS } from "../lib/numbers";
   const keep = (step: number) => {
     const n = getNumbers();
     if (step === 1) { n.trade = dollars(f("trade").value); n.owed = n.trade || dollars(f("owed").value) ? dollars(f("owed").value) : 0; }
-    else { n.goal = dollars(f("goal").value); n.down = dollars(f("down").value); n.credit = f("credit").value; n.term = Number(f("term").value); }
+    else { n.goal = dollars(f("goal").value); n.down = dollars(f("down").value); n.credit = f("credit").value; n.terms = cleanTerms(termBoxes.filter((b) => b.checked).map((b) => Number(b.value))); }
     setNumbers(n);
   };
 
