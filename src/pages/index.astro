@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import CarTile from "../components/CarTile.astro";
 import SearchBar from "../components/SearchBar.astro";
-import { CATALOG, CONFIGS } from "../lib/catalog";
+import { CATALOG, CONFIGS, brandUrl } from "../lib/catalog";
 import { APP_STORE_URL, WEB_PLAN } from "../site";
 
 // The home grid shows every configuration by default: five rows, with "Show more" for five more rows at a time.
@@ -85,7 +85,7 @@ const steps = [
   <section class="wrap wide listings" id="cars">
     <SearchBar />
     <nav class="brands" aria-label="Browse by brand">
-      {makes.map((mk) => <a class="chip" href={`/explore?make=${encodeURIComponent(mk)}`}>{mk}</a>)}
+      {makes.map((mk) => <a class="chip" href={brandUrl(mk)}>{mk}</a>)}
     </nav>
     <div class="list-head">
       <div>

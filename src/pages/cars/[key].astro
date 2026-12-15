@@ -5,7 +5,7 @@
 // opens the page on that slide. Below: every configuration, grouped by model year. MSRP only; no payments or offers.
 import Base from "../../layouts/Base.astro";
 import CarTile from "../../components/CarTile.astro";
-import { CATALOG, CONFIGS, carImage, carName, configPrice, configsLabel, id8, modelPrice, money, type Car, type Config } from "../../lib/catalog";
+import { CATALOG, CONFIGS, brandUrl, carImage, carName, configPrice, configsLabel, id8, modelPrice, money, type Car, type Config } from "../../lib/catalog";
 import { STATE_NAMES } from "../../lib/estimate";
 import { APP_STORE_URL } from "../../site";
 import { EPA_CREDIT, KIND_LABEL, epaVersions, extraFor, mpgFront, stickerColumns } from "../../lib/mpg";
@@ -45,7 +45,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
 <Base title={`${name} trims`} description={`Every ${name} trim in one place: ${car.trims.slice(0, 5).map((t) => t.name).join(", ")}${car.trims.length > 5 ? " and more" : ""}. ${configsLabel(mine.length)}.`}>
   <section class="crumb-band">
     <div class="wrap wide">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/explore">Explore</a> / <a href={`/explore?q=${encodeURIComponent(car.make)}`}>{car.make}</a> / {car.model}</nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/explore">Explore</a> / <a href={brandUrl(car.make)}>{car.make}</a> / {car.model}</nav>
     </div>
   </section>
 

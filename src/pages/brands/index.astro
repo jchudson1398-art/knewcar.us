@@ -1,0 +1,47 @@
+---
+// Every brand on the site: how many models each has and its lowest verified MSRP. Plain names, no logos.
+import Base from "../../layouts/Base.astro";
+import { CATALOG, LUXURY_BRANDS, brandUrl, money } from "../../lib/catalog";
+
+const brands = [...new Set(CATALOG.map((c) => c.make))].sort().map((make) => {
+  const cars = CATALOG.filter((c) => c.make === make);
+  const prices = cars.map((c) => c.msrpFrom).filter((p): p is number => !!p);
+  return { make, models: cars.length, from: prices.length ? Math.min(...prices) : null };
+});
+const groups = [
+  { name: "Mainstream", list: brands.filter((b) => !LUXURY_BRANDS.includes(b.make)) },
+  { name: "Luxury", list: brands.filter((b) => LUXURY_BRANDS.includes(b.make)) },
+];
+---
+
+<Base title="Brands" description={`All ${brands.length} new-car brands on KnewCar, with each one's models and lowest MSRP.`}>
+  <section class="page-head"><div class="wrap wide"><p class="eyebrow">Browse</p><h1>Every <span class="mint">brand</span></h1><p class="lead">{brands.length} brands and {CATALOG.length} models. Pick a brand to see its line-up.</p></div></section>
+  {groups.map((g) => (
+    <section class="wrap wide group">
+      <h2>{g.name} <span class="count">{g.list.length} brands</span></h2>
+      <ul>
+        {g.list.map((b) => (
+          <li><a href={brandUrl(b.make)}>
+            <strong>{b.make}</strong>
+            <span>{b.models} {b.models === 1 ? "model" : "models"}</span>
+            <span class="from">{b.from ? <>from <b>{money(b.from)}</b> MSRP</> : "MSRP not yet verified"}</span>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <section class="wrap wide"><p class="fine">MSRP excludes destination, taxes and fees. "From" is the lowest verified MSRP among the brand's models.</p></section>
+</Base>
+
+<style>
+  .group { margin-top: var(--sp-32); }
+  .group h2 { margin-bottom: var(--sp-16); font-size: var(--fs-24); }
+  .count { font-size: var(--fs-14); font-weight: var(--fw-body); color: var(--faint); letter-spacing: 0; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--sp-12); }
+  li a { display: grid; gap: var(--sp-4); height: 100%; padding: var(--sp-16); border-radius: var(--r-18); background: var(--card); color: var(--sub); font-size: var(--fs-14); line-height: 1.4; }
+  li a:hover { text-decoration: none; outline: 1px solid var(--mint); }
+  li strong { font-size: var(--fs-20); line-height: 1.25; font-weight: var(--fw-head); color: var(--text); }
+  .from b { color: var(--text); font-weight: var(--fw-label); }
+  .fine { margin-top: var(--sp-24); }
+  @media (max-width: 520px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

@@ -113,6 +113,11 @@ export const configPrice = (config: Config): PriceText =>
   config.msrp ? priceText({ low: config.msrp, high: config.msrp }, true) : priceText(null, false);
 /** One line of plain text, for labels and sentences. */
 export const priceLine = (p: PriceText) => [p.amount, p.unit].filter(Boolean).join(" ");
+/** A brand's page: /brands/toyota, /brands/mercedes-benz. */
+export const brandSlug = (make: string) => make.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const brandUrl = (make: string) => `/brands/${brandSlug(make)}/`;
+/** The brands listed under "Luxury" on /brands; every other brand is under "Mainstream". A grouping for browsing only. */
+export const LUXURY_BRANDS = ["Acura", "Audi", "BMW", "Cadillac", "Genesis", "Lexus", "Lincoln", "Mercedes-Benz"];
 export const carImage = (c: Car) => `/img/cars/${c.key}.webp`;
 // A "+" is kept as "plus", so "PREMIUM" and "PREMIUM+" have their own photos (same rule as scripts/fetch-trim-photos.py).
 const trimSlug = (s: string) => s.toLowerCase().replace(/\+/g, " plus ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
