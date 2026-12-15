@@ -158,11 +158,9 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
             </span>
             <span class="rowmpg">{mpgFront(car.key, c)}</span>
             <button type="button" class="rowsave" data-save={id8(c)} aria-pressed="false" aria-label={`Save the ${year} ${car.make} ${car.model} ${c.trim}${c.drive ? `, ${c.drive}` : ""}${c.note ? `, ${c.note}` : ""}`}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span data-save-text>Save</span></button>
-            <button type="button" class="seenum" data-turn aria-label={`See the numbers for the ${year} ${car.make} ${car.model} ${c.trim}${slideSub(c) ? `, ${slideSub(c).replaceAll(" · ", ", ")}` : ""}`}>See the numbers <span aria-hidden="true">→</span></button>
+            <button type="button" class="seenum" data-turn aria-expanded="false" aria-label={`See the numbers for the ${year} ${car.make} ${car.model} ${c.trim}${slideSub(c) ? `, ${slideSub(c).replaceAll(" · ", ", ")}` : ""}`}><span data-turn-text>See the numbers</span> <span aria-hidden="true" class="chev">→</span></button>
             </div>
-            <div class="cface cback" aria-hidden="true" inert>
-              <p class="cb-title">{year} {c.trim}</p>
-              {slideSub(c) && <p class="cb-sub">{slideSub(c)}</p>}
+            <div class="cface cback">
               <label class="cb-state">Your state
                 <select data-state aria-label="Your state">{STATES.map(([code, name]) => <option value={code}>{name}</option>)}</select>
               </label>
@@ -182,7 +180,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
               <p class="cb-note" data-note></p>
               <div class="cb-acts">
                 <a class="cb-link" href={`/estimate?car=${car.key}`} data-more>Add your county or your own rate <span aria-hidden="true">→</span></a>
-                <button type="button" class="cb-back" data-turn-back aria-label={`Back to the photo of the ${year} ${car.make} ${car.model} ${c.trim}`}>Back</button>
+                <button type="button" class="cb-back" data-turn-back aria-label={`Close the numbers for the ${year} ${car.make} ${car.model} ${c.trim}`}>Close</button>
               </div>
             </div>
           </li>
@@ -285,19 +283,29 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
   .trims h2, .moregrid h2 { margin-bottom: var(--sp-24); }
   /* Each configuration is a card: no outline, a lighter green. */
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--sp-16); }
-  /* Each configuration card flips over: the photo and name on the front, that configuration's numbers on the back. */
-  li { position: relative; perspective: 1400px; }
-  .cface { backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .55s cubic-bezier(.4, 0, .2, 1); border-radius: var(--r-18); background: var(--card); }
-  .cfront { height: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-12); padding: var(--sp-12) var(--sp-12) var(--sp-16); }
-  .cback { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; gap: var(--sp-8); padding: var(--sp-16); overflow-y: auto; scrollbar-width: none; box-shadow: var(--shadow); }
-  .cback::-webkit-scrollbar { display: none; }
-  li.turned .cfront { transform: rotateY(-180deg); }
-  li.turned .cback { transform: rotateY(0deg); }
-  @media (prefers-reduced-motion: reduce) { .cface { transition: none; } }
+  /* "See the numbers" opens a card in place (Jacob, 2026-12-15: expand it and show it bigger with the breakdown
+     underneath, not a flip): the open card takes the full width of the list, its photo and name grow, and that
+     configuration's numbers sit under them (beside them on a wide screen). Other cards keep their size and close
+     ranks around it. One card is open at a time. */
+  ul { grid-auto-flow: dense; align-items: start; }
+  li { position: relative; border-radius: var(--r-18); background: var(--card); scroll-margin-top: calc(var(--header-h) + var(--sp-16)); }
+  .cfront { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-12); padding: var(--sp-12) var(--sp-12) var(--sp-16); }
+  .cback { display: none; flex-direction: column; gap: var(--sp-8); padding: 0 var(--sp-16) var(--sp-16); }
+  li.open { grid-column: 1 / -1; box-shadow: var(--shadow); }
+  li.open .cback { display: flex; animation: numbers-in .3s ease; }
+  li.open strong { font-size: var(--fs-24); }
+  li.open .tp { font-size: var(--fs-16); }
+  li.open .rowmpg { font-size: var(--fs-14); }
+  li.open .seenum .chev { display: inline-block; transform: rotate(-90deg); }
+  @keyframes numbers-in { from { opacity: 0; transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { li.open .cback { animation: none; } }
+  @media (min-width: 700px) {
+    li.open { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+    li.open .cfront { padding: var(--sp-16); }
+    li.open .cback { padding: var(--sp-24) var(--sp-24) var(--sp-24) var(--sp-8); }
+  }
   .seenum { flex: 0 0 100%; height: 44px; margin-top: var(--sp-4); border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: none; color: var(--mint); font: var(--fw-label) var(--fs-14) var(--font); text-align: left; padding: 0 var(--sp-4); cursor: pointer; }
   .seenum:hover { text-decoration: underline; }
-  .cb-title { margin: 0; font-size: var(--fs-18); line-height: 1.25; font-weight: var(--fw-head); }
-  .cb-sub { margin: 0; font-size: var(--fs-14); color: var(--sub); }
   .cb-state[hidden] { display: none; }
   .cb-state { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); font-size: var(--fs-14); color: var(--sub); }
   .cb-state select { height: 44px; padding: 0 var(--sp-12); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); color: var(--text); font: var(--fw-label) var(--fs-14) var(--font); }
@@ -312,7 +320,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
   .cb-goal.over { background: var(--warn-soft); color: var(--warn); }
   .cb-note :global(button) { padding: 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
   .cb-note { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
-  .cb-acts { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); padding-top: var(--sp-8); }
+  .cb-acts { margin-top: var(--sp-8); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); padding-top: var(--sp-8); }
   .cb-link { font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--mint); }
   .cb-back { flex: none; height: 44px; padding: 0 var(--sp-16); border-radius: var(--r-12); border: 1px solid var(--line); background: transparent; color: var(--text); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; }
   li img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-8); background: var(--ground-2); }
@@ -395,10 +403,10 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     if (!open(false)) show(0); else scrollTo({ top: 0 });
   }
 
-  // The configuration cards under the slideshow flip over (not the slideshow's own cards). The back adds that
+  // The configuration cards under the slideshow open in place (not the slideshow's own cards). The open card adds that
   // configuration's tax and fees for the shopper's state to its MSRP and destination charge, and a monthly payment
   // at a standard rate. Those numbers are part of Premium: without it the rows say so. The sums are the
-  // estimator's (src/lib/estimate.ts), loaded the first time a card is turned. A member's My Numbers answers
+  // estimator's (src/lib/estimate.ts), loaded the first time a card is opened. A member's My Numbers answers
   // (src/lib/numbers.ts) go into the sums: the trade-in lowers the taxed amount where the state allows it, the
   // trade-in and down payment come off what is financed, and the payment uses their credit range and loan length.
   import { isPlus } from "../../lib/plus";
@@ -493,34 +501,35 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     change.type = "button"; change.dataset.myNumbers = ""; change.textContent = "Change my numbers";
     note.append(change);
   }
+  const LIST_SIZES = "(max-width: 420px) 100vw, (max-width: 720px) 50vw, 390px";
   const turn = (li: HTMLElement, on: boolean) => {
-    li.classList.toggle("turned", on);
-    const front = li.querySelector<HTMLElement>(".cfront")!, back = li.querySelector<HTMLElement>(".cback")!;
-    front.toggleAttribute("inert", on); front.setAttribute("aria-hidden", String(on));
-    back.toggleAttribute("inert", !on); back.setAttribute("aria-hidden", String(!on));
-    // The back is never cut off: the card grows to fit it, and returns to its own height when turned back.
-    if (on) fill(li).then(() => { li.style.minHeight = `${back.scrollHeight}px`; });
-    else li.style.minHeight = "";
-    (on ? back.querySelector<HTMLElement>("[data-turn-back]") : front.querySelector<HTMLElement>("[data-turn]"))?.focus({ preventScroll: true });
+    // One card is open at a time.
+    if (on) document.querySelectorAll<HTMLElement>("[data-cfg].open").forEach((other) => { if (other !== li) turn(other, false); });
+    li.classList.toggle("open", on);
+    const button = li.querySelector<HTMLElement>("[data-turn]")!;
+    button.setAttribute("aria-expanded", String(on));
+    button.querySelector("[data-turn-text]")!.textContent = on ? "Hide the numbers" : "See the numbers";
+    // The open card's photo is bigger, so it asks for the larger picture.
+    li.querySelector("img")!.sizes = on ? "(max-width: 700px) 100vw, 640px" : LIST_SIZES;
+    if (on) fill(li).then(() => li.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
   };
   document.addEventListener("click", (e) => {
     const el = e.target as HTMLElement;
     const li = el.closest<HTMLElement>("[data-cfg]");
     if (!li) return;
-    if (el.closest("[data-turn]")) turn(li, true);
-    else if (el.closest("[data-turn-back]")) turn(li, false);
+    if (el.closest("[data-turn]")) turn(li, !li.classList.contains("open"));
+    else if (el.closest("[data-turn-back]")) { turn(li, false); li.querySelector<HTMLElement>("[data-turn]")!.focus({ preventScroll: true }); li.scrollIntoView({ block: "nearest" }); }
   });
   document.addEventListener("change", (e) => {
     const select = (e.target as HTMLElement).closest<HTMLSelectElement>("[data-state]");
     if (!select) return;
     try { localStorage.setItem(STATE_KEY, select.value); } catch { /* ignore */ }
-    document.querySelectorAll<HTMLElement>("[data-cfg].turned").forEach(refit);
+    document.querySelectorAll<HTMLElement>("[data-cfg].open").forEach(fill);
   });
-  // My Numbers changed: redo the sums on every card that is showing its back, and refit its height.
-  const refit = (li: HTMLElement) => fill(li).then(() => { li.style.minHeight = ""; li.style.minHeight = `${li.querySelector<HTMLElement>(".cback")!.scrollHeight}px`; });
-  document.addEventListener("kc:numbers", () => document.querySelectorAll<HTMLElement>("[data-cfg].turned").forEach(refit));
+  // My Numbers changed: redo the sums on the open card.
+  document.addEventListener("kc:numbers", () => document.querySelectorAll<HTMLElement>("[data-cfg].open").forEach(fill));
   document.addEventListener("keydown", (e) => {
     if (document.querySelector("dialog[open]")) return;   // Escape closes the My Numbers questions first
-    if (e.key === "Escape") document.querySelectorAll<HTMLElement>("[data-cfg].turned").forEach((li) => turn(li, false));
+    if (e.key === "Escape") document.querySelectorAll<HTMLElement>("[data-cfg].open").forEach((li) => turn(li, false));
   });
 </script>

@@ -60,6 +60,8 @@ import { TERMS, DEFAULTS } from "../lib/numbers";
   .mn-fab:hover { background: #12352c; }
   .mn-fab small { font: var(--fw-body) var(--fs-12) var(--font); color: var(--sub); }
   .mn-fab small:empty { display: none; }
+  /* On a phone the button is as small as it can be, so it covers less of the page. */
+  @media (max-width: 520px) { .mn-fab { height: 44px; right: var(--sp-12); bottom: calc(var(--sp-12) + env(safe-area-inset-bottom, 0px)); } .mn-fab small { display: none; } }
   .mn { width: min(480px, calc(100vw - var(--sp-32))); max-height: calc(100dvh - var(--sp-32)); padding: 0; border: 0; border-radius: var(--r-18); background: var(--card); color: var(--text); box-shadow: var(--shadow); overflow-y: auto; }
   .mn::backdrop { background: rgba(2, 10, 8, 0.7); }
   .mn form { display: grid; gap: var(--sp-16); padding: var(--sp-24); }
