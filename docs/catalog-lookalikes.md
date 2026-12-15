@@ -14,8 +14,8 @@ the site now shows that on the name line (`scripts/config-notes.txt`). Neither r
 
 ## Told apart from the others, but their own cab and bed are not recorded
 
-These 11 Toyota trucks show no note. The other configurations in their groups do, so each group can still be told
-apart. All 11 rows were created on 2026-09-17 or 2026-09-21; the rows loaded from 2026-09-29 carry the cab and bed text.
+These 9 Toyota trucks show no note. The other configurations in their groups do, so each group can still be told
+apart. All 9 rows were created on 2026-09-17 or 2026-09-21; the rows loaded from 2026-09-29 carry the cab and bed text.
 
 | Configuration | Id | MSRP |
 |---|---|---|
