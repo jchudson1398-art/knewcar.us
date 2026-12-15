@@ -1,7 +1,7 @@
 ---
 // One page per model. The photo is a slideshow of the model's configurations, newest model year first: each slide
-// is one configuration with its trim, drivetrain and MSRP under it, and the price and fuel economy line on the
-// right follow the slide (Jacob, 2026-12-14). A link ending in #<first 8 characters of the configuration id>
+// is one configuration, with its trim, drivetrain, MSRP and fuel economy line set large under the photo (Jacob,
+// 2026-12-15: under the car, not small beside it). The right side is about the model as a whole. A link ending in #<first 8 characters of the configuration id>
 // opens the page on that slide. Below: every configuration, grouped by model year. MSRP only; no payments or offers.
 import Base from "../../layouts/Base.astro";
 import CarTile from "../../components/CarTile.astro";
@@ -35,9 +35,8 @@ const estColumns = ["City", "Highway", "Combined"].filter((k) => extra?.estimate
 // The slides, in the order of the lists below: newest model year first. The right side starts on the first slide.
 const slides = years.flatMap((y) => mine.filter((c) => c.year === y));
 const first = slides[0];
-const price = first ? configPrice(first) : modelPrice(car);
+const price = modelPrice(car);
 const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join(" · ");
-const slideName = (c: Config) => [c.year, c.trim, slideSub(c)].filter(Boolean).join(" · ");
 ---
 
 <Base title={`${name} trims`} description={`Every ${name} trim in one place: ${car.trims.slice(0, 5).map((t) => t.name).join(", ")}${car.trims.length > 5 ? " and more" : ""}. ${configsLabel(mine.length)}.`}>
@@ -51,13 +50,15 @@ const slideName = (c: Config) => [c.year, c.trim, slideSub(c)].filter(Boolean).j
     {slides.length === 0 && <div class="photo"><img src={carImage(car)} alt={name} width="560" height="420" /></div>}
     {slides.length > 0 && (
       <div class="photo show" data-show>
-        <div class="track" data-track tabindex="0" role="group" aria-roledescription="slideshow" aria-label={`${name} configurations`}>
+        <div class={slides.length > 1 ? "track" : "track one"} data-track tabindex="0" role="group" aria-roledescription="slideshow" aria-label={`${name} configurations`}>
           {slides.map((c, i) => (
-            <figure class="slide" id={id8(c)} data-slide data-name={slideName(c)} data-amount={configPrice(c).amount} data-unit={configPrice(c).unit} data-mpg={mpgFront(car.key, c)} aria-label={`${i + 1} of ${slides.length}`}>
+            <figure class="slide" id={id8(c)} data-slide aria-label={`${i + 1} of ${slides.length}`}>
               <img src={`/img/cfg/${c.img}.webp`} srcset={`/img/cfg/${c.img}.webp 560w, /img/cfg/${c.img}-lg.webp 1040w`} sizes="(max-width: 900px) 100vw, 640px" alt={`${c.year} ${car.make} ${car.model} ${c.trim}${slideSub(c) ? `, ${slideSub(c).replaceAll(" · ", ", ")}` : ""}`} width="560" height="420" loading={i === 0 ? "eager" : "lazy"} />
               <figcaption>
-                <span class="s-name"><span class="s-year">{c.year}</span> <strong>{c.trim}</strong>{slideSub(c) && <span class="s-sub"> · {slideSub(c)}</span>}</span>
+                <span class="s-name"><span class="s-year">{c.year}</span> <strong>{c.trim}</strong></span>
+                {slideSub(c) && <span class="s-sub">{slideSub(c)}</span>}
                 <span class={configPrice(c).amount ? "s-price" : "s-price none"}>{configPrice(c).amount && <b>{configPrice(c).amount}</b>} {configPrice(c).unit}</span>
+                <span class="s-mpg">{mpgFront(car.key, c)}</span>
               </figcaption>
             </figure>
           ))}
@@ -65,7 +66,10 @@ const slideName = (c: Config) => [c.year, c.trim, slideSub(c)].filter(Boolean).j
         {slides.length > 1 && (
           <div class="show-bar">
             <button type="button" data-prev aria-label="Previous configuration"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
-            <p class="show-count" aria-live="polite"><span data-count>1</span> of {slides.length} configurations</p>
+            <div class="show-mid">
+              <p class="show-count" aria-live="polite"><span data-count>1</span> of {slides.length} configurations</p>
+              <div class="show-line" aria-hidden="true"><i data-line style={`width:${100 / slides.length}%`}></i></div>
+            </div>
             <button type="button" data-next aria-label="Next configuration"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
           </div>
         )}
@@ -79,9 +83,7 @@ const slideName = (c: Config) => [c.year, c.trim, slideSub(c)].filter(Boolean).j
         {car.fuel && <span class="tag">{car.fuel}</span>}
         <span class="tag">{car.trims.length} {car.trims.length === 1 ? "trim" : "trims"}</span>
       </div>
-      {first && <p class="shown" data-follow-name>{slideName(first)}</p>}
-      <p class={price.amount ? "msrp" : "msrp none"} data-follow-price><b data-follow-amount>{price.amount}</b> <span data-follow-unit>{price.unit}</span></p>
-      {first && <p class="shown-mpg" data-follow-mpg>{mpgFront(car.key, first)}</p>}
+      <p class={price.amount ? "msrp" : "msrp none"}>{price.amount} <span>{price.unit}</span></p>
       <p class="lead">{about.join(" ")}</p>
       {versions.length > 0 && (
         <div class="epa">
@@ -170,29 +172,40 @@ const slideName = (c: Config) => [c.year, c.trim, slideSub(c)].filter(Boolean).j
   .top { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: var(--sp-48); align-items: start; padding-top: var(--sp-16); }
   .photo { position: sticky; top: 96px; border-radius: var(--r-18); overflow: hidden; background: var(--card); box-shadow: var(--shadow); }
   .photo img { width: 100%; height: auto; }
-  /* The slideshow: one configuration per slide, side by side in a row that snaps. Swipe on a phone; arrows, the
-     arrow keys or a trackpad on a computer. The caption under each photo is part of the slide. */
-  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  /* The slideshow is a deck of cards: one configuration per card, in a row that snaps. The card in view sits in
+     the middle at full size; the cards before and after show at the edges, smaller and dimmed. Swipe on a phone;
+     arrows, the arrow keys or a trackpad on a computer. The details under each photo are part of the card. */
+  .photo.show { min-width: 0; border-radius: 0; overflow: visible; background: none; box-shadow: none; }
+  .track { position: relative; display: flex; gap: var(--sp-16); padding: var(--sp-8) 8% var(--sp-32); scroll-padding-inline: 8%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .track.one { padding-inline: 0; }
+  .track:not(.one) .slide { flex-basis: 100%; }
   .track::-webkit-scrollbar { display: none; }
   .track:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
-  .slide { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: 96px; }
+  .slide { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: center; scroll-snap-stop: always; scroll-margin-top: 96px; border-radius: var(--r-18); overflow: hidden; background: var(--card); box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4); transition: transform .3s ease, opacity .3s ease; }
+  .track.live .slide:not(.on) { transform: scale(.92); opacity: .45; }
+  @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
   .slide img { display: block; aspect-ratio: 4 / 3; object-fit: cover; }
-  .slide figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-4) var(--sp-16); padding: var(--sp-12) var(--sp-16) 0; }
-  .s-name { min-width: 0; font-size: var(--fs-16); line-height: 1.4; overflow-wrap: anywhere; }
+  /* Under the photo, one thing per line and large: the trim, what sets it apart, its MSRP, its fuel economy. */
+  .slide figcaption { display: grid; gap: var(--sp-4); padding: var(--sp-16) var(--sp-24) var(--sp-24); }
+  .s-name { min-width: 0; font-size: var(--fs-24); line-height: 1.25; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .s-sub { font-size: var(--fs-16); line-height: 1.4; }
+  .s-mpg { font-size: var(--fs-16); line-height: 1.4; color: var(--sub); }
   .s-year, .s-sub { color: var(--sub); }
-  .s-name strong { font-weight: var(--fw-label); }
-  .s-price { font-size: var(--fs-14); color: var(--faint); white-space: nowrap; }
-  .s-price b { font-size: var(--fs-18); font-weight: var(--fw-head); color: var(--text); }
-  .s-price.none { white-space: normal; }
-  .show-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); padding: var(--sp-8) var(--sp-8) var(--sp-8); }
-  .show-bar button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
-  .show-bar button:hover { background: var(--rule); }
-  .show-bar button:disabled { color: var(--faint); opacity: .4; cursor: default; background: transparent; }
-  .show-count { margin: 0; font-size: var(--fs-14); color: var(--sub); font-variant-numeric: tabular-nums; }
-  /* On the right: which configuration the price and fuel economy line are for. */
-  .shown { margin: var(--sp-16) 0 0; font-size: var(--fs-14); line-height: 1.4; color: var(--sub); }
-  .shown + .msrp { margin-top: var(--sp-4); }
-  .shown-mpg { margin: var(--sp-4) 0 0; font-size: var(--fs-14); line-height: 1.4; color: var(--sub); }
+  .s-name strong { font-weight: var(--fw-head); }
+  .s-price { margin-top: var(--sp-8); font-size: var(--fs-16); color: var(--faint); }
+  .s-price b { font-size: var(--fs-24); font-weight: var(--fw-head); letter-spacing: -0.02em; color: var(--text); }
+  .s-price.none { font-size: var(--fs-18); color: var(--sub); }
+  .show-bar { display: flex; align-items: center; justify-content: center; gap: var(--sp-16); margin-top: calc(var(--sp-12) * -1); padding: 0 8%; }
+  .show-bar button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
+  .show-bar button:hover { border-color: var(--mint); color: var(--mint); }
+  .show-bar button:disabled { border-color: var(--rule); color: var(--faint); opacity: .5; cursor: default; }
+  .show-mid { flex: 1; min-width: 0; display: grid; gap: var(--sp-8); }
+  .show-count { margin: 0; text-align: center; font-size: var(--fs-14); color: var(--sub); font-variant-numeric: tabular-nums; }
+  /* How far through the deck. */
+  .show-line { height: 3px; border-radius: var(--r-pill); background: var(--rule); overflow: hidden; }
+  .show-line i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--mint); transition: width .3s ease; }
+  /* The slideshow with its details is tall: it only stays in place while the page scrolls on a screen tall enough to show all of it. */
+  @media (max-height: 899px) { .photo.show { position: static; } }
   .tn a { color: inherit; }
   /* The heading pattern: label, name, then tags and price close under it; the description is the one sentence. */
   h1 { overflow-wrap: anywhere; }
@@ -243,14 +256,14 @@ const slideName = (c: Config) => [c.year, c.trim, slideSub(c)].filter(Boolean).j
   /* Fuel economy for the row: fine print on its own line under the name and tags. */
   .rowmpg { flex: 0 0 100%; padding: 0 var(--sp-4); font-size: var(--fs-12); line-height: 1.4; color: var(--faint); }
   .drive i { font-style: normal; }
-  @media (max-width: 900px) { .top { grid-template-columns: 1fr; gap: var(--sp-32); } .photo { position: static; } }
+  @media (max-width: 900px) { .top { grid-template-columns: minmax(0, 1fr); gap: var(--sp-32); } .photo { position: static; } }
   /* Phones: tighter table columns, and a wide table (plug-in hybrids have five numbers) scrolls inside its box. */
   @media (max-width: 520px) { .epa { overflow-x: auto; padding: var(--sp-12); } .epa th, .epa td { padding-left: var(--sp-8); } }
 </style>
 
 <script>
   // The slideshow. The row of slides scrolls by itself (swipe, trackpad, arrow keys); this keeps the count, the
-  // arrows, the price and fuel economy line on the right, and the address in step with the slide in view.
+  // arrows and the address in step with the slide in view.
   const track = document.querySelector<HTMLElement>("[data-track]");
   if (track) {
     const slides = [...track.querySelectorAll<HTMLElement>("[data-slide]")];
@@ -258,31 +271,31 @@ const slideName = (c: Config) => [c.year, c.trim, slideSub(c)].filter(Boolean).j
     const prev = q<HTMLButtonElement>("[data-prev]"), next = q<HTMLButtonElement>("[data-next]");
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let at = -1;
+    const middle = (s: HTMLElement) => s.offsetLeft + s.offsetWidth / 2;
+    track.classList.add("live");
     const show = (i: number) => {
       if (i === at || !slides[i]) return;
       at = i;
-      const s = slides[i].dataset;
       const set = (sel: string, text: string) => { const el = q(sel); if (el) el.textContent = text; };
       set("[data-count]", String(i + 1));
-      set("[data-follow-name]", s.name ?? "");
-      set("[data-follow-amount]", s.amount ?? "");
-      set("[data-follow-unit]", s.unit ?? "");
-      set("[data-follow-mpg]", s.mpg ?? "");
-      q("[data-follow-price]")?.classList.toggle("none", !s.amount);
+      slides.forEach((s, n) => s.classList.toggle("on", n === i));
+      const line = q("[data-line]");
+      if (line) line.style.width = `${((i + 1) / slides.length) * 100}%`;
       if (prev) prev.disabled = i === 0;
       if (next) next.disabled = i === slides.length - 1;
     };
     const go = (i: number, smooth = true) => {
       const to = Math.max(0, Math.min(slides.length - 1, i));
-      track.scrollTo({ left: slides[to].offsetLeft - slides[0].offsetLeft, behavior: smooth && !calm ? "smooth" : "instant" as ScrollBehavior });
+      track.scrollTo({ left: middle(slides[to]) - track.clientWidth / 2, behavior: smooth && !calm ? "smooth" : "instant" as ScrollBehavior });
       show(to);
     };
-    // The slide in view while scrolling: the one whose left edge is nearest the row's.
+    // The card in view while scrolling: the one whose middle is nearest the middle of the row.
     let tick = 0;
     track.addEventListener("scroll", () => {
       cancelAnimationFrame(tick);
       tick = requestAnimationFrame(() => {
-        const i = Math.round(track.scrollLeft / track.clientWidth);
+        const mid = track.scrollLeft + track.clientWidth / 2;
+        const i = slides.reduce((best, s, n) => (Math.abs(middle(s) - mid) < Math.abs(middle(slides[best]) - mid) ? n : best), 0);
         if (i === at) return;
         show(i);
         history.replaceState(null, "", `#${slides[i].id}`);
