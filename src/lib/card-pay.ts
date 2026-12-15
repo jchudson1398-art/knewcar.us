@@ -7,7 +7,8 @@ import { deals, getNumbers } from "./numbers";
 import type { StateCode } from "./estimate";
 
 export interface PayCar { price: number; dest: number; type: string; electric: boolean }
-export interface PayLine { text: string; fits: boolean | null }
+/** `otd` is the estimated out-the-door price shown on the back of the card (Jacob, 2026-12-15). */
+export interface PayLine { text: string; fits: boolean | null; otd: string }
 
 export const myState = (): StateCode => { try { return (localStorage.getItem("kc_state") || "TX") as StateCode; } catch { return "TX"; } };
 
@@ -30,7 +31,7 @@ export async function payer() {
       const all = deals(e.outTheDoor, mine, rates);
       // With a goal: the shortest chosen loan length that fits it. Otherwise, or when none fits, the shortest chosen.
       const d = all.find((x) => x.overGoal !== null && x.overGoal <= 0) ?? all[0];
-      return { text: `Est. ${from ? "from " : ""}${usd(d.payment)}/mo · ${d.term} months`, fits: d.overGoal === null ? null : d.overGoal <= 0 };
+      return { text: `Est. ${from ? "from " : ""}${usd(d.payment)}/mo · ${d.term} months`, fits: d.overGoal === null ? null : d.overGoal <= 0, otd: `${from ? "From " : ""}${usd(e.outTheDoor)}` };
     },
   };
 }

@@ -46,6 +46,8 @@
       const line = on ? pay!.line({ price: Number(t.dataset.price), dest: Number(t.dataset.dest), type: t.dataset.type ?? "", electric: t.dataset.fuel === "Electric" }, t.dataset.from === "1") : null;
       el.hidden = !line; el.textContent = line?.text ?? "";
       el.classList.toggle("fits", line?.fits === true); el.classList.toggle("over", line?.fits === false);
+      const otd = t.querySelector<HTMLElement>("[data-otd]");
+      if (otd) { otd.hidden = !line; otd.querySelector("[data-otd-amt]")!.textContent = line?.otd ?? ""; otd.querySelector("[data-otd-label]")!.textContent = `Estimate with ${pay?.stateName() ?? ""} tax and fees`; }
     }
     document.querySelectorAll<HTMLElement>("[data-pay-about]").forEach((p) => {
       p.hidden = !on;
