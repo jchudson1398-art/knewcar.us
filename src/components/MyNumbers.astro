@@ -1,0 +1,155 @@
+---
+// My Numbers (Jacob, 2026-12-15): two questions a Premium member can skip, a trade-in and a payment goal, and a
+// button fixed to the bottom of every page that opens them again at any time. Loaded once from the Base layout.
+// The questions pop up by themselves once, the first time a member lands on a page. Without Premium the button is
+// not shown. Standard rates only; nothing here is an offer.
+import rates from "../data/rates.json";
+import { TERMS, DEFAULTS } from "../lib/numbers";
+---
+
+<button type="button" class="mn-fab" data-mn-open hidden aria-haspopup="dialog">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"></path></svg>
+  <span>My Numbers</span><small data-mn-sum></small>
+</button>
+
+<dialog class="mn" data-mn aria-labelledby="mn-title">
+  <form method="dialog" data-mn-form novalidate>
+    <div class="mn-top">
+      <p class="eyebrow" id="mn-title">My Numbers <span data-mn-count>1 of 2</span></p>
+      <button type="button" class="mn-x" data-mn-close aria-label="Close My Numbers">×</button>
+    </div>
+
+    <fieldset data-mn-step="1">
+      <legend>Have a <span class="mint">trade-in?</span></legend>
+      <p class="mn-lead">In most states it lowers your sales tax too. Tell us what it's worth and we'll do the math.</p>
+      <label>What it's worth <span class="mn-money"><input class="input" name="trade" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
+      <label>What you still owe on it <span class="mn-money"><input class="input" name="owed" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
+      <div class="mn-acts">
+        <button type="button" class="btn btn-ghost" data-mn-skip="1">Skip</button>
+        <button type="button" class="btn btn-primary" data-mn-next>Next</button>
+      </div>
+    </fieldset>
+
+    <fieldset data-mn-step="2" hidden>
+      <legend>Have a <span class="mint">payment goal</span> in mind?</legend>
+      <p class="mn-lead">Tell us what you want to pay each month and every car's numbers will show whether it fits.</p>
+      <label>Monthly payment goal <span class="mn-money"><input class="input" name="goal" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
+      <label>Down payment <span class="mn-money"><input class="input" name="down" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
+      <div class="mn-two">
+        <label>Credit range
+          <select class="input" name="credit">{rates.bands.map((b) => <option value={b.id} selected={b.id === DEFAULTS.credit}>{b.label}</option>)}</select>
+        </label>
+        <label>Loan length
+          <select class="input" name="term">{TERMS.map((t) => <option value={t} selected={t === DEFAULTS.term}>{t} months</option>)}</select>
+        </label>
+      </div>
+      <div class="mn-acts">
+        <button type="button" class="btn btn-ghost" data-mn-back>Back</button>
+        <button type="button" class="btn btn-ghost" data-mn-skip="2">Skip</button>
+        <button type="button" class="btn btn-primary" data-mn-save>Save</button>
+      </div>
+    </fieldset>
+
+    <p class="mn-fine">Estimates at average rates for your credit range. Not an approval or a quote from a lender. Your answers stay in this browser. <button type="button" class="mn-clear" data-mn-clear>Clear my numbers</button></p>
+  </form>
+</dialog>
+
+<style>
+  [hidden] { display: none !important; }
+  /* Above the page and the header, below the Explore filter sheet and its scrim. */
+  .mn-fab { position: fixed; right: var(--sp-16); bottom: calc(var(--sp-16) + env(safe-area-inset-bottom, 0px)); z-index: 55; display: inline-flex; align-items: center; gap: var(--sp-8); height: 48px; padding: 0 var(--sp-16); border: 1px solid var(--mint); border-radius: var(--r-pill); background: var(--card); color: var(--mint); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+  .mn-fab:hover { background: #12352c; }
+  .mn-fab small { font: var(--fw-body) var(--fs-12) var(--font); color: var(--sub); }
+  .mn-fab small:empty { display: none; }
+  .mn { width: min(480px, calc(100vw - var(--sp-32))); max-height: calc(100dvh - var(--sp-32)); padding: 0; border: 0; border-radius: var(--r-18); background: var(--card); color: var(--text); box-shadow: var(--shadow); overflow-y: auto; }
+  .mn::backdrop { background: rgba(2, 10, 8, 0.7); }
+  .mn form { display: grid; gap: var(--sp-16); padding: var(--sp-24); }
+  .mn-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); }
+  .mn-top .eyebrow { margin: 0; }
+  .mn-top .eyebrow span { color: var(--faint); margin-left: var(--sp-8); }
+  .mn-x { width: 44px; height: 44px; margin: calc(var(--sp-12) * -1); border: 0; border-radius: 50%; background: none; color: var(--sub); font-size: var(--fs-24); line-height: 1; cursor: pointer; }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: var(--sp-16); }
+  legend { padding: 0; margin-bottom: var(--sp-8); font-size: var(--fs-24); line-height: 1.25; font-weight: var(--fw-head); }
+  .mn-lead { margin: 0; color: var(--sub); }
+  label { display: grid; gap: var(--sp-8); font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--sub); min-width: 0; }
+  .mn-money { position: relative; display: block; }
+  .mn-money::before { content: "$"; position: absolute; left: var(--sp-12); top: 50%; transform: translateY(-50%); color: var(--faint); font-size: var(--fs-16); font-weight: var(--fw-body); }
+  .mn-money .input { padding-left: var(--sp-24); }
+  .mn-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); }
+  .mn-acts { display: flex; justify-content: flex-end; gap: var(--sp-12); margin-top: var(--sp-8); }
+  .mn-acts .btn { padding: 0 var(--sp-16); }
+  .mn-acts .btn-primary { flex: 1; }
+  .mn-fine { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
+  .mn-clear { padding: 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
+  @media (max-width: 420px) { .mn-two { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  import { isPlus } from "../lib/plus";
+  import { DEFAULTS, dollars, getNumbers, hasAny, markAsked, setNumbers, wasAsked, type Numbers } from "../lib/numbers";
+
+  const fab = document.querySelector<HTMLButtonElement>("[data-mn-open]")!;
+  const box = document.querySelector<HTMLDialogElement>("[data-mn]")!;
+  const form = box.querySelector<HTMLFormElement>("[data-mn-form]")!;
+  const f = (n: string) => form.elements.namedItem(n) as HTMLInputElement & HTMLSelectElement;
+  const steps = [...box.querySelectorAll<HTMLElement>("[data-mn-step]")];
+  const money = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+  const show = (step: number) => {
+    steps.forEach((s) => { s.hidden = s.dataset.mnStep !== String(step); });
+    box.querySelector("[data-mn-count]")!.textContent = `${step} of 2`;
+    steps[step - 1].querySelector<HTMLElement>("input")?.focus();
+  };
+  const load = (n: Numbers) => {
+    for (const k of ["trade", "owed", "goal", "down"] as const) f(k).value = n[k] ? n[k].toLocaleString("en-US") : "";
+    f("credit").value = n.credit; f("term").value = String(n.term);
+    if (!f("credit").value) f("credit").value = DEFAULTS.credit;
+  };
+  // The button says what is set, so the member can see their numbers are in use without opening it.
+  const paint = () => {
+    fab.hidden = !isPlus();
+    const n = getNumbers();
+    const parts = [n.goal ? `${money(n.goal)}/mo goal` : "", n.trade ? `${money(n.trade)} trade-in` : ""].filter(Boolean);
+    fab.querySelector("[data-mn-sum]")!.textContent = parts[0] ?? "";
+    fab.setAttribute("aria-label", parts.length ? `My Numbers: ${parts.join(", ")}. Change them` : "My Numbers: add a trade-in and a payment goal");
+    box.querySelector<HTMLElement>("[data-mn-clear]")!.hidden = !hasAny(n);
+  };
+  const open = () => {
+    if (!isPlus() || box.open) return;
+    load(getNumbers()); paint();
+    box.showModal(); show(1);
+    markAsked();
+  };
+  // Each step keeps what was typed on it; skipping a step leaves that step's saved answers as they were.
+  const keep = (step: number) => {
+    const n = getNumbers();
+    if (step === 1) { n.trade = dollars(f("trade").value); n.owed = n.trade || dollars(f("owed").value) ? dollars(f("owed").value) : 0; }
+    else { n.goal = dollars(f("goal").value); n.down = dollars(f("down").value); n.credit = f("credit").value; n.term = Number(f("term").value); }
+    setNumbers(n);
+  };
+
+  fab.addEventListener("click", open);
+  box.addEventListener("click", (e) => {
+    const el = e.target as HTMLElement;
+    if (el === box || el.closest("[data-mn-close]")) box.close();           // the backdrop, or the ×
+    else if (el.closest("[data-mn-next]")) { keep(1); show(2); }
+    else if (el.closest("[data-mn-skip='1']")) show(2);
+    else if (el.closest("[data-mn-back]")) show(1);
+    else if (el.closest("[data-mn-skip='2']")) box.close();
+    else if (el.closest("[data-mn-save]")) { keep(2); box.close(); }
+    else if (el.closest("[data-mn-clear]")) { setNumbers({ ...DEFAULTS }); load(DEFAULTS); show(1); }
+  });
+  // Enter moves on, as the main button of the step would.
+  form.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || (e.target as HTMLElement).tagName === "BUTTON") return;
+    e.preventDefault();
+    steps.find((s) => !s.hidden)?.querySelector<HTMLElement>(".btn-primary")?.click();
+  });
+  document.addEventListener("kc:numbers", paint);
+  // The Premium page says when Premium is switched on or off without leaving the page.
+  document.addEventListener("kc:plus", () => { paint(); if (isPlus() && !wasAsked()) open(); });
+  // Other parts of a page can open the questions (a "Change my numbers" link).
+  document.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("[data-my-numbers]")) { e.preventDefault(); open(); } });
+  paint();
+  if (isPlus() && !wasAsked()) open();
+</script>

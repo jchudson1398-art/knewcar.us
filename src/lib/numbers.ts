@@ -1,0 +1,90 @@
+// "My Numbers" (Jacob, 2026-12-15): a Premium member's trade-in and payment goal, asked once when they join and
+// always one tap away. The answers change the numbers on the back of every configuration card.
+//
+// TEMPORARY, like the rest of Premium (see plus.ts): the answers are kept in this browser only, until membership
+// accounts exist. Standard rates only (src/data/rates.json); nothing here is an offer.
+
+export interface Numbers {
+  /** What the trade-in is worth, in dollars. 0 when there is none. */
+  trade: number;
+  /** What is still owed on the trade-in, in dollars. */
+  owed: number;
+  /** Monthly payment goal, in dollars. 0 when none was given. */
+  goal: number;
+  /** Down payment, in dollars. */
+  down: number;
+  /** A credit range id from rates.json. */
+  credit: string;
+  /** Loan length in months. */
+  term: number;
+}
+
+export const DEFAULTS: Numbers = { trade: 0, owed: 0, goal: 0, down: 0, credit: "prime", term: 60 };
+export const TERMS = [36, 48, 60, 72, 84];
+
+export interface RateTable {
+  bands: { id: string; label: string; rate: number }[];
+  termAdjust: Record<string, number>;
+}
+
+export interface Deal {
+  /** Trade-in value less what is owed on it, in cents. Negative when more is owed than it is worth. */
+  equity: number;
+  down: number;
+  /** Out the door, less the trade-in's equity and the down payment, in cents. Never below zero. */
+  financed: number;
+  apr: number;
+  term: number;
+  creditLabel: string;
+  /** Monthly payment in cents. */
+  payment: number;
+  /** Cents over (positive) or under (negative or zero) the monthly goal. null when there is no goal. */
+  overGoal: number | null;
+}
+
+/** The loan sums for one car: what is left to finance after the trade-in and down payment, and its payment. */
+export function deal(outTheDoor: number, n: Numbers, rates: RateTable): Deal {
+  const band = rates.bands.find((b) => b.id === n.credit) ?? rates.bands.find((b) => b.id === DEFAULTS.credit)!;
+  const term = TERMS.includes(n.term) ? n.term : DEFAULTS.term;
+  const apr = Math.round((band.rate + (rates.termAdjust[String(term)] ?? 0)) * 100) / 100;
+  const equity = Math.round((n.trade - n.owed) * 100);
+  const down = Math.round(n.down * 100);
+  const financed = Math.max(0, outTheDoor - equity - down);
+  const r = apr / 1200;
+  const payment = Math.round(r === 0 ? financed / term : (financed * r) / (1 - Math.pow(1 + r, -term)));
+  return { equity, down, financed, apr, term, creditLabel: band.label, payment, overGoal: n.goal > 0 ? payment - Math.round(n.goal * 100) : null };
+}
+
+/** A typed amount ("12,500", "$12500") as whole dollars. Anything that is not a number of zero or more is 0. */
+export const dollars = (s: string): number => {
+  const v = Number(s.replace(/[$,\s]/g, ""));
+  return Number.isFinite(v) && v > 0 ? Math.min(Math.round(v), 9_999_999) : 0;
+};
+
+/** Cleans whatever was stored, so a damaged or hand-edited entry can never break a page. */
+export function clean(raw: unknown): Numbers {
+  const o = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const num = (k: string) => (typeof o[k] === "number" && Number.isFinite(o[k]) && (o[k] as number) > 0 ? Math.round(o[k] as number) : 0);
+  return {
+    trade: num("trade"), owed: num("owed"), goal: num("goal"), down: num("down"),
+    credit: typeof o.credit === "string" ? o.credit : DEFAULTS.credit,
+    term: TERMS.includes(o.term as number) ? (o.term as number) : DEFAULTS.term,
+  };
+}
+
+// ---- Kept in this browser ---------------------------------------------------------------------------------------
+const KEY = "kc_numbers";
+const ASKED = "kc_numbers_asked";
+
+export const getNumbers = (): Numbers => {
+  try { return clean(JSON.parse(localStorage.getItem(KEY) ?? "{}")); } catch { return { ...DEFAULTS }; }
+};
+/** Saves the answers and tells the page, so open card backs redo their sums. */
+export const setNumbers = (n: Numbers) => {
+  try { localStorage.setItem(KEY, JSON.stringify(clean(n))); } catch { /* storage unavailable: nothing is kept */ }
+  document.dispatchEvent(new CustomEvent("kc:numbers"));
+};
+/** True once the two questions have been shown (answered or skipped), so they do not pop up again by themselves. */
+export const wasAsked = (): boolean => { try { return localStorage.getItem(ASKED) === "1"; } catch { return true; } };
+export const markAsked = () => { try { localStorage.setItem(ASKED, "1"); } catch { /* ignore */ } };
+export const hasAny = (n: Numbers): boolean => n.trade > 0 || n.owed > 0 || n.goal > 0 || n.down > 0 || n.credit !== DEFAULTS.credit || n.term !== DEFAULTS.term;

@@ -106,6 +106,7 @@ const states = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
 
 <script>
   import { requirePlus } from "../lib/plus";
+  import { getNumbers, hasAny } from "../lib/numbers";
   import type { Car } from "../lib/catalog";
   import rates from "../data/rates.json";
   import stateRates from "../data/state-rates.json";
@@ -282,6 +283,13 @@ const states = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
       hold.hidden = true;
       result.hidden = false;
     }
+    // Start from the member's My Numbers answers (trade-in, down payment, credit range, loan length). Anything
+    // typed here afterwards stays on this page and does not change those answers.
+    const mine = getNumbers();
+    if (mine.trade) f("trade").value = String(mine.trade);
+    if (mine.owed) f("payoff").value = String(mine.owed);
+    if (mine.down) f("down").value = String(mine.down);
+    if (hasAny(mine)) { f("credit").value = mine.credit; f("term").value = String(mine.term); fillRate(); }
     form.addEventListener("input", calc);
     form.addEventListener("submit", (ev) => ev.preventDefault());
     calc();

@@ -172,11 +172,15 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
                 <div data-line="tax"><dt>Sales tax</dt><dd></dd></div>
                 <div data-line="fees"><dt>Title, registration and dealer fees</dt><dd></dd></div>
                 <div class="total" data-line="total"><dt>Estimated out the door</dt><dd></dd></div>
+                <div data-line="trade" hidden><dt>Your trade-in, less what you owe</dt><dd></dd></div>
+                <div data-line="down" hidden><dt>Down payment</dt><dd></dd></div>
+                <div class="total" data-line="financed" hidden><dt>Left to finance</dt><dd></dd></div>
                 <div data-line="pay"><dt>Est. monthly payment</dt><dd></dd></div>
               </dl>
+              <p class="cb-goal" data-goal hidden></p>
               <p class="cb-note" data-note></p>
               <div class="cb-acts">
-                <a class="cb-link" href={`/estimate?car=${car.key}`} data-more>Add a trade-in, county and your loan <span aria-hidden="true">→</span></a>
+                <a class="cb-link" href={`/estimate?car=${car.key}`} data-more>Add your county or your own rate <span aria-hidden="true">→</span></a>
                 <button type="button" class="cb-back" data-turn-back aria-label={`Back to the photo of the ${year} ${car.make} ${car.model} ${c.trim}`}>Back</button>
               </div>
             </div>
@@ -302,6 +306,10 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
   .cback dd { margin: 0; font-weight: var(--fw-label); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .cback dl .total dt, .cback dl .total dd { color: var(--text); font-weight: var(--fw-head); font-size: var(--fs-16); }
   .cback dd.locked { color: var(--faint); font-weight: var(--fw-body); }
+  .cback dl div[hidden], .cb-goal[hidden] { display: none; }
+  .cb-goal { margin: 0; padding: var(--sp-8) var(--sp-12); border-radius: var(--r-8); font-size: var(--fs-14); line-height: 1.4; font-weight: var(--fw-label); background: var(--mint-soft); color: var(--mint); }
+  .cb-goal.over { background: var(--warn-soft); color: var(--warn); }
+  .cb-note :global(button) { padding: 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
   .cb-note { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
   .cb-acts { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); padding-top: var(--sp-8); }
   .cb-link { font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--mint); }
@@ -389,8 +397,11 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
   // The configuration cards under the slideshow flip over (not the slideshow's own cards). The back adds that
   // configuration's tax and fees for the shopper's state to its MSRP and destination charge, and a monthly payment
   // at a standard rate. Those numbers are part of Premium: without it the rows say so. The sums are the
-  // estimator's (src/lib/estimate.ts), loaded the first time a card is turned.
+  // estimator's (src/lib/estimate.ts), loaded the first time a card is turned. A member's My Numbers answers
+  // (src/lib/numbers.ts) go into the sums: the trade-in lowers the taxed amount where the state allows it, the
+  // trade-in and down payment come off what is financed, and the payment uses their credit range and loan length.
   import { isPlus } from "../../lib/plus";
+  import { deal, getNumbers } from "../../lib/numbers";
   const STATE_KEY = "kc_state";
   const myState = () => { try { return localStorage.getItem(STATE_KEY) || "TX"; } catch { return "TX"; } };
   const usd = (cents: number) => `$${Math.round(cents / 100).toLocaleString("en-US")}`;
@@ -409,6 +420,10 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     // The state only matters to the Premium numbers.
     (select.closest(".cb-state") as HTMLElement).hidden = !isPlus();
     const msrp = Number(li.dataset.msrp), dest = Number(li.dataset.dest);
+    const line = (name: string) => li.querySelector<HTMLElement>(`[data-line="${name}"]`)!;
+    const goal = li.querySelector<HTMLElement>("[data-goal]")!;
+    for (const name of ["trade", "down", "financed"]) line(name).hidden = true;
+    goal.hidden = true;
     if (!isPlus()) {
       for (const name of ["tax", "fees", "total", "pay"]) put(name, "Premium", true);
       note.textContent = "Tax, fees, the out-the-door total and a payment estimate for your state are part of Premium.";
@@ -424,22 +439,40 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     const [lib, stateRates, rates] = await loadSums();
     const state = select.value as import("../../lib/estimate").StateCode;
     const list = li.closest<HTMLElement>("ul")!.dataset;
+    const mine = getNumbers();
     const input = {
-      state, price: msrp * 100, destination: dest * 100, tradeValue: 0, tradePayoff: 0, localCombinedRate: null, flSurtaxRate: null,
+      state, price: msrp * 100, destination: dest * 100, tradeValue: mine.trade * 100, tradePayoff: mine.owed * 100, localCombinedRate: null, flSurtaxRate: null,
       electric: list.fuel === "Electric", hasPlateToTransfer: false, nyMctd: false, weightLb: null, weightBasis: "approximate" as const,
       truck: list.type === "Truck" || list.type === "Van", passengerCar: ["Sedan", "Hatchback", "Coupe", "Convertible"].includes(list.type ?? ""),
     };
     const e = lib.estimate(input, lib.feesFor(input, stateRates, null));
-    // A standard rate: the prime-credit average for a 60-month loan, with nothing down (src/data/rates.json).
-    const apr = rates.bands.find((b: { id: string }) => b.id === "prime").rate + (rates.termAdjust["60"] ?? 0);
-    const r = apr / 1200, n = 60;
-    const pay = (e.outTheDoor * r) / (1 - Math.pow(1 + r, -n));
+    // Standard rates only (src/data/rates.json): the average for the member's credit range and loan length.
+    // With no answers that is prime credit, 60 months, nothing down.
+    const d = deal(e.outTheDoor, mine, rates);
+    const signed = (cents: number) => `${cents > 0 ? "−" : "+"}${usd(Math.abs(cents))}`;
     put("tax", usd(e.taxTotal));
     put("fees", usd(e.feesTotal));
     put("total", usd(e.outTheDoor));
-    put("pay", `${usd(pay)}/mo`);
+    line("trade").hidden = d.equity === 0;
+    line("trade").querySelector("dt")!.textContent = d.equity < 0 ? "Owed beyond your trade-in's value" : mine.owed ? "Your trade-in, less what you owe" : "Your trade-in";
+    put("trade", signed(d.equity));
+    line("down").hidden = d.down === 0;
+    put("down", signed(d.down));
+    line("financed").hidden = d.equity === 0 && d.down === 0;
+    put("financed", usd(d.financed));
+    put("pay", `${usd(d.payment)}/mo`);
     li.querySelector<HTMLElement>('[data-line="tax"] dt')!.textContent = `${lib.STATE_NAMES[state]} sales tax`;
-    note.textContent = `Estimates. State tax only: county or city tax is not included${dest ? "" : ", and neither is a destination charge, because none is recorded for this car"}. Payment is ${n} months at ${apr.toFixed(2)}% (average for prime credit), nothing down. The dealer, the state and the lender set the final numbers.`;
+    if (d.overGoal !== null) {
+      goal.hidden = false;
+      goal.classList.toggle("over", d.overGoal > 0);
+      goal.textContent = d.overGoal > 0 ? `${usd(d.overGoal)} a month over your $${mine.goal.toLocaleString("en-US")} goal` : `Fits your $${mine.goal.toLocaleString("en-US")} a month goal`;
+    }
+    // How this state treats a trade-in, in the estimator's own words.
+    const tradeRule = mine.trade ? e.notes.filter((t: string) => /trade-in/.test(t)).join(" ") : "";
+    note.textContent = `Estimates. ${tradeRule ? `${tradeRule} ` : ""}State tax only: county or city tax is not included${dest ? "" : ", and neither is a destination charge, because none is recorded for this car"}. Payment is ${d.term} months at ${d.apr.toFixed(2)}% (average for ${d.creditLabel.replace(/ \(.*/, "").toLowerCase()} credit)${d.down ? "" : ", nothing down"}. The dealer, the state and the lender set the final numbers. `;
+    const change = document.createElement("button");
+    change.type = "button"; change.dataset.myNumbers = ""; change.textContent = "Change my numbers";
+    note.append(change);
   }
   const turn = (li: HTMLElement, on: boolean) => {
     li.classList.toggle("turned", on);
@@ -462,9 +495,13 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     const select = (e.target as HTMLElement).closest<HTMLSelectElement>("[data-state]");
     if (!select) return;
     try { localStorage.setItem(STATE_KEY, select.value); } catch { /* ignore */ }
-    document.querySelectorAll<HTMLElement>("[data-cfg].turned").forEach(fill);
+    document.querySelectorAll<HTMLElement>("[data-cfg].turned").forEach(refit);
   });
+  // My Numbers changed: redo the sums on every card that is showing its back, and refit its height.
+  const refit = (li: HTMLElement) => fill(li).then(() => { li.style.minHeight = ""; li.style.minHeight = `${li.querySelector<HTMLElement>(".cback")!.scrollHeight}px`; });
+  document.addEventListener("kc:numbers", () => document.querySelectorAll<HTMLElement>("[data-cfg].turned").forEach(refit));
   document.addEventListener("keydown", (e) => {
+    if (document.querySelector("dialog[open]")) return;   // Escape closes the My Numbers questions first
     if (e.key === "Escape") document.querySelectorAll<HTMLElement>("[data-cfg].turned").forEach((li) => turn(li, false));
   });
 </script>
