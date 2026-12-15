@@ -5,7 +5,7 @@
 // Clicking a model card opens the model's page. Clicking a configuration card flips it over to show that build's
 // details, with a link on the back to the model's page (Jacob, 2026-11-29). Without JavaScript every card is a link.
 import { mpgFront, mpgKind, mpgLine } from "../lib/mpg";
-import { CONFIGS, carImage, carName, carSearchText, carUrl, configPrice, id8, modelPrice, modelRange, money, othersWord, priceText, rangeText, siblingRange, trimImage, type Car, type Config } from "../lib/catalog";
+import { CONFIGS, carImage, carName, carSearchText, carUrl, configPrice, id8, modelPrice, modelRange, money, othersWord, priceText, rangeText, trimImage, type Car, type Config } from "../lib/catalog";
 interface Props { car: Car; trim?: Car["trims"][number]; config?: Config; eager?: boolean; hide?: boolean }
 const { car, trim, config, eager = false, hide = false } = Astro.props;
 const year = config?.year ?? car.year;
@@ -21,7 +21,8 @@ const fuel = oneName && car.fuel === "Hybrid available" ? (/hybrid|phev|plug-in|
 // The drivetrains a card can match in the drivetrain filter: the build's own, or for a model every one it comes in.
 const drives = config ? config.drive ?? "" : trim ? trim.drive.join(" ") : [...new Set([...car.trims.flatMap((t) => t.drive), ...CONFIGS.filter((c) => c.car.key === car.key).map((c) => c.config.drive).filter(Boolean)])].join(" ");
 const label = config ? configPrice(config) : trim ? (trim.msrp ? priceText({ low: trim.msrp, high: trim.msrp }, true) : priceText(modelRange(car), false)) : modelPrice(car);
-const others = config && !config.msrp ? siblingRange(config) : null;
+// A configuration without a verified MSRP says so; it does not show other versions' prices (Jacob, 2026-12-15).
+const others = null as { low: number; high: number; year?: number } | null;
 const text = config ? `${carSearchText(car)} ${config.year} ${config.trim} ${config.drive ?? ""} ${config.body ?? ""}`.toLowerCase() : trim ? `${carSearchText(car)} ${trim.name.toLowerCase()} ${trim.drive.join(" ").toLowerCase()}` : carSearchText(car);
 // Configuration photos come in two sizes; sharp screens and phones pick the larger one.
 const srcset = config ? `/img/cfg/${config.img}.webp 560w, /img/cfg/${config.img}-lg.webp 1040w` : undefined;

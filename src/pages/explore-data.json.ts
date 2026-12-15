@@ -8,12 +8,12 @@
 //      Read rows through lib/explore-data.ts, not by position.
 //   n: under a build's id8, the note that tells it apart from a build with the same trim, drivetrain and body
 //      (only those look-alikes have one; scripts/config-notes.txt).
-//   r: the MSRP range to show where there is no MSRP of its own, as [low, high, model year or 0]: under "model|year"
-//      for the unpriced builds of that model year (the verified MSRPs of the model's other versions), and under
-//      "model" for a model whose newest model year has no verified MSRP but another year does (lib/catalog.ts).
+//   r: for a model with no verified MSRP in its newest model year, the range to show from another model year,
+//      as [low, high, model year or 0], under the model's position in m. Configurations have no entry: a
+//      configuration shows its own MSRP or says none is verified (Jacob, 2026-12-15).
 // Numbers that point into a list are -1 when there is none; a missing MSRP is 0. mpg kind: 0 none, 1 the exact EPA
 // sticker for the build, 2 an estimate (lib/mpg.ts mpgLine).
-import { CATALOG, CONFIGS, id8, siblingRange } from "../lib/catalog";
+import { CATALOG, CONFIGS, id8 } from "../lib/catalog";
 import { mpgLine } from "../lib/mpg";
 
 export const GET = () => {
@@ -30,8 +30,6 @@ export const GET = () => {
   CATALOG.forEach((car, i) => { if (car.msrpOther) r[i] = [car.msrpOther.low, car.msrpOther.high, car.msrpOther.year ?? 0]; });
   const c = CONFIGS.map(({ car, config }) => {
     const line = mpgLine(car.key, config);
-    const others = config.msrp ? null : siblingRange(config);
-    if (others) r[`${index.get(car.key)}|${config.year}`] = [others.low, others.high, others.year ?? 0];
     return [index.get(car.key), config.year, config.trim, at("drives", config.drive), at("bodies", config.body), config.msrp ?? 0, config.img,
       at("s", line?.label), at("s", line?.text), !line ? 0 : line.estimated ? 2 : 1,
       id8(config), config.dest ?? 0, ...(config.prov ? [1] : [])];

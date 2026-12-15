@@ -105,8 +105,12 @@ export function siblingRange(config: Config): Range | null {
   const mine = configsOf.get(config.key) ?? [];
   return span(mine.filter((c) => c.year === config.year), config.year) ?? span(mine, config.year);
 }
+/**
+ * A configuration shows one MSRP: its own. With none verified it says so. It never borrows the low and high of
+ * the model's other versions (Jacob, 2026-12-15: a card must not show two MSRPs).
+ */
 export const configPrice = (config: Config): PriceText =>
-  config.msrp ? priceText({ low: config.msrp, high: config.msrp }, true) : priceText(siblingRange(config), false);
+  config.msrp ? priceText({ low: config.msrp, high: config.msrp }, true) : priceText(null, false);
 /** One line of plain text, for labels and sentences. */
 export const priceLine = (p: PriceText) => [p.amount, p.unit].filter(Boolean).join(" ");
 export const carImage = (c: Car) => `/img/cars/${c.key}.webp`;
