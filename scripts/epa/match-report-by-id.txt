@@ -1,10 +1,32 @@
 Fuel economy lines added by configuration id (scripts/build-mpg-by-id.py). EPA file dated 2026-11-20.
 
+EPA   2026 acura-integra | A-Spec with Technology | 6-speed manual <- EPA 2026 Acura Integra A-Spec, Manual 6-spd (id 49307)
+EPA   2026 acura-integra | A-Spec with Technology | CVT <- EPA 2026 Acura Integra A-Spec, Automatic (AV-S7) (id 49306)
 EPA   2026 bmw-7-series | 750e xDrive Sedan | AWD <- app file, EPA row matched by id
 EPA   2026 bmw-x5 | X5 xDrive50e | AWD <- app file, EPA row matched by id
+EPA   2026 cadillac-ct5-v-series | V-SERIES BLACKWING | 6-speed manual <- EPA 2026 Cadillac CT5 V, Manual 6-spd (id 49283)
+EPA   2026 hyundai-elantra-n | N | automatic <- EPA 2026 Hyundai Elantra N, Automatic (AM-S8) (id 49818)
+EPA   2026 hyundai-elantra-n | N | manual <- EPA 2026 Hyundai Elantra N, Manual 6-spd (id 49819)
+EPA   2026 subaru-brz | Limited | 6-speed automatic <- EPA 2026 Subaru BRZ, Automatic (S6) (id 49788)
+EPA   2026 subaru-brz | Limited | 6-speed manual <- EPA 2026 Subaru BRZ, Manual 6-spd (id 49787)
+EPA   2026 subaru-wrx | Limited | 6-speed manual <- EPA 2026 Subaru WRX, Manual 6-spd (id 50066)
+EPA   2026 toyota-gr-corolla | GR Corolla Premium Plus | 6-speed manual <- EPA 2026 Toyota GR Corolla, Manual 6-spd (id 50047)
+EPA   2026 toyota-gr-corolla | GR Corolla Premium Plus | 8-speed automatic <- EPA 2026 Toyota GR Corolla, Automatic (S8) (id 50280)
+EPA   2026 toyota-gr-corolla | GR Corolla | 6-speed manual <- EPA 2026 Toyota GR Corolla, Manual 6-spd (id 50047)
+EPA   2026 toyota-gr-corolla | GR Corolla | 8-speed automatic <- EPA 2026 Toyota GR Corolla, Automatic (S8) (id 50280)
+EPA   2026 toyota-gr-supra | 3.0 Premium | 6-speed manual <- EPA 2026 Toyota GR Supra, Manual 6-spd (id 49179)
+EPA   2026 toyota-gr-supra | 3.0 | 6-speed manual <- EPA 2026 Toyota GR Supra, Manual 6-spd (id 49179)
+EPA   2026 toyota-gr-supra | MkV Final Edition | 6-speed manual <- EPA 2026 Toyota GR Supra, Manual 6-spd (id 49179)
 EPA   2026 toyota-mirai | Mirai | - <- EPA 2026 Toyota Mirai (id 50311)
 EPA   2027 bmw-5-series | 550e xDrive Sedan | - <- app file, EPA row matched by id
 EPA   2027 mercedes-benz-g-class-suv | G 580 Electric SUV | - <- EPA 2027 Mercedes-Benz G 580 with EQ Technology (id 50854)
+EPA   2027 subaru-brz | Limited | 6-speed automatic <- EPA 2027 Subaru BRZ, Automatic (S6) (id 50474)
+EPA   2027 subaru-brz | Limited | 6-speed manual <- EPA 2027 Subaru BRZ, Manual 6-spd (id 50473)
+EPA   2027 toyota-gr86 | GR86 Premium | 6-speed automatic <- EPA 2027 Toyota GR 86, Automatic (S6) (id 50714)
+EPA   2027 toyota-gr86 | GR86 Premium | 6-speed manual <- EPA 2027 Toyota GR 86, Manual 6-spd (id 50715)
+EPA   2027 toyota-gr86 | GR86 | 6-speed automatic <- EPA 2027 Toyota GR 86, Automatic (S6) (id 50714)
+EPA   2027 toyota-gr86 | GR86 | 6-speed manual <- EPA 2027 Toyota GR 86, Manual 6-spd (id 50715)
+Est.  2026 cadillac-ct5-v-series | V-SERIES BLACKWING | 10-speed automatic <- EPA 2026 Cadillac CT5 V, Automatic (S10) (id 49282); of 2 rows, the least efficient
 Est.  2026 cadillac-escalade-esv | 1SA | 4WD <- EPA 2026 Cadillac Escalade 4WD (id 49899); the EPA rates the Escalade and does not list the ESV separately
 Est.  2026 cadillac-escalade-esv | 1SA | RWD <- EPA 2026 Cadillac Escalade 2WD (id 50138); the EPA rates the Escalade and does not list the ESV separately
 Est.  2026 cadillac-escalade-esv | LUXURY | 4WD <- EPA 2026 Cadillac Escalade 4WD (id 49899); the EPA rates the Escalade and does not list the ESV separately
@@ -71,6 +93,15 @@ Est.  2026 ram-ram-3500 | Limited | - <- app file: owner-reported, unloaded
 Est.  2026 ram-ram-3500 | Lone Star | - <- app file: owner-reported, unloaded
 Est.  2026 ram-ram-3500 | Longhorn | - <- app file: owner-reported, unloaded
 Est.  2026 ram-ram-3500 | Tradesman | - <- app file: owner-reported, unloaded
+Est.  2026 toyota-gr-supra | 3.0 Premium | 8-speed automatic <- EPA 2026 Toyota GR Supra, Automatic (S8) (id 49178); of 2 rows, the least efficient
+Est.  2026 toyota-gr-supra | 3.0 | 8-speed automatic <- EPA 2026 Toyota GR Supra, Automatic (S8) (id 49178); of 2 rows, the least efficient
+Est.  2026 toyota-gr-supra | MkV Final Edition | 8-speed automatic <- EPA 2026 Toyota GR Supra, Automatic (S8) (id 49178); of 2 rows, the least efficient
+Est.  2026 toyota-gr86 | GR86 Premium | 6-speed automatic <- EPA 2027 Toyota GR 86, Automatic (S6) (id 50714); the EPA has no row for this model year yet
+Est.  2026 toyota-gr86 | GR86 Premium | 6-speed manual <- EPA 2027 Toyota GR 86, Manual 6-spd (id 50715); the EPA has no row for this model year yet
+Est.  2026 toyota-gr86 | GR86 Yuzu Edition | 6-speed automatic <- EPA 2027 Toyota GR 86, Automatic (S6) (id 50714); the EPA has no row for this model year yet
+Est.  2026 toyota-gr86 | GR86 Yuzu Edition | 6-speed manual <- EPA 2027 Toyota GR 86, Manual 6-spd (id 50715); the EPA has no row for this model year yet
+Est.  2026 toyota-gr86 | GR86 | 6-speed automatic <- EPA 2027 Toyota GR 86, Automatic (S6) (id 50714); the EPA has no row for this model year yet
+Est.  2026 toyota-gr86 | GR86 | 6-speed manual <- EPA 2027 Toyota GR 86, Manual 6-spd (id 50715); the EPA has no row for this model year yet
 Est.  2027 buick-encore-gx-limited | Avenir | AWD <- EPA 2027 Buick Encore GX AWD (id 50963); the EPA's Encore GX row for this drivetrain
 Est.  2027 buick-encore-gx-limited | Avenir | FWD <- EPA 2027 Buick Encore GX FWD (id 50956); the EPA's Encore GX row for this drivetrain
 Est.  2027 buick-encore-gx-limited | Preferred | AWD <- EPA 2027 Buick Encore GX AWD (id 50963); the EPA's Encore GX row for this drivetrain

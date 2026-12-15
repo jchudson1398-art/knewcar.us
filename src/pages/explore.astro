@@ -193,7 +193,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   interface Item {
     kind: "config" | "model"; key: string; make: string; model: string; year: number; type: string; fuel: string;
     drives: string[]; price: number; sub: string; text: string; nameSort: string; luck: number;
-    trim?: string; drive?: string; body?: string; img?: string; mpgLabel?: string; mpgText?: string; mpgKind?: number;
+    trim?: string; drive?: string; body?: string; img?: string; mpgLabel?: string; mpgText?: string; mpgKind?: number; id8?: string;
     from: number; to: number; configs: number;
     /** With no MSRP of its own: the low, high and model year (or 0) of the range to show instead. See explore-data.json.ts. */
     alt?: number[];
@@ -260,7 +260,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
         const fuel = car.fuel === "Hybrid available" ? (/hybrid|phev|plug-in|i-force max/i.test(trim) ? "Hybrid" : "") : car.fuel;
         out.push({ kind: "config", key: car.key, make: car.make, model: car.model, year, type: car.type, fuel, drives: dr ? [dr] : [], price: Number(r[5]), sub,
           text: `${car.search} ${year} ${trim} ${dr} ${body}`.toLowerCase(), nameSort: `${car.make} ${car.model} ${9999 - year} ${sub}`, luck: Math.random(),
-          trim, drive: dr, body, img: String(r[6]), mpgLabel: pick(d.s, r[7]), mpgText: pick(d.s, r[8]), mpgKind: Number(r[9]), from: car.from, to: car.to, configs: car.configs,
+          trim, drive: dr, body, img: String(r[6]), mpgLabel: pick(d.s, r[7]), mpgText: pick(d.s, r[8]), mpgKind: Number(r[9]), id8: String(r[10]), from: car.from, to: car.to, configs: car.configs,
           alt: Number(r[5]) ? undefined : d.r[`${r[0]}|${year}`] });
       }
       models.forEach((car, i) => {
@@ -328,9 +328,11 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
           return row;
         }));
         set(t.querySelector(".b-note"), "MSRP excludes destination." + (it.mpgKind === 1 ? " EPA fuel economy for this build." : it.mpgKind === 2 ? " Est. = estimated: the least efficient EPA version of this model, or owner figures where the EPA does not rate it." : ""));
-        const link = t.querySelector<HTMLAnchorElement>(".b-link")!;
+        const link = t.querySelector<HTMLAnchorElement>(".b-all")!;
         link.href = url;
         link.firstChild!.textContent = `See all ${it.configs} configurations `;
+        // Opens the model page on this configuration's slide.
+        t.querySelector<HTMLAnchorElement>(".b-this")!.href = `${url}#${it.id8}`;
         t.querySelector(".b-back")!.setAttribute("aria-label", `Back to the photo of ${full}`);
       }
       return t;

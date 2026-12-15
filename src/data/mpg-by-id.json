@@ -15,6 +15,13 @@
 "kind": "gas",
 "name": "Escalade 4WD"
 },
+"0298b6ab-601f-5481-ba4b-0d69fe467819": {
+"city": 26,
+"combined": 30,
+"highway": 36,
+"kind": "gas",
+"name": "Integra A-Spec, Manual 6-spd"
+},
 "0403ed01-8389-5f8c-8788-df90c7f75928": {
 "city": 26,
 "combined": 27,
@@ -37,6 +44,13 @@
 "mpge": 112,
 "name": "ES 500e AWD (21 inch Wheels)",
 "rangeMiles": 272
+},
+"0b50491c-c0c6-4851-9cc3-cdd58e5c0bc9": {
+"city": 21,
+"combined": 24,
+"highway": 28,
+"kind": "gas",
+"name": "GR Corolla, Manual 6-spd"
 },
 "0c8f1d7f-2194-5914-b277-8f740a3e1549": {
 "city": 29,
@@ -73,9 +87,23 @@
 "estimate": "owner",
 "text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
 },
+"1f8dfaa0-afe6-56c3-91e3-c70d3eb41a60": {
+"city": 20,
+"combined": 22,
+"highway": 27,
+"kind": "gas",
+"name": "BRZ, Manual 6-spd"
+},
 "21e2bafc-3f0b-cb04-6556-1be6c4c64aff": {
 "estimate": "owner",
 "text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"23c74029-84df-476a-ac80-bb15182bd624": {
+"city": 19,
+"combined": 21,
+"highway": 26,
+"kind": "gas",
+"name": "GR Supra, Manual 6-spd"
 },
 "2b68babb-00ea-5687-9bd9-26b9b6d85893": {
 "city": 22,
@@ -84,6 +112,14 @@
 "highway": 28,
 "kind": "plugIn",
 "mpge": 68
+},
+"2cf926cf-84c7-42a8-a61b-840cc04f537c": {
+"city": 22,
+"combined": 25,
+"estimate": "leastEfficient",
+"highway": 29,
+"kind": "gas",
+"name": "GR Supra, Automatic (S8)"
 },
 "2cfdde2e-77b2-5770-bb9f-78cb9409cbcb": {
 "city": 15,
@@ -106,6 +142,20 @@
 "2eb5b204-6449-4aac-f7dd-d1b17176a053": {
 "estimate": "owner",
 "text": "Est. 12\u201313 MPG combined / 16\u201317 MPG highway (6.6L gas V8, unloaded)"
+},
+"2efd1651-1c0a-497e-9087-a6d517b73d3e": {
+"city": 20,
+"combined": 22,
+"highway": 26,
+"kind": "gas",
+"name": "GR 86, Manual 6-spd"
+},
+"2f8e1410-6490-5e6a-a1f0-ba84676bb277": {
+"city": 13,
+"combined": 15,
+"highway": 20,
+"kind": "gas",
+"name": "CT5 V, Manual 6-spd"
 },
 "304eeed6-4b30-d180-1c2a-1e97c7c762e7": {
 "estimate": "owner",
@@ -148,12 +198,27 @@
 "kind": "hybrid",
 "name": "GV80 MHEV"
 },
+"35116e03-370e-5327-9580-c9bf65de0043": {
+"city": 20,
+"combined": 22,
+"estimate": "sameCar",
+"highway": 26,
+"kind": "gas",
+"name": "GR 86, Manual 6-spd"
+},
 "37e3a422-e6cb-5ba7-8bf7-55cc609d7e04": {
 "estimate": "leastEfficient",
 "kind": "electric",
 "mpge": 121,
 "name": "ES 350e (21 inch Wheels)",
 "rangeMiles": 292
+},
+"39a555c9-0b1f-5d77-8059-408a668360ab": {
+"city": 20,
+"combined": 22,
+"highway": 27,
+"kind": "gas",
+"name": "BRZ, Manual 6-spd"
 },
 "3d9a366c-9705-b4d3-6828-e81e15e3f065": {
 "estimate": "owner",
@@ -205,6 +270,13 @@
 "estimate": "owner",
 "text": "Est. 13\u201315 MPG combined (Unloaded)"
 },
+"5513e00a-3aca-5272-833e-141c47d2010e": {
+"city": 21,
+"combined": 24,
+"highway": 30,
+"kind": "gas",
+"name": "GR 86, Automatic (S6)"
+},
 "582d737b-58c7-29cb-4b89-b1bf035e6234": {
 "estimate": "owner",
 "text": "Est. 12\u201313 MPG combined / 16\u201317 MPG highway (6.6L gas V8, unloaded)"
@@ -246,6 +318,13 @@
 "estimate": "owner",
 "text": "Est. 12\u201313 MPG combined / 16\u201317 MPG highway (6.6L gas V8, unloaded)"
 },
+"660abdc5-2fe8-5168-a0ab-d945005b2f03": {
+"city": 21,
+"combined": 25,
+"highway": 30,
+"kind": "gas",
+"name": "BRZ, Automatic (S6)"
+},
 "67c9a684-2156-5772-9ea9-e14ab094067f": {
 "city": 26,
 "combined": 30,
@@ -261,6 +340,13 @@
 "highway": 18,
 "kind": "gas",
 "name": "Escalade 4WD"
+},
+"6be37dfc-14ed-500a-96fd-f18a6ef62470": {
+"city": 19,
+"combined": 21,
+"highway": 26,
+"kind": "gas",
+"name": "GR Supra, Manual 6-spd"
 },
 "6bf5b008-d35a-5dbc-ad4b-707e8700345b": {
 "city": 17,
@@ -298,6 +384,14 @@
 "estimate": "owner",
 "text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
 },
+"7ab46e13-b812-42af-93b8-ffb5fc5513bb": {
+"city": 22,
+"combined": 25,
+"estimate": "leastEfficient",
+"highway": 29,
+"kind": "gas",
+"name": "GR Supra, Automatic (S8)"
+},
 "7b780146-ee61-5065-04ff-807888c13c07": {
 "estimate": "owner",
 "text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
@@ -317,6 +411,14 @@
 "highway": 18,
 "kind": "gas",
 "name": "Escalade 4WD"
+},
+"7f764b35-5e0d-5fa2-9b64-72c9bbfd5c9a": {
+"city": 13,
+"combined": 15,
+"estimate": "leastEfficient",
+"highway": 20,
+"kind": "gas",
+"name": "CT5 V, Automatic (S10)"
 },
 "807f4b96-72c7-5efe-8171-da4cbc024dd9": {
 "city": 22,
@@ -368,6 +470,20 @@
 "estimate": "owner",
 "text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
 },
+"94d92fed-1acd-5ec6-a328-8924c3d16fe6": {
+"city": 21,
+"combined": 25,
+"highway": 30,
+"kind": "gas",
+"name": "BRZ, Automatic (S6)"
+},
+"96447f22-f5ab-527b-849d-d713e05a68fc": {
+"city": 20,
+"combined": 23,
+"highway": 27,
+"kind": "gas",
+"name": "Elantra N, Automatic (AM-S8)"
+},
 "992b4d3b-f0fd-5a2d-9e35-2998796136ce": {
 "city": 19,
 "combined": 21,
@@ -375,6 +491,13 @@
 "highway": 24,
 "kind": "hybrid",
 "name": "AMG GT 53 4matic Plus"
+},
+"9ab8908e-cd9e-5080-b7c1-c59a8983c35d": {
+"city": 21,
+"combined": 24,
+"highway": 30,
+"kind": "gas",
+"name": "GR 86, Automatic (S6)"
 },
 "9f36f031-5446-50f0-8f8c-4acccad6d47b": {
 "city": 15,
@@ -391,6 +514,14 @@
 "highway": 18,
 "kind": "gas",
 "name": "Escalade 4WD"
+},
+"a20fda38-2f31-5201-8996-4d146c5d2789": {
+"city": 20,
+"combined": 22,
+"estimate": "sameCar",
+"highway": 26,
+"kind": "gas",
+"name": "GR 86, Manual 6-spd"
 },
 "a21998d6-0308-5546-a282-17bede5d0c4e": {
 "cityMpge": 58,
@@ -419,6 +550,20 @@
 "a5b59742-b0a8-7e86-eda9-52f0ba07cb3a": {
 "estimate": "owner",
 "text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"a7825ffe-7865-5a21-87be-c76b3278556f": {
+"city": 19,
+"combined": 22,
+"highway": 26,
+"kind": "gas",
+"name": "WRX, Manual 6-spd"
+},
+"a83802c1-2cd9-52fe-b80f-a7fc2788cff8": {
+"city": 19,
+"combined": 22,
+"highway": 27,
+"kind": "gas",
+"name": "GR Corolla, Automatic (S8)"
 },
 "a8cbe8e5-8fa3-3321-8f66-01f97e5de813": {
 "estimate": "owner",
@@ -455,6 +600,14 @@
 "estimate": "owner",
 "text": "Est. 12\u201313 MPG combined / 16\u201317 MPG highway (6.6L gas V8, unloaded)"
 },
+"b3f38abf-6a36-43b7-a0f5-5a9bb6e9f450": {
+"city": 22,
+"combined": 25,
+"estimate": "leastEfficient",
+"highway": 29,
+"kind": "gas",
+"name": "GR Supra, Automatic (S8)"
+},
 "b5c55dc4-e716-55f8-a8f6-9128448c0008": {
 "kind": "electric",
 "mpge": 71,
@@ -484,6 +637,20 @@
 "highway": 19,
 "kind": "gas",
 "name": "Escalade 2WD"
+},
+"b9a9c1fe-7910-5ef7-a3c2-17dd2f559e77": {
+"city": 19,
+"combined": 22,
+"highway": 27,
+"kind": "gas",
+"name": "GR Corolla, Automatic (S8)"
+},
+"bc79c26a-50b7-4cde-88da-9fea13ec7aa2": {
+"city": 21,
+"combined": 24,
+"highway": 28,
+"kind": "gas",
+"name": "GR Corolla, Manual 6-spd"
 },
 "bd87ee9d-a5a2-5f8c-b28e-7ebe918740f3": {
 "city": 15,
@@ -517,6 +684,20 @@
 "estimate": "owner",
 "text": "Est. 13\u201315 MPG combined (Unloaded)"
 },
+"c2d5c3b8-1620-49aa-9ce0-fa872b5df78c": {
+"city": 20,
+"combined": 22,
+"highway": 26,
+"kind": "gas",
+"name": "GR 86, Manual 6-spd"
+},
+"c45c4f21-c824-51b1-a70f-85c5d1466a35": {
+"city": 19,
+"combined": 21,
+"highway": 26,
+"kind": "gas",
+"name": "GR Supra, Manual 6-spd"
+},
 "c822c338-6c2b-d92d-837a-5b017a99559a": {
 "estimate": "owner",
 "text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
@@ -527,6 +708,14 @@
 "mpge": 118,
 "name": "CLA350 4matic with EQ Tech",
 "rangeMiles": 312
+},
+"c9178b32-4636-56ef-901e-30f0d0d3b527": {
+"city": 21,
+"combined": 24,
+"estimate": "sameCar",
+"highway": 30,
+"kind": "gas",
+"name": "GR 86, Automatic (S6)"
 },
 "c9761340-4917-be8e-a30c-a4199acf36e6": {
 "estimate": "owner",
@@ -566,6 +755,13 @@
 "name": "Charger Daytona Scat Pack AWD 325/35ZR20 Rear",
 "rangeMiles": 223
 },
+"d2f69ce0-5edf-5f39-bae2-457eead5e337": {
+"city": 21,
+"combined": 24,
+"highway": 29,
+"kind": "gas",
+"name": "Elantra N, Manual 6-spd"
+},
 "d3a899a0-2083-27fb-c891-f060dadf1fed": {
 "estimate": "owner",
 "text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
@@ -590,6 +786,14 @@
 "kind": "gas",
 "name": "AMG GT 63 4matic Plus"
 },
+"dbce7073-4948-587f-b177-e1ee93bd2417": {
+"city": 21,
+"combined": 24,
+"estimate": "sameCar",
+"highway": 30,
+"kind": "gas",
+"name": "GR 86, Automatic (S6)"
+},
 "dcde9349-ee17-52f7-978e-a5107055d4b2": {
 "city": 15,
 "combined": 17,
@@ -605,6 +809,14 @@
 "highway": 34,
 "kind": "hybrid",
 "name": "CLA250 4matic"
+},
+"df144d6e-d17f-518e-89b1-f551bb0687b8": {
+"city": 21,
+"combined": 24,
+"estimate": "sameCar",
+"highway": 30,
+"kind": "gas",
+"name": "GR 86, Automatic (S6)"
 },
 "e18f6cf5-967e-5cf2-87d9-c9888ab23a7f": {
 "city": 29,
@@ -640,6 +852,13 @@
 "mpge": 75,
 "name": "Charger Daytona Scat Pack AWD 325/35ZR20 Rear",
 "rangeMiles": 231
+},
+"e9202c9c-479c-5ec6-9cfe-b805099ae35d": {
+"city": 29,
+"combined": 32,
+"highway": 37,
+"kind": "gas",
+"name": "Integra A-Spec, Automatic (AV-S7)"
 },
 "ea106686-8aed-5131-97c0-0e5f44168d47": {
 "cityMpge": 58,
@@ -701,5 +920,13 @@
 "highway": 28,
 "kind": "gas",
 "name": "Encore GX AWD"
+},
+"fa87e2b0-ee1f-562e-bd48-b726d8eea386": {
+"city": 20,
+"combined": 22,
+"estimate": "sameCar",
+"highway": 26,
+"kind": "gas",
+"name": "GR 86, Manual 6-spd"
 }
 }

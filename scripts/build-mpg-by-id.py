@@ -16,6 +16,11 @@ Three sources, in this order, each recorded with the line it gives (scripts/epa/
      not list the body the site sells (Escalade ESV as the Escalade, GV80 Coupe as the GV80, Encore GX Limited as
      the Encore GX). Always shown as "Est.".
 
+It also replaces the model-wide estimate for the look-alike configurations that scripts/config-notes.txt tells
+apart by transmission (GR86, BRZ, GR Corolla, GR Supra, WRX, Integra, Elantra N, CT5-V Blackwing): each takes the
+EPA row for its own transmission. One row for its model year is shown as "EPA"; several rows give the least
+efficient as "Est."; where the EPA has no row for that model year yet, the other model year's row is "Est.".
+
 Nothing is invented: a configuration no rule fits keeps no line, shows "No EPA rating yet", and is listed at the
 end of the report for Jacob.
 """
@@ -90,8 +95,33 @@ for c in todo:
         out[i] = s
         report.append(f"{'EPA  ' if exact else 'Est. '} {name} <- EPA {r['year']} {r['make']} {r['model'].strip()} (id {r['id']})" + (f"; of {len(fits)} rows, the least efficient" if len(fits) > 1 else "") + (f"; {found[2]}" if found[2] else ""))
 
+# Look-alikes told apart by transmission: the EPA row for that transmission.
+BY_GEARBOX = {"toyota-gr86": ("Toyota", r"GR 86"), "subaru-brz": ("Subaru", r"BRZ"), "toyota-gr-corolla": ("Toyota", r"GR Corolla"),
+              "toyota-gr-supra": ("Toyota", r"GR Supra"), "subaru-wrx": ("Subaru", r"WRX"), "hyundai-elantra-n": ("Hyundai", r"Elantra N"),
+              "cadillac-ct5-v-series": ("Cadillac", r"CT5 V"), "acura-integra": ("Acura", r"Integra A-Spec")}
+swapped = 0
+for c in configs:
+    note = c.get("note", "")
+    gearbox = "Manual" if "manual" in note else "Automatic" if ("automatic" in note or "CVT" in note) else None
+    if c["key"] not in BY_GEARBOX or not gearbox or key_of(c) in main["configs"]: continue
+    if c["key"] == "acura-integra" and "A-Spec" not in c["trim"]: continue
+    make, pattern = BY_GEARBOX[c["key"]]
+    fits, other_year = [r for r in epa(make, c["year"], pattern) if r["trany"].startswith(gearbox)], False
+    if not fits:
+        fits, other_year = [r for y in (c["year"] + 1, c["year"] - 1) for r in epa(make, y, pattern) if r["trany"].startswith(gearbox)], True
+    if not fits: continue
+    fits = sorted(fits, key=lambda r: float(r["comb08"]))
+    r, s = fits[0], sticker(fits[0])
+    exact = not other_year and len({json.dumps(sticker(x), sort_keys=True) for x in fits}) == 1
+    if not exact: s["estimate"] = "sameCar" if len(fits) == 1 or other_year else "leastEfficient"
+    s["name"] = f'{r["model"].strip()}, {r["trany"]}'
+    out[c["id"]] = s; swapped += 1
+    report.append(f"{'EPA  ' if exact else 'Est. '} {c['year']} {c['key']} | {c['trim']} | {note} <- EPA {r['year']} {r['make']} {r['model'].strip()}, {r['trany']} (id {r['id']})"
+                  + ("; the EPA has no row for this model year yet" if other_year else f"; of {len(fits)} rows, the least efficient" if len(fits) > 1 else ""))
+print(swapped, "look-alikes now use the EPA row for their own transmission")
+
 json.dump(out, open("src/data/mpg-by-id.json", "w"), indent=0, sort_keys=True)
 open("scripts/epa/match-report-by-id.txt", "w").write(
     "Fuel economy lines added by configuration id (scripts/build-mpg-by-id.py). EPA file dated 2026-11-20.\n\n"
     + "\n".join(sorted(report)) + f"\n\nNo line: {len(left)} configurations. Each shows \"No EPA rating yet\".\n" + "\n".join(sorted(left)) + "\n")
-print(len(todo), "configurations had no line;", len(out), "now have one;", len(left), "still have none")
+print(len(todo), "configurations had no line;", len(todo) - len(left), "now have one;", len(left), "still have none")

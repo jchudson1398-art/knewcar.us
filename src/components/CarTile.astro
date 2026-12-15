@@ -5,7 +5,7 @@
 // Clicking a model card opens the model's page. Clicking a configuration card flips it over to show that build's
 // details, with a link on the back to the model's page (Jacob, 2026-11-29). Without JavaScript every card is a link.
 import { mpgFront, mpgKind, mpgLine } from "../lib/mpg";
-import { CONFIGS, carImage, carName, carSearchText, carUrl, configPrice, modelPrice, modelRange, money, othersWord, priceText, rangeText, siblingRange, trimImage, type Car, type Config } from "../lib/catalog";
+import { CONFIGS, carImage, carName, carSearchText, carUrl, configPrice, id8, modelPrice, modelRange, money, othersWord, priceText, rangeText, siblingRange, trimImage, type Car, type Config } from "../lib/catalog";
 interface Props { car: Car; trim?: Car["trims"][number]; config?: Config; eager?: boolean; hide?: boolean }
 const { car, trim, config, eager = false, hide = false } = Astro.props;
 const year = config?.year ?? car.year;
@@ -71,7 +71,10 @@ const facts: [string, string][] = config
       <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <p class="b-note">MSRP excludes destination.{config && (mpgKind(car.key, config) === 1 ? " EPA fuel economy for this build." : mpgKind(car.key, config) === 2 ? " Est. = estimated: the least efficient EPA version of this model, or owner figures where the EPA does not rate it." : "")}</p>
       <div class="b-actions">
-        <a class="b-link" href={carUrl(car)}>See all {car.configs} configurations <span aria-hidden="true">→</span></a>
+        <span class="b-links">
+          {config && <a class="b-link b-this" href={`${carUrl(car)}#${id8(config)}`}>See this configuration <span aria-hidden="true">→</span></a>}
+          <a class="b-link b-all" href={carUrl(car)}>See all {car.configs} configurations <span aria-hidden="true">→</span></a>
+        </span>
         <button type="button" class="b-back" data-unflip aria-label={`Back to the photo of ${full}`}>Back</button>
       </div>
     </div>
@@ -127,6 +130,8 @@ const facts: [string, string][] = config
   /* The link and Back stay in view at the bottom; on a very small card the facts scroll under them. */
   .b-actions { position: sticky; bottom: 0; margin-top: auto; padding: var(--sp-8) 0 var(--sp-12); background: var(--card); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); }
   .b-link { font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--mint); }
+  .b-links { display: grid; gap: var(--sp-4); min-width: 0; }
+  .b-all { color: var(--sub); font-weight: var(--fw-body); }
   .b-back { flex: none; min-height: 32px; padding: 0 var(--sp-16); border-radius: var(--r-pill); border: 1px solid var(--line); background: none; color: var(--text); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; }
   .b-back:hover { border-color: var(--text); }
   .tile[hidden] { display: none; }

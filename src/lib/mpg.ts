@@ -42,7 +42,8 @@ export const epaFor = (key: string, c: Config): Sticker | null => D.configs[`${k
 export function mpgLine(key: string, c: Config): { label: string; text: string; estimated: boolean } | null {
   const exact = epaFor(key, c);
   if (exact) return { label: exact.source ? `${exact.source} EPA est.` : "EPA", text: stickerLine(exact), estimated: false };
-  const e = D.estimates?.[`${key}|${c.year}|${c.trim}|${c.drive ?? ""}|${c.body ?? ""}`] ?? BY_ID[c.id];
+  // A line by configuration id comes first: it is for this exact configuration, where the other is model-wide.
+  const e = BY_ID[c.id] ?? D.estimates?.[`${key}|${c.year}|${c.trim}|${c.drive ?? ""}|${c.body ?? ""}`];
   if (!e) return null;
   if (!e.estimate) return { label: "EPA", text: stickerLine(e), estimated: false };
   if (e.estimate === "owner") return { label: "MPG", text: e.text, estimated: true };
