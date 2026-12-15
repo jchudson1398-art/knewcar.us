@@ -10,6 +10,9 @@ Inputs, both written by scripts/export-catalog.py from a read-only export of the
 
 Each record in configs.json carries "id" (the catalog id; its first 8 characters are the short form used in links)
 and "dest" (null when no destination charge is recorded); provisional configurations also carry "prov": true.
+A configuration listed in scripts/config-notes.txt also carries "note": what sets it apart from another
+configuration with the same model, model year, trim, drivetrain and body (its transmission, engine, doors, or cab
+and bed), in the catalog's own words. The script prints the groups that still read the same.
 The script stops, naming the clash, if an id is not a uuid or if two configurations share an id or its first 8
 characters.
   scripts/config-photos.txt  photo id (six characters)|path inside the public vehicle-images bucket after hero/
@@ -54,6 +57,7 @@ def tidy(make, model, trim, known):
     return " ".join("-".join(cap(p) for p in w.split("-")) for w in rest.split(" ")).replace("4X4", "4x4").replace("4X2", "4x2")
 
 out, need, ids, id8s = [], {}, {}, {}
+notes = dict(l.split("|")[:2] for l in open("scripts/config-notes.txt").read().strip().split("\n") if not l.startswith("#"))
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 for l in open("scripts/configs.txt").read().strip().split("\n"):
     if l.startswith("#"): continue
@@ -77,7 +81,8 @@ for l in open("scripts/configs.txt").read().strip().split("\n"):
             dt = DRIVE[drive] or ("4WD" if re.search(r"\b(4x4|4wd)\b", name, re.I) else None)
             out.append({"key": key, "year": int(year), "trim": tidy(make, model, name, known), "drive": dt,
                         "body": BODY[body], "msrp": int(msrp) if msrp else None, "img": photo,
-                        "id": cid, "dest": int(dest) if dest else None, **({"prov": True} if status == "p" else {})})
+                        "id": cid, "dest": int(dest) if dest else None, **({"prov": True} if status == "p" else {}),
+                        **({"note": notes[cid]} if cid in notes else {})})
 
 REDO = set(sys.argv[sys.argv.index("--redo") + 1].split(",")) if "--redo" in sys.argv else set()
 
@@ -115,6 +120,12 @@ if "--no-download" not in sys.argv:
     print(len(need), "photos listed;", len(failed), "failed")
     for f in failed[:10]: print("FAILED", f)
 
+assert not set(notes) - set(ids), f"scripts/config-notes.txt names ids that are not in the catalog: {sorted(set(notes) - set(ids))}"
+reads = {}
+for c in out: reads.setdefault((c["key"], c["year"], c["trim"], c["drive"], c["body"], c.get("note")), []).append(c["id"])
+alike = {k: v for k, v in reads.items() if len(v) > 1}
+print(len(notes), "configurations carry a note;", len(alike), "groups still read the same:")
+for k, v in sorted(alike.items(), key=str): print("  ", k[0], k[1], k[2], k[3] or "", "|", ", ".join(v))
 missing = [p for p in need if not os.path.exists(f"public/img/cfg/{p}.webp")]
 out.sort(key=lambda c: (c["key"], -c["year"], c["trim"], c["drive"] or "", c["body"] or ""))
 json.dump(out, open("src/data/configs.json", "w"), separators=(",", ":"))

@@ -109,11 +109,12 @@ const price = modelPrice(car);
       <ul>
         {mine.filter((c) => c.year === year).map((c) => (
           <li>
-            <img src={`/img/cfg/${c.img}.webp`} srcset={`/img/cfg/${c.img}.webp 560w, /img/cfg/${c.img}-lg.webp 1040w`} sizes="(max-width: 420px) 100vw, (max-width: 720px) 50vw, 390px" alt={`${year} ${car.make} ${car.model} ${c.trim}${c.drive ? `, ${c.drive}` : ""}${c.body ? `, ${c.body}` : ""}`} width="560" height="420" loading="lazy" />
+            <img src={`/img/cfg/${c.img}.webp`} srcset={`/img/cfg/${c.img}.webp 560w, /img/cfg/${c.img}-lg.webp 1040w`} sizes="(max-width: 420px) 100vw, (max-width: 720px) 50vw, 390px" alt={`${year} ${car.make} ${car.model} ${c.trim}${c.drive ? `, ${c.drive}` : ""}${c.body ? `, ${c.body}` : ""}${c.note ? `, ${c.note}` : ""}`} width="560" height="420" loading="lazy" />
             <div class="tn"><strong>{c.trim}</strong><span class={configPrice(c).amount ? "tp" : "tp none"}>{configPrice(c).amount && <b>{configPrice(c).amount}</b>} {configPrice(c).unit}</span></div>
             <span class="drive">
               {c.drive && <i class="tag">{c.drive}</i>}
               {c.body && <i class="tag">{c.body}</i>}
+              {c.note && <i class="tag">{c.note}</i>}
               {car.fuel === "Hybrid available" && hybridOnly(c.trim) && <i class="tag">Hybrid</i>}
             </span>
           </li>

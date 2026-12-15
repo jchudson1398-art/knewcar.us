@@ -1,0 +1,141 @@
+# configuration id|what sets it apart|the catalog's own words it was read from
+# For configurations that share model, model year, trim, drivetrain and body with another one ("look-alikes"),
+# so the site can tell them apart on the name line. Read from the catalog's vehicle_configurations rows
+# (transmission, and the manufacturer attributes: engine, doors, cab and bed) in a read-only look on 2026-12-14
+# (Central). Kept by hand: scripts/catalog-export.txt does not carry these columns. Only what the catalog records
+# is used; a look-alike with nothing recorded has no line and shows no note. scripts/build-configs.py reads this
+# file and lists the groups that still read the same. See docs/catalog-lookalikes.md.
+0298b6ab-601f-5481-ba4b-0d69fe467819|6-speed manual|transmission: 6-Speed Manual
+059ba641-3fee-5bfb-92be-ff8ff44ff754|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+05be3bdf-bd4d-5521-ae92-42a6de78d078|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+06734a5e-6cca-585c-accb-b8ee971ab7b6|Double Cab, 6.5-ft bed|cab and bed: Double Cab with 6.5-Ft.
+08a9c31e-c5c2-5ae3-9e19-f6d66e708759|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+0b50491c-c0c6-4851-9cc3-cdd58e5c0bc9|6-speed manual|transmission: 6-Speed intelligent Manual Transmission (iMT) with rev-matching
+0c518afa-61a1-5369-99d9-adcd827a3df0|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+0dda6b4d-fc44-584e-acdc-6414580cf1cb|Double Cab, 6-ft bed|cab and bed: Double Cab with 6-ft bed
+0e8112a6-3ce7-5d71-b9d5-885ee7b0dde7|2.0L Turbo|engine: 2.0L Turbo 4-cylinder engine
+0fd474e4-8f75-5916-ab07-f536490c60ea|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+1541ee04-975f-5186-ad93-4eabfbd6de97|4-door|doors: 4-Door
+16799647-3af7-5ef9-bcb0-2a98cbc33444|Double Cab, 5-ft bed|cab and bed: Double Cab with 5-ft bed
+16c92593-1501-559e-9694-73e7070a6076|Double Cab, 5-ft bed, 6-speed manual|cab and bed: Double Cab with 5-ft bed; transmission: 6-Speed Manual Transmission
+1977565c-0f7c-5bf5-af01-5f453ac5d007|Double Cab, 8.1-ft bed|cab and bed: Double Cab with 8.1-Ft.
+19ddaac2-179c-5bec-b65a-4d333080d6ea|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+1f2d092d-ab5f-476b-856a-ed4a3863b913|XtraCab, 6-ft bed|configuration text: 6-ft. bed XtraCab
+1f8dfaa0-afe6-56c3-91e3-c70d3eb41a60|6-speed manual|transmission: Manual 6-speed
+21681882-e341-554a-a86e-e18f74055103|4-door|doors: 4-Door
+23c74029-84df-476a-ac80-bb15182bd624|6-speed manual|transmission: 6-Speed intelligent Manual Transmission (iMT)
+2411b79e-ff0b-5ea1-b900-76aff2c05a6e|Double Cab, 5-ft bed, 8-speed automatic|cab and bed: Double Cab with 5-ft bed; transmission: 8-Speed Automatic Transmission
+25f8352a-9975-59c4-8279-094ae0469383|2.0L EcoBoost|engine: 2.0L EcoBoost® Engine
+297f3076-c095-5a56-9678-8c85b5e4d2ab|4-door|doors: 4-Door
+2a056fca-c02a-5a3e-831d-044237457233|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+2b908e3c-b2e6-5a5f-8d16-7420f3a04405|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+2cf926cf-84c7-42a8-a61b-840cc04f537c|8-speed automatic|transmission: 8-Speed Automatic Transmission with paddle shifters
+2efd1651-1c0a-497e-9087-a6d517b73d3e|6-speed manual|transmission: 6-Speed Manual Transmission
+2f8e1410-6490-5e6a-a1f0-ba84676bb277|6-speed manual|transmission: 6-speed manual transmission
+30298fea-69c8-584c-a4ff-9476fe1fb936|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+305c8d0e-2086-5745-9dad-09e009410d25|Double Cab, 6.5-ft bed|cab and bed: Double Cab with 6.5-Ft.
+31929fb8-8db9-51dd-88e7-9cfdea0fc400|2-door|doors: 2-Door
+323ea1be-0d6d-564c-9188-18d17f927985|2-door|doors: 2-Door
+328a10a7-255c-52b2-8df6-3a6ff8be6840|Subaru Performance Transmission|transmission: Subaru Performance Transmission
+35116e03-370e-5327-9580-c9bf65de0043|6-speed manual|transmission: 6-Speed Manual Transmission
+38223181-0d6f-5c6d-9173-76765b9a169c|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+3876e8c1-39c3-58d5-8ad3-fdb806b78870|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+39a555c9-0b1f-5d77-8059-408a668360ab|6-speed manual|transmission: Manual 6-speed
+3a052936-9c37-53de-846c-24f332b121ed|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+3cf65e3c-9915-5f83-9cef-d3e07be32d9d|2-door|doors: 2-Door
+3eb8fbf6-1d72-5327-9f07-8af038881178|Double Cab, 6-ft bed|cab and bed: Double Cab with 6-ft bed
+4651526f-7b90-5729-8c57-3a0b622c9577|2-door|doors: 2-Door
+47243b22-8acb-5fae-90e7-0e1d07e7d116|2.0L Turbo|engine: 2.0L Turbo 4-cylinder engine
+48d702bd-284d-5678-805d-2953704ddede|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+4a6fba59-5b74-5c8c-9b40-b17c05d1921b|4-door|doors: 4-Door
+4af79961-f680-55a6-8b72-39d723ba0460|2-door|doors: 2-Door
+51f6d91a-687e-553c-afc6-f3c97cf4b800|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+54181109-7019-5911-a76c-eb85b304172f|2-door|doors: 2-Door
+5513e00a-3aca-5272-833e-141c47d2010e|6-speed automatic|transmission: 6-Speed Electronically Controlled automatic Transmission (ECT) with paddle shifters
+55bacb64-d7d9-5985-a21a-12a80911b548|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+571a2bf7-c18f-4e9b-8d41-cf129150a8f4|Double Cab, 5-ft bed, 8-speed automatic|configuration text: 5-ft. bed Double Cab; transmission: 8-Speed Automatic Transmission
+58238c6a-8640-5d84-ad1e-2bbcdc1e3a64|4-door|doors: 4-Door
+58e7a644-e72c-5cfe-bc6a-5b9cc8b44141|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+5a2207ad-a5a0-5e24-9062-cb3921bfbf68|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+5bae3494-281d-52cc-bf99-0503cde31375|4-door|doors: 4-Door
+5da439fb-9e3d-506e-945a-b4c484f0f262|4-door|doors: 4-Door
+621f7596-1d73-50ce-a766-5258f3030c33|Double Cab, 6.5-ft bed|cab and bed: Double Cab with 6.5-Ft.
+660abdc5-2fe8-5168-a0ab-d945005b2f03|6-speed automatic|transmission: 6-speed Automatic
+67c57c16-86d8-501f-9089-7bf4c071dca0|Double Cab, 8.1-ft bed|cab and bed: Double Cab with 8.1-Ft.
+685cde3d-b343-5798-af99-4fc80bb2774a|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+6be37dfc-14ed-500a-96fd-f18a6ef62470|6-speed manual|transmission: 6-Speed intelligent Manual Transmission (iMT)
+6d4e5535-e3f9-5fd9-9bdf-ca7ba1f2a85c|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+6e2a3758-6c2d-533d-a4a1-68f06eb7bc49|2.0L EcoBoost|engine: 2.0L EcoBoost® Engine
+74501dda-8b6f-5d03-bf7a-ae501fc37a9d|Double Cab, 5-ft bed, 6-speed manual|cab and bed: Double Cab with 5-ft bed; transmission: 6-Speed Manual Transmission
+7ab46e13-b812-42af-93b8-ffb5fc5513bb|8-speed automatic|transmission: 8-Speed Automatic Transmission with paddle shifters
+7c7a16a6-30f0-5741-8074-088342b92acf|2.5L Hybrid|engine: 2.5L Hybrid Engine
+7f764b35-5e0d-5fa2-9b64-72c9bbfd5c9a|10-speed automatic|transmission: 10-speed automatic transmission
+8925bb12-dc1f-5519-9dfa-cb50d4ad7fdd|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+8dced06f-69d4-55c2-a3ea-6ffdd65a6a43|Double Cab, 6-ft bed, 8-speed automatic|cab and bed: Double Cab with 6-ft bed; transmission: 8-Speed Automatic Transmission
+8fffdc6d-e86b-5db7-bb96-c175b871c443|4-door|doors: 4-Door
+92fe6114-e7ec-56bb-a369-f32d4f3a5865|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+94d92fed-1acd-5ec6-a328-8924c3d16fe6|6-speed automatic|transmission: 6-speed Automatic
+96447f22-f5ab-527b-849d-d713e05a68fc|automatic|transmission: Automatic
+9ab8908e-cd9e-5080-b7c1-c59a8983c35d|6-speed automatic|transmission: 6-Speed Electronically Controlled automatic Transmission (ECT) with paddle shifters
+9eb58826-682a-5754-8126-6be96f53f35f|Double Cab, 6-ft bed|cab and bed: Double Cab with 6-ft bed
+9fe4e53e-3100-482c-8912-462d9650ae5a|6-speed manual|transmission: 6-Speed Manual Transmission
+a0d89946-c68e-5906-9cbf-bff4d228b94e|Double Cab, 5-ft bed|cab and bed: Double Cab with 5-ft bed
+a1dd4e2f-d316-57cb-afa3-66b90462e9d0|2.0L Turbo|engine: 2.0L Turbo 4-cylinder engine
+a20fda38-2f31-5201-8996-4d146c5d2789|6-speed manual|transmission: 6-Speed Manual Transmission
+a430d320-4dc5-5d91-9aa5-0171d1dd2129|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+a4cf06d3-d450-4ee9-9221-c86704a0083c|CrewMax, 6.5-ft bed|configuration text: 6.5-ft. bed CrewMax
+a5b5b6fc-7a97-5461-9873-0b1b7003e28b|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+a7825ffe-7865-5a21-87be-c76b3278556f|6-speed manual|transmission: 6-speed manual
+a83802c1-2cd9-52fe-b80f-a7fc2788cff8|8-speed automatic|transmission: 8-Speed GAZOO Racing Direct Automatic Transmission (DAT) with Paddle Shifters
+a96371b1-7ee4-5c76-9c4f-3b780b8499ad|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+ad699c68-6586-5dc3-b3e1-5fe5ceec3d56|1.2L Turbo|engine: ECOTEC 1.2L Turbo engine
+adf19589-24a2-5c39-b5df-858a653d192f|Double Cab, 5-ft bed|cab and bed: Double Cab with 5-ft bed
+af1b1a5c-9d88-5f63-ba3e-bad9a955477e|3.6L V6|engine: 3.6L V6 engine
+b3f38abf-6a36-43b7-a0f5-5a9bb6e9f450|8-speed automatic|transmission: 8-Speed Automatic Transmission
+b544c4ff-7bc9-5107-bd0b-33516467f57f|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+b5af3887-e1ca-5842-ab1b-2457fe6df7b4|Double Cab, 5-ft bed, 8-speed automatic|cab and bed: Double Cab with 5-ft bed; transmission: 8-Speed Automatic Transmission
+b629eb94-df0b-54a3-a98f-feac34833d26|2-door|doors: 2-Door
+b7b396d4-5f6a-5de3-8df7-68fa0e3c2169|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+b7cbc1d4-851f-5060-9224-106a8b641a0f|4-door|doors: 4-Door
+b83515eb-c49b-5a76-94cb-0823abe8e07e|XtraCab, 6-ft bed, 8-speed automatic|cab and bed: XtraCab with 6-ft bed; transmission: 8-Speed Automatic Transmission
+b9a9c1fe-7910-5ef7-a3c2-17dd2f559e77|8-speed automatic|transmission: 8-Speed GAZOO Racing Direct Automatic Transmission (DAT) with Paddle Shifters
+bc79c26a-50b7-4cde-88da-9fea13ec7aa2|6-speed manual|transmission: 6-Speed intelligent Manual Transmission (iMT) with rev-matching
+bd261fbe-1d79-5603-999f-72cde361148a|2-door|doors: 2-Door
+bd3c3e59-dab1-5ea4-ad83-151b90acb301|Double Cab, 6.5-ft bed|cab and bed: Double Cab with 6.5-Ft.
+c05d61a0-178f-5ead-aa36-2e0a407e2446|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+c2483193-645f-53c0-a995-e4974cc13bd6|Double Cab, 6.5-ft bed|cab and bed: Double Cab with 6.5-Ft.
+c2d5c3b8-1620-49aa-9ce0-fa872b5df78c|6-speed manual|transmission: 6-Speed Manual Transmission
+c45c4f21-c824-51b1-a70f-85c5d1466a35|6-speed manual|transmission: 6-Speed intelligent Manual Transmission (iMT)
+c608318e-a265-5f23-abaa-2ac06cc7a83d|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+c9178b32-4636-56ef-901e-30f0d0d3b527|6-speed automatic|transmission: 6-Speed Electronically Controlled automatic Transmission (ECT) with paddle shifters
+cc1955c7-02b4-545d-be2a-4dd379d98085|1.3L Turbo|engine: ECOTEC 1.3L Turbo engine
+cde71ce0-cea9-5c79-8098-5ffdc657957d|Double Cab, 8.1-ft bed|cab and bed: Double Cab with 8.1-Ft.
+cdfde709-9cd2-5d4c-8ab8-4439345e1cbc|Double Cab, 6.5-ft bed|cab and bed: Double Cab with 6.5-Ft.
+ce7cad26-53c2-5c3b-85d2-146fc331c006|Double Cab, 5-ft bed|cab and bed: Double Cab with 5-ft bed
+cf0d82af-8ece-52cc-bf5d-6671c32a3388|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+d29df558-ff96-5bad-a2f4-1959b4efd623|4-door|doors: 4-Door
+d2f69ce0-5edf-5f39-bae2-457eead5e337|manual|transmission: Manual
+d3ac0c12-dd6a-57f5-a4e8-85d86d27109c|2.0L Turbo|engine: 2.0L Turbo 4-cylinder engine
+d6d60868-4839-528a-94bf-c07523d6ed13|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+dbce7073-4948-587f-b177-e1ee93bd2417|6-speed automatic|transmission: 6-Speed Electronically Controlled automatic Transmission (ECT) with paddle shifters
+dcbe35ae-859a-5a7e-a49a-32fd18df4b9e|3.6L V6|engine: 3.6L V6 engine
+df144d6e-d17f-518e-89b1-f551bb0687b8|6-speed automatic|transmission: 6-Speed Electronically Controlled automatic Transmission (ECT) with paddle shifters
+e1af5593-1ecb-546f-a447-f86b9fbd0459|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+e41d05c7-f186-52c9-b61c-b3118c0b818e|Double Cab, 6-ft bed, 8-speed automatic|cab and bed: Double Cab with 6-ft bed; transmission: 8-Speed Automatic Transmission
+e41eaa98-fc4f-5356-9d21-38201cf41ffe|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+e7efb871-09f6-51df-b342-881f6f147f14|2-door|doors: 2-Door
+e89c293d-ec18-5eef-a588-488e7c3c6acf|2-door|doors: 2-Door
+e9202c9c-479c-5ec6-9cfe-b805099ae35d|CVT|transmission: Continuously Variable Transmission (CVT)
+eaa5abf3-f5ab-5de5-8a1f-d72e79b5104c|2-door|doors: 2-Door
+eb644363-1e0a-59cf-adf0-370fbea16761|3.6L V6|engine: 3.6L V6 engine
+ebc5e44f-741f-5e14-84b6-4b6a5a005cf9|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+ec9f2951-70d4-55f6-98d0-ed41d5a68df4|3.6L V6|engine: 3.6L V6 engine
+f090f40a-8a8f-561a-a984-7ed5cc840280|Double Cab, 6-ft bed|cab and bed: Double Cab with 6-ft bed
+f0dabd3a-8dc6-51fa-a3a5-85110698adf8|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+f0f2ef8e-0b25-5310-9a5e-78587424b6f5|CrewMax, 6.5-ft bed|cab and bed: CrewMax with 6.5-Ft.
+f201a30d-4c92-51b0-a37b-99442af3bdc4|2.5L Hybrid|engine: 2.5L Hybrid Engine
+f5b6cf76-6ee3-58f9-b1e0-61a3c6c5d3d4|4-door|doors: 4-Door
+f6fa684e-0809-59dc-a726-a42019749700|CrewMax, 5.5-ft bed|cab and bed: CrewMax with 5.5-Ft.
+f7ae9ea6-c822-46eb-aff0-9b8f75255d44|CrewMax, 5.5-ft bed|configuration text: 5.5-ft. bed CrewMax
+fa87e2b0-ee1f-562e-bd48-b726d8eea386|6-speed manual|transmission: 6-Speed Manual Transmission
+fed896e6-a968-514b-af6b-94b36b2cbed3|Double Cab, 8.1-ft bed|cab and bed: Double Cab with 8.1-Ft.

@@ -255,7 +255,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
         const car = models[Number(r[0])];
         const year = Number(r[1]), trim = String(r[2]), dr = pick(d.drives, r[3]), body = pick(d.bodies, r[4]);
         if (dr) car.drives.add(dr);
-        const sub = [trim, [dr, body].filter(Boolean).join(" · ")].filter(Boolean).join(" · ");
+        const sub = [trim, [dr, body, d.n?.["i" + r[10]]].filter(Boolean).join(" · ")].filter(Boolean).join(" · ");
         // A model marked "Hybrid available" has hybrid and non-hybrid builds: a build says which it is by its trim name.
         const fuel = car.fuel === "Hybrid available" ? (/hybrid|phev|plug-in|i-force max/i.test(trim) ? "Hybrid" : "") : car.fuel;
         out.push({ kind: "config", key: car.key, make: car.make, model: car.model, year, type: car.type, fuel, drives: dr ? [dr] : [], price: Number(r[5]), sub,

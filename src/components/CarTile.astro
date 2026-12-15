@@ -9,7 +9,7 @@ import { CONFIGS, carImage, carName, carSearchText, carUrl, configPrice, modelPr
 interface Props { car: Car; trim?: Car["trims"][number]; config?: Config; eager?: boolean; hide?: boolean }
 const { car, trim, config, eager = false, hide = false } = Astro.props;
 const year = config?.year ?? car.year;
-const detail = config ? [config.drive, config.body].filter(Boolean).join(" · ") : "";
+const detail = config ? [config.drive, config.body, config.note].filter(Boolean).join(" · ") : "";
 const title = `${year} ${car.make} ${car.model}`;
 // The line under the name: the trim and build for one configuration, or how many trims for a model.
 const sub = config ? [config.trim, detail].filter(Boolean).join(" · ") : trim ? trim.name : `${car.trims.length} ${car.trims.length === 1 ? "trim" : "trims"}`;

@@ -67,7 +67,12 @@ export interface Config {
   dest: number | null;
   /** Present only on configurations the catalog still marks provisional. */
   prov?: true;
+  /** What sets this configuration apart from another with the same trim, drivetrain and body (for example
+   *  "6-speed manual" or "CrewMax, 5.5-ft bed"), in the catalog's words. Only on those look-alikes (scripts/config-notes.txt). */
+  note?: string;
 }
+/** The line under a configuration's name: trim, drivetrain, body, and the note that tells look-alikes apart. */
+export const configSub = (c: Config) => [c.trim, c.drive, c.body, c.note].filter(Boolean).join(" · ");
 /** The short form of a configuration id used in links and data files: its first 8 characters (unique; checked by scripts/build-configs.py). */
 export const id8 = (c: Config) => c.id.slice(0, 8);
 const byKey = new Map(CATALOG.map((c) => [c.key, c]));

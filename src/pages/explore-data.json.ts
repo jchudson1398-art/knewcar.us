@@ -6,6 +6,8 @@
 //      destination], plus a 13th item 1 on builds the catalog marks provisional. id8 is the first 8 characters of
 //      the build's catalog id (/config-ids.json gives the full id); destination is 0 when none is recorded.
 //      Read rows through lib/explore-data.ts, not by position.
+//   n: under a build's id8, the note that tells it apart from a build with the same trim, drivetrain and body
+//      (only those look-alikes have one; scripts/config-notes.txt).
 //   r: the MSRP range to show where there is no MSRP of its own, as [low, high, model year or 0]: under "model|year"
 //      for the unpriced builds of that model year (the verified MSRPs of the model's other versions), and under
 //      "model" for a model whose newest model year has no verified MSRP but another year does (lib/catalog.ts).
@@ -34,5 +36,6 @@ export const GET = () => {
       at("s", line?.label), at("s", line?.text), epaFor(car.key, config) ? 1 : line?.estimated ? 2 : 0,
       id8(config), config.dest ?? 0, ...(config.prov ? [1] : [])];
   });
-  return new Response(JSON.stringify({ ...lists, m, c, r }), { headers: { "Content-Type": "application/json" } });
+  const n = Object.fromEntries(CONFIGS.filter(({ config }) => config.note).map(({ config }) => ["i" + id8(config), config.note]));
+  return new Response(JSON.stringify({ ...lists, m, c, r, n }), { headers: { "Content-Type": "application/json" } });
 };
