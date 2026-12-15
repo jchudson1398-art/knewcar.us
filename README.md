@@ -34,6 +34,10 @@ estimated. Explore gets the same ranges through `/explore-data.json`.
 
 `src/data/configs.json` holds every configuration (trim, model year, drivetrain, body) with its own photo in
 `public/img/cfg/`. Only cars that are active, belong to a brand the app shows, and have a published photo are listed.
+Each record carries the configuration's catalog id (`id`; its first 8 characters are the short form, and
+`/config-ids.json` maps short to full), its destination charge (`dest`, null when none is recorded) and `prov` on
+the few the catalog still marks provisional. `src/data/first-seen.json` holds the month each id first appeared in
+a website export.
 
 To refresh after the catalog changes:
 
@@ -42,6 +46,8 @@ To refresh after the catalog changes:
 2. `python3 scripts/export-catalog.py` writes `catalog-rows.txt`, `trims.txt`, `msrp.txt`, `trim-photos.txt`,
    `configs.txt` and `config-photos.txt` in `scripts/`, and lists saved photos that changed in
    `scripts/photo-redo.json` (pass those to the `--redo` option of the photo scripts).
+   It also adds each new configuration id to `src/data/first-seen.json` with the month of the export (set `DATE`
+   at the top of the script first). A month already recorded is never changed.
 3. `python3 scripts/body-categories.py path/to/body_category_registry.ts` (the app repository's list) writes
    `scripts/catalog-categories.json` and `scripts/body-type-sources.txt` (which source typed each model). Where the
    app's list has no rule it uses, in order: the manufacturer's body style in the catalog

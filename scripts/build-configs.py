@@ -1,10 +1,17 @@
 """Builds src/data/configs.json: one entry per configuration the app has (trim, model year, drivetrain, body).
 
 Inputs, both written by scripts/export-catalog.py from a read-only export of the catalog:
-  scripts/configs.txt        make|model|year|trim~msrp:drive:body:photo,...;trim~...
+  scripts/configs.txt        make|model|year|trim~msrp:drive:body:photo:id:destination:status,...;trim~...
                              msrp is the verified current MSRP without destination (empty when none is verified);
                              drive is a/4/f/r or -; body is a one-letter code or -; photo is the first six
-                             characters of the photo's id.
+                             characters of the photo's id; id is the configuration's id in the catalog;
+                             destination is the destination charge in whole dollars (empty when none is recorded);
+                             status is v (verified) or p (provisional).
+
+Each record in configs.json carries "id" (the catalog id; its first 8 characters are the short form used in links)
+and "dest" (null when no destination charge is recorded); provisional configurations also carry "prov": true.
+The script stops, naming the clash, if an id is not a uuid or if two configurations share an id or its first 8
+characters.
   scripts/config-photos.txt  photo id (six characters)|path inside the public vehicle-images bucket after hero/
                              (hero_v1/... or studio_v1/...)
 
@@ -46,7 +53,8 @@ def tidy(make, model, trim, known):
     cap = lambda w: w[:1] + w[1:].lower()
     return " ".join("-".join(cap(p) for p in w.split("-")) for w in rest.split(" ")).replace("4X4", "4x4").replace("4X2", "4x2")
 
-out, need = [], {}
+out, need, ids, id8s = [], {}, {}, {}
+UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 for l in open("scripts/configs.txt").read().strip().split("\n"):
     if l.startswith("#"): continue
     make, model, year, trims = l.split("|")
@@ -56,14 +64,20 @@ for l in open("scripts/configs.txt").read().strip().split("\n"):
     for t in trims.split(";"):
         name, items = t.split("~")
         for item in items.split(","):
-            msrp, drive, body, photo = item.split(":")
+            msrp, drive, body, photo, cid, dest, status = item.split(":")
+            assert UUID.fullmatch(cid), f"not a uuid: {cid} ({make} {model} {year} {name})"
+            assert status in ("v", "p"), f"unknown status {status} for {cid}"
+            for seen, k in ((ids, cid), (id8s, cid[:8])):
+                assert k not in seen, f"two configurations share the id {k}: {seen[k]} and {cid} ({make} {model} {year} {name})"
+                seen[k] = f"{cid} ({make} {model} {year} {name})"
             assert photo in paths, f"no photo path for {photo}"
             need[photo] = paths[photo]
             # When the catalog has no drivetrain but the manufacturer's own trim name says "4x4" or "4WD", that is
             # the drivetrain (checklist 6, 2026-11-29). Nothing else is inferred: "4x2" does not say which wheels.
             dt = DRIVE[drive] or ("4WD" if re.search(r"\b(4x4|4wd)\b", name, re.I) else None)
             out.append({"key": key, "year": int(year), "trim": tidy(make, model, name, known), "drive": dt,
-                        "body": BODY[body], "msrp": int(msrp) if msrp else None, "img": photo})
+                        "body": BODY[body], "msrp": int(msrp) if msrp else None, "img": photo,
+                        "id": cid, "dest": int(dest) if dest else None, **({"prov": True} if status == "p" else {})})
 
 REDO = set(sys.argv[sys.argv.index("--redo") + 1].split(",")) if "--redo" in sys.argv else set()
 

@@ -32,7 +32,11 @@ amount is not recorded. Provisional MSRP is never used. No offers are exported.
   where mf.shopper_visible) x
 
 Writes scripts/catalog-rows.txt, trims.txt, msrp.txt, trim-photos.txt, configs.txt and config-photos.txt in the
-formats their readers expect (scripts/build-catalog.py, fetch-trim-photos.py, build-configs.py). It does not write
+formats their readers expect (scripts/build-catalog.py, fetch-trim-photos.py, build-configs.py). Each configuration
+in configs.txt carries its catalog id, its destination charge and its status (v verified, p provisional). It also
+keeps src/data/first-seen.json, the month each configuration id first appeared in a website export: an id already
+in that file keeps its month, a new id gets the month of this export (DATE). The website build only reads that
+file. It does not write
 scripts/catalog-categories.json: see scripts/body-categories.py. Then run, in this order: body-categories.py,
 fetch-trim-photos.py, fetch-model-photos.py, build-catalog.py, build-configs.py, build-mpg.py.
 
@@ -86,6 +90,10 @@ def tidy(model, make, trim):
 for r in rows:
     r["price"] = msrp(r); (r["pid"], r["ppath"]) = photo(r)
     r["d"] = DRIVE[r["drive"]]; r["b"] = BODY[r["body"]]
+    # Destination charge in whole dollars as the catalog records it, or '' when none is recorded. Never guessed.
+    assert not r["fee"] or (float(r["fee"]) == int(float(r["fee"])) and float(r["fee"]) > 0), r
+    r["dest"] = str(int(float(r["fee"]))) if r["fee"] else ""
+    r["st"] = {"verified": "v", "provisional": "p"}[r["status"]]
 
 models = collections.defaultdict(list)
 for r in rows: models[(r["make"], r["model"])].append(r)
@@ -134,7 +142,7 @@ for (make, model), cs in sorted(models.items()):
         for c in cs:
             if int(c["year"]) == y: bt[c["trim"]].append(c)
         L_cfg.append("|".join([make, model, str(y), ";".join(
-            n + "~" + ",".join(f'{c["price"]}:{c["d"]}:{c["b"]}:{c["pid"]}' for c in sorted(v, key=lambda c: (int(c["price"] or 0), c["d"], c["b"], c["id"])))
+            n + "~" + ",".join(f'{c["price"]}:{c["d"]}:{c["b"]}:{c["pid"]}:{c["id"]}:{c["dest"]}:{c["st"]}' for c in sorted(v, key=lambda c: (int(c["price"] or 0), c["d"], c["b"], c["id"])))
             for n, v in sorted(bt.items(), key=lambda kv: kv[0].lower()))]))
 
 redo["configs"] = sorted(k[0] for k, v in old_paths.items() if k[0] in paths and strip(v[0]) != strip(paths[k[0]]))
@@ -146,8 +154,17 @@ write("catalog-rows.txt", "# make|model|latest model year with a published photo
 write("trims.txt", "# make|model|configurations in the app|model years|trims of the latest year (trim~drivetrains: a=AWD f=FWD r=RWD 4=4WD)", L_trims)
 write("msrp.txt", "# make|model|verified current MSRP (destination excluded) per trim, in the same order as scripts/trims.txt; blank = no verified MSRP", L_msrp)
 write("trim-photos.txt", "# make|model|model year|trim~photo path (inside the public vehicle-images bucket, after hero/). One photo per trim. Exported read-only from the catalog on " + DATE + ".", L_tp)
-write("configs.txt", "# make|model|year|trim~msrp:drive:body:photo,... ; exported read-only from the catalog on " + DATE + ". See scripts/build-configs.py.", sorted(L_cfg))
+write("configs.txt", "# make|model|year|trim~msrp:drive:body:photo:id:destination:status,... ; exported read-only from the catalog on " + DATE + ". See scripts/build-configs.py.", sorted(L_cfg))
 write("config-photos.txt", "# photo id (first six characters)|path inside the public vehicle-images bucket after hero/", [f"{k}|{v}" for k, v in sorted(paths.items())])
+
+# The month each configuration id first appeared in a website export. Months already recorded are never changed,
+# and an id that leaves the catalog keeps its line, so a car that comes back is not called new again.
+FIRST = "src/data/first-seen.json" if out == "scripts" else f"{out}/first-seen.json"
+first = json.load(open(FIRST)) if os.path.exists(FIRST) else {}
+added = [r["id"] for r in rows if r["id"] not in first]
+for i in added: first[i] = DATE[:7]
+open(FIRST, "w").write("{\n" + ",\n".join(f'"{k}":"{v}"' for k, v in sorted(first.items())) + "\n}\n")
+print(len(added), "configuration ids first seen in", DATE[:7], "added to", FIRST, "(", len(first), "ids in all )")
 print("saved photos that changed and must be downloaded again (scripts/photo-redo.json):", {k: len(v) for k, v in redo.items()})
 print(len(models), "models;", len(rows), "configurations;", len(paths), "distinct photos;", len({r['make'] for r in rows}), "brands;",
       sum(1 for r in rows if not r["price"]), "configurations without a verified MSRP")

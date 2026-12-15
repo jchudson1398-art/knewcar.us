@@ -2,13 +2,16 @@
 // (2026-12-11: the page used to carry every card as HTML, about 8 MB). Short rows instead of named fields, and each
 // repeated string (make, type, fuel, drivetrain, body, fuel-economy line) is stored once and referred to by number.
 //   m: one row per model   [key, make, model, year, type, fuel, trims, msrpFrom, msrpTo, configurations]
-//   c: one row per build   [model, year, trim, drive, body, msrp, photo id, mpg label, mpg text, mpg kind]
+//   c: one row per build   [model, year, trim, drive, body, msrp, photo id, mpg label, mpg text, mpg kind, id8,
+//      destination], plus a 13th item 1 on builds the catalog marks provisional. id8 is the first 8 characters of
+//      the build's catalog id (/config-ids.json gives the full id); destination is 0 when none is recorded.
+//      Read rows through lib/explore-data.ts, not by position.
 //   r: the MSRP range to show where there is no MSRP of its own, as [low, high, model year or 0]: under "model|year"
 //      for the unpriced builds of that model year (the verified MSRPs of the model's other versions), and under
 //      "model" for a model whose newest model year has no verified MSRP but another year does (lib/catalog.ts).
 // Numbers that point into a list are -1 when there is none; a missing MSRP is 0. mpg kind: 0 none, 1 the exact EPA
 // sticker for the build, 2 an estimate (lib/mpg.ts mpgLine).
-import { CATALOG, CONFIGS, siblingRange } from "../lib/catalog";
+import { CATALOG, CONFIGS, id8, siblingRange } from "../lib/catalog";
 import { epaFor, mpgLine } from "../lib/mpg";
 
 export const GET = () => {
@@ -28,7 +31,8 @@ export const GET = () => {
     const others = config.msrp ? null : siblingRange(config);
     if (others) r[`${index.get(car.key)}|${config.year}`] = [others.low, others.high, others.year ?? 0];
     return [index.get(car.key), config.year, config.trim, at("drives", config.drive), at("bodies", config.body), config.msrp ?? 0, config.img,
-      at("s", line?.label), at("s", line?.text), epaFor(car.key, config) ? 1 : line?.estimated ? 2 : 0];
+      at("s", line?.label), at("s", line?.text), epaFor(car.key, config) ? 1 : line?.estimated ? 2 : 0,
+      id8(config), config.dest ?? 0, ...(config.prov ? [1] : [])];
   });
   return new Response(JSON.stringify({ ...lists, m, c, r }), { headers: { "Content-Type": "application/json" } });
 };

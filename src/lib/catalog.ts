@@ -61,7 +61,15 @@ export interface Config {
   msrp: number | null;
   /** Photo id: the picture is /img/cfg/<img>.webp. Configurations that look the same share one photo. */
   img: string;
+  /** The configuration's id in the catalog (a uuid). It never changes while the catalog keeps the row. */
+  id: string;
+  /** Destination charge in whole dollars as the catalog records it, or null when none is recorded. */
+  dest: number | null;
+  /** Present only on configurations the catalog still marks provisional. */
+  prov?: true;
 }
+/** The short form of a configuration id used in links and data files: its first 8 characters (unique; checked by scripts/build-configs.py). */
+export const id8 = (c: Config) => c.id.slice(0, 8);
 const byKey = new Map(CATALOG.map((c) => [c.key, c]));
 export const CONFIGS = (configData as Config[]).map((config) => ({ config, car: byKey.get(config.key)! }));
 
