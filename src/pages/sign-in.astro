@@ -1,10 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
+import { SHOW_ACCOUNTS } from "../site";
 ---
 
 <Base title="Sign in" description="Sign in to KnewCar with the same account you use in the app.">
   <section class="page-head"><div class="wrap"><p class="eyebrow">Account</p><h1>Sign <span class="mint">in</span></h1><p class="lead">Use the same email and password as the KnewCar app.</p></div></section>
-  <section class="wrap box">
+  {!SHOW_ACCOUNTS && <section class="wrap box"><div class="card"><p>Website accounts aren't open yet. Browsing is free and needs no account.</p><a class="btn btn-primary" href="/explore">Explore cars</a></div></section>}
+  {SHOW_ACCOUNTS && <section class="wrap box">
     <form class="card" data-auth novalidate>
       <div class="signed" data-signed hidden>
         <p>Signed in as <strong data-email></strong></p>
@@ -20,7 +22,7 @@ import Base from "../layouts/Base.astro";
       </div>
       <p class="msg" data-msg role="status" aria-live="polite"></p>
     </form>
-  </section>
+  </section>}
 </Base>
 
 <style>
@@ -40,7 +42,10 @@ import Base from "../layouts/Base.astro";
   import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "../site";
 
   const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  const form = document.querySelector<HTMLFormElement>("[data-auth]")!;
+  // The form is left out of a production build until website accounts are open (SHOW_ACCOUNTS in src/site.ts).
+  const found = document.querySelector<HTMLFormElement>("[data-auth]");
+  if (found) {
+  const form = found;
   const fields = form.querySelector<HTMLElement>("[data-fields]")!;
   const signed = form.querySelector<HTMLElement>("[data-signed]")!;
   const msg = form.querySelector<HTMLElement>("[data-msg]")!;
@@ -74,4 +79,5 @@ import Base from "../layouts/Base.astro";
     msg.textContent = error ? `We couldn't create the account: ${error.message}` : data.session ? "Account created. You're signed in." : "Check your email to confirm your account, then sign in.";
   });
   form.querySelector("[data-out]")!.addEventListener("click", async () => { await supabase.auth.signOut(); msg.textContent = "Signed out."; });
+  }
 </script>

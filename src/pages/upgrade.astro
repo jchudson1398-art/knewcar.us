@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { APP_STORE_URL, PAYMENTS_LIVE, WEB_PLAN } from "../site";
+import { APP_STORE_URL, PAYMENTS_LIVE, PREVIEW_BUILD, WEB_PLAN } from "../site";
 const free = ["Browse and search every model", "Every trim, with MSRP", "Search and sort by MSRP"];
 const plus = ["Save cars to your list", "Compare up to four cars side by side", "Tax, title and fee estimate for your state", "Include your trade-in", "Monthly payment estimate"];
 const app = ["Manufacturer offers and incentives", "Special rates and rebates", "Cars matched to your budget and credit", "Texas only for now"];
@@ -30,6 +30,10 @@ const app = ["Manufacturer offers and incentives", "Special rates and rebates", 
         <div class="buy">
           <button type="button" class="btn btn-primary" data-buy="yearly">Get it for {WEB_PLAN.yearly} a year</button>
           <button type="button" class="btn btn-ghost" data-buy="monthly">{WEB_PLAN.monthly} a month</button>
+        </div>
+      ) : !PREVIEW_BUILD ? (
+        <div class="buy">
+          <p class="note">Premium isn't open yet.</p>
         </div>
       ) : (
         <div class="buy">
@@ -70,7 +74,7 @@ const app = ["Manufacturer offers and incentives", "Special rates and rebates", 
 </style>
 
 <script>
-  import { isPlus, setPlus } from "../lib/plus";
+  import { isPlus, setPlus, testAccessAllowed } from "../lib/plus";
   const q = new URLSearchParams(location.search);
   const why = document.querySelector<HTMLElement>("[data-why]")!;
   const reasons: Record<string, string> = {
@@ -84,6 +88,8 @@ const app = ["Manufacturer offers and incentives", "Special rates and rebates", 
   const status = document.querySelector<HTMLElement>("[data-status]")!;
   const on = document.querySelector<HTMLButtonElement>("[data-test-unlock]");
   const off = document.querySelector<HTMLButtonElement>("[data-test-lock]");
+  // The second lock: even on a preview build, the test buttons stay hidden on an address that is not a preview address.
+  if (!testAccessAllowed()) document.querySelectorAll<HTMLElement>("[data-test-unlock], [data-test-lock]").forEach((b) => b.closest(".buy")!.remove());
   const paint = () => {
     const plus = isPlus();
     if (on) on.hidden = plus;

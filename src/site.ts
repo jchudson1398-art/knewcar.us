@@ -29,6 +29,21 @@ export const WEB_PLAN = { monthly: "$2.99", yearly: "$19.99" } as const;
 /** False until RevenueCat web checkout is connected: the Premium page (/upgrade) then offers a test unlock, no charge. */
 export const PAYMENTS_LIVE = false;
 
+/**
+ * True only in a preview build: Vercel's preview deployments, the local dev server, or a local build run with
+ * KC_PREVIEW=1. A production build never sets it. It is the first of two locks on test access to Premium; the
+ * second is the list of preview addresses in src/lib/plus.ts. Both must pass. The production deployment also
+ * answers on its own .vercel.app address, so an address check alone would not be enough.
+ */
+// Read at build time only. In the browser there is no process, so this is false there: browser code must use
+// testAccessAllowed() in src/lib/plus.ts, which reads what the build wrote into the page.
+const buildEnv: Record<string, string | undefined> = typeof process !== "undefined" ? process.env : {};
+export const PREVIEW_BUILD = buildEnv.VERCEL_ENV === "preview" || buildEnv.KC_PREVIEW === "1" || import.meta.env.DEV === true;
+/** False until the Privacy page covers website accounts (launch flag F-04): on a production build the sign-in links and form are then left out. */
+export const ACCOUNTS_LIVE = false;
+/** Sign-in is offered on preview builds, and on production once ACCOUNTS_LIVE is true. */
+export const SHOW_ACCOUNTS = ACCOUNTS_LIVE || PREVIEW_BUILD;
+
 export const NAV = [
   { href: "/explore", label: "Explore" },
   { href: "/saved", label: "Saved" },
