@@ -65,19 +65,15 @@ const facts: [string, string][] = config
   </div>
   </div>
   {config && (
-    <div class="face back" aria-hidden="true" inert>
+    <div class="face back" data-unflip aria-hidden="true" inert>
       <div class="back-head">
         <p class="b-title">{title}</p>
         <p class="b-sub">{sub}</p>
       </div>
-      <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <dl>{facts.map(([k, v]) => <div class={k.startsWith("All ") ? "all" : undefined}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <p class="b-note">MSRP excludes destination.{config && (mpgKind(car.key, config) === 1 ? " EPA fuel economy for this build." : mpgKind(car.key, config) === 2 ? " Est. = estimated: the least efficient EPA version of this model, or owner figures where the EPA does not rate it." : "")}</p>
       <div class="b-actions">
-        <span class="b-links">
-          {config && <a class="b-link b-this" href={`${carUrl(car)}#${id8(config)}`}>See this configuration <span aria-hidden="true">→</span></a>}
-          <a class="b-link b-all" href={carUrl(car)}>See all {car.configs} configurations <span aria-hidden="true">→</span></a>
-        </span>
-        <button type="button" class="b-back" data-unflip aria-label={`Back to the photo of ${full}`}>Back</button>
+        <a class="b-link b-this" href={`${carUrl(car)}#${id8(config)}`} aria-label={`See more of the ${full}`}>See more <span aria-hidden="true">→</span></a>
       </div>
     </div>
   )}
@@ -85,14 +81,15 @@ const facts: [string, string][] = config
 </article>
 
 <script>
-  // Configuration cards turn over when the photo or the name is clicked, and turn back with "Back" or Escape.
+  // Configuration cards turn over when the photo or the name is clicked, and turn back when the back is clicked
+  // anywhere but its one link, or with Escape (Jacob, 2026-12-15: no Back button, one "See more").
   // Only one card is turned over at a time.
   const turn = (tile: HTMLElement, on: boolean) => {
     tile.classList.toggle("flipped", on);
     const front = tile.querySelector<HTMLElement>(".front")!, back = tile.querySelector<HTMLElement>(".back")!;
     front.toggleAttribute("inert", on); front.setAttribute("aria-hidden", String(on));
     back.toggleAttribute("inert", !on); back.setAttribute("aria-hidden", String(!on));
-    (on ? back.querySelector<HTMLElement>(".b-back") : front.querySelector<HTMLElement>("[data-flip]"))?.focus({ preventScroll: true });
+    (on ? back.querySelector<HTMLElement>(".b-this") : front.querySelector<HTMLElement>("[data-flip]"))?.focus({ preventScroll: true });
   };
   document.addEventListener("click", (e) => {
     const el = e.target as HTMLElement;
@@ -104,7 +101,7 @@ const facts: [string, string][] = config
       return;
     }
     const back = el.closest<HTMLElement>("[data-unflip]");
-    if (back) turn(back.closest<HTMLElement>(".tile")!, false);
+    if (back && !el.closest("a")) turn(back.closest<HTMLElement>(".tile")!, false);
   });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
@@ -118,7 +115,7 @@ const facts: [string, string][] = config
   .face { min-width: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .55s cubic-bezier(.4, 0, .2, 1); }
   .front { display: flex; flex-direction: column; gap: var(--sp-8); }
   /* The back sits exactly over the front, so a card never changes size. No outline: a lighter green and a shadow. */
-  .back { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-12) var(--sp-16) 0; border-radius: var(--r-18); background: var(--card); box-shadow: var(--shadow); overflow-y: auto; scrollbar-width: none; }
+  .back { cursor: pointer; position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-12) var(--sp-16) 0; border-radius: var(--r-18); background: var(--card); box-shadow: var(--shadow); overflow-y: auto; scrollbar-width: none; }
   .back::-webkit-scrollbar { display: none; }
   .tile.flipped .front { transform: rotateY(-180deg); }
   .tile.flipped .back { transform: rotateY(0deg); }
@@ -132,10 +129,8 @@ const facts: [string, string][] = config
   /* The link and Back stay in view at the bottom; on a very small card the facts scroll under them. */
   .b-actions { position: sticky; bottom: 0; margin-top: auto; padding: var(--sp-8) 0 var(--sp-12); background: var(--card); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); }
   .b-link { font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--mint); }
-  .b-links { display: grid; gap: var(--sp-4); min-width: 0; }
-  .b-all { color: var(--sub); font-weight: var(--fw-body); }
-  .b-back { flex: none; min-height: 32px; padding: 0 var(--sp-16); border-radius: var(--r-pill); border: 1px solid var(--line); background: none; color: var(--text); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; }
-  .b-back:hover { border-color: var(--text); }
+  /* The price is the line that matters on the back: a step larger than the other facts. */
+  .back dl div:first-child dd { font-size: var(--fs-16); font-weight: var(--fw-head); }
   .tile[hidden] { display: none; }
   /* The photo has no outline: the picture is its own edge. */
   .frame { position: relative; display: block; border-radius: var(--r-18); overflow: hidden; background: var(--card); transition: box-shadow .2s ease; }
@@ -175,6 +170,7 @@ const facts: [string, string][] = config
   .cmp[aria-pressed="true"] { background: var(--mint-soft); border-color: var(--mint); color: var(--mint); }
   @media (prefers-reduced-motion: reduce) { .frame, .frame img, .face { transition: none; } }
   /* Narrow cards (two across on a large phone, or a small phone): the back uses the smallest size and drops its footnote to fit. */
-  @media (max-width: 720px) { .back { padding: var(--sp-12) var(--sp-12) 0; } .b-sub, .back dl div, .b-link { font-size: var(--fs-12); } }
-  @media (min-width: 421px) and (max-width: 720px), (max-width: 380px) { .b-note { display: none; } }
+  @media (max-width: 720px) { .back { padding: var(--sp-12) var(--sp-12) 0; } .b-sub, .back dl div { font-size: var(--fs-12); } }
+  /* They also drop the whole model's price range (it is on the page "See more" opens), so the last fact is never cut off. */
+  @media (min-width: 421px) and (max-width: 720px), (max-width: 380px) { .b-note, .back dl .all { display: none; } }
 </style>

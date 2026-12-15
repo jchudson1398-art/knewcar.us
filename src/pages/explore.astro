@@ -356,15 +356,13 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
         dl.replaceChildren(...facts.map(([k, v]) => {
           const row = line.cloneNode(true) as HTMLElement;
           set(row.querySelector("dt"), k); set(row.querySelector("dd"), v);
+          row.className = k.startsWith("All ") ? "all" : "";
           return row;
         }));
         set(t.querySelector(".b-note"), "MSRP excludes destination." + (it.mpgKind === 1 ? " EPA fuel economy for this build." : it.mpgKind === 2 ? " Est. = estimated: the least efficient EPA version of this model, or owner figures where the EPA does not rate it." : ""));
-        const link = t.querySelector<HTMLAnchorElement>(".b-all")!;
-        link.href = url;
-        link.firstChild!.textContent = `See all ${it.configs} configurations `;
         // Opens the model page on this configuration's slide.
-        t.querySelector<HTMLAnchorElement>(".b-this")!.href = `${url}#${it.id8}`;
-        t.querySelector(".b-back")!.setAttribute("aria-label", `Back to the photo of ${full}`);
+        const more = t.querySelector<HTMLAnchorElement>(".b-this")!;
+        more.href = `${url}#${it.id8}`; more.setAttribute("aria-label", `See more of the ${full}`);
         delete t.dataset.dest;                      // this card's payment is painted here, not by PlusScript
         shown.set(t, it);
         paintPay(t);
