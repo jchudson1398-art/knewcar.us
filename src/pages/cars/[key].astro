@@ -5,7 +5,8 @@
 // opens the page on that slide. Below: every configuration, grouped by model year. MSRP only; no payments or offers.
 import Base from "../../layouts/Base.astro";
 import CarTile from "../../components/CarTile.astro";
-import { CATALOG, CONFIGS, carImage, carName, configPrice, configsLabel, id8, modelPrice, type Car, type Config } from "../../lib/catalog";
+import { CATALOG, CONFIGS, carImage, carName, configPrice, configsLabel, id8, modelPrice, money, type Car, type Config } from "../../lib/catalog";
+import { STATE_NAMES } from "../../lib/estimate";
 import { APP_STORE_URL } from "../../site";
 import { EPA_CREDIT, KIND_LABEL, epaVersions, extraFor, mpgFront, stickerColumns } from "../../lib/mpg";
 import { aboutModel } from "../../lib/about";
@@ -36,6 +37,8 @@ const estColumns = ["City", "Highway", "Combined"].filter((k) => extra?.estimate
 const slides = years.flatMap((y) => mine.filter((c) => c.year === y));
 const first = slides[0];
 const price = modelPrice(car);
+// The states the estimator covers, for the back of each configuration card.
+const STATES = Object.entries(STATE_NAMES);
 const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join(" · ");
 ---
 
@@ -141,9 +144,10 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
   {years.map((year) => (
     <section class="wrap wide trims">
       <h2>{year} {car.model} <span class="mint">configurations</span></h2>
-      <ul>
+      <ul data-type={car.type ?? ""} data-fuel={car.fuel ?? ""}>
         {mine.filter((c) => c.year === year).map((c) => (
-          <li>
+          <li class="cfg" data-cfg data-msrp={c.msrp ?? ""} data-dest={c.dest ?? ""}>
+            <div class="cface cfront">
             <img src={`/img/cfg/${c.img}.webp`} srcset={`/img/cfg/${c.img}.webp 560w, /img/cfg/${c.img}-lg.webp 1040w`} sizes="(max-width: 420px) 100vw, (max-width: 720px) 50vw, 390px" alt={`${year} ${car.make} ${car.model} ${c.trim}${c.drive ? `, ${c.drive}` : ""}${c.body ? `, ${c.body}` : ""}${c.note ? `, ${c.note}` : ""}`} width="560" height="420" loading="lazy" />
             <div class="tn"><strong><a href={`#${id8(c)}`} data-goto>{c.trim}</a></strong><span class={configPrice(c).amount ? "tp" : "tp none"}>{configPrice(c).amount && <b>{configPrice(c).amount}</b>} {configPrice(c).unit}</span></div>
             <span class="drive">
@@ -154,6 +158,28 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
             </span>
             <span class="rowmpg">{mpgFront(car.key, c)}</span>
             <button type="button" class="rowsave" data-save={id8(c)} aria-pressed="false" aria-label={`Save the ${year} ${car.make} ${car.model} ${c.trim}${c.drive ? `, ${c.drive}` : ""}${c.note ? `, ${c.note}` : ""}`}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span data-save-text>Save</span></button>
+            <button type="button" class="seenum" data-turn aria-label={`See the numbers for the ${year} ${car.make} ${car.model} ${c.trim}${slideSub(c) ? `, ${slideSub(c).replaceAll(" · ", ", ")}` : ""}`}>See the numbers <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="cface cback" aria-hidden="true" inert>
+              <p class="cb-title">{year} {c.trim}</p>
+              {slideSub(c) && <p class="cb-sub">{slideSub(c)}</p>}
+              <label class="cb-state">Your state
+                <select data-state aria-label="Your state">{STATES.map(([code, name]) => <option value={code}>{name}</option>)}</select>
+              </label>
+              <dl>
+                <div><dt>MSRP</dt><dd>{c.msrp ? money(c.msrp) : "Not yet verified"}</dd></div>
+                <div><dt>Destination charge</dt><dd>{c.dest ? money(c.dest) : "Not recorded"}</dd></div>
+                <div data-line="tax"><dt>Sales tax</dt><dd></dd></div>
+                <div data-line="fees"><dt>Title, registration and dealer fees</dt><dd></dd></div>
+                <div class="total" data-line="total"><dt>Estimated out the door</dt><dd></dd></div>
+                <div data-line="pay"><dt>Est. monthly payment</dt><dd></dd></div>
+              </dl>
+              <p class="cb-note" data-note></p>
+              <div class="cb-acts">
+                <a class="cb-link" href={`/estimate?car=${car.key}`} data-more>Add a trade-in, county and your loan <span aria-hidden="true">→</span></a>
+                <button type="button" class="cb-back" data-turn-back aria-label={`Back to the photo of the ${year} ${car.make} ${car.model} ${c.trim}`}>Back</button>
+              </div>
+            </div>
           </li>
         ))}
       </ul>
@@ -254,7 +280,32 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
   .trims h2, .moregrid h2 { margin-bottom: var(--sp-24); }
   /* Each configuration is a card: no outline, a lighter green. */
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--sp-16); }
-  li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-12); padding: var(--sp-12) var(--sp-12) var(--sp-16); border-radius: var(--r-18); background: var(--card); }
+  /* Each configuration card flips over: the photo and name on the front, that configuration's numbers on the back. */
+  li { position: relative; perspective: 1400px; }
+  .cface { backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .55s cubic-bezier(.4, 0, .2, 1); border-radius: var(--r-18); background: var(--card); }
+  .cfront { height: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-12); padding: var(--sp-12) var(--sp-12) var(--sp-16); }
+  .cback { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; gap: var(--sp-8); padding: var(--sp-16); overflow-y: auto; scrollbar-width: none; box-shadow: var(--shadow); }
+  .cback::-webkit-scrollbar { display: none; }
+  li.turned .cfront { transform: rotateY(-180deg); }
+  li.turned .cback { transform: rotateY(0deg); }
+  @media (prefers-reduced-motion: reduce) { .cface { transition: none; } }
+  .seenum { flex: 0 0 100%; height: 44px; margin-top: var(--sp-4); border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: none; color: var(--mint); font: var(--fw-label) var(--fs-14) var(--font); text-align: left; padding: 0 var(--sp-4); cursor: pointer; }
+  .seenum:hover { text-decoration: underline; }
+  .cb-title { margin: 0; font-size: var(--fs-18); line-height: 1.25; font-weight: var(--fw-head); }
+  .cb-sub { margin: 0; font-size: var(--fs-14); color: var(--sub); }
+  .cb-state[hidden] { display: none; }
+  .cb-state { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); font-size: var(--fs-14); color: var(--sub); }
+  .cb-state select { height: 44px; padding: 0 var(--sp-12); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); color: var(--text); font: var(--fw-label) var(--fs-14) var(--font); }
+  .cback dl { margin: 0; display: grid; }
+  .cback dl div { display: flex; justify-content: space-between; gap: var(--sp-12); padding: var(--sp-8) 0; font-size: var(--fs-14); line-height: 1.4; border-top: 1px solid var(--rule); }
+  .cback dt { color: var(--sub); }
+  .cback dd { margin: 0; font-weight: var(--fw-label); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .cback dl .total dt, .cback dl .total dd { color: var(--text); font-weight: var(--fw-head); font-size: var(--fs-16); }
+  .cback dd.locked { color: var(--faint); font-weight: var(--fw-body); }
+  .cb-note { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
+  .cb-acts { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); padding-top: var(--sp-8); }
+  .cb-link { font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--mint); }
+  .cb-back { flex: none; height: 44px; padding: 0 var(--sp-16); border-radius: var(--r-12); border: 1px solid var(--line); background: transparent; color: var(--text); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; }
   li img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-8); background: var(--ground-2); }
   li .tn, li .drive { padding: 0 var(--sp-4); }
   .tn { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
@@ -334,4 +385,86 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     addEventListener("hashchange", () => open(true));
     if (!open(false)) show(0); else scrollTo({ top: 0 });
   }
+
+  // The configuration cards under the slideshow flip over (not the slideshow's own cards). The back adds that
+  // configuration's tax and fees for the shopper's state to its MSRP and destination charge, and a monthly payment
+  // at a standard rate. Those numbers are part of Premium: without it the rows say so. The sums are the
+  // estimator's (src/lib/estimate.ts), loaded the first time a card is turned.
+  import { isPlus } from "../../lib/plus";
+  const STATE_KEY = "kc_state";
+  const myState = () => { try { return localStorage.getItem(STATE_KEY) || "TX"; } catch { return "TX"; } };
+  const usd = (cents: number) => `$${Math.round(cents / 100).toLocaleString("en-US")}`;
+  let sums: Promise<[typeof import("../../lib/estimate"), any, any]> | undefined;
+  const loadSums = () => (sums ??= Promise.all([import("../../lib/estimate"), import("../../data/state-rates.json").then((m) => m.default), import("../../data/rates.json").then((m) => m.default)]));
+
+  async function fill(li: HTMLElement) {
+    const put = (name: string, text: string, locked = false) => {
+      const dd = li.querySelector<HTMLElement>(`[data-line="${name}"] dd`)!;
+      dd.textContent = text; dd.classList.toggle("locked", locked);
+    };
+    const note = li.querySelector<HTMLElement>("[data-note]")!;
+    const more = li.querySelector<HTMLAnchorElement>("[data-more]")!;
+    const select = li.querySelector<HTMLSelectElement>("[data-state]")!;
+    select.value = myState();
+    // The state only matters to the Premium numbers.
+    (select.closest(".cb-state") as HTMLElement).hidden = !isPlus();
+    const msrp = Number(li.dataset.msrp), dest = Number(li.dataset.dest);
+    if (!isPlus()) {
+      for (const name of ["tax", "fees", "total", "pay"]) put(name, "Premium", true);
+      note.textContent = "Tax, fees, the out-the-door total and a payment estimate for your state are part of Premium.";
+      more.firstChild!.textContent = "See what Premium adds ";
+      more.href = `/upgrade?for=estimate&back=${encodeURIComponent(location.pathname + location.hash)}`;
+      return;
+    }
+    if (!msrp) {
+      for (const name of ["tax", "fees", "total", "pay"]) put(name, "No estimate", true);
+      note.textContent = "This configuration has no verified MSRP yet, so there is no price to add tax and fees to.";
+      return;
+    }
+    const [lib, stateRates, rates] = await loadSums();
+    const state = select.value as import("../../lib/estimate").StateCode;
+    const list = li.closest<HTMLElement>("ul")!.dataset;
+    const input = {
+      state, price: msrp * 100, destination: dest * 100, tradeValue: 0, tradePayoff: 0, localCombinedRate: null, flSurtaxRate: null,
+      electric: list.fuel === "Electric", hasPlateToTransfer: false, nyMctd: false, weightLb: null, weightBasis: "approximate" as const,
+      truck: list.type === "Truck" || list.type === "Van", passengerCar: ["Sedan", "Hatchback", "Coupe", "Convertible"].includes(list.type ?? ""),
+    };
+    const e = lib.estimate(input, lib.feesFor(input, stateRates, null));
+    // A standard rate: the prime-credit average for a 60-month loan, with nothing down (src/data/rates.json).
+    const apr = rates.bands.find((b: { id: string }) => b.id === "prime").rate + (rates.termAdjust["60"] ?? 0);
+    const r = apr / 1200, n = 60;
+    const pay = (e.outTheDoor * r) / (1 - Math.pow(1 + r, -n));
+    put("tax", usd(e.taxTotal));
+    put("fees", usd(e.feesTotal));
+    put("total", usd(e.outTheDoor));
+    put("pay", `${usd(pay)}/mo`);
+    li.querySelector<HTMLElement>('[data-line="tax"] dt')!.textContent = `${lib.STATE_NAMES[state]} sales tax`;
+    note.textContent = `Estimates. State tax only: county or city tax is not included${dest ? "" : ", and neither is a destination charge, because none is recorded for this car"}. Payment is ${n} months at ${apr.toFixed(2)}% (average for prime credit), nothing down. The dealer, the state and the lender set the final numbers.`;
+  }
+  const turn = (li: HTMLElement, on: boolean) => {
+    li.classList.toggle("turned", on);
+    const front = li.querySelector<HTMLElement>(".cfront")!, back = li.querySelector<HTMLElement>(".cback")!;
+    front.toggleAttribute("inert", on); front.setAttribute("aria-hidden", String(on));
+    back.toggleAttribute("inert", !on); back.setAttribute("aria-hidden", String(!on));
+    // The back is never cut off: the card grows to fit it, and returns to its own height when turned back.
+    if (on) fill(li).then(() => { li.style.minHeight = `${back.scrollHeight}px`; });
+    else li.style.minHeight = "";
+    (on ? back.querySelector<HTMLElement>("[data-turn-back]") : front.querySelector<HTMLElement>("[data-turn]"))?.focus({ preventScroll: true });
+  };
+  document.addEventListener("click", (e) => {
+    const el = e.target as HTMLElement;
+    const li = el.closest<HTMLElement>("[data-cfg]");
+    if (!li) return;
+    if (el.closest("[data-turn]")) turn(li, true);
+    else if (el.closest("[data-turn-back]")) turn(li, false);
+  });
+  document.addEventListener("change", (e) => {
+    const select = (e.target as HTMLElement).closest<HTMLSelectElement>("[data-state]");
+    if (!select) return;
+    try { localStorage.setItem(STATE_KEY, select.value); } catch { /* ignore */ }
+    document.querySelectorAll<HTMLElement>("[data-cfg].turned").forEach(fill);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") document.querySelectorAll<HTMLElement>("[data-cfg].turned").forEach((li) => turn(li, false));
+  });
 </script>

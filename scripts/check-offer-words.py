@@ -23,6 +23,7 @@ APPROVED = [
     "Offers are in the app",
     "Manufacturer offers and incentives", "Special rates and rebates",                 # the Premium page's app card
     "Estimates are not offers of credit.",
+    "trade-in and rebate not deducted",                            # a tax rule in the state fee notes (how California figures a fee)
     "It is not an offer of credit.",                               # the estimator, about its rate estimate
     "Offers and incentives are in the app, for Texas shoppers.",
     "Payment figures on this website are estimates, not offers.",
