@@ -43,7 +43,7 @@ const facts: [string, string][] = config
   : [];
 ---
 
-<article class={config ? "tile flips" : "tile"} data-tile hidden={hide} data-kind={config ? "config" : trim ? "trim" : "model"} data-make={car.make} data-text={text} data-type={car.type ?? ""} data-fuel={fuel ?? ""} data-drive={drives} data-price={price ?? ""} data-name-sort={`${car.make} ${car.model} ${9999 - year} ${sub}`}>
+<article class={config ? "tile flips" : "tile"} data-tile hidden={hide} data-kind={config ? "config" : trim ? "trim" : "model"} data-make={car.make} data-text={text} data-type={car.type ?? ""} data-fuel={fuel ?? ""} data-drive={drives} data-price={price ?? ""} data-dest={config ? config.dest ?? 0 : undefined} data-from={config?.to ? "1" : undefined} data-name-sort={`${car.make} ${car.model} ${9999 - year} ${sub}`}>
   <div class="faces">
   <div class="face front">
   <a class="frame" href={carUrl(car)} data-flip={config ? "" : undefined} aria-label={config ? `${full}: show details` : `${full}: see every configuration`}>

@@ -365,6 +365,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
         // Opens the model page on this configuration's slide.
         t.querySelector<HTMLAnchorElement>(".b-this")!.href = `${url}#${it.id8}`;
         t.querySelector(".b-back")!.setAttribute("aria-label", `Back to the photo of ${full}`);
+        delete t.dataset.dest;                      // this card's payment is painted here, not by PlusScript
         shown.set(t, it);
         paintPay(t);
       }

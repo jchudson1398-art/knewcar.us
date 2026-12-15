@@ -31,6 +31,30 @@
       else { toggleCompared(t.dataset.compare); paint(); }
     }
   });
+  // A Premium member's estimated monthly payment on the front of configuration cards that are in the page as
+  // built (Home). Explore draws its own cards and paints them itself. The sums load only for a member, and only
+  // on a page that has such cards.
+  let pay: Awaited<ReturnType<typeof import("../lib/card-pay").payer>> | undefined;
+  const paintPay = async () => {
+    const tiles = [...document.querySelectorAll<HTMLElement>('[data-tile][data-kind="config"][data-dest]')].filter((t) => !t.closest("[data-pattern]"));
+    if (!tiles.length) return;
+    if (isPlus()) pay ??= await (await import("../lib/card-pay")).payer();
+    const on = !!pay && isPlus();
+    for (const t of tiles) {
+      const el = t.querySelector<HTMLElement>("[data-pay]");
+      if (!el) continue;
+      const line = on ? pay!.line({ price: Number(t.dataset.price), dest: Number(t.dataset.dest), type: t.dataset.type ?? "", electric: t.dataset.fuel === "Electric" }, t.dataset.from === "1") : null;
+      el.hidden = !line; el.textContent = line?.text ?? "";
+      el.classList.toggle("fits", line?.fits === true); el.classList.toggle("over", line?.fits === false);
+    }
+    document.querySelectorAll<HTMLElement>("[data-pay-about]").forEach((p) => {
+      p.hidden = !on;
+      if (on) p.querySelector("span")!.textContent = `Monthly payments are estimates: MSRP and destination, ${pay!.stateName()} state tax and fees, and your My Numbers answers, at the average rate for your credit range. "From" uses a trim's lowest-priced build.`;
+    });
+  };
+  document.addEventListener("kc:numbers", paintPay);
+  document.addEventListener("kc:plus", paintPay);
+  paintPay();
   paint();
   // The home grid swaps its cars after load; repaint so hearts match the new cars.
   window.addEventListener("load", paint);

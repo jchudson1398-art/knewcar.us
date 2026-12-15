@@ -95,6 +95,7 @@ const steps = [
       </div>
       <div class="seg" role="group" aria-label="Show"><button type="button" data-view="config" aria-pressed="true">Configurations</button><button type="button" data-view="model" aria-pressed="false">Models</button></div>
     </div>
+    <p class="fine pay-about" data-pay-about hidden><span></span> <button type="button" data-my-numbers>Change my numbers</button></p>
     <div class="car-grid" data-home-grid>
       {configPool.map(({ car, config }, i) => <CarTile car={car} config={config} eager={i < 4} hide={i >= SHOW} />)}
       {modelPool.map((car) => <CarTile car={car} hide />)}
@@ -227,6 +228,9 @@ const steps = [
   @media (max-width: 720px) { .brands { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--sp-16) * -1); padding: 0 var(--sp-16) var(--sp-4); scrollbar-width: none; } .brands::-webkit-scrollbar { display: none; } .brands .chip { flex: none; } }
   .more { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-12); }
   .more [hidden] { display: none; }
+  .pay-about { margin: 0 0 var(--sp-16); }
+  .pay-about[hidden] { display: none; }
+  .pay-about button { padding: 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
 
   /* App slider: a window that walks through the app's screens. No outline or glow: a lighter green and a shadow. */
   .window { border-radius: var(--r-18); overflow: hidden; background: var(--card); box-shadow: var(--shadow); }

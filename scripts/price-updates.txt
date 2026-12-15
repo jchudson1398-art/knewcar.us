@@ -1,0 +1,30 @@
+# Verified MSRPs the catalog gained after the export of 2026-12-11, read-only on 2026-12-15 (scripts/price-updates.sql). Applied by
+# scripts/build-configs.py to configurations that have no MSRP in scripts/configs.txt; a later full export replaces this file.
+# configuration id|verified MSRP without destination|destination charge|how the destination is known
+#   record   = on the configuration's own verified price record
+#   siblings = the record says destination is included but not its amount; every other priced version of that model
+#              and model year has this one destination charge, so it is taken off
+14974cdc-221a-537c-8847-33a9df3bef7b|46700|2095|record
+1db5562f-9fe0-53aa-a213-b43229694c50|33545|2095|siblings
+2f8e1410-6490-5e6a-a1f0-ba84676bb277|98900|1795|record
+3107e21a-c396-588e-9080-2ace029c7d61|68200|1895|record
+35116e03-370e-5327-9580-c9bf65de0043|34000|1295|record
+3dc9c2e2-47ae-5634-bd9a-54f8b2cd6a95|61990|2795|record
+6a6ae054-def5-571a-97c6-dbf2247c5912|71000|1895|record
+6f3d5440-6ab0-54ca-8e43-babe665daeb9|53625|1995|record
+713d4f95-354c-5b19-b65d-d017c27cdf0f|49040|1995|record
+7c2bdaaa-64b1-5ffc-85fd-235d6e05d97e|36845|2095|siblings
+a20fda38-2f31-5201-8996-4d146c5d2789|36365|1295|record
+a94fad11-fdf3-5bed-a1b2-368358b8eb18|64180|1995|record
+b906976e-050b-5c31-a0b4-8f8635962782|43895|1995|record
+c9178b32-4636-56ef-901e-30f0d0d3b527|37465|1295|record
+ca4db9d4-2492-5b5c-9e5a-468a2727c3a5|54300|2095|record
+cabdd6b8-5a9e-51b0-9845-70d12cd04ddc|58300|2095|record
+d44e13c8-c645-5947-8d53-b49983d96fad|51330|1995|record
+d6cece5f-0039-565f-afcf-3863727b2628|47130|1995|record
+da0f96b4-4f6a-5381-9a78-dca52f5a30d3|38295|1800|siblings
+dbce7073-4948-587f-b177-e1ee93bd2417|32500|1295|record
+dd5fa579-4c1d-5b22-bc8d-7a88dc56a943|65050|2795|record
+df144d6e-d17f-518e-89b1-f551bb0687b8|35100|1295|record
+e632217b-8f14-5521-af93-97bdb0ceb4ad|44625|1995|record
+fa87e2b0-ee1f-562e-bd48-b726d8eea386|31400|1295|record
