@@ -290,7 +290,9 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       const name = t.querySelector<HTMLAnchorElement>("h3 a")!;
       name.href = url; name.textContent = title;
       const save = t.querySelector<HTMLElement>("[data-save]")!;
-      save.dataset.save = it.key; save.setAttribute("aria-label", `Save ${it.year} ${it.make} ${it.model}`); save.setAttribute("aria-pressed", "false");
+      // The heart saves this exact configuration; a card for a whole model has none.
+      save.hidden = it.kind !== "config";
+      save.dataset.save = it.id8 ?? ""; save.setAttribute("aria-label", `Save ${it.year} ${it.make} ${it.model} ${it.kind === "config" ? it.sub : ""}`.trim()); save.setAttribute("aria-pressed", "false");
       const cmp = t.querySelector<HTMLElement>("[data-compare]")!;
       cmp.dataset.compare = it.key; cmp.setAttribute("aria-pressed", "false");
       set(t.querySelector(".sub"), it.sub);

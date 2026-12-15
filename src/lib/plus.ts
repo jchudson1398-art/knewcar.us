@@ -26,7 +26,11 @@ export const setPlus = (on: boolean) => {
   try { on ? localStorage.setItem(PLUS, "1") : localStorage.removeItem(PLUS); } catch { /* ignore */ }
 };
 
-export const saved = () => read("kc_saved");
+// Saved holds exact configurations, by the first 8 characters of their catalog id (Jacob, 2026-12-15: "we
+// shouldn't have the ability to save a car model but a specific trim"). The older list of saved models
+// (kc_saved) is no longer read.
+const SAVED = "kc_saved_cfg";
+export const saved = () => read(SAVED);
 export const compared = () => read("kc_compare");
 const toggle = (k: string, key: string, limit = 0): boolean => {
   const list = read(k);
@@ -36,7 +40,7 @@ const toggle = (k: string, key: string, limit = 0): boolean => {
   write(k, list);
   return i < 0;
 };
-export const toggleSaved = (key: string) => toggle("kc_saved", key);
+export const toggleSaved = (id8: string) => toggle(SAVED, id8);
 /** Compare holds at most four cars; adding a fifth drops the oldest. */
 export const toggleCompared = (key: string) => toggle("kc_compare", key, 4);
 

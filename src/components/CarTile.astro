@@ -52,7 +52,7 @@ const facts: [string, string][] = config
   <div class="info">
     <div class="row">
       <h3><a href={carUrl(car)} data-flip={config ? "" : undefined}>{title}</a></h3>
-      <button type="button" class="save" data-save={car.key} aria-pressed="false" aria-label={`Save ${carName(car)}`}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg></button>
+      <button type="button" class="save" data-save={config ? id8(config) : ""} hidden={!config} aria-pressed="false" aria-label={`Save ${[carName(car), config?.trim, config?.drive, config?.note].filter(Boolean).join(" ")}`}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg></button>
     </div>
     <p class="sub">{sub}</p>
     <p class="mpg" hidden={!config}>{config ? mpgFront(car.key, config) : ""}</p>
@@ -156,6 +156,8 @@ const facts: [string, string][] = config
   .price.none .unit { font-size: var(--fs-14); }
   .save, .cmp { flex: none; border: 0; background: none; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
   .save { width: 44px; height: 44px; margin: calc(var(--sp-8) * -1) calc(var(--sp-12) * -1) calc(var(--sp-8) * -1) 0; }
+  /* Only an exact configuration can be saved, so a card for a whole model has no heart. */
+  .save[hidden] { display: none; }
   .save:hover, .cmp:hover { color: var(--mint); }
   .save[aria-pressed="true"] { color: var(--mint); }
   .save[aria-pressed="true"] svg { fill: currentColor; }

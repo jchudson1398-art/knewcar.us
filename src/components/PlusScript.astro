@@ -10,7 +10,8 @@
     document.querySelectorAll<HTMLElement>("[data-save]").forEach((b) => {
       const on = s.includes(b.dataset.save ?? "");
       b.setAttribute("aria-pressed", String(on));
-      if (b.hasAttribute("data-save-text")) b.textContent = on ? "Saved" : "Save this car";
+      const text = b.querySelector("[data-save-text]");
+      if (text) text.textContent = on ? "Saved" : "Save";
     });
     document.querySelectorAll<HTMLElement>("[data-compare]").forEach((b) => {
       const on = c.includes(b.dataset.compare ?? "");

@@ -4,13 +4,13 @@ import Icon from "../components/Icon.astro";
 ---
 
 <Base title="Saved cars" description="Your saved KnewCar shortlist.">
-  <section class="page-head"><div class="wrap"><p class="eyebrow">Premium</p><h1>Saved <span class="mint">cars</span></h1><p class="lead">Your shortlist, kept in this browser.</p></div></section>
+  <section class="page-head"><div class="wrap"><p class="eyebrow">Premium</p><h1>Saved <span class="mint">cars</span></h1><p class="lead">The exact configurations you saved, kept in this browser.</p></div></section>
   <section class="wrap list">
     <div class="rows" data-rows></div>
     <div class="empty-state" data-empty hidden>
       <span class="ico"><Icon name="heart" size={32} /></span>
       <h2>Nothing saved yet</h2>
-      <p>Tap the heart on any car to keep it here.</p>
+      <p>Tap Save or the heart on the exact configuration you want to keep it here.</p>
       <a class="btn btn-primary" href="/explore">Explore all your options</a>
     </div>
     <div class="bar" data-bar hidden>
@@ -43,32 +43,40 @@ import Icon from "../components/Icon.astro";
 </style>
 
 <script>
+  // Saved holds exact configurations (lib/plus.ts). Each row is one of them, read from /explore-data.json
+  // through lib/explore-data.ts, and opens the model page on its card.
   import { compared, requirePlus, saved, toggleCompared, toggleSaved } from "../lib/plus";
-  import type { Car } from "../lib/catalog";
+  import { exploreData } from "../lib/explore-data";
 
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
+  const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
   async function start() {
     const rows = document.querySelector<HTMLElement>("[data-rows]")!;
     const empty = document.querySelector<HTMLElement>("[data-empty]")!;
     const bar = document.querySelector<HTMLElement>("[data-bar]")!;
     const count = document.querySelector<HTMLElement>("[data-count]")!;
-    const cars: Car[] = await (await fetch("/catalog.json")).json();
+    const { raw, cars } = await exploreData();
+    const pick = (list: string[], i: number) => (i >= 0 ? list[i] : "");
     const draw = () => {
       const cmp = compared();
-      const mine = saved().map((k) => cars.find((c) => c.key === k)).filter((c): c is Car => !!c);
+      const mine = saved().map((id) => cars.find((c) => c.id8 === id)).filter((c) => !!c);
       rows.innerHTML = mine.map((c) => {
-        const name = esc(`${c.year} ${c.make} ${c.model}`);
-        // The model's low and high verified MSRP (lib/catalog.ts modelPrice), or that none is verified, in the faint colour.
-        // Written out here, not imported, so this page does not carry the whole catalog in its script.
-        const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
-        const r = c.msrpFrom ? { low: c.msrpFrom, high: c.msrpTo ?? c.msrpFrom, year: undefined } : c.msrpOther;
-        const price = r ? `<strong>${r.low === r.high ? usd(r.low) : `${usd(r.low)} to ${usd(r.high)}`}</strong> MSRP${r.year ? ` (${r.year})` : ""}` : `<span class="none">MSRP not yet verified</span>`;
-        const inCmp = cmp.includes(c.key);
+        const [key, mk, model] = raw.m[c!.model] as [string, number, string];
+        const name = esc(`${c!.year} ${pick(raw.makes, mk)} ${model} ${c!.trim}`);
+        const sub = [pick(raw.drives, c!.drive), pick(raw.bodies, c!.body), raw.n?.["i" + c!.id8]].filter(Boolean).join(" · ");
+        // The configuration's own verified MSRP; without one, what its card shows: the range of the model's other versions.
+        const alt = raw.r?.[`${c!.model}|${c!.year}`] as number[] | undefined;
+        const price = c!.msrp ? `<strong>${usd(c!.msrp)}</strong> MSRP`
+          : alt ? `<strong>${alt[0] === alt[1] ? usd(alt[0]) : `${usd(alt[0])} to ${usd(alt[1])}`}</strong> MSRP of other versions${alt[2] ? ` (${alt[2]})` : ""}`
+          : `<span class="none">MSRP not yet verified</span>`;
+        const mpg = !pick(raw.s, c!.mpgText) ? "No EPA rating yet" : c!.mpgKind === 1 ? `${pick(raw.s, c!.mpgLabel)} ${pick(raw.s, c!.mpgText)}` : pick(raw.s, c!.mpgText);
+        const url = `/cars/${key}/#${c!.id8}`;
+        const inCmp = cmp.includes(key);
         return `<article class="row">
-          <a href="/cars/${c.key}/"><img src="/img/cars/${c.key}.webp" alt="${name}" width="560" height="420" loading="lazy"></a>
-          <div><h2><a href="/cars/${c.key}/">${name}</a></h2><p>${price} · ${c.trims.length} trims · ${c.configs} configurations in the app</p></div>
-          <div class="acts"><button type="button" data-cmp="${c.key}" aria-pressed="${inCmp}">${inCmp ? "In compare" : "Compare"}</button><button type="button" data-remove="${c.key}">Remove</button></div>
+          <a href="${url}"><img src="/img/cfg/${c!.photo}.webp" alt="${name}" width="560" height="420" loading="lazy"></a>
+          <div><h2><a href="${url}">${name}</a></h2>${sub ? `<p>${esc(sub)}</p>` : ""}<p>${price}</p><p>${esc(mpg)}</p></div>
+          <div class="acts"><button type="button" data-cmp="${key}" aria-pressed="${inCmp}">${inCmp ? "Model in compare" : "Compare this model"}</button><button type="button" data-remove="${c!.id8}">Remove</button></div>
         </article>`;
       }).join("");
       empty.hidden = mine.length > 0;
