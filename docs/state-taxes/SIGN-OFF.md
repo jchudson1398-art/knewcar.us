@@ -60,7 +60,7 @@ States with a record: 46 of 46.
 
 - **Tax:** Arizona transaction privilege tax (TPT), 5.6%
 - **Trade-in:** comes off the taxed amount. Trade-in value comes off the taxed amount (ADOR ruling TPR 96-1 covers trade-ins; confirmed here via third-party summaries).
-- **Dealer fee taxed:** no  ·  **Destination taxed:** NOT CONFIRMED (taxed)
+- **Dealer fee taxed:** no  ·  **Destination taxed:** yes
 - **Local tax:** yes; typical 2.9%, range 0% to None%. Some cities (e.g. Phoenix) apply a lower city rate to the part of a single item's price above a threshold (about $14,338 in 2026 per a third-party source). The shopper types their rate; cards show state tax only.
 - **Dealer documentary fee:** typical $550, no legal limit on record. No legal cap per most sources (one third-party page claims a $499 cap, contradicted elsewhere). CarEdge 2026 averages: $536-$576. A doc fee must be disclosed in advertising (A.R.S. 44-1371).
 - **Government fees:**
@@ -77,6 +77,7 @@ States with a record: 46 of 46.
   - Local rates: typical 2.9% is derived from a third-party average; maximum city rate on vehicles and Phoenix's two-tier rates/threshold not confirmed from ADOR tables.
   - ADOT's alternative fuel page announces 'important changes starting Sept. 12, 2026' to VLT formulas for alternative vehicles; content not seen, so EV VLT could differ.
   - Doc fee cap: one third-party page claims $499 cap; others say none.
+- **Corrected after research:** Round 4 (research-round4.json): destination charge taxed.
 - **Lease:** tax on each monthly payment, 5.6%; local tax added: yes; down payment taxed: yes; trade-in lowers lease tax: yes. Transaction privilege tax is charged on each lease payment and on cash down payments and rebates used as a cap cost reduction; city and county rates are added.  (full detail in LEASES-AND-TRADES.md)
 - **Sources:** [state TPT 5.6% and rate tables](https://azdor.gov/sites/default/files/document/TPT_RATETABLE_12012026.pdf); [motor vehicle sales (ADOR)](https://azdor.gov/business/transaction-privilege-tax/motor-vehicle-sales); [doc fee ruling TPR 97-2](https://azdor.gov/sites/default/files/2023-03/RULINGS_TPT_1997_tpr97-2.pdf); [trade-in ruling TPR 96-1](https://azdor.gov/sites/default/files/2023-03/RULINGS_TPT_1996_tpr96-1.pdf); [VLT formula, $4 title, $8 registration, $1.50 air quality](https://azdot.gov/faq/what-fees-are-paid-registration); [VLT statute](https://www.azleg.gov/ars/28/05801.htm); [alternative fuel VLT; changes from Sept 12, 2026](https://azdot.gov/motor-vehicles/vehicle-services/vehicle-registration/alternative-fuel-vehicle); [third-party: local rate ranges, average combined 8.52%, Phoenix tier](https://stripe.com/resources/more/arizona-sales-tax-rate); [third-party: doc fee average](https://caredge.com/fees/in/arizona); [third-party: trade-in, doc fee disclosure](https://otdcheck.com/data/dealer-fees-and-car-sales-tax-by-state)
 
@@ -455,7 +456,7 @@ States with a record: 46 of 46.
 
 - **Tax:** Maine sales tax, 5.5%
 - **Trade-in:** comes off the taxed amount. Trade-in must be the same category of vehicle (a trailer does not offset a car).
-- **Dealer fee taxed:** yes  ·  **Destination taxed:** NOT CONFIRMED (taxed)
+- **Dealer fee taxed:** yes  ·  **Destination taxed:** yes
 - **Local tax:** none on vehicles
 - **Dealer documentary fee:** typical $551, no legal limit on record. CarEdge average, October 2026 (205 quotes). No cap per one third-party source.
 - **Government fees:**
@@ -470,7 +471,7 @@ States with a record: 46 of 46.
   - Doc fee cap/typical amount, municipal agent fees, plate fee, and whether any EV fee exists.
   - Trade-in rule details come from third-party pages.
   - Web-search budget ran out before a second verification pass; items below were not re-checked.
-- **Corrected after research:** Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Third research round (research-taxability.json): dealer fee taxed.
+- **Corrected after research:** Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Third research round (research-taxability.json): dealer fee taxed. Round 4 (research-round4.json): destination charge taxed.
 - **Lease:** tax up front on the total of the lease payments, 5.5%; local tax added: no; down payment taxed: yes; trade-in lowers lease tax: no. 5.5% tax is figured on all the lease payments plus any cash down payment and trade-in equity, and is due when the lease begins.  (full detail in LEASES-AND-TRADES.md)
 - **Sources:** [sales tax 5.5%, title fee, dealer purchase](https://www.maine.gov/sos/bmv/vehicles/register-a-passenger-vehicle); [excise tax mill rates](https://www.maine.gov/revenue/taxes/property-tax/excise-tax); [excise statute 36 MRSA 1482](https://legislature.maine.gov/legis/statutes/36/title36sec1482.pdf); [trade-in (third party)](https://www.salestaxhandbook.com/maine/sales-tax-vehicles); [registration fee $35 (third party)](https://vehicletaxcalculator.com/maine-vehicle-title-tax-and-license-calculator/)
 
@@ -554,7 +555,7 @@ States with a record: 46 of 46.
 
 - **Tax:** Minnesota motor vehicle sales tax, 6.875%
 - **Trade-in:** comes off the taxed amount. Only a registered or previously registered motor vehicle counts as a trade-in.
-- **Dealer fee taxed:** yes  ·  **Destination taxed:** NOT CONFIRMED (taxed)
+- **Dealer fee taxed:** NOT CONFIRMED (left untaxed)  ·  **Destination taxed:** yes
 - **Local tax:** none on vehicles
 - **Dealer documentary fee:** typical $350, legal limit $350. Maximum is the lesser of $350 or 10% of the sale value for sales on or after July 1, 2025 (Minn. Stat. 168.27 subd. 31; amount seen in the 2023 bill text). Most dealers are believed to charge the maximum (not confirmed).
 - **Government fees:**
@@ -577,7 +578,7 @@ States with a record: 46 of 46.
   - HF 4208 (2026) would amend the registration tax for periods from Jan 1, 2027; status unknown.
   - Some third-party sites still quote a 1.25% registration rate; the Revisor statute text says 1.575% for vehicles first registered after Nov 16, 2020.
   - Technology surcharge reported as $2.25 or $2 by third parties.
-- **Corrected after research:** The surcharges have minimums (research note). Third research round (research-taxability.json): dealer fee taxed.
+- **Corrected after research:** The surcharges have minimums (research note). Third research round (research-taxability.json): dealer fee taxed. Round 4 (research-round4.json): destination charge taxed. Two readings of the state guide disagree on the dealer fee, so it is back to not confirmed (left untaxed).
 - **Lease:** tax up front on the total of the lease payments, 6.875%; local tax added: yes; down payment taxed: yes; trade-in lowers lease tax: yes. Tax is charged up front on the total lease price; cash down payments do not reduce it, and local sales taxes can apply where the car is kept.  (full detail in LEASES-AND-TRADES.md)
 - **Sources:** [6.875% rate and trade-in rule](https://dps.mn.gov/divisions/dvs/vehicle/vehicle-fees/vehicle-sales-tax); [taxable price formula](https://www.revenue.state.mn.us/guide/motor-vehicle-sales); [registration tax statute 168.013](https://www.revisor.mn.gov/statutes/cite/168.013); [title and filing fees](https://dps.mn.gov/divisions/dvs/vehicle/vehicle-fees); [EV surcharge amounts by period (House Research)](https://www.house.mn.gov/comm/docs/l2H7A9107UqVydN3M1GRPQ.pdf); [EV surcharge percent of MSRP (third-party)](https://evfees.com/minnesota-ev-fee-calculator/); [documentary fee schedule (bill text)](https://www.revisor.mn.gov/bills/93/2023/0/HF/1513/versions/latest); [fee breakdown incl. technology surcharge (third-party)](https://carregistrationfee.com/states/minnesota.html)
 
@@ -585,7 +586,7 @@ States with a record: 46 of 46.
 
 - **Tax:** Mississippi sales tax on motor vehicles, 5.0%
 - **Trade-in:** comes off the taxed amount. Tax applies to the difference between the price and the trade-in allowance.
-- **Dealer fee taxed:** NOT CONFIRMED (left untaxed)  ·  **Destination taxed:** NOT CONFIRMED (taxed)
+- **Dealer fee taxed:** NOT CONFIRMED (left untaxed)  ·  **Destination taxed:** yes
 - **Local tax:** none on vehicles
 - **Dealer documentary fee:** typical $425, legal limit $425. Mississippi Motor Vehicle Commission Regulation 8 is reported (dealer association publication) to cap the documentary/service fee at $425; some consumer guides say there is no cap.
 - **Government fees:**
@@ -604,6 +605,7 @@ States with a record: 46 of 46.
   - $14 registration and $15 privilege tax are from third-party sites.
   - Absence of local tax on vehicle sales not explicitly confirmed.
   - Ad valorem amount cannot be estimated without county millage.
+- **Corrected after research:** Round 4 (research-round4.json): destination charge taxed.
 - **Lease:** tax on each monthly payment, 5.0%; local tax added: no; down payment taxed: yes; trade-in lowers lease tax: not confirmed. 5% tax is charged on each lease payment and on the down payment.  (full detail in LEASES-AND-TRADES.md)
 - **Sources:** [5% rate, title fee, FAQ](https://www.dor.ms.gov/motor-vehicle/motor-vehicle-frequently-asked-questions); [trade-in rule](https://regulations.justia.com/states/mississippi/title-35/part-4/subpart-11/chapter-02/section-35-4-11-02-100/section-35-4-11-02-103); [registration, privilege tax, ad valorem (third-party)](https://platealmanac.com/mississippi/); [EV/hybrid tax](https://afdc.energy.gov/laws/12141); [EV fee by state chart](https://www.lrl.mn.gov/archive/minutes/senate/2025/fintrans/20250326/fintrans_20250326_SF2092-EV-Fees-by-State.pdf); [Regulation 8 doc fee](https://www.mmvc.ms.gov/sites/mmvc/files/rules/Regulation8.pdf); [Regulation 8 $425 maximum (dealer association)](https://mississippi-auto-dealer.thenewslinkgroup.org/regulation-8-a-guide-for-mississippi-franchised-automobile-dealers/)
 
@@ -835,7 +837,7 @@ States with a record: 46 of 46.
 
 - **Tax:** North Dakota motor vehicle excise tax, 5.0%
 - **Trade-in:** comes off the taxed amount. Purchase price is the sales price less any trade-in amount.
-- **Dealer fee taxed:** NOT CONFIRMED (left untaxed)  ·  **Destination taxed:** yes
+- **Dealer fee taxed:** no  ·  **Destination taxed:** yes
 - **Local tax:** none on vehicles
 - **Dealer documentary fee:** typical $293, no legal limit on record. CarEdge average, November 2026 (93 quotes, 48 dealers); older pages $299 to $314. Cap not confirmed either way.
 - **Government fees:**
@@ -852,7 +854,7 @@ States with a record: 46 of 46.
   - Dealer doc fee cap / typical amount (search budget ran out).
   - Registration fees above 4,500 lb; $5 title fee and $1.50 abandoned vehicle fee are third-party.
   - 2027 fee schedule not yet seen (NDDOT schedule is published per calendar year).
-- **Corrected after research:** Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json).
+- **Corrected after research:** Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Round 4 (research-round4.json): dealer fee not taxed.
 - **Lease:** tax up front on the total of the lease payments, 5.0%; local tax added: no; down payment taxed: yes; trade-in lowers lease tax: not confirmed. A 5% motor vehicle excise tax on the whole lease (payments, down payment, up-front fees and rebates) is due at the start of leases of a year or more.  (full detail in LEASES-AND-TRADES.md)
 - **Sources:** [Excise tax statute NDCC 57-40.3](https://ndlegis.gov/cencode/t57c40-3.pdf); [Tax Commissioner motor vehicle excise tax page](https://www.tax.nd.gov/node/256); [NDDOT 2026 passenger fee schedule (registration, EV fees)](https://www.dot.nd.gov/sites/www/files/documents/Motor%20Vehicle%20Services/mvd-2-passenger-fee-2026.pdf); [NDDOT fee calculator](https://apps.nd.gov/dot/mv/mvrenewal/feeCalc.htm); [Third-party: title $5, abandoned vehicle fee](https://platealmanac.com/north-dakota/)
 
@@ -912,7 +914,7 @@ States with a record: 46 of 46.
 
 - **Tax:** Oregon vehicle privilege tax, 0.5%
 - **Trade-in:** does not reduce the tax. Tax is on the retail sales price; third-party sources say a trade-in does not reduce it (one says rebates/discounts do).
-- **Dealer fee taxed:** no  ·  **Destination taxed:** NOT CONFIRMED (taxed)
+- **Dealer fee taxed:** no  ·  **Destination taxed:** yes
 - **Local tax:** none on vehicles
 - **Dealer documentary fee:** typical $238, legal limit $250. Capped at $250 if the dealer uses an electronic integrator, $200 if not. Average about $238 (CarEdge).
 - **Government fees:**
@@ -930,7 +932,7 @@ States with a record: 46 of 46.
   - 40+ MPG 2-year registration: $216 (most sources) vs $156 (one source); EV $376 per 2 years. These may reflect an HB 3991 supplemental fee that survived Measure 120; not verified on the DMV page.
   - Plate fee $26 is third-party; other county fees (Washington, Clackamas) not confirmed.
   - Status of HB 3991 mandatory road usage charge for EVs (possible 2027-28 start) not confirmed.
-- **Corrected after research:** Third research round (research-taxability.json): dealer fee not taxed. Round 3 (research-round3.json): voters rejected the 2026 fee increase, so electric registration is $316 per 2 years, not $376.
+- **Corrected after research:** Third research round (research-taxability.json): dealer fee not taxed. Round 3 (research-round3.json): voters rejected the 2026 fee increase, so electric registration is $316 per 2 years, not $376. Round 4 (research-round4.json): destination charge taxed.
 - **Lease:** its own method, 0.5%; local tax added: no; down payment taxed: no; trade-in lowers lease tax: not confirmed. Oregon has no sales tax; the dealer owes a vehicle privilege tax (0.5% in the sources found) on the price of a new car sold to the leasing company, which is usually passed along.  (full detail in LEASES-AND-TRADES.md)
 - **Sources:** [ORS 320.405 privilege tax 0.5%](https://oregon.public.law/statutes/ors_320.405); [Oregon DOJ buying a vehicle (privilege tax pass-through)](https://www.doj.state.or.us/consumer-protection/motor-vehicles/buying-a-vehicle/); [ODOT HB 3991 page (repeals May 2026)](https://www.oregon.gov/odot/Pages/HB3991.aspx); [Oregon DMV vehicle fees](https://www.oregon.gov/odot/dmv/Pages/fees/vehicle.aspx); [Oregon DMV Chapter M fees (07/01/26)](https://www.oregon.gov/odot/dmv/docs/chapter_m.pdf); [ORS 822.043 doc fee cap](https://oregon.public.law/statutes/ors_822.043); [OAR 735-150-0055](https://oregon.public.law/oar_735-150-0055); [Third-party fee summary](https://statefeecalculator.com/vehicle-registration/oregon/); [CarEdge Oregon doc fees](https://caredge.com/fees/in/oregon)
 
@@ -967,7 +969,7 @@ States with a record: 46 of 46.
 
 - **Tax:** Rhode Island sales tax, 7.0%
 - **Trade-in:** comes off the taxed amount. The trade-in allowance applies only when buying a private passenger automobile (also motorcycles and motor homes); the DMV says all other vehicles, which includes pickups registered as trucks, get no trade-in deduction.
-- **Dealer fee taxed:** yes  ·  **Destination taxed:** NOT CONFIRMED (taxed)
+- **Dealer fee taxed:** yes  ·  **Destination taxed:** yes
 - **Local tax:** none on vehicles
 - **Dealer documentary fee:** typical $400, legal limit $400. Dealer rule caps the documentary preparation fee at $400 and a separate title preparation fee at $20. Some consumer sites wrongly say there is no cap.
 - **Government fees:**
@@ -985,6 +987,7 @@ States with a record: 46 of 46.
   - Whether the destination charge is taxed was not found (it normally is, as part of the price).
   - First-issue plate fee not found.
   - Whether 2026 bills S2231/S2096/H7256 (pickup trade-in) were enacted.
+- **Corrected after research:** Round 4 (research-round4.json): destination charge taxed.
 - **Lease:** tax on each monthly payment, 7.0%; local tax added: no; down payment taxed: yes; trade-in lowers lease tax: yes. 7% sales tax is charged on each lease payment and on cap cost reductions such as a cash down payment.  (full detail in LEASES-AND-TRADES.md)
 - **Sources:** [7% rate, trade-in limited to passenger vehicles](https://dmv.ri.gov/registrations-plates-titles/sales-tax); [doc and title fees in the taxable amount](https://rules.sos.ri.gov/Regulations/Part/280-20-70-28); [title and registration fee pages](https://dmv.ri.gov/registrations-plates-titles/registration/registration-title-fees); [2026 fee changes, EV and hybrid fees](https://dmv.ri.gov/node/1741); [EV fee amounts and start date](https://afdc.energy.gov/laws/14372); [doc fee cap $400](https://riag.ri.gov/autodealers); [doc fee and title prep fee cap text](https://regulations.justia.com/states/rhode-island/title-280/chapter-30/subchapter-20/part-1/section-280-ricr-30-20-1-6); [registration weight fees and surcharges (third party)](https://dmvcosts.com/registration-fee-calculator/rhode-island); [pending pickup trade-in bill](https://legiscan.com/RI/research/S2231)
 
@@ -1017,7 +1020,7 @@ States with a record: 46 of 46.
 
 - **Tax:** South Dakota motor vehicle excise tax, 4.0%
 - **Trade-in:** comes off the taxed amount. Trade-in value is deducted from the price to arrive at the taxed purchase price (SDCL 32-5B-4, rule 64:29:02:04.01).
-- **Dealer fee taxed:** yes  ·  **Destination taxed:** NOT CONFIRMED (taxed)
+- **Dealer fee taxed:** yes  ·  **Destination taxed:** yes
 - **Local tax:** none on vehicles
 - **Dealer documentary fee:** typical $286, no legal limit on record. CarEdge average; snapshots range $283 to $313 on small samples. Cap not confirmed either way.
 - **Government fees:**
@@ -1034,7 +1037,7 @@ States with a record: 46 of 46.
   - Dealer doc fee: no cap or typical figure found.
   - County wheel tax amounts.
   - Small add-on fees (plate, mailing, solid waste) not confirmed.
-- **Corrected after research:** Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Third research round (research-taxability.json): dealer fee taxed.
+- **Corrected after research:** Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Third research round (research-taxability.json): dealer fee taxed. Round 4 (research-round4.json): destination charge taxed.
 - **Lease:** tax up front on the total of the lease payments, 4.0%; local tax added: no; down payment taxed: yes; trade-in lowers lease tax: no. A 4% motor vehicle excise tax is due up front on the total of all lease payments plus cash, rebates and net trade-in applied (closed-end lease).  (full detail in LEASES-AND-TRADES.md)
 - **Sources:** [4% excise tax, title $10, technology fee $2, EV fee](https://dor.sd.gov/individuals/motor-vehicle/all-vehicles-title-fees-registration/); [excise tax chapter, purchase price defined](https://sdlegislature.gov/Statutes/32-5B); [trade-in deducted from price](https://sdlegislature.gov/api/Rules/Rule/64:29:02.html?all=true); [registration fee statute](https://sdlegislature.gov/Statutes/32-5-6); [registration amounts (third party)](https://vehiclefeecalculator.com/south-dakota/); [EV fee increase to $100 (HB 1227)](https://mylrc.sdlegislature.gov/api/Documents/304125.pdf); [tax fact sheet](https://dor.sd.gov/media/lynnmg3l/motor-vehicle-sales-purchases.pdf)
 
@@ -1124,7 +1127,7 @@ States with a record: 46 of 46.
   - plus Motor vehicle sales/use tax: 0.5%. Statewide add-on on every vehicle sale or lease; raised from 0.3% to 0.5% on Jan 1, 2026.
   - plus Luxury motor vehicle tax: 8.0% over $102,000. 8% of the part of the selling price above the deduction (only the excess). Deduction was $100,000 Jan 1-Jun 30, 2026 and rises 2% each July 1; $102,000 from Jul 1, 2026 is computed from the statute, not seen published by DOR. Price is measured before trade-in. Next step about $104,040 on Jul 1, 2027.
 - **Trade-in:** comes off the taxed amount. A separately stated like-kind trade-in comes off the price for sales tax and the 0.5% motor vehicle tax, but NOT for the 8% luxury tax, where the trade-in value is not deductible.
-- **Dealer fee taxed:** NOT CONFIRMED (left untaxed)  ·  **Destination taxed:** yes
+- **Dealer fee taxed:** no  ·  **Destination taxed:** yes
 - **Local tax:** yes; typical None%, range None% to None%.  The shopper types their rate; cards show state tax only.
 - **Dealer documentary fee:** typical $200, legal limit $200. RCW 46.70.180 caps the documentary service fee at $200. ESSB 6354 (2026) at different stages raised it to $250 or $225; the last bill report found says the House removed the increase, and November 2026 dealer data still averages $201, so $200 is used. Final enrolled text not seen.
 - **Government fees:**
@@ -1146,7 +1149,7 @@ States with a record: 46 of 46.
   - Range and typical local sales tax add-on for vehicles.
   - RTA first-year depreciation factor; EV fee amounts after the Jul 1, 2026 2% adjustment; $50 plate fee and weight-fee tiers come from third-party sites.
   - $40 title application fee comes from a bill report and dealer alert, not a DOL fee schedule.
-- **Corrected after research:** The luxury tax is on the part of the price over the line and is not reduced by a trade-in; the 0.5% motor vehicle tax applies at any price. The Sound Transit tax applies only inside its district, so it is listed, not added.
+- **Corrected after research:** The luxury tax is on the part of the price over the line and is not reduced by a trade-in; the 0.5% motor vehicle tax applies at any price. The Sound Transit tax applies only inside its district, so it is listed, not added. Round 4 (research-round4.json): dealer fee not taxed.
 - **Lease:** tax on each monthly payment, 6.8%; local tax added: yes; down payment taxed: yes; trade-in lowers lease tax: yes. Each lease payment and any cash paid at signing is taxed at 6.5% state plus 0.3% motor vehicle tax plus the local rate; an 8% luxury tax applies to value above $100,000.  (full detail in LEASES-AND-TRADES.md)
 - **Sources:** [0.5% motor vehicle sales/use tax from Jan 1, 2026](https://www.dor.wa.gov/taxes-rates/other-taxes/motor-vehicle-salesuse-tax); [state 6.5% and local rates for vehicles (Q4 2026 flyer)](https://dor.wa.gov/sites/default/files/2026-08/Q426_MVET-flyer-by-county.pdf); [luxury motor vehicle tax](https://dor.wa.gov/taxes-rates/other-taxes/luxury-motor-vehicle-tax); [luxury tax special notice](https://dor.wa.gov/forms-publications/publications-subject/special-notices/new-luxury-motor-vehicle-tax); [luxury tax changes Jul 1, 2026 (ESHB 2711)](https://dor.wa.gov/forms-publications/publications-subject/special-notices/changes-luxury-motor-vehicle-tax); [trade-in rule](https://dor.wa.gov/education/industry-guides/auto-dealers/trade-ins); [freight charge taxable](https://dor.wa.gov/education/industry-guides/auto-dealers/freight-and-delivery-charges); [doc fee cap statute](https://app.leg.wa.gov/RCW/default.aspx?cite=46.70.180); [ESSB 6354 as amended by House (doc fee increase removed; title fee)](https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bill%20Reports/Senate/6354-S.E%20SBR%20HA%2026.pdf); [ESSB 6354 House report (title application fee)](https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bill%20Reports/House/6354-S.E%20HBR%20APH%2026.pdf); [dealer alert on $40 title fee](https://autodealeredu.com/dealeralerts); [DOL tab fees, service fees, RTA](https://www.dol.wa.gov/vehicleregistration/fees); [2026 filing/service fee and EV fee changes (ESSB 5801 report)](https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bill%20Reports/Senate/5801%20SBA%20TRAN%2025.htm); [EV fees summary](https://www.afdc.energy.gov/laws/9974); [weight fee and plate figures (third party)](https://vehiclefeecalculator.com/washington/); [doc fee average Nov 2026 (third party)](https://caredge.com/fees/in/washington)
 
@@ -1154,7 +1157,7 @@ States with a record: 46 of 46.
 
 - **Tax:** West Virginia motor vehicle sales tax (titling tax), 6.0%, at least $30
 - **Trade-in:** comes off the taxed amount. Trade-in value comes off only if the trade-in is titled in West Virginia in the buyer's name; manufacturer rebates do not reduce the taxed amount.
-- **Dealer fee taxed:** NOT CONFIRMED (left untaxed)  ·  **Destination taxed:** NOT CONFIRMED (taxed)
+- **Dealer fee taxed:** NOT CONFIRMED (left untaxed)  ·  **Destination taxed:** yes
 - **Local tax:** none on vehicles
 - **Dealer documentary fee:** typical $529, no legal limit on record. CarEdge average, September 2026 (203 quotes, 88 dealers). Cap not confirmed either way.
 - **Government fees:**
@@ -1171,7 +1174,7 @@ States with a record: 46 of 46.
   - EV $200 / PHEV $100 fees and the absence of any local tax on vehicles were not confirmed on an official page.
   - Whether HB 4064 (2026) passed; one third-party site claims vehicle personal property tax was eliminated for 2026, not corroborated.
   - Typical doc fee charged.
-- **Corrected after research:** Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json).
+- **Corrected after research:** Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Round 4 (research-round4.json): destination charge taxed.
 - **Lease:** tax on each monthly payment, 5.0%; local tax added: no; down payment taxed: yes; trade-in lowers lease tax: yes. 5% tax is charged on each monthly lease payment, and DMV materials show 6% charged on the cap cost reduction at titling.  (full detail in LEASES-AND-TRADES.md)
 - **Sources:** [title fee, 6% tax, trade-in rule, lien fee](https://transportation.wv.gov/dmv/vehicle-services/titles); [registration $51.50](https://transportation.wv.gov/DMV/Vehicle-Services/Pages/New-Residents.aspx); [statute for the vehicle sales tax](https://code.wvlegislature.gov/pdf/11-15-3C/); [title application form ($30 under $500)](https://webapps.transportation.wv.gov/TWS/WVDOTDocumentStorageMigration/PDF/Transportation/DMV/DMVFormSearch/DMV-1-TR_Certificate-for-Title-of-Motor-Vehicle-wf.pdf); [HB 4064 (2026, introduced)](https://www.wvlegislature.gov/Bill_Text_HTML/2026_SESSIONS/RS/bills/hb4064 intr.pdf); [EV/PHEV fees, doc fee cap (third party)](https://westvirginialicenseplate.org/vehicle-registration-fees); [doc fee cap $575 (third party)](https://quotedefender.com/blog/doc-fee-map-2026)
 

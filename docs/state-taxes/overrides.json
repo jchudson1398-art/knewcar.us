@@ -50,7 +50,7 @@
   "tax.destinationTaxed": true
  },
  "WA": {
-  "why": "The luxury tax is on the part of the price over the line and is not reduced by a trade-in; the 0.5% motor vehicle tax applies at any price. The Sound Transit tax applies only inside its district, so it is listed, not added.",
+  "why": "The luxury tax is on the part of the price over the line and is not reduced by a trade-in; the 0.5% motor vehicle tax applies at any price. The Sound Transit tax applies only inside its district, so it is listed, not added. Round 4 (research-round4.json): dealer fee not taxed.",
   "surcharge:Luxury": {
    "onExcess": true,
    "beforeTradeIn": true
@@ -61,7 +61,8 @@
   "fee:Regional Transit": {
    "kind": "notIncluded",
    "note": "Only inside the Sound Transit district (parts of King, Pierce and Snohomish counties): about 1.1% of MSRP a year."
-  }
+  },
+  "tax.docFeeTaxed": false
  },
  "NJ": {
   "why": "Zero-emission vehicles are exempt from the surcharge (research note). The $45,000 test is on the price before trade-in (second research round). Third research round (research-taxability.json): destination charge taxed.",
@@ -83,14 +84,15 @@
   }
  },
  "MN": {
-  "why": "The surcharges have minimums (research note). Third research round (research-taxability.json): dealer fee taxed.",
+  "why": "The surcharges have minimums (research note). Third research round (research-taxability.json): dealer fee taxed. Round 4 (research-round4.json): destination charge taxed. Two readings of the state guide disagree on the dealer fee, so it is back to not confirmed (left untaxed).",
   "fee:Electric vehicle surcharge": {
    "min": 150
   },
   "fee:Plug-in hybrid surcharge": {
    "min": 75
   },
-  "tax.docFeeTaxed": true
+  "tax.docFeeTaxed": null,
+  "tax.destinationTaxed": true
  },
  "DC": {
   "why": "The real rate depends on weight and city MPG, which the site does not have for every car; the middle of the table is used and marked as an estimate. Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Third research round (research-taxability.json): dealer fee not taxed, destination charge not taxed. Round 3 (research-round3.json): inspection fee $35, not $10.",
@@ -129,8 +131,9 @@
   "docFee.typicalDollars": 551,
   "docFee.capDollars": null,
   "docFee.note": "CarEdge average, October 2026 (205 quotes). No cap per one third-party source.",
-  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Third research round (research-taxability.json): dealer fee taxed.",
-  "tax.docFeeTaxed": true
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Third research round (research-taxability.json): dealer fee taxed. Round 4 (research-round4.json): destination charge taxed.",
+  "tax.docFeeTaxed": true,
+  "tax.destinationTaxed": true
  },
  "NC": {
   "docFee.typicalDollars": 751,
@@ -142,7 +145,8 @@
   "docFee.typicalDollars": 293,
   "docFee.capDollars": null,
   "docFee.note": "CarEdge average, November 2026 (93 quotes, 48 dealers); older pages $299 to $314. Cap not confirmed either way.",
-  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json)."
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Round 4 (research-round4.json): dealer fee not taxed.",
+  "tax.docFeeTaxed": false
  },
  "OK": {
   "docFee.typicalDollars": 535,
@@ -155,8 +159,9 @@
   "docFee.typicalDollars": 286,
   "docFee.capDollars": null,
   "docFee.note": "CarEdge average; snapshots range $283 to $313 on small samples. Cap not confirmed either way.",
-  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Third research round (research-taxability.json): dealer fee taxed.",
-  "tax.docFeeTaxed": true
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Third research round (research-taxability.json): dealer fee taxed. Round 4 (research-round4.json): destination charge taxed.",
+  "tax.docFeeTaxed": true,
+  "tax.destinationTaxed": true
  },
  "UT": {
   "docFee.typicalDollars": 447,
@@ -176,7 +181,8 @@
   "docFee.typicalDollars": 529,
   "docFee.capDollars": null,
   "docFee.note": "CarEdge average, September 2026 (203 quotes, 88 dealers). Cap not confirmed either way.",
-  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json)."
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Round 4 (research-round4.json): destination charge taxed.",
+  "tax.destinationTaxed": true
  },
  "WY": {
   "docFee.typicalDollars": 470,
@@ -200,7 +206,10 @@
   "tax.docFeeTaxed": true,
   "tax.destinationTaxed": true
  },
- "AZ": {},
+ "AZ": {
+  "tax.destinationTaxed": true,
+  "why": "Round 4 (research-round4.json): destination charge taxed."
+ },
  "DE": {},
  "KS": {
   "tax.docFeeTaxed": true,
@@ -234,24 +243,31 @@
    "note": "$150 a year for 2026 plus a $9 processing fee. A plug-in hybrid pays $75 plus $9 instead."
   }
  },
- "MS": {},
+ "MS": {
+  "tax.destinationTaxed": true,
+  "why": "Round 4 (research-round4.json): destination charge taxed."
+ },
  "NV": {
   "tax.destinationTaxed": true,
   "why": "Third research round (research-taxability.json): destination charge taxed."
  },
  "OR": {
   "tax.docFeeTaxed": false,
-  "why": "Third research round (research-taxability.json): dealer fee not taxed. Round 3 (research-round3.json): voters rejected the 2026 fee increase, so electric registration is $316 per 2 years, not $376.",
+  "why": "Third research round (research-taxability.json): dealer fee not taxed. Round 3 (research-round3.json): voters rejected the 2026 fee increase, so electric registration is $316 per 2 years, not $376. Round 4 (research-round4.json): destination charge taxed.",
   "fee:Electric vehicle title": {
    "amount": 446,
    "note": "Electric title $192 (against $106) and registration $632 for 4 years (against $272). Vehicles in the OReGO per-mile program pay less. Covers 4 years."
-  }
+  },
+  "tax.destinationTaxed": true
  },
  "PA": {
   "tax.docFeeTaxed": false,
   "why": "Third research round (research-taxability.json): dealer fee not taxed."
  },
- "RI": {},
+ "RI": {
+  "tax.destinationTaxed": true,
+  "why": "Round 4 (research-round4.json): destination charge taxed."
+ },
  "SC": {},
  "WI": {
   "tax.destinationTaxed": true,
