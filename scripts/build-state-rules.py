@@ -23,6 +23,38 @@ def put(rec, dotted, value):
     for k in keys[:-1]: d = d.setdefault(k, {})
     d[keys[-1]] = value
 
+# Lease and trade-in research for all 51. The site has no lease calculator yet; this feeds the sign-off sheets only.
+try: LEASES = {x["code"]: x for x in json.load(open(f"{ROOT}/docs/state-taxes/leases.json"))}
+except FileNotFoundError: LEASES = {}
+METHOD = {"monthly": "tax on each monthly payment", "upfrontTotalPayments": "tax up front on the total of the lease payments",
+          "upfrontFullPrice": "tax up front on the car's full price, as if bought", "none": "no tax on a lease", "other": "its own method"}
+def lease_line(x):
+    l = x["lease"]; yn = lambda v: "yes" if v is True else "no" if v is False else "not confirmed"
+    return (f"{METHOD.get(l.get('method'), 'not confirmed')}" + (f", {l['rate']}%" if l.get("rate") is not None else "") +
+            f"; local tax added: {yn(l.get('localApplies'))}; down payment taxed: {yn(l.get('downPaymentTaxed'))}; trade-in lowers lease tax: {yn(l.get('tradeInReducesLeaseTax'))}. {l.get('note') or ''}")
+def write_leases():
+    if not LEASES: return
+    o = ["# Leases and trade-ins, state by state", "",
+         "How each state taxes a lease and how it treats a trade-in on a purchase. Research only: the website has no lease",
+         "calculator yet, and nothing here is shown to shoppers. Items marked not confirmed need a second look before use.", "",
+         "| State | Lease tax | Trade-in on a purchase | Trade-in lowers lease tax | Confidence |", "|---|---|---|---|---|"]
+    tr = lambda t: "comes off the taxed price" if t["rule"] == "full" else "no credit" if t["rule"] == "none" else f"credit up to ${t.get('capDollars') or 0:,}"
+    for c in ALL:
+        x = LEASES.get(c)
+        if not x: continue
+        l = x["lease"]; v = l.get("tradeInReducesLeaseTax")
+        o.append(f"| {x['name']} | {METHOD.get(l.get('method'), '?')}" + (f", {l['rate']}%" if l.get("rate") is not None else "") + f" | {tr(x['tradeIn'])} | {'yes' if v is True else 'no' if v is False else 'not confirmed'} | {x.get('confidence')} |")
+    o.append("")
+    for c in ALL:
+        x = LEASES.get(c)
+        if not x: continue
+        o += [f"## {x['name']} ({c})  ·  confidence: {x.get('confidence')}", "", "- **Lease:** " + lease_line(x),
+              f"- **Trade-in on a purchase:** {tr(x['tradeIn'])}" + (f". {x['tradeIn']['conditions']}" if x["tradeIn"].get("conditions") else "")]
+        if x.get("unconfirmed"): o.append("- **Not confirmed:**"); o += [f"  - {u}" for u in x["unconfirmed"]]
+        o += ["- **Sources:** " + "; ".join(f"[{s.get('what','source')}]({s['url']})" for s in x.get("sources", []) if s.get("url")), ""]
+    open(f"{ROOT}/docs/state-taxes/LEASES-AND-TRADES.md", "w").write("\n".join(o))
+write_leases()
+
 problems, rules, final = [], {}, {}
 for code in ALL:
     if code in CORE: continue
@@ -114,6 +146,7 @@ for code in ALL:
     for n in r.get("notes") or []: out.append(f"- **Shopper note:** {n}")
     if r.get("unconfirmed"): out.append("- **Not confirmed:**"); out += [f"  - {u}" for u in r["unconfirmed"]]
     if overrides.get(code): out.append(f"- **Corrected after research:** {overrides[code].get('why', '')}")
+    if code in LEASES: out.append("- **Lease:** " + lease_line(LEASES[code]) + "  (full detail in LEASES-AND-TRADES.md)")
     out.append("- **Sources:** " + "; ".join(f"[{s.get('what','source')}]({s['url']})" for s in r.get("sources", []) if s.get("url")))
     out.append("")
 open(f"{ROOT}/docs/state-taxes/SIGN-OFF.md", "w").write("\n".join(out))
