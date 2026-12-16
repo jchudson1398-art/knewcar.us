@@ -1,0 +1,250 @@
+{
+ "AK": {
+  "docFeeTaxed": null,
+  "docSource": "n/a",
+  "destinationTaxed": null,
+  "destSource": "n/a",
+  "note": "n/a: Alaska has no state vehicle sales tax; any local tax rules were not researched.",
+  "official": false
+ },
+ "AL": {
+  "destinationTaxed": null,
+  "destSource": "Not confirmed; ALDOR rules 810-6-1-.178/.179 (transportation charges) text not retrieved: https://www.revenue.alabama.gov/wp-content/uploads/2021/12/810-6-1-.178.pdf",
+  "note": "Could not confirm how a factory destination charge is treated in Alabama gross proceeds.",
+  "official": false
+ },
+ "AR": {
+  "docFeeTaxed": true,
+  "docSource": "DFA administrative decisions upholding tax on a total purchase price that included a service and handling fee: https://www.ark.org/dfa-act896/index.php/api/document/download/21-232.pdf",
+  "destinationTaxed": true,
+  "destSource": "Arkansas DFA: tax is computed on the total delivery price including freight charges and extra equipment: https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/sales-and-use-tax-faqs/",
+  "note": "Freight is explicit in DFA wording; doc fee rests on case-specific DFA hearing decisions, not a general rule.",
+  "official": true
+ },
+ "AZ": {
+  "destinationTaxed": null,
+  "destSource": "Not confirmed; ADOR TPR 97-2 covers doc fees only: https://azdor.gov/legal-research/rulings/tpr-97-2",
+  "note": "No ADOR source found on destination charges (side finding: TPR 97-2 says a separately stated, reasonable doc fee is not taxed).",
+  "official": false
+ },
+ "CT": {
+  "destinationTaxed": true,
+  "destSource": "CT DMV taxable-items list (2017) lists Shipping/Freight as taxable: https://portal.ct.gov/-/media/DMV/taxablelistluxurydocx.docx ; current DMV calculator page: https://portal.ct.gov/dmv/vehicle-services/sales-tax-registrations/sales-tax-calculator",
+  "note": "DMV list is dated 2017; current DMV calculator also lists conveyance/document fees as taxable.",
+  "official": true
+ },
+ "DC": {
+  "docFeeTaxed": false,
+  "docSource": "DC DMV: excise tax is applied to fair market value per the NADA guide, by weight class and MPG, not to the dealer contract price: https://dmv.dc.gov/book/dmv-fees/vehicle-title-and-excise-tax-fees",
+  "destinationTaxed": false,
+  "destSource": "Same DC DMV page: https://dmv.dc.gov/book/dmv-fees/vehicle-title-and-excise-tax-fees",
+  "note": "DC excise tax is figured on guide-book fair market value, so individual dealer line items do not enter the base; how DMV values a brand-new vehicle was not confirmed.",
+  "official": true
+ },
+ "DE": {
+  "docFeeTaxed": null,
+  "docSource": "Not confirmed; 30 Del. C. ch. 30 defines purchase price as the value or consideration given to the seller, with no list of dealer fees: https://delcode.delaware.gov/title30/c030/",
+  "destinationTaxed": null,
+  "destSource": "Not confirmed; same statute: https://delcode.delaware.gov/title30/c030/",
+  "note": "Statute bases the document fee on purchase price (consideration given to the seller) but no source found naming doc or freight charges.",
+  "official": false
+ },
+ "KS": {
+  "docFeeTaxed": true,
+  "docSource": "KDOR Pub. KS-1526: tax is on total selling price including dealer prep, administrative and handling fees: https://www.ksrevenue.gov/pdf/pub1526.pdf",
+  "destinationTaxed": true,
+  "destSource": "KDOR Pub. KS-1526 lists freight or delivery charges in the taxable selling price: https://www.ksrevenue.gov/pdf/pub1526.pdf",
+  "note": "Publication names administrative and handling fees rather than 'document fee' by name.",
+  "official": true
+ },
+ "KY": {
+  "docFeeTaxed": null,
+  "docSource": "Not confirmed; KRS 138.450 'total consideration given' text not retrieved: https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53526",
+  "destinationTaxed": null,
+  "destSource": "Not confirmed; see KRS 138.450 / 138.4603 and 103 KAR 44:060: https://revenue.ky.gov/Property/Motor-Vehicles/Pages/Motor-Vehicle-Usage-Tax.aspx",
+  "note": "Usage tax is 6% of retail price (total consideration given per dealer affidavit); fee and freight treatment not confirmed.",
+  "official": false
+ },
+ "LA": {
+  "docFeeTaxed": null,
+  "docSource": "Not confirmed; OMV taxes the selling price shown on the invoice: https://dam.ldr.la.gov/taxforms/20164-6-20.pdf",
+  "destinationTaxed": true,
+  "destSource": "LDR: transportation charges (shipping, freight, delivery) are included in 'sales price' and 'cost price': https://revenue.la.gov/tax-education-and-faqs/faqs/sales-tax-reform/are-delivery-and-freight-charges-taxable ; RIB 25-025: https://dam.ldr.la.gov/lawspolicies/RIB%2025-025.pdf",
+  "note": "Freight answer is the general 2025 sales tax rule, not vehicle-specific; doc fee not confirmed.",
+  "official": true
+ },
+ "MA": {
+  "destinationTaxed": true,
+  "destSource": "Mass. DOR Directive 04-5: freight-in (manufacturer delivery to the dealer) is vendor overhead included in the taxable sales price: https://www.mass.gov/directive/directive-04-5-transportation-charges",
+  "note": "Directive 14-1 separately confirms dealer document fees are taxable.",
+  "official": true
+ },
+ "MD": {
+  "destinationTaxed": true,
+  "destSource": "Maryland MVA taxable price bulletin lists shipping or freight charges as taxable: https://mva.maryland.gov/your-mva-guide/businesses/bulletins-businesses/taxable-price",
+  "note": "MVA bulletin also lists the dealer processing fee as taxable (Transportation 13-809).",
+  "official": true
+ },
+ "ME": {
+  "docFeeTaxed": true,
+  "docSource": "Maine Revenue Services Instructional Bulletin 24 (2025-12-22): processing or documentation fees are part of the sale price: https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/IB24%20FINAL%20Vehicle%20Dealers_2025_12_22.pdf",
+  "destinationTaxed": null,
+  "destSource": "Not confirmed; IB 24 text on freight not retrieved (same URL).",
+  "note": "Doc fee taxable per MRS bulletin; destination charge not confirmed.",
+  "official": true
+ },
+ "MI": {
+  "docFeeTaxed": true,
+  "docSource": "Michigan SOS dealer manual, RD-108 'Other Taxable Charges' includes documentary fee: https://www.michigan.gov/-/media/Project/Websites/sos/01preston/Dealer_Manual_Chapter_7.pdf",
+  "destinationTaxed": true,
+  "destSource": "Michigan SOS dealer manual: RD-108 purchase price includes freight and factory/dealer installed accessories: https://www.michigan.gov/-/media/Project/Websites/sos/01preston/Dealer_Manual_Chapter_8.pdf",
+  "note": "Both from the Secretary of State dealer manual.",
+  "official": true
+ },
+ "MN": {
+  "docFeeTaxed": true,
+  "docSource": "Minnesota Revenue motor vehicle sales guide: taxable price includes registration, license and document fees: https://www.revenue.state.mn.us/guide/motor-vehicle-sales",
+  "destinationTaxed": null,
+  "destSource": "Not confirmed; DVS sales tax booklet defines purchase price as total consideration but freight not named in retrieved text: https://dvsinfohub.dps.mn.gov/Documents/SalesTaxBooklet.pdf",
+  "note": "Doc fee listed as taxable on purchases by MN Revenue; destination not named in sources found.",
+  "official": true
+ },
+ "MO": {
+  "docFeeTaxed": true,
+  "docSource": "Missouri DOR dealership tax matrix (eff. 10-24-2022) lists administration and acquisition fee as taxable: https://dor.mo.gov/taxation/business/documents/New-and-Used-Motor-Vehicle-Dearlerships.pdf",
+  "destinationTaxed": null,
+  "destSource": "Not confirmed; no DOR text on freight retrieved.",
+  "note": "Matrix names 'administration fee' (Missouri's term for the dealer doc fee); titling and licensing fees are exempt.",
+  "official": true
+ },
+ "MS": {
+  "docFeeTaxed": null,
+  "docSource": "Not confirmed; MS DOR FAQ only says 5% on net purchase price: https://www.dor.ms.gov/motor-vehicle/motor-vehicle-frequently-asked-questions",
+  "destinationTaxed": null,
+  "destSource": "Not confirmed; same DOR FAQ.",
+  "note": "No Mississippi source found for either item.",
+  "official": false
+ },
+ "ND": {
+  "docFeeTaxed": null,
+  "docSource": "Not confirmed; N.D.C.C. 57-40.3 defines purchase price as total amount paid for the vehicle; dealer guideline text not retrieved: https://www.tax.nd.gov/sites/www/files/documents/guidelines/business/sales-use/gl-21963.pdf",
+  "note": "Statute wording is broad but no source names documentary fees.",
+  "official": false
+ },
+ "NE": {
+  "docFeeTaxed": true,
+  "docSource": "Nebraska Form 6 instructions, line 1 total sales price must include document processing charges: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/salestax/f_6.pdf",
+  "destinationTaxed": true,
+  "destSource": "Nebraska Form 6 instructions, line 1 must include destination charges: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/salestax/f_6.pdf",
+  "note": "Both named explicitly in the 2025 Form 6 instructions.",
+  "official": true
+ },
+ "NJ": {
+  "destinationTaxed": true,
+  "destSource": "NJ Consumer Automotive Tax Guide (destination charges from manufacturer to dealership are part of sales price): https://nj.gov/treasury/taxation/documents/pdf/guides/New-Jersey-Consumer-Automotive-Tax-Guide.pdf ; N.J.A.C. 18:24-7.5",
+  "note": "Explicit; documentary fees also taxable per the 2017 Division notice.",
+  "official": true
+ },
+ "NM": {
+  "docFeeTaxed": null,
+  "docSource": "Not researched (search budget exhausted).",
+  "note": "No source checked for New Mexico motor vehicle excise tax treatment of dealer doc fees.",
+  "official": false
+ },
+ "NV": {
+  "destinationTaxed": true,
+  "destSource": "Nevada Dept. of Taxation sales tax FAQ: freight incurred before a sale is taxable: https://tax.nv.gov/faqs/sales-tax-faqs",
+  "note": "General rule, not vehicle-specific; separately stated delivery to the buyer after the sale is not taxed. Dept. automotive guide lists doc fees as taxable.",
+  "official": true
+ },
+ "OK": {
+  "docFeeTaxed": false,
+  "docSource": "Service Oklahoma bulletin on excise tax for purchases on/after 2026-07-01: taxable price does not include fees for services provided by the seller: https://content.govdelivery.com/accounts/OKSERVICE/bulletins/41cd9ff",
+  "note": "Bulletin's list of excluded fees was cut off in results, so 'documentary fee' by name is unverified; before July 2026 the base was a guide-book value.",
+  "official": true
+ },
+ "OR": {
+  "docFeeTaxed": false,
+  "docSource": "Oregon DOR: retail sales price excludes document processing fees: https://www.oregon.gov/dor/programs/businesses/Pages/Vehicle-privilege-and-use-taxes.aspx",
+  "destinationTaxed": null,
+  "destSource": "Not confirmed; current OAR 150-320-0400 inclusion list not retrieved (a repealed version included transportation before sale): https://oregon.public.law/rules/oar_150-320-0400",
+  "note": "Doc fee excluded from the 0.5% privilege tax base; destination not confirmed under the current rule.",
+  "official": true
+ },
+ "PA": {
+  "docFeeTaxed": false,
+  "docSource": "PennDOT Driver and Vehicle Services bulletin 18-12c: the documentary fee is a non-taxable, negotiable fee: https://www.pa.gov/content/dam/copapwp-pagov/en/dmv/documents/business-partners/driver-and-vehicle-services-bulletin/bulletin%2018-12c%20-%20dvs%20update%20bulletin.pdf",
+  "note": "Source is a 2018 PennDOT bulletin; no PA Revenue regulation found on point.",
+  "official": true
+ },
+ "RI": {
+  "destinationTaxed": null,
+  "destSource": "Not confirmed; RI Division of Taxation notice 2017-14 covers documentation and title fees only: https://tax.ri.gov/sites/g/files/xkgbur541/files/notice/Notice-2017-14----Notice-to-motor-vehicle-dealers-%28official-version%29.pdf",
+  "note": "RI taxes gross sales price incl. documentation and title preparation fees; freight not addressed in sources found.",
+  "official": false
+ },
+ "SC": {
+  "docFeeTaxed": null,
+  "docSource": "Not confirmed; IMF is 5% of gross proceeds, max $500 (RR 18-1): https://dor.sc.gov/resources-site/lawandpolicy/Advisory%20Opinions/RR18-1.pdf",
+  "destinationTaxed": null,
+  "destSource": "Not confirmed; same source.",
+  "note": "With the $500 maximum reached at $10,000, the answer rarely changes the amount on a new car.",
+  "official": false
+ },
+ "SD": {
+  "docFeeTaxed": true,
+  "docSource": "SDCL 32-5B-4 purchase price = total consideration, which SD DOR guidance lists as including administrative fees and any other fees on the purchase: https://dor.sd.gov/media/1kulxyt0/tax-fact-mv-lease.pdf ; https://sdlegislature.gov/Statutes/32-5B",
+  "destinationTaxed": null,
+  "destSource": "Not confirmed for cars (DOR says delivery charges are included for boats): https://dor.sd.gov/media/qesfmkgf/tax-fact-boats.pdf",
+  "note": "Doc fee inferred from 'administrative fees' wording, not named as documentary fee; title and registration fees excluded.",
+  "official": true
+ },
+ "TN": {
+  "destinationTaxed": true,
+  "destSource": "TN County Clerk Tax Manual: tax on full amount charged with no deduction for freight or preparation: https://www.tn.gov/content/dam/tn/revenue/documents/tax_manuals/june-2025/County-Clerk-Tax-Manual.pdf",
+  "note": "TN Revenue also lists document and processing fees as part of sales price.",
+  "official": true
+ },
+ "UT": {
+  "destinationTaxed": true,
+  "destSource": "Utah State Tax Commission Publication 5: freight charged to the dealer and passed on to the buyer is taxable: https://tax.utah.gov/forms/form-pubs/pub-05",
+  "note": "Same publication lists document service fees as taxable; a 2026 revision was pending.",
+  "official": true
+ },
+ "VT": {
+  "docFeeTaxed": true,
+  "docSource": "Vermont DMV: documentation fee is included in purchase price and subject to tax: https://dmv.vermont.gov/node/808",
+  "destinationTaxed": null,
+  "destSource": "Not confirmed; 32 V.S.A. 8902 purchase price is gross consideration, freight not named: https://legislature.vermont.gov/statutes/section/32/219/08902",
+  "note": "Doc fee explicit from DMV; destination not confirmed.",
+  "official": true
+ },
+ "WA": {
+  "docFeeTaxed": null,
+  "docSource": "Not confirmed; DOR auto dealer guide has a document service fee section but its tax treatment was not retrievable: https://dor.wa.gov/node/1271",
+  "note": "DOR guide does confirm freight and delivery charges are part of the selling price; doc fee treatment needs a direct read of the page.",
+  "official": false
+ },
+ "WI": {
+  "destinationTaxed": true,
+  "destSource": "Wisconsin DOR FAQ: retailer's total charge including delivery is taxable when the product is taxable: https://www.revenue.wi.gov/Pages/FAQS/pcs-topics.aspx ; Publication 202: https://revenue.wi.gov/DOR%20Publications/pb202.pdf",
+  "note": "General delivery rule; Publication 202 wording on destination charges not retrieved.",
+  "official": true
+ },
+ "WV": {
+  "docFeeTaxed": null,
+  "docSource": "Not confirmed; W. Va. Code 17A-3-4 and 11-15-3c tax the actual purchase price or consideration certified by the dealer: https://code.wvlegislature.gov/11-15-3C/",
+  "destinationTaxed": null,
+  "destSource": "Not confirmed; same statutes.",
+  "note": "No definition retrieved that names dealer fees or freight.",
+  "official": false
+ },
+ "WY": {
+  "docFeeTaxed": null,
+  "docSource": "Not confirmed; no WY DOR text on dealer doc fees found.",
+  "destinationTaxed": true,
+  "destSource": "Wyoming DOR bulletin: freight or delivery charges on a vehicle sticker price become part of the sales price and are taxed: https://www.wyoleg.gov/InterimCommittee/2015/Transportation/Bulletin%20from%20the%20Wyoming%20Department%20of%20Revenue.pdf",
+  "note": "Destination explicit in a DOR bulletin (2015); doc fee not confirmed.",
+  "official": true
+ }
+}
