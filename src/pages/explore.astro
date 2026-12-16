@@ -3,12 +3,28 @@ import Base from "../layouts/Base.astro";
 import CarTile from "../components/CarTile.astro";
 import SearchBar from "../components/SearchBar.astro";
 import Icon from "../components/Icon.astro";
-import { CATALOG, CONFIGS, FILTERS } from "../lib/catalog";
+import { CATALOG, CONFIGS, FILTERS, carImage } from "../lib/catalog";
 import { APP_STORE_URL } from "../site";
 
 const cars = [...CATALOG].sort((a, b) => a.make.localeCompare(b.make) || a.model.localeCompare(b.model));
 const makes = [...new Set(cars.map((c) => c.make))].sort();
 const brands = makes.length;
+// The filter panels (Jacob, 2026-12-16). A brand or a body style is pictured by one of our own catalog photos: the
+// model with the most configurations. No manufacturer logos are used.
+const most = (list: typeof cars) => [...list].sort((a, b) => b.configs - a.configs)[0];
+// The eight brands with the most configurations come first; "View all" shows the rest, A to Z.
+const sized = makes.map((mk) => { const list = cars.filter((c) => c.make === mk); return { name: mk, img: carImage(most(list)), models: list.length, size: list.reduce((n, c) => n + c.configs, 0) }; });
+const lead = [...sized].sort((a, b) => b.size - a.size).slice(0, 8);
+const brandTiles = [...lead, ...sized.filter((b) => !lead.includes(b))];
+const BODY_NOTES: Record<string, string> = { SUV: "Room to explore", Truck: "Built for more", Sedan: "Everyday comfort", Hatchback: "Small and handy", Minivan: "Room for everyone", Coupe: "Driver focused", Convertible: "Top down", Van: "Space to work" };
+const bodyCards = FILTERS.filter((f) => f in BODY_NOTES && cars.some((c) => c.type === f)).map((f) => ({ name: f, note: BODY_NOTES[f], img: carImage(most(cars.filter((c) => c.type === f))) }));
+const FUELS = [
+  { name: "Gasoline", note: "Gas engine only", icon: "M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M7 7h6v4H7zM15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3" },
+  { name: "Hybrid", note: "Gas and electric, no plug", icon: "M4 8h11a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zM20 11v2M10 9l-2.5 3.5h4L9 16" },
+  { name: "Plug-in hybrid", note: "Charges up, with a gas engine", icon: "M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4" },
+  { name: "Electric", note: "Battery only", icon: "M13 2L5 13h6l-1 9 8-12h-6z" },
+];
+const DRIVE_NAMES: [string, string, string][] = [["", "ANY", "Any drivetrain"], ["FWD", "FWD", "Front-wheel drive"], ["RWD", "RWD", "Rear-wheel drive"], ["AWD", "AWD", "All-wheel drive"], ["4WD", "4WD", "Four-wheel drive"]];
 // Cards are drawn in the browser from /explore-data.json, a screenful at a time (2026-12-11: with 2,384 builds the page
 // had grown to about 8 MB of HTML). The two hidden cards on the page are patterns the script copies and fills in, so a card's
 // markup and styles still live in CarTile.astro only. Every model is also linked in a plain list at the bottom,
@@ -45,27 +61,90 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       </label>
     </div>
 
-    <!-- The filter bar: brand, type and drivetrain as menus. It sits here, below the search and sort, and once the
-         page scrolls past it, it stays under the header as the top of the list. -->
+    <!-- The filter bar. It sits here, below the search and sort, and once the page scrolls past it, it stays under
+         the header. Each button opens its own panel: a brand garage, body styles, fuel cards, a gear selector and a
+         budget gauge (Jacob, 2026-12-16). -->
     <div class="fbar" data-fbar>
-    <label><span>Brand</span>
-      <select data-make-sel>
-        <option value="">All</option>
-        {makes.map((mk) => <option value={mk}>{mk}</option>)}
-      </select>
-    </label>
-    <label><span>Type</span>
-      <select data-type-sel>
-        {FILTERS.map((f) => <option value={f}>{f}</option>)}
-      </select>
-    </label>
-    <label><span>Drivetrain</span>
-      <select data-drive-sel>
-        <option value="">All</option>
-        {["AWD", "4WD", "FWD", "RWD"].map((d) => <option value={d}>{d}</option>)}
-      </select>
-    </label>
-    <button type="button" class="clear" data-filters-reset hidden>Clear</button>
+      <div class="fbtns">
+        {[["brand", "Brand"], ["body", "Body style"], ["fuel", "Fuel"], ["drive", "Drivetrain"], ["budget", "Budget"]].map(([id, label]) => (
+          <button type="button" class="fbtn" data-open={id} aria-expanded="false" aria-controls={`panel-${id}`}><span>{label}</span><b data-sum={id}>Any</b></button>
+        ))}
+        <button type="button" class="clear" data-filters-reset hidden>Clear</button>
+      </div>
+
+      <div class="fpanel" id="panel-brand" data-panel="brand" hidden>
+        <div class="phead"><h2>Choose your brands</h2><p><span data-brand-n>None selected</span><button type="button" class="clear" data-clear-one="brand" hidden>Clear</button></p></div>
+        <div class="garage" data-garage>
+          {brandTiles.map((b) => (
+            <button type="button" class="tile" data-brand={b.name} aria-pressed="false">
+              <span class="pic"><img src={b.img} alt="" loading="lazy" decoding="async" width="320" height="200" /></span>
+              <strong>{b.name}</strong><small>{b.models} {b.models === 1 ? "model" : "models"}</small><i class="tick" aria-hidden="true"></i>
+            </button>
+          ))}
+        </div>
+        <button type="button" class="more-brands" data-garage-more aria-expanded="false">View all {brandTiles.length} brands</button>
+      </div>
+
+      <div class="fpanel" id="panel-body" data-panel="body" hidden>
+        <div class="phead"><h2>Find your style</h2><p><button type="button" class="clear" data-clear-one="body" hidden>Clear</button>
+          <button type="button" class="arrow" data-body-prev aria-label="Earlier body styles">‹</button><button type="button" class="arrow" data-body-next aria-label="More body styles">›</button></p></div>
+        <div class="bodies" data-bodies>
+          {bodyCards.map((b) => (
+            <button type="button" class="bcard" data-body={b.name} aria-pressed="false">
+              <span class="pic"><img src={b.img} alt="" loading="lazy" decoding="async" width="320" height="200" /></span>
+              <strong>{b.name === "SUV" ? "SUVs" : b.name + "s"}</strong><small>{b.note}</small><i class="tick" aria-hidden="true"></i>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="fpanel" id="panel-fuel" data-panel="fuel" hidden>
+        <div class="phead"><h2>How do you want to power your drive?</h2><p><button type="button" class="clear" data-clear-one="fuel" hidden>Clear</button></p></div>
+        <div class="fuels">
+          {FUELS.map((f) => (
+            <button type="button" class="fcard" data-fuel={f.name} aria-pressed="false">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={f.icon}></path></svg>
+              <strong>{f.name}</strong><small>{f.note}</small><i class="tick" aria-hidden="true"></i>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="fpanel" id="panel-drive" data-panel="drive" hidden>
+        <div class="phead"><h2>Drivetrain</h2></div>
+        <div class="gear">
+          <div class="shift" role="radiogroup" aria-label="Drivetrain">
+            {DRIVE_NAMES.map(([v, short, long]) => <button type="button" role="radio" data-gear={v} data-long={long} aria-checked={v === "" ? "true" : "false"}>{short}</button>)}
+          </div>
+          <div class="chassis">
+            <svg viewBox="0 0 240 300" data-chassis data-drive="" aria-hidden="true">
+              <rect class="body" x="62" y="18" width="116" height="264" rx="46"></rect>
+              <rect class="glass" x="84" y="58" width="72" height="50" rx="12"></rect><rect class="glass" x="84" y="196" width="72" height="50" rx="12"></rect>
+              <path class="axle front" d="M38 78H202"></path><path class="axle rear" d="M38 222H202"></path><path class="axle shaft" d="M120 78V222"></path>
+              <rect class="wheel front" x="14" y="46" width="34" height="64" rx="10"></rect><rect class="wheel front" x="192" y="46" width="34" height="64" rx="10"></rect>
+              <rect class="wheel rear" x="14" y="190" width="34" height="64" rx="10"></rect><rect class="wheel rear" x="192" y="190" width="34" height="64" rx="10"></rect>
+              <circle class="lock" cx="120" cy="150" r="9"></circle>
+            </svg>
+            <p data-gear-name aria-live="polite">Any drivetrain</p>
+            <small data-gear-note>Every car, whichever wheels are driven.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="fpanel" id="panel-budget" data-panel="budget" hidden>
+        <div class="seg small" role="group" aria-label="Budget by"><button type="button" data-budget="msrp" aria-pressed="true">MSRP</button><button type="button" data-budget="pay" aria-pressed="false">Monthly payment</button></div>
+        <div class="gauge" data-gauge></div>
+        <div class="gauge-lock" data-gauge-lock hidden>
+          <p>Searching by monthly payment is part of Premium. It uses your My Numbers answers to estimate each car's payment.</p>
+          <a class="btn btn-ghost" href="/upgrade">See Premium</a>
+        </div>
+        <div class="gauge-in" data-gauge-in>
+          <label><span data-in-label="lo">Lowest MSRP</span><input type="text" inputmode="numeric" data-in="lo" autocomplete="off" /></label>
+          <label><span data-in-label="hi">Highest MSRP</span><input type="text" inputmode="numeric" data-in="hi" autocomplete="off" /></label>
+          <button type="button" class="clear" data-clear-one="budget" hidden>Reset</button>
+        </div>
+        <p class="fine" data-gauge-fine>MSRP is the manufacturer's price before destination, taxes and fees.</p>
+      </div>
     </div>
 
     <div class="status">
@@ -120,13 +199,98 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   .sst.away { transform: translateY(-110%); pointer-events: none; }
   [data-sst-mark] { height: 0; margin-bottom: calc(var(--sp-16) * -1); }
   @media (prefers-reduced-motion: reduce) { .fbar, .sst { transition: none; } }
-  .fbar label { display: flex; flex-direction: column; justify-content: center; flex: 0 1 220px; min-width: 0; min-height: 48px; padding: 0 var(--sp-16); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); cursor: pointer; }
-  .fbar label:focus-within, .fbar label.on { border-color: var(--mint); }
-  .fbar label.on { background: var(--mint-soft); }
-  .fbar label span { font-size: var(--fs-12); font-weight: var(--fw-label); color: var(--sub); line-height: 1.2; }
-  .fbar select { width: 100%; border: 0; background: transparent; color: var(--text); font: var(--fw-label) var(--fs-16) var(--font); padding: 0; margin-left: calc(var(--sp-4) * -1); cursor: pointer; text-overflow: ellipsis; }
-  .fbar select:focus { outline: none; }
-  .fbar select option { color: var(--text); background: var(--card); }
+  .fbtns { display: flex; align-items: center; gap: var(--sp-8); flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .fbtns::-webkit-scrollbar { display: none; }
+  .fbtn { flex: 0 1 200px; min-width: 104px; min-height: 48px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 var(--sp-16); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); color: var(--text); cursor: pointer; text-align: left; font-family: var(--font); transition: border-color .15s, background .15s, box-shadow .15s; }
+  .fbtn span { font-size: var(--fs-12); font-weight: var(--fw-label); color: var(--sub); line-height: 1.2; }
+  .fbtn b { font-size: var(--fs-16); font-weight: var(--fw-label); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .fbtn:hover { border-color: var(--sub); }
+  .fbtn.on { border-color: var(--mint); background: var(--mint-soft); }
+  .fbtn[aria-expanded="true"] { border-color: var(--mint); box-shadow: 0 0 0 1px var(--mint), 0 0 18px rgba(94, 234, 196, .25); }
+  .fbtn:focus-visible, .fpanel button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+  /* A panel drops from the bar and travels with it. */
+  .fpanel { position: absolute; left: var(--sp-32); right: var(--sp-32); top: 100%; margin-top: var(--sp-8); z-index: 45; max-height: calc(100vh - var(--header-h) - 96px); overflow-y: auto; overscroll-behavior: contain;
+    padding: var(--sp-24); border-radius: var(--r-18); background: var(--card); border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0, 0, 0, .6); animation: drop .18s ease; }
+  .fpanel[hidden] { display: none; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
+  .phead { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); margin-bottom: var(--sp-16); }
+  .phead h2 { font-size: var(--fs-20); }
+  .phead p { margin: 0; display: flex; align-items: center; gap: var(--sp-12); color: var(--sub); font-size: var(--fs-14); }
+  .tick { position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; border-radius: 50%; background: var(--mint); display: none; }
+  .tick::after { content: ""; position: absolute; left: 6px; top: 3px; width: 5px; height: 10px; border: solid var(--ground); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  [aria-pressed="true"] > .tick { display: block; }
+  .tile, .bcard, .fcard { position: relative; display: grid; gap: 2px; padding: var(--sp-8) var(--sp-8) var(--sp-12); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); color: var(--text); font-family: var(--font); text-align: left; cursor: pointer; transition: border-color .15s, background .15s, box-shadow .2s, transform .2s; }
+  .tile:hover, .bcard:hover, .fcard:hover { border-color: var(--sub); }
+  .tile[aria-pressed="true"], .bcard[aria-pressed="true"], .fcard[aria-pressed="true"] { border-color: var(--mint); background: var(--mint-soft); box-shadow: 0 0 0 1px var(--mint), 0 0 22px rgba(94, 234, 196, .22); }
+  .pic { display: block; aspect-ratio: 16 / 10; border-radius: var(--r-8, 8px); overflow: hidden; background: var(--ground); margin-bottom: var(--sp-8); }
+  .pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+  [aria-pressed="true"] .pic img { transform: scale(1.06); }
+  .tile strong, .bcard strong, .fcard strong { font-size: var(--fs-16); font-weight: var(--fw-label); padding: 0 var(--sp-4); }
+  .tile small, .bcard small, .fcard small { font-size: var(--fs-12); color: var(--sub); padding: 0 var(--sp-4); }
+  .garage { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-12); }
+  .garage:not(.all) .tile:nth-child(n + 9) { display: none; }
+  .garage:not(.all) .tile[aria-pressed="true"] { display: grid; }
+  .more-brands { width: 100%; margin-top: var(--sp-12); min-height: 44px; border-radius: var(--r-12); border: 1px solid var(--line); background: transparent; color: var(--text); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; }
+  .more-brands:hover { border-color: var(--mint); color: var(--mint); }
+  .bodies { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(170px, 1fr); gap: var(--sp-12); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px; }
+  .bodies::-webkit-scrollbar { display: none; }
+  .bcard { scroll-snap-align: start; }
+  .arrow { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--text); font-size: 20px; line-height: 1; cursor: pointer; }
+  .arrow:hover { border-color: var(--mint); color: var(--mint); }
+  .fuels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-12); }
+  .fcard { padding: var(--sp-16); gap: var(--sp-4); }
+  .fcard svg { color: var(--sub); margin-bottom: var(--sp-8); }
+  .fcard[aria-pressed="true"] svg { color: var(--mint); }
+  .fcard strong, .fcard small { padding: 0; }
+  /* The gear selector: a column of lit positions beside a top-down car whose driven wheels light up. */
+  .gear { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-32); align-items: center; max-width: 560px; margin: 0 auto; }
+  .shift { display: grid; gap: var(--sp-8); padding: var(--sp-12); border-radius: var(--r-18); background: var(--ground); border: 1px solid var(--line); }
+  .shift button { min-width: 84px; min-height: 44px; border-radius: var(--r-8, 8px); border: 1px solid transparent; background: var(--ground-2); color: var(--sub); font: var(--fw-label) var(--fs-16) var(--font); letter-spacing: .06em; cursor: pointer; transition: background .15s, color .15s, box-shadow .2s; }
+  .shift button:hover { color: var(--text); }
+  .shift button[aria-checked="true"] { background: var(--mint); color: var(--ground); box-shadow: 0 0 20px rgba(94, 234, 196, .45); }
+  .chassis { text-align: center; }
+  .chassis svg { width: min(100%, 200px); height: auto; }
+  .chassis .body { fill: var(--ground-2); stroke: var(--line); }
+  .chassis .glass { fill: var(--ground); }
+  .chassis .axle { stroke: var(--line); stroke-width: 7; stroke-linecap: round; fill: none; transition: stroke .25s; }
+  .chassis .wheel { fill: var(--ground); stroke: var(--line); stroke-width: 1.5; transition: fill .25s, filter .25s; }
+  .chassis .lock { fill: none; stroke: transparent; stroke-width: 3; transition: stroke .25s; }
+  .chassis .shaft { opacity: 0; transition: opacity .25s, stroke .25s; }
+  [data-drive="FWD"] .wheel.front, [data-drive="RWD"] .wheel.rear, [data-drive="AWD"] .wheel, [data-drive="4WD"] .wheel { fill: var(--mint); filter: drop-shadow(0 0 8px rgba(94, 234, 196, .6)); }
+  [data-drive="FWD"] .axle.front, [data-drive="RWD"] .axle.rear, [data-drive="AWD"] .axle, [data-drive="4WD"] .axle { stroke: var(--mint); }
+  [data-drive="AWD"] .shaft, [data-drive="4WD"] .shaft { opacity: 1; }
+  [data-drive="4WD"] .lock { stroke: var(--text); fill: var(--ground); }
+  [data-drive="4WD"] .axle { stroke-dasharray: 10 6; }
+  .chassis p { margin: var(--sp-12) 0 0; font-size: var(--fs-18); font-weight: var(--fw-label); color: var(--text); }
+  .chassis small { color: var(--sub); font-size: var(--fs-14); }
+  /* The budget gauge. */
+  .seg.small { display: inline-flex; margin-bottom: var(--sp-8); }
+  .gauge { max-width: 420px; margin: 0 auto; touch-action: none; }
+  .gauge[hidden], .gauge-lock[hidden], .gauge-in[hidden] { display: none; }
+  .gauge :global(.gauge-svg) { width: 100%; height: auto; display: block; cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .gauge :global(.g-track) { fill: none; stroke: var(--ground-2); stroke-width: 16; stroke-linecap: round; }
+  .gauge :global(.g-fill) { fill: none; stroke: var(--mint); stroke-width: 16; stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(94, 234, 196, .5)); }
+  .gauge :global(.g-ticks line) { stroke: var(--line); stroke-width: 1.5; stroke-linecap: round; transition: stroke .15s; }
+  .gauge :global(.g-ticks line.major) { stroke-width: 3; }
+  .gauge :global(.g-ticks line.lit) { stroke: var(--mint); }
+  .gauge :global(.g-labels text) { fill: var(--sub); font: var(--fw-body) 11px var(--font); text-anchor: middle; }
+  .gauge :global(.g-title) { fill: var(--sub); font: var(--fw-label) 10px var(--font); letter-spacing: .22em; text-transform: uppercase; text-anchor: middle; }
+  .gauge :global(.g-big) { fill: var(--text); font: var(--fw-head) 25px var(--font); text-anchor: middle; font-variant-numeric: tabular-nums; }
+  .gauge :global(.g-big.long) { font-size: 19px; }
+  .gauge :global(.g-note) { fill: var(--sub); font: var(--fw-body) 11px var(--font); text-anchor: middle; }
+  .gauge :global(.g-hit) { fill: transparent; }
+  .gauge :global(.g-knob) { fill: var(--mint); stroke: var(--ground); stroke-width: 2; }
+  .gauge :global(.g-dot) { fill: var(--text); }
+  .gauge :global(.g-handle) { cursor: grab; outline: none; }
+  .gauge :global(.g-handle:focus-visible .g-knob) { stroke: var(--text); stroke-width: 3; }
+  .gauge-lock { max-width: 420px; margin: var(--sp-24) auto; text-align: center; display: grid; gap: var(--sp-16); justify-items: center; color: var(--sub); }
+  .gauge-lock p { margin: 0; }
+  .gauge-in { display: flex; align-items: end; justify-content: center; gap: var(--sp-12); max-width: 420px; margin: 0 auto; }
+  .gauge-in label { flex: 1; display: grid; gap: 4px; font-size: var(--fs-12); font-weight: var(--fw-label); color: var(--sub); }
+  .gauge-in input { width: 100%; min-height: 44px; padding: 0 var(--sp-12); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); color: var(--text); font: var(--fw-label) var(--fs-16) var(--font); font-variant-numeric: tabular-nums; }
+  .gauge-in input:focus { outline: none; border-color: var(--mint); box-shadow: 0 0 0 1px var(--mint); }
+  .fpanel .fine { text-align: center; margin: var(--sp-12) 0 0; }
+  @media (prefers-reduced-motion: reduce) { .fpanel { animation: none; } .pic img, .chassis * { transition: none; } }
   .fbar .clear[hidden] { display: none; }
   .tools { display: flex; flex-wrap: wrap; gap: var(--sp-12); align-items: center; justify-content: space-between; }
   /* "Sort by" is the same box as "Maximum MSRP" in the search bar. */
@@ -148,11 +312,18 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     .sortbox { min-width: 0; }
     .fbar, .sst { margin: 0 calc(var(--sp-16) * -1); padding: var(--sp-8) var(--sp-16); }
     .fbar { gap: var(--sp-8); }
+    .fbtn { flex: 0 0 auto; min-width: 0; padding: 0 var(--sp-12); }
+    .fbtn b { font-size: var(--fs-14); max-width: 120px; }
+    .fpanel { left: var(--sp-8); right: var(--sp-8); padding: var(--sp-16); max-height: calc(100vh - var(--header-h) - 88px); }
+    .garage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bodies { grid-auto-columns: 46%; }
+    .arrow { display: none; }
+    .fuels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gear { gap: var(--sp-16); }
+    .shift button { min-width: 68px; }
     /* Back under the header on a phone, the search box drops its button: typing and the menus search as you go. */
     .sst.back :global(.search) { padding: var(--sp-8); gap: var(--sp-8); }
     .sst.back :global(.search .btn) { display: none; }
-    .fbar label { flex: 1 1 0; padding: 0 var(--sp-8); }
-    .fbar select { font-size: var(--fs-14); margin-left: 0; }
     .fbar .clear { flex: none; }
   }
   .more { display: flex; justify-content: center; }
@@ -172,12 +343,15 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   // loaded once; only the cards on screen exist in the page, and more are added as the shopper scrolls.
   import { isPlus } from "../lib/plus";
   import { payer } from "../lib/card-pay";
+  import { mountGauge, type Gauge } from "../lib/gauge";
   type Row = (string | number)[];
-  interface Data { makes: string[]; types: string[]; fuels: string[]; drives: string[]; bodies: string[]; s: string[]; m: Row[]; c: Row[]; r: Record<string, number[]>; n?: Record<string, string>; f?: Record<string, number> }
+  interface Data { k?: string[]; makes: string[]; types: string[]; fuels: string[]; drives: string[]; bodies: string[]; s: string[]; m: Row[]; c: Row[]; r: Record<string, number[]>; n?: Record<string, string>; f?: Record<string, number> }
   /** One card's worth of facts, for a build or for a model. */
   interface Item {
     kind: "config" | "model"; key: string; make: string; model: string; year: number; type: string; fuel: string;
-    drives: string[]; price: number; sub: string; text: string; nameSort: string; luck: number;
+    drives: string[]; price: number; sub: string;
+    /** The fuel cards this card answers to: Gasoline, Hybrid, Plug-in hybrid, Electric. A model can answer to several. */
+    fuels: string[]; text: string; nameSort: string; luck: number;
     trim?: string; drive?: string; body?: string; img?: string; mpgLabel?: string; mpgText?: string; mpgKind?: number; id8?: string;
     from: number; to: number; configs: number;
     /** A build's destination charge (0 when none is recorded), and the highest MSRP among the builds folded into its card, if any. */
@@ -192,10 +366,11 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     const money = (n: number) => `$${n.toLocaleString("en-US")}`;
     const input = root.querySelector<HTMLInputElement>("input[name=q]")!;
     const form = root.querySelector<HTMLFormElement>("[data-search]")!;
-    const typeSel = document.querySelector<HTMLSelectElement>("[data-type-sel]")!;
-    const makeSel = document.querySelector<HTMLSelectElement>("[data-make-sel]")!;
-    const driveSel = document.querySelector<HTMLSelectElement>("[data-drive-sel]")!;
-    const has = (sel: HTMLSelectElement, v: string | null) => v !== null && [...sel.options].some((o) => o.value === v);
+    const bar = root.querySelector<HTMLElement>("[data-fbar]")!;
+    const all = <T extends HTMLElement>(q: string) => [...bar.querySelectorAll<T>(q)];
+    const brandTiles = all<HTMLButtonElement>("[data-brand]"), bodyCards = all<HTMLButtonElement>("[data-body]"), fuelCards = all<HTMLButtonElement>("[data-fuel]"), gears = all<HTMLButtonElement>("[data-gear]");
+    const BODIES = bodyCards.map((c) => c.dataset.body!), FUEL_NAMES = fuelCards.map((c) => c.dataset.fuel!), BRANDS = brandTiles.map((c) => c.dataset.brand!);
+    const listParam = (name: string, allowed: string[]) => (params.get(name) ?? "").split(",").filter((v) => allowed.includes(v));
     const views = [...root.querySelectorAll<HTMLButtonElement>("[data-view]")];
     const DRIVES = ["AWD", "4WD", "FWD", "RWD"];
     const DRIVE_WORDS: Record<string, string> = { AWD: "all-wheel drive", "4WD": "four-wheel drive", FWD: "front-wheel drive", RWD: "rear-wheel drive" };
@@ -218,8 +393,12 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     let min = Number(params.get("min")) || 0;
     // Opens shuffled, like the home page: a fresh order on every visit, which stays put while filtering.
     let sort = ["name", "za", "low", "high"].includes(params.get("sort") ?? "") ? params.get("sort")! : "shuffle";
-    let type = has(typeSel, params.get("type")) ? params.get("type")! : "All";
-    let make = has(makeSel, params.get("make")) ? params.get("make")! : "";
+    // Several of each can be chosen: ?make=Toyota,Honda&type=SUV,Truck&fuel=Hybrid. Older links said ?type=Electric.
+    let makes = listParam("make", BRANDS);
+    let types = listParam("type", BODIES);
+    let fuels = [...listParam("fuel", FUEL_NAMES), ...["Electric", "Hybrid"].filter((f) => (params.get("type") ?? "").split(",").includes(f))];
+    // Monthly payment range, for Premium members: ?pmin=350&pmax=650.
+    let pmin = Number(params.get("pmin")) || 0, pmax = Number(params.get("pmax")) || 0;
     let kind: "config" | "model" = params.get("view") === "models" ? "model" : "config";
     // ?drive=AWD; older links used ?awd=1.
     let drive = DRIVES.includes(params.get("drive") ?? "") ? params.get("drive")! : params.get("awd") === "1" ? "AWD" : "";
@@ -233,9 +412,10 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
         const [key, mk, model, year, ty, fu, trims, from, to, configs] = r;
         const type = pick(d.types, ty), fuel = pick(d.fuels, fu), make = pick(d.makes, mk);
         const search = [make, model, year, type, fuel, ALSO[type], ALSO[fuel]].filter(Boolean).join(" ").toLowerCase();
-        return { key: String(key), make, model: String(model), year: Number(year), type, fuel, trims: Number(trims), from: Number(from), to: Number(to), configs: Number(configs), search, drives: new Set<string>() };
+        return { key: String(key), make, model: String(model), year: Number(year), type, fuel, trims: Number(trims), from: Number(from), to: Number(to), configs: Number(configs), search, drives: new Set<string>(), fuelSet: new Set<string>() };
       });
       const out: Item[] = [];
+      const plugIns = new Set(d.k ?? []);
       for (const r of d.c) {
         const car = models[Number(r[0])];
         const year = Number(r[1]), trim = String(r[2]), dr = pick(d.drives, r[3]), body = pick(d.bodies, r[4]);
@@ -243,14 +423,16 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
         const sub = [trim, [dr, body, d.n?.["i" + r[10]]].filter(Boolean).join(" · ")].filter(Boolean).join(" · ");
         // A model marked "Hybrid available" has hybrid and non-hybrid builds: a build says which it is by its trim name.
         const fuel = car.fuel === "Hybrid available" ? (/hybrid|phev|plug-in|i-force max/i.test(trim) ? "Hybrid" : "") : car.fuel;
-        out.push({ kind: "config", key: car.key, make: car.make, model: car.model, year, type: car.type, fuel, drives: dr ? [dr] : [], price: Number(r[5]), sub,
+        const fuelName = fuel === "Electric" ? "Electric" : plugIns.has(String(r[10])) ? "Plug-in hybrid" : fuel.startsWith("Hybrid") ? "Hybrid" : "Gasoline";
+        car.fuelSet.add(fuelName);
+        out.push({ kind: "config", key: car.key, make: car.make, model: car.model, year, type: car.type, fuel, fuels: [fuelName], drives: dr ? [dr] : [], price: Number(r[5]), sub,
           text: `${car.search} ${year} ${trim} ${dr} ${body}`.toLowerCase(), nameSort: `${car.make} ${car.model} ${9999 - year} ${sub}`, luck: Math.random(),
           trim, drive: dr, body, img: String(r[6]), mpgLabel: pick(d.s, r[7]), mpgText: pick(d.s, r[8]), mpgKind: Number(r[9]), id8: String(r[10]), dest: Number(r[11]) || 0, top: d.f?.["i" + r[10]], from: car.from, to: car.to, configs: car.configs,
           alt: Number(r[5]) ? undefined : d.r[`${r[0]}|${year}`] });
       }
       models.forEach((car, i) => {
         const sub = `${car.trims} ${car.trims === 1 ? "trim" : "trims"}`;
-        out.push({ kind: "model", key: car.key, make: car.make, model: car.model, year: car.year, type: car.type, fuel: car.fuel, drives: [...car.drives], price: car.from, sub,
+        out.push({ kind: "model", key: car.key, make: car.make, model: car.model, year: car.year, type: car.type, fuel: car.fuel, fuels: [...car.fuelSet], drives: [...car.drives], price: car.from, sub,
           text: car.search, nameSort: `${car.make} ${car.model} ${9999 - car.year} ${sub}`, luck: Math.random(), from: car.from, to: car.to, configs: car.configs, alt: car.from ? undefined : d.r[i] });
       });
       items = out;
@@ -279,8 +461,14 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       if (pay) set(payNote.querySelector("[data-pay-note-text]"), `Monthly payments are estimates: MSRP and destination, ${pay.stateName()} state tax and fees, and your My Numbers answers, at the average rate for your credit range. "From" uses a trim's lowest-priced build.`);
       grid.querySelectorAll<HTMLElement>("[data-tile]").forEach(paintPay);
     };
-    document.addEventListener("kc:numbers", paintAllPay);
-    document.addEventListener("kc:plus", paintAllPay);
+    const payOf = new WeakMap<Item, number | null>();       // each card's estimated payment, worked out once per set of answers
+    const monthly = (t: Item) => {
+      if (!payOf.has(t)) payOf.set(t, pay ? pay.monthly({ price: t.price, dest: t.dest ?? 0, type: t.type, electric: t.fuel === "Electric" }) : null);
+      return payOf.get(t) ?? null;
+    };
+    const again = async () => { await paintAllPay(); items.forEach((t) => payOf.delete(t)); budgetMode(mode); if (pmin || pmax) apply(false); };
+    document.addEventListener("kc:numbers", again);
+    document.addEventListener("kc:plus", again);
     function card(it: Item, eager: boolean): HTMLElement {
       const t = patterns[it.kind].cloneNode(true) as HTMLElement;
       const title = `${it.year} ${it.make} ${it.model}`;
@@ -358,16 +546,16 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       document.dispatchEvent(new Event("kc:cards"));    // PlusScript paints the hearts and Compare on the new cards
     }
 
-    const matchesType = (t: Item) =>
-      type === "All" || t.type === type || (type === "Electric" && t.fuel === "Electric") || (type === "Hybrid" && t.fuel.startsWith("Hybrid"));
-
+    const byPay = () => (pmin || pmax) && !!pay && isPlus();
     function apply(updateUrl = true) {
       // "trucks" should find "truck": drop a trailing s from each word before matching.
       const words = query.toLowerCase().split(/\s+/).filter(Boolean).map((w) => (w.length > 3 ? w.replace(/s$/, "") : w));
       let unlisted = 0;                         // builds that match everything else but have no drivetrain on record
       const noun = kind === "model" ? "models" : "configurations";
       list = items.filter((t) => {
-        const rest = t.kind === kind && (!make || t.make === make) && matchesType(t) && words.every((w) => t.text.includes(w)) && (!max || (t.price > 0 && t.price <= max)) && (!min || t.price >= min);
+        let rest = t.kind === kind && (!makes.length || makes.includes(t.make)) && (!types.length || types.includes(t.type)) && (!fuels.length || t.fuels.some((f) => fuels.includes(f)))
+          && words.every((w) => t.text.includes(w)) && (!max || (t.price > 0 && t.price <= max)) && (!min || t.price >= min);
+        if (rest && byPay()) { const m = monthly(t); rest = m !== null && (!pmin || m >= pmin) && (!pmax || m <= pmax); }
         if (rest && drive && t.drives.length === 0) unlisted++;
         return rest && (!drive || t.drives.includes(drive));
       });
@@ -381,26 +569,28 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       grid.replaceChildren();
       drawn = 0;
       draw();
-      typeSel.value = type; makeSel.value = make; driveSel.value = drive;
-      typeSel.parentElement!.classList.toggle("on", type !== "All");
-      makeSel.parentElement!.classList.toggle("on", !!make);
-      driveSel.parentElement!.classList.toggle("on", !!drive);
+      paintFilters();
       views.forEach((v) => v.setAttribute("aria-pressed", String(v.dataset.view === kind)));
-      const what = [make, type === "All" ? "" : type, drive ? DRIVE_WORDS[drive] : "", noun].filter(Boolean).join(" ");
-      const plain = !query && type === "All" && !make && !max && !min && !drive;
+      const few = (l: string[]) => (l.length > 2 ? `${l.length} ${l === makes ? "brands" : l === types ? "body styles" : "fuel types"}` : l.join(" and "));
+      const what = [few(makes), few(fuels).toLowerCase(), few(types), drive ? DRIVE_WORDS[drive] : "", noun].filter(Boolean).join(" ");
+      const plain = !query && !types.length && !makes.length && !fuels.length && !max && !min && !drive && !byPay();
       count.textContent = query ? `${shown} ${shown === 1 ? "result" : "results"} for “${query}”${what === noun ? "" : ` in ${what}`}` : plain ? `All ${shown.toLocaleString("en-US")} ${noun}` : `${shown} ${what}`;
       if (min && max) count.textContent += `, MSRP ${money(min)} to ${money(max)}`;
       else if (max) count.textContent += `, MSRP up to ${money(max)}`;
       else if (min) count.textContent += `, MSRP ${money(min)} and up`;
+      if (byPay()) count.textContent += `, estimated ${pmin ? money(pmin) : "up"}${pmin && pmax ? " to " : pmin ? " a month and up" : " to "}${pmax ? `${money(pmax)} a month` : ""}`;
       if (unlisted) count.textContent += `. ${unlisted} more ${unlisted === 1 ? "has" : "have"} no drivetrain on record and ${unlisted === 1 ? "is" : "are"} not shown`;
       empty.hidden = shown !== 0;
       clears[0].hidden = plain;
-      filterReset.hidden = type === "All" && !drive && !make;
+      filterReset.hidden = !types.length && !drive && !makes.length && !fuels.length && !min && !max && !pmin && !pmax;
       if (updateUrl) {
         const next = new URLSearchParams();
         if (query) next.set("q", query);
-        if (type !== "All") next.set("type", type);
-        if (make) next.set("make", make);
+        if (types.length) next.set("type", types.join(","));
+        if (makes.length) next.set("make", makes.join(","));
+        if (fuels.length) next.set("fuel", fuels.join(","));
+        if (pmin) next.set("pmin", String(pmin));
+        if (pmax) next.set("pmax", String(pmax));
         if (kind === "model") next.set("view", "models");
         if (drive) next.set("drive", drive);
         if (min) next.set("min", String(min));
@@ -414,18 +604,113 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     input.value = query;
     input.addEventListener("input", () => { query = input.value.trim(); apply(); });
     form.addEventListener("submit", (e) => { e.preventDefault(); query = input.value.trim(); apply(); input.blur(); });
-    typeSel.addEventListener("change", () => { type = typeSel.value; apply(); });
-    makeSel.addEventListener("change", () => { make = makeSel.value; apply(); });
-    driveSel.addEventListener("change", () => { drive = driveSel.value; apply(); });
+    // ---- The filter panels ----
+    const sum = (id: string) => bar.querySelector<HTMLElement>(`[data-sum="${id}"]`)!;
+    const short = (l: string[], none = "Any") => (l.length === 0 ? none : l.length === 1 ? l[0] : `${l[0]} +${l.length - 1}`);
+    const kMoney = (n: number) => (n >= 1000 && n % 1000 === 0 ? `$${n / 1000}k` : money(n));
+    const garage = bar.querySelector<HTMLElement>("[data-garage]")!, garageMore = bar.querySelector<HTMLButtonElement>("[data-garage-more]")!;
+    const chassis = bar.querySelector<SVGElement>("[data-chassis]")!;
+    const GEAR_NOTES: Record<string, string> = { "": "Every car, whichever wheels are driven.", FWD: "The engine drives the front wheels. Common, and easy on fuel.", RWD: "The engine drives the rear wheels. Common on trucks and sports cars.", AWD: "All four wheels are driven, managed by the car. Good in rain and snow.", "4WD": "All four wheels, with a system the driver can lock in. Built for off-road and towing." };
+    function paintFilters() {
+      const press = (els: HTMLButtonElement[], key: "brand" | "body" | "fuel", list: string[]) => els.forEach((c) => c.setAttribute("aria-pressed", String(list.includes(c.dataset[key]!))));
+      press(brandTiles, "brand", makes); press(bodyCards, "body", types); press(fuelCards, "fuel", fuels);
+      gears.forEach((g) => g.setAttribute("aria-checked", String(g.dataset.gear === drive)));
+      chassis.setAttribute("data-drive", drive);
+      const g = gears.find((x) => x.dataset.gear === drive)!;
+      set(bar.querySelector("[data-gear-name]"), g.dataset.long!); set(bar.querySelector("[data-gear-note]"), GEAR_NOTES[drive]);
+      set(bar.querySelector("[data-brand-n]"), makes.length ? `${makes.length} selected` : "None selected");
+      const money2 = byPay() ? `${pmin ? money(pmin) : "Up to"}${pmin && pmax ? "–" : pmin ? "+" : " "}${pmax ? money(pmax) : ""}/mo` : min || max ? `${min ? kMoney(min) : "Up to"}${min && max ? "–" : min ? "+" : " "}${max ? kMoney(max) : ""}` : "Any";
+      const sums: Record<string, [string, boolean]> = { brand: [short(makes), makes.length > 0], body: [short(types), types.length > 0], fuel: [short(fuels), fuels.length > 0], drive: [drive || "Any", !!drive], budget: [money2, money2 !== "Any"] };
+      for (const [id, [text, on]] of Object.entries(sums)) {
+        sum(id).textContent = text;
+        bar.querySelector<HTMLElement>(`[data-open="${id}"]`)!.classList.toggle("on", on);
+        const c = bar.querySelector<HTMLElement>(`[data-clear-one="${id}"]`); if (c) c.hidden = !on;
+      }
+    }
+    const flip = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
+    brandTiles.forEach((c) => c.addEventListener("click", () => { makes = flip(makes, c.dataset.brand!); apply(); }));
+    bodyCards.forEach((c) => c.addEventListener("click", () => { types = flip(types, c.dataset.body!); apply(); }));
+    fuelCards.forEach((c) => c.addEventListener("click", () => { fuels = flip(fuels, c.dataset.fuel!); apply(); }));
+    gears.forEach((g, i) => {
+      g.addEventListener("click", () => { drive = g.dataset.gear!; apply(); });
+      g.addEventListener("keydown", (e) => { const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); const n = gears[(i + d + gears.length) % gears.length]; n.focus(); n.click(); } });
+    });
+    garageMore.addEventListener("click", () => { const open = garage.classList.toggle("all"); garageMore.setAttribute("aria-expanded", String(open)); garageMore.textContent = open ? "Show fewer brands" : `View all ${brandTiles.length} brands`; });
+    const strip = bar.querySelector<HTMLElement>("[data-bodies]")!;
+    bar.querySelector("[data-body-prev]")!.addEventListener("click", () => strip.scrollBy({ left: -strip.clientWidth * 0.8, behavior: "smooth" }));
+    bar.querySelector("[data-body-next]")!.addEventListener("click", () => strip.scrollBy({ left: strip.clientWidth * 0.8, behavior: "smooth" }));
+    // Opening and closing a panel: one at a time; Escape, the same button or a tap outside closes it.
+    const openers = all<HTMLButtonElement>("[data-open]");
+    const panel = (id: string | null) => {
+      openers.forEach((b) => { const on = b.dataset.open === id; b.setAttribute("aria-expanded", String(on)); bar.querySelector<HTMLElement>(`[data-panel="${b.dataset.open}"]`)!.hidden = !on; });
+      if (id === "budget") budgetMode(mode);
+    };
+    openers.forEach((b) => b.addEventListener("click", () => panel(b.getAttribute("aria-expanded") === "true" ? null : b.dataset.open!)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const o = openers.find((b) => b.getAttribute("aria-expanded") === "true"); if (o) { panel(null); o.focus(); } } });
+    document.addEventListener("pointerdown", (e) => { if (!bar.contains(e.target as Node)) panel(null); });
+    // ---- The budget gauge: MSRP or monthly payment, one dial ----
+    const gaugeEl = bar.querySelector<HTMLElement>("[data-gauge]")!, gaugeLock = bar.querySelector<HTMLElement>("[data-gauge-lock]")!, gaugeIn = bar.querySelector<HTMLElement>("[data-gauge-in]")!;
+    const inLo = bar.querySelector<HTMLInputElement>('[data-in="lo"]')!, inHi = bar.querySelector<HTMLInputElement>('[data-in="hi"]')!;
+    const budgetBtns = all<HTMLButtonElement>("[data-budget]");
+    const MSRP = { min: 15000, max: 150000, step: 1000 }, PAY = { min: 200, max: 1500, step: 25 };
+    let mode: "msrp" | "pay" = pmin || pmax ? "pay" : "msrp";
+    let gauge: Gauge | undefined, timer = 0;
+    function budgetMode(next: "msrp" | "pay") {
+      mode = next;
+      budgetBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.budget === mode)));
+      const locked = mode === "pay" && !(pay && isPlus());
+      gaugeEl.hidden = gaugeIn.hidden = locked; gaugeLock.hidden = !locked;
+      const R = mode === "msrp" ? MSRP : PAY;
+      const lo = (mode === "msrp" ? min : pmin) || R.min, hi = (mode === "msrp" ? max : pmax) || R.max;
+      set(bar.querySelector('[data-in-label="lo"]'), mode === "msrp" ? "Lowest MSRP" : "Lowest payment"); set(bar.querySelector('[data-in-label="hi"]'), mode === "msrp" ? "Highest MSRP" : "Highest payment");
+      set(bar.querySelector("[data-gauge-fine]"), mode === "msrp" ? "MSRP is the manufacturer's price before destination, taxes and fees." : locked ? "" : "Monthly payments are estimates from your My Numbers answers, not a quote or an approval.");
+      if (locked) return;
+      const o = { ...R, format: mode === "msrp" ? kMoney : money, title: mode === "msrp" ? "MSRP" : "Monthly budget", note: mode === "msrp" ? "Before taxes and fees" : "Estimated monthly payment",
+        onChange: (l: number, h: number, settled: boolean) => {
+          const a = l <= R.min ? 0 : l, b = h >= R.max ? 0 : h;
+          if (mode === "msrp") { min = a; max = b; } else { pmin = a; pmax = b; }
+          boxes(); clearTimeout(timer);
+          if (settled) apply(); else timer = window.setTimeout(() => apply(), 160);
+        } };
+      if (gauge) gauge.setup(o, lo, hi); else gauge = mountGauge(gaugeEl, o, lo, hi);
+      boxes();
+    }
+    function boxes() {
+      const R = mode === "msrp" ? MSRP : PAY, a = mode === "msrp" ? min : pmin, b = mode === "msrp" ? max : pmax;
+      if (document.activeElement !== inLo) inLo.value = a ? money(a) : ""; if (document.activeElement !== inHi) inHi.value = b ? money(b) : "";
+      inLo.placeholder = "No minimum"; inHi.placeholder = "No maximum";
+      minSel.value = [...minSel.options].some((o) => o.value === String(min)) ? String(min || "") : ""; maxSel.value = [...maxSel.options].some((o) => o.value === String(max)) ? String(max || "") : "";
+      gauge?.set(a || R.min, b || R.max);
+    }
+    const typed = () => {
+      const num = (el: HTMLInputElement) => Number(el.value.replace(/[^0-9]/g, "")) || 0;
+      let a = num(inLo), b = num(inHi);
+      if (a && b && a > b) [a, b] = [b, a];
+      if (mode === "msrp") { min = a; max = b; } else { pmin = a; pmax = b; }
+      boxes(); apply();
+    };
+    [inLo, inHi].forEach((el) => { el.addEventListener("change", typed); el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); el.blur(); } }); });
+    budgetBtns.forEach((b) => b.addEventListener("click", () => {
+      // One budget at a time: switching the dial drops the other kind of limit.
+      if (b.dataset.budget === mode) return;
+      if (b.dataset.budget === "pay") { min = 0; max = 0; } else { pmin = 0; pmax = 0; }
+      budgetMode(b.dataset.budget as "msrp" | "pay"); apply();
+    }));
+    all<HTMLButtonElement>("[data-clear-one]").forEach((b) => b.addEventListener("click", () => {
+      const id = b.dataset.clearOne;
+      if (id === "brand") makes = []; if (id === "body") types = []; if (id === "fuel") fuels = [];
+      if (id === "budget") { min = max = pmin = pmax = 0; boxes(); }
+      apply();
+    }));
     views.forEach((v) => v.addEventListener("click", () => { kind = v.dataset.view as "config" | "model"; apply(); }));
     maxSel.value = max ? String(max) : "";
     minSel.value = min ? String(min) : "";
     sortSel.value = sort;
     // A range that runs backwards makes no sense: picking one end past the other clears the other.
-    maxSel.addEventListener("change", () => { max = Number(maxSel.value) || 0; if (max && min > max) { min = 0; minSel.value = ""; } apply(); });
-    minSel.addEventListener("change", () => { min = Number(minSel.value) || 0; if (min && max && min > max) { max = 0; maxSel.value = ""; } apply(); });
+    maxSel.addEventListener("change", () => { max = Number(maxSel.value) || 0; if (max && min > max) min = 0; if (mode === "msrp") boxes(); apply(); });
+    minSel.addEventListener("change", () => { min = Number(minSel.value) || 0; if (min && max && min > max) max = 0; if (mode === "msrp") boxes(); apply(); });
     sortSel.addEventListener("change", () => { sort = sortSel.value; apply(); });
-    clears.forEach((b) => b.addEventListener("click", () => { query = ""; type = "All"; make = ""; drive = ""; max = 0; min = 0; maxSel.value = ""; minSel.value = ""; input.value = ""; apply(); }));
+    clears.forEach((b) => b.addEventListener("click", () => { query = ""; types = []; makes = []; fuels = []; drive = ""; max = min = pmin = pmax = 0; maxSel.value = ""; minSel.value = ""; input.value = ""; boxes(); apply(); }));
     // The search box: in place at the top of the page; once scrolled past, hidden while scrolling down and back
     // under the header while scrolling up. The filter bar moves down to make room for it.
     const sst = root.querySelector<HTMLElement>("[data-sst]")!;
@@ -444,13 +729,13 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     };
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll);
-    filterReset.addEventListener("click", () => { type = "All"; make = ""; drive = ""; apply(); });
+    filterReset.addEventListener("click", () => { types = []; makes = []; fuels = []; drive = ""; max = min = pmin = pmax = 0; maxSel.value = ""; minSel.value = ""; boxes(); panel(null); apply(); });
 
     // More cards as the shopper nears the end of the ones drawn, or presses "Show more".
     root.querySelector<HTMLButtonElement>("[data-more]")!.addEventListener("click", () => draw());
     new IntersectionObserver((seen) => { if (seen.some((e) => e.isIntersecting) && drawn < list.length) draw(); }, { rootMargin: "600px" }).observe(moreRow);
 
-    fetch("/explore-data.json").then((r) => r.json()).then((d: Data) => { load(d); apply(false); paintAllPay(); })
+    fetch("/explore-data.json").then((r) => r.json()).then((d: Data) => { load(d); apply(false); paintAllPay().then(() => { budgetMode(mode); if (pmin || pmax) apply(false); }); })
       .catch(() => { count.textContent = "The cars could not be loaded. Reload the page, or use the list of models below."; });
   }
 </script>

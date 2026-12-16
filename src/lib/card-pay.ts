@@ -20,6 +20,20 @@ export async function payer() {
   const usd = (cents: number) => `$${Math.round(cents / 100).toLocaleString("en-US")}`;
   return {
     stateName: () => lib.STATE_NAMES[myState()] ?? lib.STATE_NAMES.TX,
+    /** The estimated monthly payment in dollars for a car, for the payment search on Explore. null without an MSRP. */
+    monthly(car: PayCar): number | null {
+      if (!car.price) return null;
+      const mine = getNumbers();
+      const state = myState() in lib.STATE_NAMES ? myState() : "TX";
+      const input = {
+        state, price: car.price * 100, destination: car.dest * 100, tradeValue: mine.trade * 100, tradePayoff: mine.owed * 100, localCombinedRate: null, flSurtaxRate: null,
+        electric: car.electric, hasPlateToTransfer: false, nyMctd: false, weightLb: null, weightBasis: "approximate" as const,
+        truck: car.type === "Truck" || car.type === "Van", passengerCar: ["Sedan", "Hatchback", "Coupe", "Convertible"].includes(car.type),
+      };
+      const all = deals(lib.estimate(input, lib.feesFor(input, data, null)).outTheDoor, mine, rates);
+      const d = all.find((x) => x.overGoal !== null && x.overGoal <= 0) ?? all[0];
+      return Math.round(d.payment / 100);
+    },
     line(car: PayCar, from: boolean): PayLine | null {
       if (!car.price) return null;
       const mine = getNumbers();

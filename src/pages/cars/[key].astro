@@ -94,43 +94,8 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
       </div>
       <p class={price.amount ? "msrp" : "msrp none"}>{price.amount} <span>{price.unit}</span></p>
       <p class="lead">{about.join(" ")}</p>
-      {versions.length > 0 && (
-        <div class="epa">
-          <p class="epa-head">{extra?.source ? `Fuel economy, from ${extra.source}` : "EPA fuel economy"}</p>
-          <table>
-            <thead>
-              <tr class="units"><td></td>{units.map((u) => <th colspan={u.span} scope="colgroup"><span>{u.unit}</span></th>)}</tr>
-              <tr><th scope="col">Version</th>{columns.map((c) => <th scope="col" class="num">{c.label}</th>)}</tr>
-            </thead>
-            {groups.map((g) => (
-              <tbody>
-                {groups.length > 1 && <tr class="epa-kind"><th colspan={columns.length + 1} scope="rowgroup">{KIND_LABEL[g.k]}</th></tr>}
-                {g.rows.map((s) => (
-                  <tr><th scope="row">{s.name}</th>{columns.map((c) => <td class="num">{c.value(s) || ""}</td>)}</tr>
-                ))}
-              </tbody>
-            ))}
-          </table>
-          <p class="credit">{extra?.source ? <>{extra.note} Source: <a href={extra.sourceUrl!.split(" and ")[0]} rel="noopener">{extra.source}'s website</a>.</> : <>Each line is one version as the EPA lists it. {EPA_CREDIT}</>}</p>
-        </div>
-      )}
-      {extra?.estimate && (
-        <div class="epa est">
-          <p class="epa-head">Estimated fuel economy <span>(Est.)</span></p>
-          <table>
-            <thead>
-              <tr class="units"><td></td><th colspan={estColumns.length} scope="colgroup"><span>Est. MPG</span></th></tr>
-              <tr><th scope="col">Version</th>{estColumns.map((k) => <th scope="col" class="num">{k}</th>)}</tr>
-            </thead>
-            <tbody>
-              {extra.estimate.map((l) => (
-                <tr><th scope="row">{l.name}</th>{estColumns.map((k) => <td class="num">{(l.parts.find(([p]) => p === k)?.[1] ?? "").replace(/ MPG$/, "").replace(/-/g, "–")}</td>)}</tr>
-              ))}
-            </tbody>
-          </table>
-          <p class="credit">Not rated by the EPA. These are owner-reported figures for an unloaded vehicle, not official ratings; fuel economy drops with load and towing.</p>
-        </div>
-      )}
+      {/* The fuel economy table is gone (Jacob, 2026-12-16): each configuration carries its own line below. */}
+      {(versions.length > 0 || extra?.estimate) && <p class="credit">Fuel economy is shown with each configuration. {versions.length > 0 && !extra?.source ? EPA_CREDIT : ""}{extra?.estimate ? " \"Est.\" figures are owner-reported, not EPA ratings." : ""}</p>}
       <p class="count"><strong>{mine.length}</strong> {mine.length === 1 ? "configuration" : "configurations"} in the app</p>
       <p class="sub">
         A configuration is one exact build: a trim with its drivetrain and body. Save the exact one you want from its card.

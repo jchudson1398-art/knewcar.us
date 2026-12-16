@@ -16,7 +16,7 @@
 // Numbers that point into a list are -1 when there is none; a missing MSRP is 0. mpg kind: 0 none, 1 the exact EPA
 // sticker for the build, 2 an estimate (lib/mpg.ts mpgLine).
 import { CATALOG, CONFIGS, id8 } from "../lib/catalog";
-import { mpgLine } from "../lib/mpg";
+import { epaFor, mpgLine } from "../lib/mpg";
 
 export const GET = () => {
   const lists: Record<string, string[]> = { makes: [], types: [], fuels: [], drives: [], bodies: [], s: [] };
@@ -42,5 +42,8 @@ export const GET = () => {
   console.log(`\nfuel economy lines: ${kinds[1]} EPA + ${kinds[2]} "Est." + ${kinds[0]} with none = ${c.length} configurations`);
   const n = Object.fromEntries(CONFIGS.filter(({ config }) => config.note).map(({ config }) => ["i" + id8(config), config.note]));
   const f = Object.fromEntries(CONFIGS.filter(({ config }) => config.to).map(({ config }) => ["i" + id8(config), config.to]));
-  return new Response(JSON.stringify({ ...lists, m, c, r, n, f }), { headers: { "Content-Type": "application/json" } });
+  // k: the builds whose own EPA sticker says plug-in hybrid, by id8 (for the fuel filter).
+  const k = CONFIGS.filter(({ car, config }) => epaFor(car.key, config)?.kind === "plugIn").map(({ config }) => id8(config));
+  console.log(`plug-in hybrid builds: ${k.length}`);
+  return new Response(JSON.stringify({ ...lists, m, c, r, n, f, k }), { headers: { "Content-Type": "application/json" } });
 };

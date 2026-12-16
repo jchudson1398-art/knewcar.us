@@ -44,8 +44,9 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
         <select class="input" name="credit">{rates.bands.map((b) => <option value={b.id} selected={b.id === DEFAULTS.credit}>{b.label}</option>)}</select>
       </label>
       <div class="mn-terms" role="group" aria-labelledby="mn-terms-label">
-        <p id="mn-terms-label">Loan length, in months <span>Pick one or more to see them side by side</span></p>
-        <div>{TERMS.map((t) => <label><input type="checkbox" name="terms" value={t} checked={DEFAULTS.terms.includes(t)} /><span>{t}</span></label>)}</div>
+        <p id="mn-terms-label">Loan length, in months <span>Tap one length, or tap a second to cover every length in between</span></p>
+        <div data-mn-terms>{TERMS.map((t) => <label><input type="checkbox" name="terms" value={t} checked={DEFAULTS.terms.includes(t)} /><span>{t}</span></label>)}<i class="mn-range" data-mn-range aria-hidden="true"></i></div>
+        <p class="mn-terms-say"><span data-mn-terms-say aria-live="polite"></span><button type="button" data-mn-terms-reset>Reset</button></p>
       </div>
       <div class="mn-acts">
         <button type="button" class="btn btn-ghost" data-mn-back>Back</button>
@@ -90,6 +91,16 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   .mn-terms label span { display: grid; place-items: center; height: 48px; border: 1px solid var(--line); border-radius: var(--r-12); background: var(--ground-2); color: var(--text); font-size: var(--fs-16); font-weight: var(--fw-label); }
   .mn-terms input:checked + span { border-color: var(--mint); background: var(--mint-soft); color: var(--mint); }
   .mn-terms input:focus-visible + span { box-shadow: 0 0 0 2px var(--mint); }
+  .mn-terms > div { position: relative; padding-bottom: 10px; }
+  /* The range marker. Red is used here and nowhere else on the site. */
+  .mn-range { position: absolute; top: -4px; bottom: 0; left: 0; width: 0; box-sizing: border-box; pointer-events: none;
+    border-left: 2px solid #e5484d; border-right: 2px solid #e5484d; border-bottom: 2px solid #e5484d; border-radius: 0 0 6px 6px;
+    background: rgba(229, 72, 77, 0.12); transition: left 0.22s ease, width 0.22s ease, background-color 0.22s ease; }
+  .mn-range.one { background: transparent; border-left-color: transparent; border-right-color: transparent; border-radius: 0; }
+  @media (prefers-reduced-motion: reduce) { .mn-range { transition: none; } }
+  .mn-terms .mn-terms-say { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-8); font-size: var(--fs-12); font-weight: var(--fw-body); color: var(--faint); }
+  .mn-terms .mn-terms-say span { display: inline; font-size: inherit; color: inherit; }
+  .mn-terms-say button { border: 0; background: none; padding: 4px 0; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
   .mn-acts { display: flex; justify-content: flex-end; gap: var(--sp-12); margin-top: var(--sp-8); }
   .mn-acts .btn { padding: 0 var(--sp-16); }
   .mn-acts .btn-primary { flex: 1; }
@@ -106,11 +117,47 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   const form = box.querySelector<HTMLFormElement>("[data-mn-form]")!;
   const f = (n: string) => form.elements.namedItem(n) as HTMLInputElement & HTMLSelectElement;
   const termBoxes = [...form.querySelectorAll<HTMLInputElement>("[name=terms]")];
-  // At least one loan length stays chosen: the last one cannot be switched off.
+  // Loan lengths are one length or an unbroken range. The first tap picks one;
+  // a second tap makes it the other end and fills in every length between.
+  const termRow = form.querySelector<HTMLElement>("[data-mn-terms]")!;
+  const termMark = form.querySelector<HTMLElement>("[data-mn-range]")!;
+  const termSay = form.querySelector<HTMLElement>("[data-mn-terms-say]")!;
+  const termEnds = (skip?: HTMLInputElement): [number, number] => {
+    const on = termBoxes.filter((x) => x.checked && x !== skip).map((x) => Number(x.value));
+    return on.length ? [Math.min(...on), Math.max(...on)] : [0, 0];
+  };
+  const paintTerms = () => {
+    const [a, b] = termEnds();
+    const first = termBoxes.find((x) => Number(x.value) === a)?.parentElement;
+    const last = termBoxes.find((x) => Number(x.value) === b)?.parentElement;
+    if (!first || !last) return;
+    termMark.style.left = `${first.offsetLeft - 3}px`;
+    termMark.style.width = `${last.offsetLeft + last.offsetWidth - first.offsetLeft + 6}px`;
+    termMark.classList.toggle("one", a === b);
+    termSay.textContent = a === b ? `${a} months` : `${a} to ${b} months`;
+  };
+  const setTerms = (a: number, b: number) => {
+    termBoxes.forEach((x) => { const v = Number(x.value); x.checked = v >= a && v <= b; });
+    paintTerms();
+  };
   form.addEventListener("change", (e) => {
-    const b = e.target as HTMLInputElement;
-    if (b.name === "terms" && !termBoxes.some((x) => x.checked)) b.checked = true;
+    const box = e.target as HTMLInputElement;
+    if (box.name !== "terms") return;
+    const t = Number(box.value);
+    // The ends as they stood before this tap.
+    const was = termBoxes.filter((x) => (x === box ? !x.checked : x.checked)).map((x) => Number(x.value));
+    let a = Math.min(...was), b = Math.max(...was);
+    if (!was.length) a = b = t;
+    else if (a === b) { if (t !== a) { a = Math.min(a, t); b = Math.max(b, t); } }
+    else if (t < a) a = t;
+    else if (t > b) b = t;
+    else if (t === a || t === b) a = b = t;
+    else if (t - a < b - t) a = t;
+    else b = t;
+    setTerms(a, b);
   });
+  form.querySelector("[data-mn-terms-reset]")!.addEventListener("click", () => setTerms(DEFAULTS.terms[0], DEFAULTS.terms[0]));
+  addEventListener("resize", paintTerms);
   const steps = [...box.querySelectorAll<HTMLElement>("[data-mn-step]")];
   const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
@@ -118,12 +165,13 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     steps.forEach((s) => { s.hidden = s.dataset.mnStep !== String(step); });
     box.querySelector("[data-mn-count]")!.textContent = `${step} of 2`;
     steps[step - 1].querySelector<HTMLElement>("input")?.focus();
+    paintTerms();
   };
   const load = (n: Numbers) => {
     for (const k of ["trade", "owed", "goal", "down"] as const) f(k).value = n[k] ? n[k].toLocaleString("en-US") : "";
     try { f("state").value = localStorage.getItem("kc_state") || "TX"; } catch { /* ignore */ }
     if (!f("state").value) f("state").value = "TX";
-    f("credit").value = n.credit; termBoxes.forEach((b) => { b.checked = n.terms.includes(Number(b.value)); });
+    f("credit").value = n.credit; { const on = n.terms.length ? n.terms : DEFAULTS.terms; setTerms(Math.min(...on), Math.max(...on)); }
     if (!f("credit").value) f("credit").value = DEFAULTS.credit;
   };
   // The button says what is set, so the member can see their numbers are in use without opening it.
