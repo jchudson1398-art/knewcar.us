@@ -364,9 +364,7 @@
    "volkswagen-jetta-gli",
    "honda-civic: Si",
    "honda-civic: Type R",
-   "mazda-mazda3: 2.5 Turbo Premium Plus"
-  ],
-  "maybe": [
+   "mazda-mazda3: 2.5 Turbo Premium Plus",
    "chevrolet-corvette-stingray",
    "chevrolet-corvette-grand-sport",
    "bmw-4-series",
@@ -379,9 +377,10 @@
    "dodge-charger",
    "mercedes-benz-mercedes-amg-gt"
   ],
-  "ask": "Keep this to lighter, cheaper driver's cars, or let the big-power ones (Corvette, M3, AMG GT) in too?",
+  "maybe": [],
+  "ask": "",
   "approved": true,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Driving style",
@@ -403,9 +402,7 @@
    "mercedes-benz-s-class-sedan",
    "lincoln-nautilus",
    "lincoln-aviator",
-   "acura-mdx"
-  ],
-  "maybe": [
+   "acura-mdx",
    "bmw-5-series",
    "bmw-7-series",
    "cadillac-ct5",
@@ -424,9 +421,10 @@
    "bmw-i7",
    "mercedes-benz-eqs-sedan"
   ],
-  "ask": "Which of the maybes feel quiet to you? (Escalade and Navigator are luxury, but not quiet.)",
+  "maybe": [],
+  "ask": "",
   "approved": true,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Budget",
@@ -454,7 +452,7 @@
   "maybe": [],
   "ask": "",
   "approved": true,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Budget",
@@ -560,9 +558,7 @@
    "toyota-tundra: Platinum",
    "toyota-tundra: Platinum i-FORCE MAX",
    "toyota-tundra-i-force-max: Capstone",
-   "toyota-tundra-i-force-max: Platinum i-FORCE MAX"
-  ],
-  "maybe": [
+   "toyota-tundra-i-force-max: Platinum i-FORCE MAX",
    "buick-enclave: Sport Touring",
    "buick-encore-gx: Sport Touring",
    "buick-encore-gx-limited: Sport Touring",
@@ -677,9 +673,10 @@
    "mazda-cx-90",
    "mazda-cx-70"
   ],
-  "ask": "The maybes are the next step down (Limited, Touring, Premier) plus whole models that feel premium (Crown, CX-90). In or out?",
+  "maybe": [],
+  "ask": "",
   "approved": true,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Unconventional",
@@ -716,9 +713,9 @@
    "volkswagen-golf-gti",
    "volkswagen-golf-r"
   ],
-  "ask": "The maybes are ones I am not sure still have a manual this year. Want me to look each one up and settle them?",
+  "ask": "These stay out until I have checked each one. We do not publish a fact we have not confirmed.",
   "approved": true,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Driving style",
@@ -748,9 +745,7 @@
    "audi-rs-e-tron-gt",
    "mercedes-benz-mercedes-amg-gt-electric-4-door-coupe",
    "jeep-jeep-recon",
-   "chevrolet-silverado-ev"
-  ],
-  "maybe": [
+   "chevrolet-silverado-ev",
    "audi-a6-sportback-e-tron",
    "audi-q6-sportback-e-tron",
    "audi-q6-e-tron",
@@ -790,9 +785,10 @@
    "toyota-bz-woodland",
    "volkswagen-id-4"
   ],
-  "ask": "Standouts only, or every electric model (the maybes)?",
+  "maybe": [],
+  "ask": "",
   "approved": true,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Life stage",
@@ -815,9 +811,7 @@
    "nissan-murano",
    "subaru-outback",
    "genesis-g80",
-   "acura-rdx"
-  ],
-  "maybe": [
+   "acura-rdx",
    "mazda-mx-5-miata",
    "ford-mustang",
    "chevrolet-corvette-stingray",
@@ -826,9 +820,10 @@
    "cadillac-xt5",
    "hyundai-santa-fe"
   ],
-  "ask": "Should this one have some fun in it (a convertible or two), or stay comfortable and sensible?",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Life stage",
@@ -849,9 +844,7 @@
    "nissan-rogue",
    "kia-sportage",
    "hyundai-tucson",
-   "toyota-camry"
-  ],
-  "maybe": [
+   "toyota-camry",
    "buick-envista",
    "buick-envision",
    "lexus-nx",
@@ -859,9 +852,10 @@
    "chevrolet-equinox",
    "kia-seltos"
   ],
-  "ask": "The name could read as a joke about older drivers. Keep the name, or rename it (\"Easy Does It\")?",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Life stage",
@@ -881,9 +875,7 @@
    "mercedes-benz-c-class-sedan",
    "mercedes-benz-cla-coupe",
    "mercedes-benz-cla-sedan",
-   "tesla-model-3"
-  ],
-  "maybe": [
+   "tesla-model-3",
    "acura-adx",
    "acura-rdx",
    "audi-q3",
@@ -901,9 +893,10 @@
    "mercedes-benz-glb-suv",
    "mercedes-benz-glc-suv"
   ],
-  "ask": "This overlaps Entry-Level Luxury a lot. Keep both (this one cars only, that one everything), or drop one?",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Everyday",
@@ -927,9 +920,7 @@
    "kia-carnival-mpv",
    "toyota-sienna",
    "honda-odyssey",
-   "chrysler-pacifica"
-  ],
-  "maybe": [
+   "chrysler-pacifica",
    "kia-sportage",
    "hyundai-tucson",
    "volkswagen-tiguan",
@@ -939,9 +930,10 @@
    "kia-ev9",
    "tesla-model-y"
   ],
-  "ask": "Is this one worth having before we hold real cargo numbers?",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Everyday",
@@ -972,9 +964,7 @@
    "nissan-pathfinder",
    "subaru-ascent",
    "toyota-grand-highlander",
-   "volkswagen-atlas"
-  ],
-  "maybe": [
+   "volkswagen-atlas",
    "chevrolet-tahoe",
    "chevrolet-suburban",
    "ford-expedition",
@@ -989,9 +979,10 @@
    "toyota-sequoia",
    "buick-enclave"
   ],
-  "ask": "This overlaps Growing Together. Make this one minivans only, so the two are different?",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Everyday",
@@ -1028,16 +1019,15 @@
    "toyota-tundra-i-force-max",
    "chevrolet-express-cargo",
    "ford-transit",
-   "gmc-savana-cargo"
-  ],
-  "maybe": [
+   "gmc-savana-cargo",
    "hyundai-santa-cruz",
    "chevrolet-express-passenger",
    "gmc-savana-passenger"
   ],
+  "maybe": [],
   "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Driving style",
@@ -1059,9 +1049,7 @@
    "hyundai-ioniq-5-n",
    "bmw-m5",
    "audi-s6-sportback-e-tron",
-   "genesis-gv60-magma"
-  ],
-  "maybe": [
+   "genesis-gv60-magma",
    "subaru-wrx",
    "toyota-gr-corolla",
    "audi-rs-3",
@@ -1074,9 +1062,10 @@
    "mercedes-benz-e-class-wagon",
    "dodge-durango"
   ],
-  "ask": "Your call on the maybes: quick, but are they unassuming?",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Driving style",
@@ -1149,9 +1138,7 @@
    "toyota-tacoma-i-force-max: TRD Off-Road i-FORCE MAX",
    "toyota-tundra: TRD Pro",
    "toyota-bz-woodland: bZ Woodland",
-   "toyota-bz-woodland: bZ Woodland Premium"
-  ],
-  "maybe": [
+   "toyota-bz-woodland: bZ Woodland Premium",
    "chevrolet-colorado: Z71",
    "chevrolet-suburban: Z71",
    "chevrolet-tahoe: Z71",
@@ -1181,9 +1168,10 @@
    "mazda-cx-50: 2.5 Turbo Meridian Edition",
    "toyota-sienna: Woodland Edition"
   ],
-  "ask": "The maybes are the lighter \"outdoor look\" trims (XRT, X-Pro, Z71, AT4). Real enough for this list?",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Driving style",
@@ -1200,9 +1188,7 @@
    "mercedes-benz-g-class-suv",
    "dodge-charger",
    "honda-prelude",
-   "ford-bronco: Heritage Edition"
-  ],
-  "maybe": [
+   "ford-bronco: Heritage Edition",
    "mazda-mx-5-miata",
    "toyota-4runner",
    "hyundai-ioniq-5",
@@ -1212,9 +1198,10 @@
    "toyota-gr-supra",
    "jeep-grand-wagoneer"
   ],
-  "ask": "Which maybes feel retro to you?",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Driving style",
@@ -1240,9 +1227,7 @@
    "cadillac-ct5-v-series",
    "jeep-wrangler",
    "ford-bronco",
-   "mazda-mx-5-miata"
-  ],
-  "maybe": [
+   "mazda-mx-5-miata",
    "bmw-8-series",
    "bmw-xm",
    "audi-rs-q8-performance",
@@ -1251,9 +1236,10 @@
    "toyota-gr-corolla",
    "mercedes-benz-cle-cabriolet"
   ],
-  "ask": "This overlaps The Scenic Route and The Second Car. Keep all three, or fold them into one or two?",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Driving style",
@@ -1279,9 +1265,7 @@
    "mazda-cx-5",
    "nissan-rogue",
    "toyota-sienna",
-   "toyota-highlander"
-  ],
-  "maybe": [
+   "toyota-highlander",
    "hyundai-sonata",
    "kia-k4",
    "nissan-sentra",
@@ -1292,9 +1276,10 @@
    "chevrolet-equinox",
    "volkswagen-jetta"
   ],
+  "maybe": [],
   "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Budget",
@@ -1330,9 +1315,9 @@
    "subaru-crosstrek"
   ],
   "maybe": [],
-  "ask": "A (Premium, fits your payment) or B (public, 25 lowest prices)? I recommend A: nobody else has it.",
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Budget",
@@ -1361,9 +1346,7 @@
    "gmc-canyon",
    "jeep-gladiator",
    "nissan-frontier",
-   "toyota-tacoma"
-  ],
-  "maybe": [
+   "toyota-tacoma",
    "kia-k5",
    "hyundai-sonata",
    "nissan-altima",
@@ -1372,9 +1355,10 @@
    "chevrolet-equinox",
    "volkswagen-tiguan"
   ],
-  "ask": "Add the roomy midsize sedans and SUVs under $32,000 (the maybes)?",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Budget",
@@ -1394,9 +1378,7 @@
    "hyundai-sonata",
    "toyota-prius",
    "hyundai-kona",
-   "kia-seltos"
-  ],
-  "maybe": [
+   "kia-seltos",
    "hyundai-elantra",
    "kia-sportage",
    "hyundai-santa-fe",
@@ -1409,9 +1391,10 @@
    "kia-ev3",
    "hyundai-tucson"
   ],
-  "ask": "Tick the ones you agree with.",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Budget",
@@ -1442,9 +1425,9 @@
    "hyundai-palisade: SEL Premium"
   ],
   "maybe": [],
-  "ask": "Middle trim by price is a blunt rule. Good enough, or should I hand-pick the trim for each?",
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Budget",
@@ -1474,9 +1457,9 @@
    "toyota-toyota-crown"
   ],
   "maybe": [],
-  "ask": "This is the top end of The Daily Grind (35+). Keep both, or one list?",
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Budget",
@@ -1498,15 +1481,14 @@
    "mercedes-benz-cla-coupe",
    "mercedes-benz-cla-sedan",
    "mercedes-benz-gla-suv",
-   "mercedes-benz-glb-suv"
-  ],
-  "maybe": [
+   "mercedes-benz-glb-suv",
    "tesla-model-3",
    "tesla-model-y"
   ],
-  "ask": "Does Tesla count as a luxury brand for this?",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Budget",
@@ -1548,17 +1530,16 @@
    "ford-ranger",
    "jeep-compass",
    "mazda-cx-50",
-   "nissan-frontier"
-  ],
-  "maybe": [
+   "nissan-frontier",
    "mazda-cx-30",
    "mazda-cx-5",
    "jeep-cherokee",
    "subaru-impreza"
   ],
-  "ask": "A wide list. Want it cut to the dozen most outdoorsy?",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Budget",
@@ -1581,9 +1562,7 @@
    "lexus-ux",
    "subaru-impreza",
    "hyundai-santa-cruz",
-   "honda-ridgeline"
-  ],
-  "maybe": [
+   "honda-ridgeline",
    "chevrolet-blazer",
    "lincoln-corsair",
    "nissan-altima",
@@ -1595,9 +1574,10 @@
    "cadillac-optiq",
    "hyundai-sonata"
   ],
-  "ask": "Tick the ones you agree with.",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Unconventional",
@@ -1613,16 +1593,15 @@
    "mercedes-benz-cle-cabriolet",
    "mercedes-benz-mercedes-amg-sl-roadster",
    "mercedes-benz-mercedes-maybach-sl-roadster",
-   "bmw-m4: M4 Competition xDrive Convertible"
-  ],
-  "maybe": [
+   "bmw-m4: M4 Competition xDrive Convertible",
    "jeep-wrangler",
    "ford-bronco",
    "jeep-gladiator"
   ],
-  "ask": "Do the Wrangler, Bronco and Gladiator count? Their roofs come off.",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Unconventional",
@@ -1642,18 +1621,17 @@
    "ford-bronco",
    "mercedes-benz-mercedes-amg-sl-roadster",
    "mercedes-benz-cle-cabriolet",
-   "ford-mustang"
-  ],
-  "maybe": [
+   "ford-mustang",
    "bmw-m2",
    "toyota-gr-corolla",
    "mercedes-benz-mercedes-amg-gt",
    "tesla-cybertruck",
    "gmc-hummer-ev-pickup"
   ],
-  "ask": "See the note on Heart Over Head: three lists, or fewer?",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Unconventional",
@@ -1676,9 +1654,7 @@
    "toyota-corolla-hatchback",
    "subaru-impreza",
    "kia-niro",
-   "honda-ridgeline"
-  ],
-  "maybe": [
+   "honda-ridgeline",
    "toyota-camry",
    "toyota-corolla",
    "ford-transit",
@@ -1686,9 +1662,10 @@
    "hyundai-santa-cruz",
    "chevrolet-bolt"
   ],
+  "maybe": [],
   "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Unconventional",
@@ -1786,9 +1763,7 @@
    "volkswagen-golf-gti",
    "volkswagen-golf-r",
    "volkswagen-jetta",
-   "volkswagen-jetta-gli"
-  ],
-  "maybe": [
+   "volkswagen-jetta-gli",
    "chrysler-pacifica",
    "chrysler-voyager",
    "honda-odyssey",
@@ -1796,9 +1771,10 @@
    "kia-carnival-mpv-hybrid",
    "toyota-sienna"
   ],
-  "ask": "Do minivans belong here?",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Unconventional",
@@ -1850,9 +1826,9 @@
    "mercedes-benz-s-class-sedan"
   ],
   "maybe": [],
-  "ask": "Models that only reach $100,000 on the top trim (F-150, Escalade) are in. Or should it be starting price only?",
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Everyday",
@@ -1882,9 +1858,9 @@
    "lexus-rx",
    "lexus-tx"
   ],
-  "ask": "The maybes are models I believe have a plug-in version that our EPA data does not tag yet. I can check each.",
+  "ask": "These stay out until I have checked each one. We do not publish a fact we have not confirmed.",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Budget",
@@ -1908,14 +1884,13 @@
    "tesla-model-3",
    "tesla-model-y",
    "toyota-c-hr",
-   "toyota-bz"
-  ],
-  "maybe": [
+   "toyota-bz",
    "chevrolet-blazer-ev"
   ],
-  "ask": "Cut-off at $40,000 or $45,000?",
+  "maybe": [],
+  "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Everyday",
@@ -1949,7 +1924,7 @@
   "maybe": [],
   "ask": "",
   "approved": false,
-  "decided": false
+  "decided": true
  },
  {
   "group": "Everyday",
@@ -1970,18 +1945,18 @@
    "kia-sorento-hybrid",
    "kia-sorento-plug-in-hybrid",
    "hyundai-santa-fe-hybrid",
-   "toyota-sequoia"
-  ],
-  "maybe": [
+   "toyota-sequoia",
    "ford-f-150",
    "mazda-cx-90",
-   "chrysler-pacifica",
    "lexus-tx",
    "toyota-tundra",
    "toyota-land-cruiser"
   ],
-  "ask": "The maybes have a hybrid version I need to confirm in our data.",
+  "maybe": [
+   "chrysler-pacifica"
+  ],
+  "ask": "These stay out until I have checked each one. We do not publish a fact we have not confirmed.",
   "approved": false,
-  "decided": false
+  "decided": true
  }
 ]

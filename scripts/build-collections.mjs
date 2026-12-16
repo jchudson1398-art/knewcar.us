@@ -158,8 +158,14 @@ add("Everyday", "Big, Not Thirsty", "Room for everyone, without the fuel bill.",
 
 // ---- Jacob's calls, 2026-12-16: for these, every maybe goes in ----
 for (const name of ["The First Set of Keys", "Growing Together", "City Limits"]) { const c = C.find((x) => x.name === name); c.in.push(...c.maybe); c.maybe = []; c.ask = ""; }
-const DECIDED = new Set(["Campus Ready", "The First Set of Keys", "Growing Together", "City Limits", "The Daily Grind", "Out of Office"]);
-for (const c of C) c.decided = DECIDED.has(c.name);
+// Jacob, later the same day: "approve all the maybes pretty much i dont see a reason not to". Every maybe goes in,
+// except where the maybe is a fact we have not confirmed (a manual gearbox, a plug-in or hybrid version): those
+// go in only when our own fuel-economy data confirms them, and otherwise stay on the "to check" list.
+const FACT = { "Save the Manuals": () => false, "Best of Both": (key) => kinds[key]?.has("plugIn"), "Big, Not Thirsty": (key) => kinds[key]?.has("hybrid") || kinds[key]?.has("plugIn") };
+for (const c of C) { const test = FACT[c.name];
+  const yes = test ? c.maybe.filter((x) => test(x.split(": ")[0])) : c.maybe;
+  c.in.push(...yes); c.maybe = c.maybe.filter((x) => !yes.includes(x));
+  c.decided = true; if (!test) c.ask = ""; else c.ask = c.maybe.length ? "These stay out until I have checked each one. We do not publish a fact we have not confirmed." : ""; }
 console.log("models with no rating of any kind:", cat.filter((m) => !rated(m)).map((m) => m.key).join(" ") || "none");
 
 // ---- Check every key, then write ----
@@ -172,11 +178,11 @@ const label = (x) => { const [key, trim] = x.split(": "); const m = by[key]; con
 const show = (list) => { const g = new Map(); for (const x of list) { const [key, trim] = x.split(": "); if (!g.has(key)) g.set(key, []); if (trim) g.get(key).push(trim); }
   return [...g].map(([key, t]) => (t.length ? `${label(key)} (${t.join(", ")})` : label(key))).join(" · "); };
 fs.writeFileSync("docs/collections/collections.json", JSON.stringify(C, null, 1) + "\n");
-let md = `# KnewCar collections: 40 to choose from\n\nWorksheet for Jacob, ${new Date().toISOString().slice(0, 10)}. Nothing here is on the website yet.\n\n**How to read it.** "In" is what I filled in. "Maybe" is what I was not sure about: yours to choose. "By rule" means the data decides and the list updates itself when the catalog changes. "Picked" means someone chose the cars by hand, because our data does not hold that fact (seats, transmission, cargo room, horsepower, styling).\n\n**Reply any way that is easy,** for example: "3: mainstream only. 6: tight list. 8: add BMW 5 Series and Lexus NX. Drop 14 and 22."\n\n`;
+let md = `# KnewCar collections: 40 to choose from\n\nWorksheet for Jacob, ${new Date().toISOString().slice(0, 10)}. Nothing here is on the website yet.\n\n**Where it stands.** Jacob approved every collection and every "maybe" on 2026-12-16. A car can sit in more than one collection, and a shopper can pick more than one collection at a time. "By rule" means the data decides and the list updates itself when the catalog changes. "Picked" means the cars were chosen by hand, because our data does not hold that fact (seats, transmission, cargo room, horsepower, styling). "To check" is a short list of cars held back until a fact is confirmed.\n\n`;
 let n = 0;
 for (const c of C) { n++;
   if (n === 1) md += `## Approved: the first 12\n\n`;
-  if (n === 13) md += `## 28 more to choose from\n\n`;
-  md += `### ${n}. ${c.name}\n*${c.line}*  \n${c.group} · ${c.how === "rule" ? "By rule" : c.how === "picked" ? "Picked" : "Needs your call"} · ${c.in.length} in${c.maybe.length ? `, ${c.maybe.length} maybe` : ""}\n\n${c.decided ? "**Decided by Jacob.** " : ""}**How:** ${c.rule}\n\n**In:** ${show(c.in)}\n\n${c.maybe.length ? `**Maybe:** ${show(c.maybe)}\n\n` : ""}${c.ask ? `**Your call:** ${c.ask}\n\n` : ""}`; }
+  if (n === 13) md += `## The other 28\n\n`;
+  md += `### ${n}. ${c.name}\n*${c.line}*  \n${c.group} · ${c.how === "rule" ? "By rule" : c.how === "picked" ? "Picked" : "Needs your call"} · ${c.in.length} in${c.maybe.length ? `, ${c.maybe.length} to check` : ""}\n\n${c.decided ? "**Decided by Jacob.** " : ""}**How:** ${c.rule}\n\n**In:** ${show(c.in)}\n\n${c.maybe.length ? `**To check:** ${show(c.maybe)}\n\n` : ""}${c.ask ? `**Note:** ${c.ask}\n\n` : ""}`; }
 fs.writeFileSync("docs/collections/COLLECTIONS.md", md);
 console.log(C.map((c, i) => `${i + 1}. ${c.name} [${c.how}] ${c.in.length} in / ${c.maybe.length} maybe`).join("\n"));
