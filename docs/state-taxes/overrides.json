@@ -22,14 +22,16 @@
   "docFee.note": "CarEdge average, November 2026 (463 quotes, 116 dealers). Cap not confirmed either way."
  },
  "HI": {
-  "why": "The research found every county adds the same 0.5% surcharge, so it is folded into the rate (4% + 0.5%) instead of asking the shopper for a local rate. Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json).",
+  "why": "The research found every county adds the same 0.5% surcharge, so it is folded into the rate (4% + 0.5%) instead of asking the shopper for a local rate. Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Round 3 (research-round3.json): a trade-in comes off the taxed amount (state statute, not seen word for word).",
   "tax.stateRate": 4.5,
   "tax.label": "Hawaii general excise tax with county surcharge",
   "tax.local.applies": false,
   "tax.local.note": "The 0.5% county surcharge is already in the rate.",
   "docFee.typicalDollars": 486,
   "docFee.capDollars": null,
-  "docFee.note": "CarEdge average, July 2026 (238 quotes); an undated CarEdge page shows $395. Cap not confirmed either way."
+  "docFee.note": "CarEdge average, July 2026 (238 quotes); an undated CarEdge page shows $395. Cap not confirmed either way.",
+  "tax.tradeIn": "full",
+  "tax.tradeInNote": "State law leaves the value of a vehicle taken in part payment out of the taxed amount (HRS 237-3); read through summaries, so treat as likely."
  },
  "TN": {
   "why": "The single article tax is 2.75% of the price between $1,600 and $3,200 only, so it is a fixed $44 on any new car; local tax applies to the first $1,600 only. Third research round (research-taxability.json): destination charge taxed.",
@@ -91,14 +93,18 @@
   "tax.docFeeTaxed": true
  },
  "DC": {
-  "why": "The real rate depends on weight and city MPG, which the site does not have for every car; the middle of the table is used and marked as an estimate. Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Third research round (research-taxability.json): dealer fee not taxed, destination charge not taxed.",
+  "why": "The real rate depends on weight and city MPG, which the site does not have for every car; the middle of the table is used and marked as an estimate. Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Third research round (research-taxability.json): dealer fee not taxed, destination charge not taxed. Round 3 (research-round3.json): inspection fee $35, not $10.",
   "confidence": "low",
   "tax.label": "DC vehicle excise tax (typical; set by weight and MPG)",
   "docFee.typicalDollars": 800,
   "docFee.capDollars": null,
   "docFee.note": "CarEdge figure, August 2026, based on ONE quote from one dealer: low confidence. No cap per CarEdge.",
   "tax.docFeeTaxed": false,
-  "tax.destinationTaxed": false
+  "tax.destinationTaxed": false,
+  "fee:Inspection fee": {
+   "amount": 35,
+   "note": "$35 for a new vehicle, covering the first two years (DC tax facts)."
+  }
  },
  "AL": {
   "docFee.typicalDollars": 702,
@@ -176,8 +182,9 @@
   "docFee.typicalDollars": 470,
   "docFee.capDollars": null,
   "docFee.note": "CarEdge average, November 2026 (97 quotes, 46 dealers). Cap not confirmed either way.",
-  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Third research round (research-taxability.json): destination charge taxed.",
-  "tax.destinationTaxed": true
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Third research round (research-taxability.json): destination charge taxed. Round 3 (research-round3.json): dealer fee is in the taxed price (county treasurer page).",
+  "tax.destinationTaxed": true,
+  "tax.docFeeTaxed": true
  },
  "GA": {
   "docFee.typicalDollars": 769,
@@ -219,7 +226,13 @@
  },
  "MO": {
   "tax.docFeeTaxed": true,
-  "why": "Third research round (research-taxability.json): dealer fee taxed."
+  "why": "Third research round (research-taxability.json): dealer fee taxed. Round 3 (research-round3.json): electric decal $150 plus $9 processing, from the state fee chart.",
+  "fee:Alternative fuel decal": {
+   "label": "Alternative fuel decal (electric)",
+   "kind": "flat",
+   "amount": 159,
+   "note": "$150 a year for 2026 plus a $9 processing fee. A plug-in hybrid pays $75 plus $9 instead."
+  }
  },
  "MS": {},
  "NV": {
@@ -228,7 +241,11 @@
  },
  "OR": {
   "tax.docFeeTaxed": false,
-  "why": "Third research round (research-taxability.json): dealer fee not taxed."
+  "why": "Third research round (research-taxability.json): dealer fee not taxed. Round 3 (research-round3.json): voters rejected the 2026 fee increase, so electric registration is $316 per 2 years, not $376.",
+  "fee:Electric vehicle title": {
+   "amount": 446,
+   "note": "Electric title $192 (against $106) and registration $632 for 4 years (against $272). Vehicles in the OReGO per-mile program pay less. Covers 4 years."
+  }
  },
  "PA": {
   "tax.docFeeTaxed": false,

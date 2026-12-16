@@ -1,0 +1,593 @@
+{
+ "HI": {
+  "findings": [
+   {
+    "item": "Trade-in reduces general excise tax",
+    "value": "full (official sources indicate yes; exact wording not seen verbatim)",
+    "detail": "HRS 237-3 excludes from gross proceeds the price of an article accepted as part payment on a new article, and the Department of Taxation G-45 instructions were summarized as letting the merchant reduce the new article's price by the trade-in allowance (the later resale of the trade-in is taxed then). A 2021 Hawaii Automobile Dealers Association testimony also says a trade-in lowers the taxable amount by its assigned value. Consumer calculator sites (third party) say the opposite.",
+    "source": "https://files.hawaii.gov/tax/legal/hrs/hrs_237.pdf ; https://files.hawaii.gov/tax/forms/current/g45ins.pdf ; https://www.capitol.hawaii.gov/sessions/Session2021/Testimony/HB1142_HD2_TESTIMONY_FIN_02-25-21_.PDF",
+    "official": true
+   },
+   {
+    "item": "State registration fee",
+    "value": 46,
+    "detail": "$46 a year (Honolulu Department of Customer Services breakdown).",
+    "source": "https://www.honolulu.gov/csd/motor-vehicle-registration/",
+    "official": true
+   },
+   {
+    "item": "Honolulu county registration fee",
+    "value": 20,
+    "detail": "$20 a year.",
+    "source": "https://www.honolulu.gov/csd/motor-vehicle-registration/",
+    "official": true
+   },
+   {
+    "item": "Highway beautification fee",
+    "value": 10,
+    "detail": "$10 a year on the Honolulu breakdown (existing record says about $7).",
+    "source": "https://www.honolulu.gov/csd/motor-vehicle-registration/",
+    "official": true
+   },
+   {
+    "item": "Plate and emblem fees",
+    "value": 5.5,
+    "detail": "$5 plate fee when plates are issued plus $0.50 emblem fee.",
+    "source": "https://www.honolulu.gov/csd/fee-table/",
+    "official": true
+   },
+   {
+    "item": "State weight tax",
+    "value": "1.75 cents/lb up to 4,000 lb; 2.00 cents/lb 4,000-7,000 lb; 2.25 cents/lb 7,000-10,000 lb",
+    "detail": "Per HRS 249-33; over 10,000 lb is a flat $300.",
+    "source": "https://data.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0249/HRS_0249-0033.htm",
+    "official": true
+   },
+   {
+    "item": "Honolulu county weight tax",
+    "value": 7.0,
+    "detail": "7 cents per lb, derived from the city's own example: 3,320 lb vehicle pays $232.40 county weight tax and $58.10 state weight tax; the example totals $367 a year (46 + 20 + 10 + 0.50 + 232.40 + 58.10).",
+    "source": "https://www.honolulu.gov/csd/motor-vehicle-registration/",
+    "official": true
+   },
+   {
+    "item": "Ownership title transfer fee (Honolulu)",
+    "value": 10,
+    "detail": "$10 for an ownership transfer completed within 30 days ($50 penalty if late). Not seen stated for the first title of a brand-new vehicle.",
+    "source": "https://www.honolulu.gov/csd/vehicle-ownership-transfer/ ; https://www.honolulu.gov/csd/fee-table/",
+    "official": true
+   }
+  ],
+  "stillUnconfirmed": [
+   "Exact G-45 / HRS 237-3 wording on trade-ins was read only through search summaries; treat trade-in = full as likely, not certain.",
+   "Whether a $10 title fee is charged on a brand-new dealer sale (the $10 is listed for ownership transfers).",
+   "EV surcharge $50 / plug-in hybrid $25: still third-party only.",
+   "Status of HB2022 (2026), which would cap Honolulu's county registration and weight taxes at state levels; county weight tax rates outside Honolulu."
+  ]
+ },
+ "KY": {
+  "findings": [
+   {
+    "item": "Trade-in credit applies to new vehicles",
+    "value": true,
+    "detail": "Department of Revenue 2025 usage tax guide describes a trade-in credit under KRS 138.460(6)(a) (vehicle must be presented at time of purchase, no credit after the sale). McCracken County Clerk's new-vehicle page says 6% is collected on 'purchase price, net cost with trade, or 90% of window sticker'. Logan County's page saying trade-in applies to used vehicles only appears outdated.",
+    "source": "https://revenue.ky.gov/ClerkNetwork/Documents/Motor%20Vehicle%20Usage%20Tax%20(2025).pdf ; https://mccrackencountyclerk.ky.gov/motor/new-vehicle/",
+    "official": true
+   },
+   {
+    "item": "Title fee",
+    "value": 9,
+    "detail": "$9 application fee for a certificate of title ($6 county clerk, $3 Transportation Cabinet) in 2026 SB 110 (2026 Acts ch. 135) text and on county clerk pages.",
+    "source": "https://apps.legislature.ky.gov/recorddocuments/bill/26RS/sb110/bill.pdf",
+    "official": true
+   },
+   {
+    "item": "Printed title from 1 Jan 2027",
+    "value": null,
+    "detail": "From January 1, 2027 titles are electronic by default; a printed title costs extra. Senate press release says $6 for the print request; emergency regulation 601 KAR 45:001E lists a printed title at $15 ($6 clerk, $9 state), which may be the $9 + $6 total. Speed title $50.",
+    "source": "https://apps.legislature.ky.gov/law/kar/titles/601/045/001/18705/ ; https://kysenaterepublicans.com/press-releases/2026/2/17/howells-sb-110-modernizes-electronic-titling-streamlines-county-clerk-operations",
+    "official": true
+   },
+   {
+    "item": "Registration fee",
+    "value": 21,
+    "detail": "$21 a year on county clerk pages (McCracken, Logan); these pages predate SB 110. SB 110 moves county clerk fees into regulation with an effective date of January 1, 2027; the emergency regulation shows a clerk fee of $10 per regular renewal ($12 for periods over 12 months), but the new all-in passenger total was not seen.",
+    "source": "https://mccrackencountyclerk.ky.gov/motor/new-vehicle/ ; https://apps.legislature.ky.gov/record/26rs/sb110.html",
+    "official": true
+   },
+   {
+    "item": "Lien filing fee",
+    "value": 22,
+    "detail": "$22 if financed (McCracken County Clerk).",
+    "source": "https://mccrackencountyclerk.ky.gov/motor/new-vehicle/",
+    "official": true
+   },
+   {
+    "item": "Minimum usage tax",
+    "value": 6,
+    "detail": "KRS 138.460(8): tax is never less than $6.",
+    "source": "https://law.justia.com/codes/kentucky/chapter-138/section-138-460/",
+    "official": false
+   }
+  ],
+  "stillUnconfirmed": [
+   "Current KRS 138.450 new-vehicle 'retail price' subsection was not read verbatim.",
+   "All-in passenger registration fee from January 1, 2027 under SB 110 / 601 KAR 45:001E.",
+   "Whether the printed-title charge in 2027 is $6 or $15 in total.",
+   "A proposed amendment to 103 KAR 44:060 (usage tax valuation) was pending in mid-2026; final text not seen."
+  ]
+ },
+ "OK": {
+  "findings": [
+   {
+    "item": "Excise tax rate on a new vehicle",
+    "value": 3.25,
+    "detail": "Service Oklahoma fee schedule: excise tax 3.25% of the purchase price. HB 1183 (effective July 1, 2026) bases it on the actual sales price and removes the 20% book-value adjustment.",
+    "source": "https://oklahoma.gov/service/all-services/auto-vehicle/fees.html ; https://www.okhouse.gov/posts/news-20250522_3",
+    "official": true
+   },
+   {
+    "item": "State sales tax on vehicles",
+    "value": 1.25,
+    "detail": "Service Oklahoma fee schedule still lists sales tax of 1.25% of the actual purchase price. Third-party sites claiming HB 1295 repealed it on July 1, 2025 are wrong: a bill tracker lists HB 1295 as dead (May 2026).",
+    "source": "https://oklahoma.gov/service/all-services/auto-vehicle/fees.html ; https://www.billtrack50.com/billdetail/1783806",
+    "official": true
+   },
+   {
+    "item": "Trade-in and excise tax",
+    "value": "none",
+    "detail": "68 O.S. 2103/2104 and Service Oklahoma: value is the agreed price after dealer discounts but before any trade-in credit.",
+    "source": "https://law.justia.com/codes/oklahoma/title-68/section-68-2103/",
+    "official": false
+   },
+   {
+    "item": "Trade-in and 1.25% sales tax",
+    "value": "full (statute); agency rule text conflicts",
+    "detail": "68 O.S. 1355 (2023 text): when a trade-in is involved, gross receipts are only the difference between the trade-in value and the actual sales price. OAC 710:65-19-215(d) (text current to Sept 2024) says tax is on the price before trade-in credit; the statute should govern.",
+    "source": "https://law.justia.com/codes/oklahoma/title-68/section-68-1355/ ; https://regulations.justia.com/states/oklahoma/title-710/chapter-65/subchapter-19/part-25/section-710-65-19-215",
+    "official": false
+   },
+   {
+    "item": "Title fee",
+    "value": 11,
+    "detail": "$11.00 (Service Oklahoma).",
+    "source": "https://oklahoma.gov/service/all-services/auto-vehicle/vehicle-titles.html",
+    "official": true
+   },
+   {
+    "item": "Registration fee, years 1-4",
+    "value": 96,
+    "detail": "$96.00 a year for the 1st through 4th year of registration.",
+    "source": "https://oklahoma.gov/service/all-services/auto-vehicle/fees.html",
+    "official": true
+   },
+   {
+    "item": "Lien filing fee",
+    "value": 10,
+    "detail": "$10.00 lien filing fee on the Service Oklahoma schedule (plus $1.73 mail fee); also a $1.50 insurance fee on the schedule.",
+    "source": "https://oklahoma.gov/service/all-services/auto-vehicle/fees.html",
+    "official": true
+   }
+  ],
+  "stillUnconfirmed": [
+   "Trade-in on the 1.25% sales tax: statute says taxed on the difference, Tax Commission rule text says before trade-in; no Service Oklahoma statement seen.",
+   "Plate fee ($4 third party) and licensed-operator add-on fees.",
+   "Plug-in hybrid fee."
+  ]
+ },
+ "KS": {
+  "findings": [
+   {
+    "item": "Title fee",
+    "value": 10,
+    "detail": "Kansas Department of Revenue title FAQ: $10.",
+    "source": "https://ksrevenue.gov/dovtitlefaq.html",
+    "official": true
+   },
+   {
+    "item": "Registration fee by weight (statutory base)",
+    "value": "30 / 40",
+    "detail": "K.S.A. 8-143 as carried in 2025 HB 2122 (enrolled): $30 for passenger vehicles of 4,500 lb or less, $40 over 4,500 lb. County add-ons (Douglas County: $5 county service fee, $4 modernization fee, $3.25 law enforcement fee) bring the bill to about $39-$49, matching Johnson County's quote.",
+    "source": "https://www.kslegislature.gov/li/b2025_26/measures/documents/hb2122_enrolled.pdf ; https://www.dgcoks.gov/treasurer/new-vehicle-purchase-estimator ; https://www.jocogov.org/department/treasury-taxation-and-vehicles/vehicle-registrations-and-titling/motor-vehicle-fees-and-payment-options",
+    "official": true
+   },
+   {
+    "item": "Electric vehicle fee",
+    "value": 165,
+    "detail": "Douglas County Treasurer: electric fuel type $165 a year, increased effective January 1, 2026 per HB 2122; ordinary hybrid fee $70 per conference report.",
+    "source": "https://www.dgcoks.gov/treasurer/new-vehicle-purchase-estimator",
+    "official": true
+   },
+   {
+    "item": "Property tax due at registration",
+    "value": true,
+    "detail": "County treasurers (Shawnee, Leavenworth) state property tax is paid at the time of registration/title application for cars and light trucks. Leavenworth County: from a $24 minimum for a full year to 'several hundred dollars for a new vehicle'. No statewide typical figure; use the KDOR vehicle property tax calculator.",
+    "source": "https://snco.gov/treasurer/motor_vehicle_registration.php ; https://files.leavenworthcounty.gov/government/county_treasurer_s_office/faq.php",
+    "official": true
+   },
+   {
+    "item": "County treasurer fee increase (SB 325)",
+    "value": null,
+    "detail": "2026 Session Laws ch. 85 (SB 325) authorizes county treasurers to charge certain increased fees on registration transactions; amounts not seen.",
+    "source": "https://sos.ks.gov/publications/sessionlaws/2026/Chapter-85-SB-325.html",
+    "official": true
+   }
+  ],
+  "stillUnconfirmed": [
+   "State rate 6.5% and trade-in credit were not re-checked this round (no conflicting evidence seen).",
+   "Typical dollar amount of first-year vehicle property tax (only 'several hundred dollars').",
+   "Exact all-in registration total by county and the SB 325 fee amounts.",
+   "Whether dealer doc fee and destination charge are taxed."
+  ]
+ },
+ "MO": {
+  "findings": [
+   {
+    "item": "Title fee",
+    "value": 8.5,
+    "detail": "$8.50 title fee plus $9 title processing fee (Department of Revenue FAQ and 2026 fee chart).",
+    "source": "https://dor.mo.gov/faq/motor-vehicle/titling-registration.html ; https://dor.mo.gov/forms/1659.pdf",
+    "official": true
+   },
+   {
+    "item": "Processing fees",
+    "value": "9 title; 9 per 1-year registration; 18 per 2-year registration",
+    "detail": "Form 5113 (revised 10-2026) and Form 1659 (revised 08-2025): $9.00 processing fee per one-year registration, $18 for two-year. Older pages showing $6 or $2.50 are out of date.",
+    "source": "https://dor.mo.gov/forms/5113.pdf ; https://dor.mo.gov/forms/1659.pdf",
+    "official": true
+   },
+   {
+    "item": "Registration by taxable horsepower (before processing fee)",
+    "value": "under 12 HP $18.25; 12-23 HP $21.25; 24-35 HP $24.25; 36-47 HP $33.25 per year",
+    "detail": "Two-year amounts are double ($36.50, $42.50, $48.50, $66.50). Higher brackets (48-59, 60-71, 72+ HP) exist; electric vehicles fall in the under-12 tier. Example: 12-23 HP one year = $30.25 with processing fee.",
+    "source": "https://dor.mo.gov/motor-vehicle/titling-registration/fees.html ; https://dor.mo.gov/forms/5113.pdf",
+    "official": true
+   },
+   {
+    "item": "Alternative fuel decal, electric passenger vehicle, 2026",
+    "value": 150,
+    "detail": "$150 for 2026 (was $135 in 2025), plug-in hybrid $75 (was $67.50); plus $9 processing fee.",
+    "source": "https://dor.mo.gov/motor-vehicle/fuel-decals.html",
+    "official": true
+   },
+   {
+    "item": "Alternative fuel decal, 2027",
+    "value": null,
+    "detail": "RSMo 142.869 raised the fee each year for five years starting January 1, 2022 ($90, $105, $120, $135, $150); 2026 is the last scheduled step, so $150 / $75 should carry into 2027, but no 2027 chart was seen.",
+    "source": "https://revisor.mo.gov/main/OneSection.aspx?section=142.869 ; https://afdc.energy.gov/laws/5607",
+    "official": true
+   }
+  ],
+  "stillUnconfirmed": [
+   "State rate 4.225%, local tax by buyer's address and trade-in credit were not re-checked on dor.mo.gov this round.",
+   "2027 decal amount not published in results (expected unchanged at $150 / $75).",
+   "Amounts for the 48-59, 60-71 and 72+ HP brackets (existing record shows $51.25 as the top)."
+  ]
+ },
+ "WY": {
+  "findings": [
+   {
+    "item": "Trade-in credit",
+    "value": "full",
+    "detail": "Teton County: taxable sales price is the vehicle price less the gross trade-in allowance. WYDOT sales/use tax statement: the trade-in's title must already be in the purchaser's name to reduce tax.",
+    "source": "https://tetoncountywy.gov/2878/Sales-Tax ; https://www.dot.state.wy.us/files/live/sites/wydot/files/shared/Motor%20Vehicle%20Services/WYSalesUseTaxStatementForMotorVehicleSales_08.01.22.pdf",
+    "official": true
+   },
+   {
+    "item": "Doc fee and destination taxed",
+    "value": true,
+    "detail": "Teton County: taxable price includes transportation costs, documentation fees, vehicle additions and added dealer profit.",
+    "source": "https://tetoncountywy.gov/2878/Sales-Tax",
+    "official": true
+   },
+   {
+    "item": "State and county rate",
+    "value": "4% state + county option",
+    "detail": "Rate is that of the purchaser's county of residence on the sale date. Park County 4% total; Teton County 7% (4% state + 1% general purpose + 2% specific purpose). Tax is due to the county treasurer within 65 days of purchase.",
+    "source": "https://parkcounty-wy.gov/?p=592 ; https://tetoncountywy.gov/2878/Sales-Tax",
+    "official": true
+   },
+   {
+    "item": "Title fee",
+    "value": 15,
+    "detail": "$15 new or duplicate title (Carbon County Clerk).",
+    "source": "https://carboncountywy.gov/948",
+    "official": true
+   },
+   {
+    "item": "State registration fee",
+    "value": 30,
+    "detail": "$30 for a passenger vehicle (Teton County).",
+    "source": "https://tetoncountywy.gov/444/Vehicle-Registration-Fees",
+    "official": true
+   },
+   {
+    "item": "County registration fee formula",
+    "value": "factory cost x year-of-service factor x 3%",
+    "detail": "Uinta and Teton counties: factory cost (plus added equipment) times the depreciation factor times 0.03. The first-year factor of 60% comes from W.S. 31-3-101 in the existing record; not re-seen this round.",
+    "source": "https://uintacountywy.gov/467/Fees ; https://tetoncountywy.gov/444/Vehicle-Registration-Fees",
+    "official": true
+   }
+  ],
+  "stillUnconfirmed": [
+   "First-year factor (60%) not re-seen on an official page this round.",
+   "Department of Revenue county rate chart; plate fee; HB0145 EV decal effective date."
+  ]
+ },
+ "DC": {
+  "findings": [
+   {
+    "item": "Excise tax table (effective Feb 17, 2025; no 2026 change seen)",
+    "value": "see detail",
+    "detail": "By unladen weight and EPA city MPG (20 or less / 21-25 / 26-30 / 31-39 / 40+ / electric). 3,499 lb or less: 9.0%, 5.0%, 3.1%, 2.2%, 1.5%, EV 1.0%. 3,500-4,999 lb: 10.0%, 6.0%, 4.1%, 3.2%, 2.5%, EV 2.0%. 5,000 lb or more: 11.0%, 7.0%, 5.1%, 4.2%, 3.5%, EV 3.0%. City MPG (not MPGe) rounded down. EITC recipients may instead pay by weight class only: 6% / 7% / 8%.",
+    "source": "https://dmv.dc.gov/book/dmv-fees/vehicle-registration-fees ; https://code.dccouncil.gov/us/dc/council/code/sections/50-2201.03",
+    "official": true
+   },
+   {
+    "item": "Excise tax base",
+    "value": "fair market value",
+    "detail": "DMV: excise tax = fair market value x MPG-based percentage; fair market value is defined by reference to the NADA guide (Eastern Region). No trade-in deduction appears in the DMV formula.",
+    "source": "https://dmv.dc.gov/book/dmv-fees/vehicle-title-and-excise-tax-fees",
+    "official": true
+   },
+   {
+    "item": "Title fee",
+    "value": 30,
+    "detail": "$30.00 vehicle title (new and replacement); $7 title information request.",
+    "source": "https://dmv.dc.gov/book/dmv-fees/vehicle-title-and-excise-tax-fees",
+    "official": true
+   },
+   {
+    "item": "Lien recordation fee",
+    "value": 20,
+    "detail": "$20.00 per lien (DMV page and D.C. Code 50-1212).",
+    "source": "https://code.dccouncil.gov/us/dc/council/code/sections/50-1212.html",
+    "official": true
+   },
+   {
+    "item": "Registration fee by weight (effective March 30, 2026)",
+    "value": "Class I (3,499 lb or less) $70; Class III (5,000-5,999 lb) $300",
+    "detail": "Class I fell from $72 to $70; Class III rose from $250 to $300 and is labelled 5,000-5,999 lb, so a heavier class may sit above it. Class II (3,500-4,999 lb) $175 per the existing record.",
+    "source": "https://dmv.dc.gov/book/dmv-fees/vehicle-registration-fees ; https://dmv.dc.gov/release/dc-dmv-march-30-2026-fee-change-notice",
+    "official": true
+   },
+   {
+    "item": "Tag fees",
+    "value": null,
+    "detail": "DMV tag page lists tag transfer $12, 45-day temporary tag $13, regular tag replacement $15; no separate charge for first standard tags was shown. A 2.5% service fee applies to card payments.",
+    "source": "https://dmv.dc.gov/book/dmv-fees/vehicle-tag-fees",
+    "official": true
+   },
+   {
+    "item": "New-vehicle inspection fee",
+    "value": null,
+    "detail": "CFO Tax Facts 2025 lists an inspection fee of $35 for new vehicles (covering the first two years); the $10 figure in the existing record was not supported by any DMV result.",
+    "source": "https://ora-cfo.dc.gov/sites/default/files/dc/sites/ora-cfo/publication/attachments/Tax%20Facts%202025%20Report.pdf",
+    "official": true
+   }
+  ],
+  "stillUnconfirmed": [
+   "Explicit DMV statement that a trade-in does not reduce the excise tax (formula uses fair market value only).",
+   "Whether the dealer sale price or a guide value is used as fair market value for a brand-new vehicle.",
+   "Fee for first standard tags; new-vehicle inspection fee after March 30, 2026 ($35 in CFO report, $10 third party).",
+   "A 'registration card' line of $30/yr effective March 30, 2026 appeared in results; what it applies to is unclear.",
+   "Registration class above 5,999 lb."
+  ]
+ },
+ "OR": {
+  "findings": [
+   {
+    "item": "Vehicle privilege tax rate",
+    "value": 0.5,
+    "detail": "0.5% of the retail sales price (ORS 320.405). A 2025 proposal to go to 1% and a 2.25% idea were not enacted as far as results show; Measure 120 (May 19, 2026 primary) rejected the HB 3991 tax and fee increases by about 83% to 17%. No 2027 rate change found.",
+    "source": "https://www.oregon.gov/dor/programs/businesses/Pages/Vehicle-privilege-and-use-taxes.aspx ; https://www.opb.org/article/2026/05/20/gas-tax-failture-transportation-voters-high-costs/",
+    "official": true
+   },
+   {
+    "item": "Trade-in and privilege tax",
+    "value": "none",
+    "detail": "Department of Revenue FAQ: trade-ins and down payments do not reduce the cash sales price and must not be listed as discounts.",
+    "source": "https://www.oregon.gov/dor/programs/businesses/Pages/Vehicle-privilege-and-use-taxes.aspx",
+    "official": true
+   },
+   {
+    "item": "Title fee by MPG",
+    "value": "0-19 MPG $101; 20-39 MPG $106; 40+ MPG $116; electric $192",
+    "detail": "DMV fee page. The $139 title fee increase in HB 3991 was rejected in Measure 120.",
+    "source": "https://www.oregon.gov/odot/dmv/Pages/fees/vehicle.aspx",
+    "official": true
+   },
+   {
+    "item": "Registration, 2 years",
+    "value": "0-19 MPG $126; 20-39 MPG $136; 40+ MPG $156; electric $316",
+    "detail": "DMV fee page. Figures of $216 (40+ MPG) and $376 (electric) include a $30-a-year HB 3991 surcharge that was suspended and then rejected by voters.",
+    "source": "https://www.oregon.gov/odot/dmv/Pages/fees/vehicle.aspx ; https://www.oregon.gov/odot/DMV/docs/ODOT_DMV_NewFeesOnePager_Jan2026.pdf",
+    "official": true
+   },
+   {
+    "item": "Registration, 4 years (new vehicle)",
+    "value": "0-19 MPG $252; 20-39 MPG $272; 40+ MPG $312; electric $632",
+    "detail": "Double the 2-year fee; 40+ MPG and electric figures are for vehicles not enrolled in OReGO. A DMV chart with $432 and $752 reflects the rejected surcharge.",
+    "source": "https://www.oregon.gov/odot/dmv/Pages/fees/vehicle.aspx",
+    "official": true
+   },
+   {
+    "item": "County registration fees",
+    "value": "Multnomah $112 (2 yr) / $224 (4 yr); Washington and Clackamas $60 (2 yr) / $120 (4 yr)",
+    "detail": "Collected by DMV on top of state fees; DMV table dated 07/01/26.",
+    "source": "https://www.oregon.gov/odot/dmv/Pages/fees/vehicle.aspx",
+    "official": true
+   },
+   {
+    "item": "Plate fee",
+    "value": 26,
+    "detail": "$26 for a vehicle without Oregon plates on a DMV page (date not confirmed).",
+    "source": "https://www.oregon.gov/odot/dmv/Pages/fees/vehicle.aspx",
+    "official": true
+   }
+  ],
+  "stillUnconfirmed": [
+   "That HB 3991 contained no privilege tax change that survived the referendum: inferred, no source addressed it directly.",
+   "Which DMV schedule is live after Measure 120: the lower one ($156 / $316 per 2 years) is taken as current because the surcharge was rejected; confirm on the DMV fee page.",
+   "OAR 150-320-0400 text reads differently from the DOR FAQ on trade-ins; the FAQ is the current guidance."
+  ]
+ },
+ "CO": {
+  "findings": [
+   {
+    "item": "State sales tax rate",
+    "value": null,
+    "detail": "2.9% was not re-checked this round; no conflicting evidence seen.",
+    "source": "not searched",
+    "official": false
+   },
+   {
+    "item": "Road safety surcharge",
+    "value": "about $12.30 to $35.30 by weight",
+    "detail": "Statutory range $16-$39 by weight, cut by $3.70 for registration periods beginning September 1, 2025 through August 31, 2027 (SB25-258); heaviest class shows $35.30.",
+    "source": "https://leg.colorado.gov/bills/SB25-258 ; https://dmv.colorado.gov/node/10102",
+    "official": true
+   },
+   {
+    "item": "Bridge safety surcharge",
+    "value": "$13 to $32 by weight",
+    "detail": "$13 for vehicles of 2,000 lb or less (Boulder County); range to $32 per 9News. Amount for the 2,001-5,000 lb passenger bracket not seen.",
+    "source": "https://bouldercounty.gov/records/motor-vehicle/additional-motor-vehicle-resources/fees-and-taxes/",
+    "official": true
+   },
+   {
+    "item": "County fees",
+    "value": "clerk hire fee $4; county road and bridge fee $1.50 (Larimer)",
+    "detail": "Larimer County: $4.00 clerk hire fee on every registration; $1.50 county road and bridge fee for vehicles over 2,000 lb.",
+    "source": "https://www.larimer.gov/clerk/vehiclelicensing/fees",
+    "official": true
+   },
+   {
+    "item": "Typical total registration/license fees for a new car",
+    "value": null,
+    "detail": "No official worked example or weight-tier license fee table could be read from search results; counties point to their fee estimators.",
+    "source": "https://dmv.colorado.gov/node/10102",
+    "official": true
+   }
+  ],
+  "stillUnconfirmed": [
+   "Passenger license fee by weight (C.R.S. 42-3-306(2)(b)(I)) and the surcharges for the 2,001-5,000 lb bracket.",
+   "A typical all-in registration total excluding specific ownership tax.",
+   "State rate 2.9% not re-verified this round."
+  ]
+ },
+ "TX": {
+  "findings": [
+   {
+    "item": "Changes for 2026 / 1 Jan 2027",
+    "value": "none found for tax, title or base registration",
+    "detail": "No enacted change to the 6.25% motor vehicle sales tax or title fees was found; the next regular session starts January 2027. HB 1203 (90th Legislature, an EV registration fee bill with a September 1, 2027 effective date) is only introduced.",
+    "source": "https://capitol.texas.gov/tlodocs/90R/billtext/html/HB01203I.HTM",
+    "official": true
+   },
+   {
+    "item": "Online registration $1 discount removed",
+    "value": -1,
+    "detail": "TxDMV rule adopted early 2026 eliminates the $1 discount for registration transactions processed online.",
+    "source": "https://www.sos.texas.gov/texreg/archive/February272026/Adopted Rules/43.TRANSPORTATION.html",
+    "official": true
+   },
+   {
+    "item": "Inspection program replacement fee",
+    "value": 7.5,
+    "detail": "$7.50 a year collected with registration since January 1, 2025 (HB 3297).",
+    "source": "https://www.txdmv.gov/sites/default/files/report-files/FY_25_VTR_Fact_Sheet.pdf",
+    "official": true
+   }
+  ],
+  "stillUnconfirmed": [
+   "County-level optional fee changes for 2027; a June 2026 TxDMV title-rule proposal (43 TAC 217) whose fee effect was not seen."
+  ]
+ },
+ "CA": {
+  "findings": [
+   {
+    "item": "Dealer document processing fee cap",
+    "value": 85,
+    "detail": "SB 791 (would have allowed 1% of price up to $260) was vetoed in October 2025 and the veto was sustained March 2, 2026; the cap stays at $85 ($70 for dealers without a DMV contract).",
+    "source": "https://calmatters.org/politics/2025/10/california-car-dealer-fees-veto/ ; https://calmatters.digitaldemocracy.org/bills/ca_202520260sb791",
+    "official": false
+   },
+   {
+    "item": "SB 766 (signed)",
+    "value": "effective October 1, 2026",
+    "detail": "Signed consumer-protection law; from October 1, 2026 used-car buyers get a three-day return right on vehicles under $50,000. Does not change taxes or DMV fees on new cars.",
+    "source": "https://calmatters.org/politics/2025/12/california-new-law-buying-cars/",
+    "official": false
+   }
+  ],
+  "stillUnconfirmed": [
+   "2027 DMV registration fee amounts (annual inflation adjustments) were not found.",
+   "Any 2026-27 change in state or district sales tax rates was not searched."
+  ]
+ },
+ "VA": {
+  "findings": [
+   {
+    "item": "Motor vehicle sales and use tax rate",
+    "value": 4.15,
+    "detail": "DMV: 4.15% collected at titling; rate unchanged since July 1, 2016 and no 2026 or 2027 change found.",
+    "source": "https://www.dmv.virginia.gov/vehicles/taxes-fees/sut ; https://law.lis.virginia.gov/vacode/title58.1/chapter24/section58.1-2402/",
+    "official": true
+   }
+  ],
+  "stillUnconfirmed": [
+   "Title/registration fee or dealer processing fee changes effective July 1, 2026 or January 1, 2027: none found, but the DMV fee chart itself was not read."
+  ]
+ },
+ "NY": {
+  "findings": [
+   {
+    "item": "Title fee",
+    "value": 50,
+    "detail": "Vehicle and Traffic Law 2125: $50 for a certificate of title. The $50 level rests on a temporary provision; 2026 bills A10761 / S9631 would keep current DMV fees through April 1, 2028. A third-party claim that the fee drops to $5 on April 1, 2026 is not supported by the nysenate.gov text.",
+    "source": "https://www.nysenate.gov/legislation/laws/VAT/2125",
+    "official": true
+   },
+   {
+    "item": "Proposed $25 upstate registration surcharge",
+    "value": null,
+    "detail": "Proposal only; not enacted per results.",
+    "source": "https://www.masstransitmag.com/management/news/55360647/ny-lawmakers-consider-new-25-fee-for-upstate-ny-drivers",
+    "official": false
+   }
+  ],
+  "stillUnconfirmed": [
+   "Whether the $50 title fee extension was enacted in the 2026-27 budget (the nysenate.gov statute still shows $50).",
+   "Dealer document fee cap ($175) and any registration fee change for 2027 were not confirmed this round."
+  ]
+ },
+ "FL": {
+  "findings": [
+   {
+    "item": "Title fee (statutory)",
+    "value": 70,
+    "detail": "2026 Florida Statutes 319.32: $70 for each original certificate of title. No change found.",
+    "source": "https://flsenate.gov/Laws/Statutes/2026/319.32",
+    "official": true
+   },
+   {
+    "item": "Initial registration fee",
+    "value": 225,
+    "detail": "Section 320.072: $225 on initial registration of a vehicle when no plate is transferred; no 2026 change found.",
+    "source": "https://m.flsenate.gov/Statutes/320.072",
+    "official": true
+   },
+   {
+    "item": "EV annual fee",
+    "value": null,
+    "detail": "A 2026 Senate bill would have charged battery electric vehicles $250 a year; passage not confirmed, so treat as not in force.",
+    "source": "flsenate.gov 2026 filed Senate bill text (bill number not confirmed)",
+    "official": true
+   }
+  ],
+  "stillUnconfirmed": [
+   "Final status of 2026 bills on an EV fee and on registration fee distribution; no enacted change to the 6% sales tax, title or registration fees was found."
+  ]
+ }
+}

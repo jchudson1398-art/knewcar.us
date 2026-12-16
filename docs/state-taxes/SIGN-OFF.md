@@ -201,7 +201,7 @@ States with a record: 46 of 46.
   - Title fee: $30. $30 effective March 30, 2026 (was $26).
   - Lien recordation fee: $20. $20 per lien, only if the vehicle is financed.
   - Registration fee: $175 (typical, $70 to $300). By weight, effective March 30, 2026: Class I (3,499 lb or less) $70; Class II (3,500-4,999 lb) $175; Class III (5,000 lb and up) $300. A brand-new battery-electric vehicle under 5,000 lb pays $40 a year for its first two years, then the normal class rate.
-  - Inspection fee (new vehicle): $10. New vehicles get an inspection sticker without an initial inspection; $10 collected with registration (third-party figure).
+  - Inspection fee (new vehicle): $35. $35 for a new vehicle, covering the first two years (DC tax facts).
   - Tag (license plate) fee: not included. Could not confirm the current tag fee after the March 30, 2026 fee changes.
 - **Note:** The rate is NOT one number: it depends on unladen weight and EPA city MPG (table effective Feb 17, 2025). 3,500-4,999 lb: 10.0% (20 MPG or less), 6.0% (21-25), 4.1% (26-30), 3.2% (31-39), 2.5% (40+), electric 2.0%. 3,499 lb or less: 9.0% down to 1.5%, electric 1.0%. 5,000 lb or more: 11.0% down to 3.5%, electric 3.0%. stateRate here (6.0) is the 3,500-4,999 lb / 21-25 city MPG cell, used as a typical figure. Residents who received the DC Earned Income Tax Credit can use older, lower weight-only rates.
 - **Shopper note:** DC has no sales tax on vehicles; the one-time excise tax at titling replaces it and can be as high as 11% for heavy, low-MPG vehicles.
@@ -213,7 +213,7 @@ States with a record: 46 of 46.
   - Lien fee $20 is from a page that may predate the March 30, 2026 changes.
   - Whether Class III ($300) covers all passenger vehicles 5,000 lb and up, or only 5,000-5,999 lb with a higher class above it.
   - Tag fee amount, new-vehicle inspection fee ($10, third party), and typical dealer processing fee.
-- **Corrected after research:** The real rate depends on weight and city MPG, which the site does not have for every car; the middle of the table is used and marked as an estimate. Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Third research round (research-taxability.json): dealer fee not taxed, destination charge not taxed.
+- **Corrected after research:** The real rate depends on weight and city MPG, which the site does not have for every car; the middle of the table is used and marked as an estimate. Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Third research round (research-taxability.json): dealer fee not taxed, destination charge not taxed. Round 3 (research-round3.json): inspection fee $35, not $10.
 - **Lease:** tax up front on the car's full price, as if bought; local tax added: no; down payment taxed: yes; trade-in lowers lease tax: no. DC does not tax lease payments like a sales-tax state; an excise tax based on the vehicle's value, weight and fuel economy is charged when the leased car is titled, and EVs are no longer exempt.  (full detail in LEASES-AND-TRADES.md)
 - **Sources:** [excise tax formula and table (effective Feb 17, 2025), title fee, lien fee](https://dmv.dc.gov/book/dmv-fees/vehicle-title-and-excise-tax-fees); [excise tax table, EV no longer exempt](https://dmv.dc.gov/node/155502); [registration fees by weight class before/after March 30, 2026](https://dmv.dc.gov/book/dmv-fees/vehicle-registration-fees); [March 30, 2026 fee change notice](https://dmv.dc.gov/release/dc-dmv-march-30-2026-fee-change-notice); [residential parking permit fee](https://dmv.dc.gov/node/155512); [inspection paid with registration](https://dmv.dc.gov/service/vehicle-registration-and-inspection); [trade-in, doc fee, inspection $10 (third party)](https://voltra.ai/car-sales-tax/washington-dc/); [trade-in and doc fee (third party)](https://caroutlay.com/states/district-of-columbia)
 
@@ -244,7 +244,7 @@ States with a record: 46 of 46.
 ## Hawaii (HI)  ·  confidence: low
 
 - **Tax:** Hawaii general excise tax with county surcharge, 4.5%
-- **Trade-in:** does not reduce the tax. GET is a tax on the dealer's gross receipts, so most sources say a trade-in does not reduce it; some third-party calculators disagree.
+- **Trade-in:** comes off the taxed amount. State law leaves the value of a vehicle taken in part payment out of the taxed amount (HRS 237-3); read through summaries, so treat as likely.
 - **Dealer fee taxed:** yes  ·  **Destination taxed:** yes
 - **Local tax:** none on vehicles
 - **Dealer documentary fee:** typical $486, no legal limit on record. CarEdge average, July 2026 (238 quotes); an undated CarEdge page shows $395. Cap not confirmed either way.
@@ -265,7 +265,7 @@ States with a record: 46 of 46.
   - Title, plate and emblem fees; typical dealer doc fee.
   - County GET surcharges are set to expire unless extended (2026 bills would extend to 2045); status not confirmed.
   - Doc fee and destination charge taxed: follows from GET applying to all of the dealer's gross receipts, not from a vehicle-specific official page.
-- **Corrected after research:** The research found every county adds the same 0.5% surcharge, so it is folded into the rate (4% + 0.5%) instead of asking the shopper for a local rate. Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json).
+- **Corrected after research:** The research found every county adds the same 0.5% surcharge, so it is folded into the rate (4% + 0.5%) instead of asking the shopper for a local rate. Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Round 3 (research-round3.json): a trade-in comes off the taxed amount (state statute, not seen word for word).
 - **Lease:** tax on each monthly payment, 4.0%; local tax added: yes; down payment taxed: yes; trade-in lowers lease tax: no. General excise tax (4% plus a 0.5% county surcharge in most counties) is passed on with each lease payment and on the down payment.  (full detail in LEASES-AND-TRADES.md)
 - **Sources:** [GET 4% + 0.5% county surcharge, 4.712% pass-on (third party)](https://stripe.com/ae/resources/more/hawaii-sales-tax-rate); [Department of Taxation tax outline](https://files.hawaii.gov/tax/news/pubs/25outline.pdf); [Honolulu registration: $20 county fee, 3,320 lb example = $364](https://www8.honolulu.gov/csd/?p=3723); [Honolulu 7 cents/lb weight tax; proposal to cap county weight tax](https://www.hawaiinewsnow.com/2026/04/15/lawmakers-moving-slash-city-vehicle-tax-by-75/?outputType=amp); [Honolulu Bill 47 weight tax cut proposal](https://www.staradvertiser.com/2026/08/13/hawaii-news/city-council-advances-vehicle-weight-tax-cut/); [registration bill components ($46 state fee, $7 beautification)](https://staradvertiser.com/2025/02/18/hawaii-news/kokua-line/kokua-line-how-do-i-figure-car-registration-fee-from-taxes-on-total-cost-of-registration); [EV surcharge, state fee (third party)](https://carregistrationfee.com/articles/hawaii-car-registration-complete-guide.html); [no trade-in credit (third party)](https://carworthit.com/car-sales-tax-calculator/hawaii); [trade-in reduces tax (conflicting third party)](https://vehicletaxcalculator.com/hawaii-vehicle-tax-title-registration-calculator/)
 
@@ -617,7 +617,7 @@ States with a record: 46 of 46.
 - **Government fees:**
   - Title fee: $8.50. A separate license-office processing fee is added; amount not confirmed.
   - Registration fee: $33 (typical, $18.25 to $51.25). By taxable horsepower for passenger vehicles; two-year registration is available. A per-year processing fee is added (amount not confirmed).
-  - Alternative fuel decal (electric and plug-in hybrid) [electric only]: not included. Missouri charges electric vehicles a yearly alternative fuel decal fee (plug-in hybrids pay half); the 2026 amount was not confirmed.
+  - Alternative fuel decal (electric) [electric only]: $159. $150 a year for 2026 plus a $9 processing fee. A plug-in hybrid pays $75 plus $9 instead.
 - **Note:** The buyer normally pays the tax at a license office when titling the car, not at the dealership. The Department of Revenue plans to move collection to dealers once its new system's Phase 2 is live (estimated late 2026 or early 2027).
 - **Shopper note:** In Missouri you usually pay sales tax yourself at the license office when you title the car, so it may not appear on the dealer's paperwork.
 - **Shopper note:** Counties also bill yearly personal property tax on vehicles; it is not part of the purchase.
@@ -629,7 +629,7 @@ States with a record: 46 of 46.
   - Alternative fuel decal amount for 2026 not confirmed.
   - Date dealers begin collecting the tax at sale (Phase 2, late 2026 or early 2027) not confirmed.
   - Yearly county personal property tax note was not checked against a source this session.
-- **Corrected after research:** Third research round (research-taxability.json): dealer fee taxed.
+- **Corrected after research:** Third research round (research-taxability.json): dealer fee taxed. Round 3 (research-round3.json): electric decal $150 plus $9 processing, from the state fee chart.
 - **Lease:** tax on each monthly payment, 4.225%; local tax added: yes; down payment taxed: yes; trade-in lowers lease tax: not confirmed. Most lessors collect state and local tax on the down payment and each lease payment; a leasing company may instead elect to pay tax on the vehicle when it titles it.  (full detail in LEASES-AND-TRADES.md)
 - **Sources:** [2026 maximum dealer administrative fee](https://dor.mo.gov/resources/official-final-rules/documents/12_CSR_10-26_231_Maximum_Dealer_Administrative_Fee.pdf); [administrative fee statute](https://revisor.mo.gov/main/OneSection.aspx?section=301.558); [state rate, local range, title fee (third-party)](https://carworthit.com/car-sales-tax-calculator/missouri); [local rate by home address, 180-day rule (third-party)](https://sumcompass.com/guides/missouri-vehicle-sales-tax/); [registration by taxable horsepower (third-party)](https://platealmanac.com/missouri/); [tax paid at license office; planned dealer collection (third-party)](https://stateslaws.com/do-you-pay-sales-tax-at-the-dealership-or-dmv-in-missouri/)
 
@@ -918,7 +918,7 @@ States with a record: 46 of 46.
 - **Government fees:**
   - Title fee: $106 (typical, $101 to $116). By EPA combined MPG: $101 (0-19), $106 (20-39), $116 (40+). Electric: $192.
   - Registration fee (new vehicle, 4 years): $272 (typical, $252 to $432). New passenger vehicles register for 4 years at double the 2-year fee. 2-year fees by MPG: $126 (0-19), $136 (20-39), 40+ MPG reported as $216 by most sources and $156 by one. Renewals are 2 years.
-  - Electric vehicle title and registration difference [electric only]: $566 (typical). EV title $192 (vs $106) and EV registration $376 per 2 years = $752 for 4 years (vs $272). EVs enrolled in the OReGO per-mile program pay a lower registration fee instead.
+  - Electric vehicle title and registration difference [electric only]: $446 (typical). Electric title $192 (against $106) and registration $632 for 4 years (against $272). Vehicles in the OReGO per-mile program pay less. Covers 4 years.
   - License plate fee: $26. Two new plates; third-party figure.
   - County registration fee: not included. Multnomah County adds $56 per year of registration ($224 on a 4-year new registration); some other counties also charge a fee.
 - **Note:** Oregon has no sales tax. Dealers owe a 0.5% privilege tax on new vehicles (7,500 miles or less) and may pass it to the buyer. The matching 0.5% vehicle use tax applies only to new vehicles bought out of state.
@@ -930,7 +930,7 @@ States with a record: 46 of 46.
   - 40+ MPG 2-year registration: $216 (most sources) vs $156 (one source); EV $376 per 2 years. These may reflect an HB 3991 supplemental fee that survived Measure 120; not verified on the DMV page.
   - Plate fee $26 is third-party; other county fees (Washington, Clackamas) not confirmed.
   - Status of HB 3991 mandatory road usage charge for EVs (possible 2027-28 start) not confirmed.
-- **Corrected after research:** Third research round (research-taxability.json): dealer fee not taxed.
+- **Corrected after research:** Third research round (research-taxability.json): dealer fee not taxed. Round 3 (research-round3.json): voters rejected the 2026 fee increase, so electric registration is $316 per 2 years, not $376.
 - **Lease:** its own method, 0.5%; local tax added: no; down payment taxed: no; trade-in lowers lease tax: not confirmed. Oregon has no sales tax; the dealer owes a vehicle privilege tax (0.5% in the sources found) on the price of a new car sold to the leasing company, which is usually passed along.  (full detail in LEASES-AND-TRADES.md)
 - **Sources:** [ORS 320.405 privilege tax 0.5%](https://oregon.public.law/statutes/ors_320.405); [Oregon DOJ buying a vehicle (privilege tax pass-through)](https://www.doj.state.or.us/consumer-protection/motor-vehicles/buying-a-vehicle/); [ODOT HB 3991 page (repeals May 2026)](https://www.oregon.gov/odot/Pages/HB3991.aspx); [Oregon DMV vehicle fees](https://www.oregon.gov/odot/dmv/Pages/fees/vehicle.aspx); [Oregon DMV Chapter M fees (07/01/26)](https://www.oregon.gov/odot/dmv/docs/chapter_m.pdf); [ORS 822.043 doc fee cap](https://oregon.public.law/statutes/ors_822.043); [OAR 735-150-0055](https://oregon.public.law/oar_735-150-0055); [Third-party fee summary](https://statefeecalculator.com/vehicle-registration/oregon/); [CarEdge Oregon doc fees](https://caredge.com/fees/in/oregon)
 
@@ -1203,7 +1203,7 @@ States with a record: 46 of 46.
 
 - **Tax:** Wyoming sales tax, 4.0%
 - **Trade-in:** comes off the taxed amount. Trade-in credit assumed; not confirmed in this research.
-- **Dealer fee taxed:** NOT CONFIRMED (left untaxed)  ·  **Destination taxed:** yes
+- **Dealer fee taxed:** yes  ·  **Destination taxed:** yes
 - **Local tax:** yes; typical 1.0%, range 0% to 3.0%.  The shopper types their rate; cards show state tax only.
 - **Dealer documentary fee:** typical $470, no legal limit on record. CarEdge average, November 2026 (97 quotes, 46 dealers). Cap not confirmed either way.
 - **Government fees:**
@@ -1219,6 +1219,6 @@ States with a record: 46 of 46.
   - Trade-in treatment, and whether doc fee and destination are taxed.
   - Title fee $15; any plate fee; doc fee cap and typical amount.
   - HB0145 effective date (EV decal $100 / PHEV $50); HB0030 (2026) on later-year county fee tiers was only seen as introduced.
-- **Corrected after research:** Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Third research round (research-taxability.json): destination charge taxed.
+- **Corrected after research:** Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json). Third research round (research-taxability.json): destination charge taxed. Round 3 (research-round3.json): dealer fee is in the taxed price (county treasurer page).
 - **Lease:** tax on each monthly payment, 4.0%; local tax added: yes; down payment taxed: yes; trade-in lowers lease tax: not confirmed. 4% state sales tax plus county tax applies; sources disagree on whether a lease is taxed on each payment or at registration.  (full detail in LEASES-AND-TRADES.md)
 - **Sources:** [county fee formula and state fee statute](https://law.justia.com/codes/wyoming/2022/title-31/chapter-3/section-31-3-101/); [county fee worked example](https://www.laramiecountywy.gov/County-Government/Elected-Officials/County-Treasurer/Vehicle-Registration); [county fee schedule](https://uintacountywy.gov/467/Fees); [HB0145 enrolled (EV decal)](https://wyoleg.gov/2026/Enroll/HB0145.pdf); [HB0145 signed](https://news.bloombergtax.com/daily-tax-report/wyoming-enacts-law-amending-ev-charging-hybrid-vehicle-tax-laws); [county rates (third party)](https://stripe.com/us/resources/more/wyoming-sales-tax-rate); [July 2026 county rate changes (third party)](https://vehicletaxcalculator.com/wyoming-vehicle-tax-rates-change-july-2026/); [title fee, state fee (third party)](https://carregistrationfee.com/states/wyoming.html)
