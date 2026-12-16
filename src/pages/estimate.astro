@@ -213,6 +213,9 @@ const states = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     f("state").addEventListener("change", () => { try { localStorage.setItem(STATE_KEY, f("state").value); } catch { /* ignore */ } fillCounties(); calc(); });
     // Start on the state the shopper last chose anywhere on the site.
     try { const s = localStorage.getItem(STATE_KEY); if (s && s in STATE_NAMES) f("state").value = s; } catch { /* ignore */ }
+    // A link from the taxes-and-fees page names the state: /estimate?state=GA.
+    const asked = (new URLSearchParams(location.search).get("state") || "").toUpperCase();
+    if (asked in STATE_NAMES) f("state").value = asked;
     fillCounties();
 
     // Fill the rate from the credit range: Experian's average for the range, adjusted for loan length.
