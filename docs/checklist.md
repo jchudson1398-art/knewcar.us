@@ -53,3 +53,11 @@ flagged along the way also goes in `docs/launch-flags.md`.
 | 37 | Tax and fees for all 50 states and DC in the calculator, the model-page card, card payments and My Numbers. | Waiting on Jacob 2026-12-16, on the preview only (Jacob: "when I wake up in the morning, all of the state's taxes are filled in and they're working with the calculator"). Texas, California, Virginia, New York and Florida work as before. The other 45 states and DC run from researched rules in `src/data/state-rules.json`: state rate, trade-in rule, price caps and tiers, added state taxes, title and registration fees, typical dealer fee. Local tax is added only when the shopper enters their rate. Anything research could not confirm shows as "not included", never guessed. Every state is listed for sign-off in `docs/state-taxes/SIGN-OFF.md`; only Texas is signed off, so going live needs Jacob's yes state by state. |
 | 38 | My Numbers asks for the member's state. | Waiting on Jacob 2026-12-16, on the preview only. One picker in step 1; payments and out-the-door prices on cards use it. |
 | 39 | Lease tax and trade-in rules written down for all 50 states and DC. | Waiting on Jacob 2026-12-16 (Jacob: "Make sure to also capture the differences that states calculate for leases and for trades"). `docs/state-taxes/LEASES-AND-TRADES.md`: how each state taxes a lease (each payment, up front on the payments, up front on the full price, or its own way), whether a trade-in lowers the tax on a purchase and on a lease, with sources and what is not confirmed. Research only: nothing from it shows on the site, which has no lease calculator. Purchase trade-in rules are already used by the calculator. |
+
+## Soon to do (not built; reminders so they are not forgotten)
+
+| Item | Note |
+|---|---|
+| Vehicle weight | Jacob 2026-12-16: "Skip the weight, leave it out for now but do not forget." No weight is stored for any car. Some states set registration by weight, and DC sets its tax rate by weight and MPG, so those use typical amounts today. Weight research by model is collected in `docs/state-taxes/weights.json` when it is done; it is not used by the calculator until Jacob says so. |
+| "Lifestyle" lists | Remind Jacob; do not build yet. |
+| Renaming the app plan "Premium+" | Remind Jacob; do not build yet. |
