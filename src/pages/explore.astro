@@ -9,11 +9,13 @@ import { APP_STORE_URL } from "../site";
 const cars = [...CATALOG].sort((a, b) => a.make.localeCompare(b.make) || a.model.localeCompare(b.model));
 const makes = [...new Set(cars.map((c) => c.make))].sort();
 const brands = makes.length;
-// The filter panels (Jacob, 2026-12-16). A brand or a body style is pictured by one of our own catalog photos: the
-// model with the most configurations. No manufacturer logos are used.
+// The filter panels (Jacob, 2026-12-16). A brand is shown by its logo (public/brands, Jacob 2026-12-16: "you need
+// to add the logos not an example car"). A body style is pictured by one of our own catalog photos: the model with the most configurations.
+// The MSRP dial starts at the lowest price we list, rounded down to the thousand (Jacob, 2026-12-16).
+const msrpFloor = Math.floor(Math.min(...CONFIGS.map((c) => c.config.msrp ?? 0).filter((n) => n > 0)) / 1000) * 1000;
 const most = (list: typeof cars) => [...list].sort((a, b) => b.configs - a.configs)[0];
 // The eight brands with the most configurations come first; "View all" shows the rest, A to Z.
-const sized = makes.map((mk) => { const list = cars.filter((c) => c.make === mk); return { name: mk, img: carImage(most(list)), models: list.length, size: list.reduce((n, c) => n + c.configs, 0) }; });
+const sized = makes.map((mk) => { const list = cars.filter((c) => c.make === mk); return { name: mk, img: `/brands/${mk.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.svg`, models: list.length, size: list.reduce((n, c) => n + c.configs, 0) }; });
 const lead = [...sized].sort((a, b) => b.size - a.size).slice(0, 8);
 const brandTiles = [...lead, ...sized.filter((b) => !lead.includes(b))];
 const BODY_NOTES: Record<string, string> = { SUV: "Room to explore", Truck: "Built for more", Sedan: "Everyday comfort", Hatchback: "Small and handy", Minivan: "Room for everyone", Coupe: "Driver focused", Convertible: "Top down", Van: "Space to work" };
@@ -77,7 +79,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
         <div class="garage" data-garage>
           {brandTiles.map((b) => (
             <button type="button" class="tile" data-brand={b.name} aria-pressed="false">
-              <span class="pic"><img src={b.img} alt="" loading="lazy" decoding="async" width="320" height="200" /></span>
+              <span class="logo"><img src={b.img} alt="" loading="lazy" decoding="async" width="96" height="64" /></span>
               <strong>{b.name}</strong><small>{b.models} {b.models === 1 ? "model" : "models"}</small><i class="tick" aria-hidden="true"></i>
             </button>
           ))}
@@ -133,7 +135,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
 
       <div class="fpanel" id="panel-budget" data-panel="budget" hidden>
         <div class="seg small" role="group" aria-label="Budget by"><button type="button" data-budget="msrp" aria-pressed="true">MSRP</button><button type="button" data-budget="pay" aria-pressed="false">Monthly payment</button></div>
-        <div class="gauge" data-gauge></div>
+        <div class="gauge" data-gauge data-floor={msrpFloor}></div>
         <div class="gauge-lock" data-gauge-lock hidden>
           <p>Searching by monthly payment is part of Premium. It uses your My Numbers answers to estimate each car's payment.</p>
           <a class="btn btn-ghost" href="/upgrade">See Premium</a>
@@ -227,6 +229,9 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   [aria-pressed="true"] .pic img { transform: scale(1.06); }
   .tile strong, .bcard strong, .fcard strong { font-size: var(--fs-16); font-weight: var(--fw-label); padding: 0 var(--sp-4); }
   .tile small, .bcard small, .fcard small { font-size: var(--fs-12); color: var(--sub); padding: 0 var(--sp-4); }
+  .tile { text-align: center; justify-items: center; }
+  .tile .logo { display: grid; place-items: center; width: 100%; height: 76px; }
+  .tile .logo img { width: auto; height: auto; max-width: 96px; max-height: 56px; object-fit: contain; }
   .garage { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-12); }
   .garage:not(.all) .tile:nth-child(n + 9) { display: none; }
   .garage:not(.all) .tile[aria-pressed="true"] { display: grid; }
@@ -652,7 +657,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     const gaugeEl = bar.querySelector<HTMLElement>("[data-gauge]")!, gaugeLock = bar.querySelector<HTMLElement>("[data-gauge-lock]")!, gaugeIn = bar.querySelector<HTMLElement>("[data-gauge-in]")!;
     const inLo = bar.querySelector<HTMLInputElement>('[data-in="lo"]')!, inHi = bar.querySelector<HTMLInputElement>('[data-in="hi"]')!;
     const budgetBtns = all<HTMLButtonElement>("[data-budget]");
-    const MSRP = { min: 15000, max: 150000, step: 1000 }, PAY = { min: 200, max: 1500, step: 25 };
+    const MSRP = { min: Number(gaugeEl.dataset.floor) || 20000, max: 150000, step: 1000 }, PAY = { min: 200, max: 1500, step: 25 };
     let mode: "msrp" | "pay" = pmin || pmax ? "pay" : "msrp";
     let gauge: Gauge | undefined, timer = 0;
     function budgetMode(next: "msrp" | "pay") {
