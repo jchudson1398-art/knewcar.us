@@ -4,18 +4,23 @@
 import fs from "node:fs";
 const cat = JSON.parse(fs.readFileSync("src/data/catalog.json", "utf8"));
 const cfg = JSON.parse(fs.readFileSync("src/data/configs.json", "utf8"));
-const mpg = JSON.parse(fs.readFileSync("src/data/mpg.json", "utf8")).configs;
+const MPG = JSON.parse(fs.readFileSync("src/data/mpg.json", "utf8"));
+const BYID = JSON.parse(fs.readFileSync("src/data/mpg-by-id.json", "utf8"));
 
 const LUX = new Set(["Acura", "Audi", "BMW", "Cadillac", "Genesis", "Lexus", "Lincoln", "Mercedes-Benz"]);
 const by = Object.fromEntries(cat.map((m) => [m.key, m]));
 const from = {}, best = {}, kinds = {};
 for (const c of cfg) if (c.msrp > 0) from[c.key] = Math.min(from[c.key] ?? 1e9, c.msrp);
 for (const m of cat) if (!from[m.key] && m.msrpFrom) from[m.key] = m.msrpFrom;
-for (const [k, v] of Object.entries(mpg)) {
-  const key = k.split("|")[0];
-  (kinds[key] ??= new Set()).add(v.kind);
-  if (v.kind === "gas" || v.kind === "hybrid") best[key] = Math.max(best[key] ?? 0, v.combined ?? 0);
-}
+// Fuel economy lives in three places: the exact sticker per configuration, the model's EPA versions, and the
+// lines by configuration id. All three count (Jacob 2026-12-16: every car in the catalog has a rating).
+const note = (key, v) => { if (!v || !v.kind) return; (kinds[key] ??= new Set()).add(v.kind);
+  if ((v.kind === "gas" || v.kind === "hybrid") && v.combined) best[key] = Math.max(best[key] ?? 0, v.combined); };
+for (const [k, v] of Object.entries(MPG.configs)) note(k.split("|")[0], v);
+for (const [k, v] of Object.entries(MPG.estimates ?? {})) note(k.split("|")[0], v);
+for (const [key, m] of Object.entries(MPG.models)) for (const v of m.versions ?? []) note(key, v);
+for (const c of cfg) note(c.key, BYID[c.id]);
+const rated = (m) => kinds[m.key]?.size > 0;
 const drives = (m) => new Set(m.trims.flatMap((t) => t.drive ?? []));
 const awd = (m) => drives(m).has("AWD") || drives(m).has("4WD");
 const CAR = new Set(["Sedan", "Hatchback", "Coupe", "Convertible"]);
@@ -35,7 +40,7 @@ const add = (group, name, line, how, rule, inn, maybe = [], ask = "") => C.push(
 // ---- The 12 Jacob approved ----
 add("Life stage", "Campus Ready", "Small price, small fuel bill, easy to park.", "rule", "Starts under $28,000, is a car or small SUV, and has an EPA rating of 30 MPG combined or better.",
   pick((m) => priced(m) && from[m.key] < 28000 && (best[m.key] ?? 0) >= 30 && m.type !== "Truck"),
-  pick((m) => priced(m) && from[m.key] < 28000 && !best[m.key] && m.type !== "Truck" && m.type !== "Van"), "The maybes are under $28,000 but we hold no EPA rating for them yet (Civic, Elantra, K4 and others). Put them in anyway?");
+  [], "");
 add("Life stage", "The First Set of Keys", "Easy to drive, easy to afford, easy to live with.", "rule", "Starts under $30,000, from a mainstream brand, and is not a truck, van or sports car.",
   pick((m) => priced(m) && from[m.key] < 30000 && !LUX.has(m.make) && !["Truck", "Van", "Coupe", "Convertible"].includes(m.type)),
   k("ford-maverick toyota-gr86 mazda-mx-5-miata"), "Should a first car list include the small Maverick truck or a sports car like the GR86?");
@@ -44,11 +49,17 @@ add("Life stage", "Growing Together", "More room for what matters.", "picked", "
 add("Everyday", "City Limits", "Fits the spot everyone else drove past.", "picked", "The smallest cars and SUVs we list. Length is not in our data, so picked by model.",
   k(`hyundai-venue nissan-kicks chevrolet-trax chevrolet-trailblazer buick-envista buick-encore-gx honda-hr-v hyundai-kona kia-seltos kia-niro kia-ev3 chevrolet-bolt nissan-nissan-leaf toyota-corolla-hatchback toyota-corolla-cross kia-k4-hatchback subaru-impreza mazda-cx-30 mazda-mazda3 volkswagen-golf-gti toyota-prius volkswagen-taos lexus-ux subaru-crosstrek`),
   k("honda-civic toyota-corolla hyundai-elantra kia-k4 nissan-sentra volkswagen-jetta audi-a3 bmw-x1 mercedes-benz-cla-sedan audi-q3 mazda-mx-5-miata toyota-gr86 acura-adx"), "Should compact sedans (Civic, Corolla, Jetta) and small luxury models count as city cars?");
-add("Everyday", "The Daily Grind", "For the miles you drive whether you like it or not.", "rule", "EPA rating of 35 MPG combined or better on at least one version. Electric cars are left out here.",
-  pick((m) => (best[m.key] ?? 0) >= 35), pick((m) => m.fuel === "Electric" && priced(m) && from[m.key] < 45000), "Add electric cars under $45,000 to the commuter list?");
+add("Everyday", "The Daily Grind", "For the miles you drive whether you like it or not.", "rule", "EPA rating of 35 MPG combined or better on at least one version, plus electric cars that start under $45,000.",
+  [...pick((m) => (best[m.key] ?? 0) >= 35), ...pick((m) => m.fuel === "Electric" && priced(m) && from[m.key] < 45000)], [], "");
 add("Everyday", "Out of Office", "For wherever the weekend takes you.", "picked", "Outdoorsy SUVs and trucks with all-wheel or four-wheel drive, from mainstream brands. A plain rule (any SUV or truck with AWD) would pull in about 150 models, so I picked the ones built for this.",
   k(`subaru-outback subaru-forester subaru-crosstrek subaru-ascent ford-bronco-sport ford-bronco honda-passport toyota-rav4 toyota-4runner toyota-land-cruiser toyota-tacoma jeep-wrangler jeep-gladiator jeep-grand-cherokee jeep-cherokee mazda-cx-50 kia-telluride hyundai-santa-fe ford-ranger chevrolet-colorado gmc-canyon nissan-frontier honda-ridgeline ford-maverick hyundai-santa-cruz toyota-bz-woodland subaru-trailseeker`),
-  k("honda-cr-v honda-pilot toyota-sequoia lexus-gx nissan-pathfinder volkswagen-atlas kia-sorento hyundai-palisade nissan-rogue jeep-compass toyota-grand-highlander ford-explorer rivian".replace(" rivian", "")), "Tight list like this, or the wide rule (every SUV and truck with AWD or 4WD)?");
+  [], "");
+// Jacob 2026-12-16: the family SUVs go in by their outdoor trims only ("crv. yes to the trailsport versions but no to others");
+// a model with no outdoor trim goes in whole.
+{ const c = C[C.length - 1]; const OUT = /Wilderness|TrailSport|TRD Pro|Trailhunter|TRD Off|Tremor|Timberline|PRO-4X|Rock Creek|OVERTRAIL|Trailhawk|Woodland|X-Pro|XRT|Peak/i;
+  for (const key of k("honda-cr-v honda-pilot toyota-sequoia lexus-gx nissan-pathfinder volkswagen-atlas kia-sorento hyundai-palisade nissan-rogue jeep-compass toyota-grand-highlander ford-explorer")) {
+    const t = by[key].trims.filter((x) => OUT.test(x.name)); c.in.push(...(t.length ? t.map((x) => `${key}: ${x.name}`) : [key])); }
+  c.rule = "Outdoorsy SUVs and trucks with all-wheel or four-wheel drive. Family SUVs are in by their outdoor trims only (CR-V TrailSport, Pilot TrailSport, Pathfinder Rock Creek and the like); every Passport is in."; }
 add("Driving style", "The Scenic Route", "Because getting there is half the fun.", "picked", "Light, engaging cars for people who like driving. Picked by model.",
   k(`mazda-mx-5-miata toyota-gr86 subaru-brz volkswagen-golf-gti volkswagen-golf-r toyota-gr-corolla hyundai-elantra-n subaru-wrx nissan-nissan-z toyota-gr-supra ford-mustang bmw-2-series bmw-m2 honda-prelude acura-integra volkswagen-jetta-gli`).concat(["honda-civic: Si", "honda-civic: Type R", "mazda-mazda3: 2.5 Turbo Premium Plus"]),
   k("chevrolet-corvette-stingray chevrolet-corvette-grand-sport bmw-4-series bmw-m3 bmw-m4 cadillac-ct5-v-series genesis-g70 audi-rs-3 audi-s3 dodge-charger mercedes-benz-mercedes-amg-gt"), "Keep this to lighter, cheaper driver's cars, or let the big-power ones (Corvette, M3, AMG GT) in too?");
@@ -145,6 +156,12 @@ add("Everyday", "Big, Not Thirsty", "Room for everyone, without the fuel bill.",
   [...new Set([...k("ford-maverick toyota-tundra-i-force-max toyota-tacoma-i-force-max toyota-sienna kia-carnival-mpv-hybrid toyota-grand-highlander toyota-highlander hyundai-palisade-hybrid kia-telluride-hybrid kia-sorento-hybrid kia-sorento-plug-in-hybrid hyundai-santa-fe-hybrid toyota-sequoia")])],
   k("ford-f-150 mazda-cx-90 chrysler-pacifica lexus-tx toyota-tundra toyota-land-cruiser"), "The maybes have a hybrid version I need to confirm in our data.");
 
+// ---- Jacob's calls, 2026-12-16: for these, every maybe goes in ----
+for (const name of ["The First Set of Keys", "Growing Together", "City Limits"]) { const c = C.find((x) => x.name === name); c.in.push(...c.maybe); c.maybe = []; c.ask = ""; }
+const DECIDED = new Set(["Campus Ready", "The First Set of Keys", "Growing Together", "City Limits", "The Daily Grind", "Out of Office"]);
+for (const c of C) c.decided = DECIDED.has(c.name);
+console.log("models with no rating of any kind:", cat.filter((m) => !rated(m)).map((m) => m.key).join(" ") || "none");
+
 // ---- Check every key, then write ----
 const bad = [];
 for (const c of C) for (const x of [...c.in, ...c.maybe]) { const key = x.split(": ")[0]; if (!by[key]) bad.push(`${c.name}: ${x}`); }
@@ -160,6 +177,6 @@ let n = 0;
 for (const c of C) { n++;
   if (n === 1) md += `## Approved: the first 12\n\n`;
   if (n === 13) md += `## 28 more to choose from\n\n`;
-  md += `### ${n}. ${c.name}\n*${c.line}*  \n${c.group} · ${c.how === "rule" ? "By rule" : c.how === "picked" ? "Picked" : "Needs your call"} · ${c.in.length} in${c.maybe.length ? `, ${c.maybe.length} maybe` : ""}\n\n**How:** ${c.rule}\n\n**In:** ${show(c.in)}\n\n${c.maybe.length ? `**Maybe:** ${show(c.maybe)}\n\n` : ""}${c.ask ? `**Your call:** ${c.ask}\n\n` : ""}`; }
+  md += `### ${n}. ${c.name}\n*${c.line}*  \n${c.group} · ${c.how === "rule" ? "By rule" : c.how === "picked" ? "Picked" : "Needs your call"} · ${c.in.length} in${c.maybe.length ? `, ${c.maybe.length} maybe` : ""}\n\n${c.decided ? "**Decided by Jacob.** " : ""}**How:** ${c.rule}\n\n**In:** ${show(c.in)}\n\n${c.maybe.length ? `**Maybe:** ${show(c.maybe)}\n\n` : ""}${c.ask ? `**Your call:** ${c.ask}\n\n` : ""}`; }
 fs.writeFileSync("docs/collections/COLLECTIONS.md", md);
 console.log(C.map((c, i) => `${i + 1}. ${c.name} [${c.how}] ${c.in.length} in / ${c.maybe.length} maybe`).join("\n"));

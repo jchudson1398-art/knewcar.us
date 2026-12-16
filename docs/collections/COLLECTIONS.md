@@ -10,75 +10,51 @@ Worksheet for Jacob, 2026-12-16. Nothing here is on the website yet.
 
 ### 1. Campus Ready
 *Small price, small fuel bill, easy to park.*  
-Life stage · By rule · 15 in, 11 maybe
+Life stage · By rule · 26 in
 
-**How:** Starts under $28,000, is a car or small SUV, and has an EPA rating of 30 MPG combined or better.
+**Decided by Jacob.** **How:** Starts under $28,000, is a car or small SUV, and has an EPA rating of 30 MPG combined or better.
 
-**In:** Buick Envista · Hyundai ELANTRA Hybrid · Hyundai SONATA · Hyundai VENUE · Kia Niro · Kia Seltos · Nissan Altima · Nissan Kicks · Nissan Sentra · Subaru Crosstrek · Toyota Corolla · Toyota Corolla Cross · Toyota Corolla Hatchback · Volkswagen Jetta · Volkswagen Taos
-
-**Maybe:** Buick Encore GX Limited · Chevrolet Bolt · Chevrolet Trax · Honda Civic · Hyundai ELANTRA · Hyundai KONA · Kia K4 · Kia K4 Hatchback · Mazda CX-30 · Mazda Mazda3 · Subaru Impreza
-
-**Your call:** The maybes are under $28,000 but we hold no EPA rating for them yet (Civic, Elantra, K4 and others). Put them in anyway?
+**In:** Buick Encore GX · Buick Encore GX Limited · Buick Envista · Chevrolet Trailblazer · Chevrolet Trax · Honda Civic · Hyundai ELANTRA · Hyundai ELANTRA Hybrid · Hyundai KONA · Hyundai SONATA · Hyundai VENUE · Kia K4 · Kia K4 Hatchback · Kia K5 · Kia Niro · Kia Seltos · Mazda Mazda3 · Nissan Altima · Nissan Kicks · Nissan Sentra · Subaru Crosstrek · Toyota Corolla · Toyota Corolla Cross · Toyota Corolla Hatchback · Volkswagen Jetta · Volkswagen Taos
 
 ### 2. The First Set of Keys
 *Easy to drive, easy to afford, easy to live with.*  
-Life stage · By rule · 45 in, 3 maybe
+Life stage · By rule · 48 in
 
-**How:** Starts under $30,000, from a mainstream brand, and is not a truck, van or sports car.
+**Decided by Jacob.** **How:** Starts under $30,000, from a mainstream brand, and is not a truck, van or sports car.
 
-**In:** Buick Encore GX · Buick Encore GX Limited · Buick Envista · Chevrolet Bolt · Chevrolet Equinox · Chevrolet Trailblazer · Chevrolet Trax · Honda Accord · Honda Civic · Honda HR-V · Hyundai ELANTRA · Hyundai ELANTRA Hybrid · Hyundai KONA · Hyundai SANTA CRUZ · Hyundai SONATA · Hyundai TUCSON · Hyundai VENUE · Jeep Compass · Kia EV3 · Kia K4 · Kia K4 Hatchback · Kia K5 · Kia Niro · Kia Seltos · Kia Sportage · Mazda CX-30 · Mazda CX-5 · Mazda CX-50 · Mazda Mazda3 · Nissan Altima · Nissan Kicks · Nissan LEAF · Nissan Rogue · Nissan Sentra · Subaru Crosstrek · Subaru Forester · Subaru Impreza · Toyota Camry · Toyota Corolla · Toyota Corolla Cross · Toyota Corolla Cross Hybrid · Toyota Corolla Hatchback · Toyota Prius · Volkswagen Jetta · Volkswagen Taos
-
-**Maybe:** Ford Maverick · Toyota GR86 · Mazda MX-5 Miata
-
-**Your call:** Should a first car list include the small Maverick truck or a sports car like the GR86?
+**In:** Buick Encore GX · Buick Encore GX Limited · Buick Envista · Chevrolet Bolt · Chevrolet Equinox · Chevrolet Trailblazer · Chevrolet Trax · Honda Accord · Honda Civic · Honda HR-V · Hyundai ELANTRA · Hyundai ELANTRA Hybrid · Hyundai KONA · Hyundai SANTA CRUZ · Hyundai SONATA · Hyundai TUCSON · Hyundai VENUE · Jeep Compass · Kia EV3 · Kia K4 · Kia K4 Hatchback · Kia K5 · Kia Niro · Kia Seltos · Kia Sportage · Mazda CX-30 · Mazda CX-5 · Mazda CX-50 · Mazda Mazda3 · Nissan Altima · Nissan Kicks · Nissan LEAF · Nissan Rogue · Nissan Sentra · Subaru Crosstrek · Subaru Forester · Subaru Impreza · Toyota Camry · Toyota Corolla · Toyota Corolla Cross · Toyota Corolla Cross Hybrid · Toyota Corolla Hatchback · Toyota Prius · Volkswagen Jetta · Volkswagen Taos · Ford Maverick · Toyota GR86 · Mazda MX-5 Miata
 
 ### 3. Growing Together
 *More room for what matters.*  
-Life stage · Picked · 36 in, 23 maybe
+Life stage · Picked · 59 in
 
-**How:** Three-row SUVs and minivans from mainstream brands. Seat count is not in our data yet, so I picked these by model and each one needs a check before it is public.
+**Decided by Jacob.** **How:** Three-row SUVs and minivans from mainstream brands. Seat count is not in our data yet, so I picked these by model and each one needs a check before it is public.
 
-**In:** Chevrolet Traverse · Chevrolet Tahoe · Chevrolet Suburban · Chrysler Pacifica · Chrysler Voyager · Dodge Durango · Ford Expedition · Ford Explorer · GMC Acadia · GMC Yukon · GMC Yukon XL · Honda Odyssey · Honda Pilot · Hyundai PALISADE · Hyundai PALISADE Hybrid · Hyundai SANTA FE · Hyundai SANTA FE Hybrid · Hyundai IONIQ 9 · Kia Carnival MPV · Kia Carnival MPV Hybrid · Kia EV9 · Kia Sorento · Kia Sorento Hybrid · Kia Sorento Plug-in Hybrid · Kia Telluride · Kia Telluride Hybrid · Mazda CX-90 · Nissan Armada · Nissan Pathfinder · Subaru Ascent · Toyota Grand Highlander · Toyota Highlander · Toyota Sequoia · Toyota Sienna · Volkswagen Atlas · Buick Enclave
-
-**Maybe:** Acura MDX · Audi Q7 · Audi Q9 · BMW X7 · Cadillac ESCALADE · Cadillac ESCALADE ESV · Cadillac ESCALADE IQ · Cadillac ESCALADE IQL · Cadillac VISTIQ · Lexus GX · Lexus LX · Lexus TX · Lexus TZ · Lincoln Aviator · Lincoln Navigator · Mercedes-Benz GLS SUV · Jeep Grand Wagoneer · Jeep Grand Cherokee · Toyota 4Runner · Mercedes-Benz GLB SUV · Mercedes-Benz GLE SUV · Genesis GV80 · Volkswagen Tiguan
-
-**Your call:** The maybes are luxury three-rows, plus models where the third row is an option or only on one version. Keep this list mainstream only?
+**In:** Chevrolet Traverse · Chevrolet Tahoe · Chevrolet Suburban · Chrysler Pacifica · Chrysler Voyager · Dodge Durango · Ford Expedition · Ford Explorer · GMC Acadia · GMC Yukon · GMC Yukon XL · Honda Odyssey · Honda Pilot · Hyundai PALISADE · Hyundai PALISADE Hybrid · Hyundai SANTA FE · Hyundai SANTA FE Hybrid · Hyundai IONIQ 9 · Kia Carnival MPV · Kia Carnival MPV Hybrid · Kia EV9 · Kia Sorento · Kia Sorento Hybrid · Kia Sorento Plug-in Hybrid · Kia Telluride · Kia Telluride Hybrid · Mazda CX-90 · Nissan Armada · Nissan Pathfinder · Subaru Ascent · Toyota Grand Highlander · Toyota Highlander · Toyota Sequoia · Toyota Sienna · Volkswagen Atlas · Buick Enclave · Acura MDX · Audi Q7 · Audi Q9 · BMW X7 · Cadillac ESCALADE · Cadillac ESCALADE ESV · Cadillac ESCALADE IQ · Cadillac ESCALADE IQL · Cadillac VISTIQ · Lexus GX · Lexus LX · Lexus TX · Lexus TZ · Lincoln Aviator · Lincoln Navigator · Mercedes-Benz GLS SUV · Jeep Grand Wagoneer · Jeep Grand Cherokee · Toyota 4Runner · Mercedes-Benz GLB SUV · Mercedes-Benz GLE SUV · Genesis GV80 · Volkswagen Tiguan
 
 ### 4. City Limits
 *Fits the spot everyone else drove past.*  
-Everyday · Picked · 24 in, 13 maybe
+Everyday · Picked · 37 in
 
-**How:** The smallest cars and SUVs we list. Length is not in our data, so picked by model.
+**Decided by Jacob.** **How:** The smallest cars and SUVs we list. Length is not in our data, so picked by model.
 
-**In:** Hyundai VENUE · Nissan Kicks · Chevrolet Trax · Chevrolet Trailblazer · Buick Envista · Buick Encore GX · Honda HR-V · Hyundai KONA · Kia Seltos · Kia Niro · Kia EV3 · Chevrolet Bolt · Nissan LEAF · Toyota Corolla Hatchback · Toyota Corolla Cross · Kia K4 Hatchback · Subaru Impreza · Mazda CX-30 · Mazda Mazda3 · Volkswagen Golf GTI · Toyota Prius · Volkswagen Taos · Lexus UX · Subaru Crosstrek
-
-**Maybe:** Honda Civic · Toyota Corolla · Hyundai ELANTRA · Kia K4 · Nissan Sentra · Volkswagen Jetta · Audi A3 · BMW X1 · Mercedes-Benz CLA Sedan · Audi Q3 · Mazda MX-5 Miata · Toyota GR86 · Acura ADX
-
-**Your call:** Should compact sedans (Civic, Corolla, Jetta) and small luxury models count as city cars?
+**In:** Hyundai VENUE · Nissan Kicks · Chevrolet Trax · Chevrolet Trailblazer · Buick Envista · Buick Encore GX · Honda HR-V · Hyundai KONA · Kia Seltos · Kia Niro · Kia EV3 · Chevrolet Bolt · Nissan LEAF · Toyota Corolla Hatchback · Toyota Corolla Cross · Kia K4 Hatchback · Subaru Impreza · Mazda CX-30 · Mazda Mazda3 · Volkswagen Golf GTI · Toyota Prius · Volkswagen Taos · Lexus UX · Subaru Crosstrek · Honda Civic · Toyota Corolla · Hyundai ELANTRA · Kia K4 · Nissan Sentra · Volkswagen Jetta · Audi A3 · BMW X1 · Mercedes-Benz CLA Sedan · Audi Q3 · Mazda MX-5 Miata · Toyota GR86 · Acura ADX
 
 ### 5. The Daily Grind
 *For the miles you drive whether you like it or not.*  
-Everyday · By rule · 27 in, 17 maybe
+Everyday · By rule · 52 in
 
-**How:** EPA rating of 35 MPG combined or better on at least one version. Electric cars are left out here.
+**Decided by Jacob.** **How:** EPA rating of 35 MPG combined or better on at least one version, plus electric cars that start under $45,000.
 
-**In:** Honda Accord · Honda CR-V · Honda Prelude · Hyundai ELANTRA Hybrid · Hyundai SANTA FE Hybrid · Hyundai SONATA · Hyundai TUCSON Hybrid · Jeep Cherokee · Kia Niro · Kia Sorento Hybrid · Kia Sportage Hybrid · Lexus ES · Lexus NX · Lexus UX · Mazda CX-50 · Subaru Crosstrek · Subaru Forester · Toyota Camry · Toyota Corolla · Toyota Corolla Cross · Toyota Corolla Cross Hybrid · Toyota Corolla Hatchback · Toyota Grand Highlander · Toyota Prius · Toyota RAV4 · Toyota Sienna · Toyota Crown Signia
-
-**Maybe:** Chevrolet Blazer EV · Chevrolet Bolt · Chevrolet Equinox EV · Ford Mustang Mach-E · Honda Prologue · Hyundai IONIQ 5 · Kia EV3 · Kia EV6 · Kia Niro EV · Nissan LEAF · Subaru Solterra · Subaru Trailseeker · Subaru Uncharted · Tesla Model 3 · Tesla Model Y · Toyota C-HR · Toyota bZ
-
-**Your call:** Add electric cars under $45,000 to the commuter list?
+**In:** Ford Maverick · Honda Accord · Honda CR-V · Honda Civic · Honda Prelude · Hyundai ELANTRA · Hyundai ELANTRA Hybrid · Hyundai SANTA FE Hybrid · Hyundai SONATA · Hyundai TUCSON Hybrid · Jeep Cherokee · Kia Niro · Kia Seltos · Kia Sorento Hybrid · Kia Sportage Hybrid · Kia Telluride Hybrid · Lexus ES · Lexus NX · Lexus RX · Lexus UX · Mazda CX-50 · Subaru Crosstrek · Subaru Forester · Toyota Camry · Toyota Corolla · Toyota Corolla Cross · Toyota Corolla Cross Hybrid · Toyota Corolla Hatchback · Toyota Grand Highlander · Toyota Highlander · Toyota Prius · Toyota RAV4 · Toyota Sienna · Toyota Crown · Toyota Crown Signia · Chevrolet Blazer EV · Chevrolet Bolt · Chevrolet Equinox EV · Ford Mustang Mach-E · Honda Prologue · Hyundai IONIQ 5 · Kia EV3 · Kia EV6 · Kia Niro EV · Nissan LEAF · Subaru Solterra · Subaru Trailseeker · Subaru Uncharted · Tesla Model 3 · Tesla Model Y · Toyota C-HR · Toyota bZ
 
 ### 6. Out of Office
 *For wherever the weekend takes you.*  
-Everyday · Picked · 27 in, 12 maybe
+Everyday · Picked · 40 in
 
-**How:** Outdoorsy SUVs and trucks with all-wheel or four-wheel drive, from mainstream brands. A plain rule (any SUV or truck with AWD) would pull in about 150 models, so I picked the ones built for this.
+**Decided by Jacob.** **How:** Outdoorsy SUVs and trucks with all-wheel or four-wheel drive. Family SUVs are in by their outdoor trims only (CR-V TrailSport, Pilot TrailSport, Pathfinder Rock Creek and the like); every Passport is in.
 
-**In:** Subaru Outback · Subaru Forester · Subaru Crosstrek · Subaru Ascent · Ford Bronco Sport · Ford Bronco · Honda Passport · Toyota RAV4 · Toyota 4Runner · Toyota Land Cruiser · Toyota Tacoma · Jeep Wrangler · Jeep Gladiator · Jeep Grand Cherokee · Jeep Cherokee · Mazda CX-50 · Kia Telluride · Hyundai SANTA FE · Ford Ranger · Chevrolet Colorado · GMC Canyon · Nissan Frontier · Honda Ridgeline · Ford Maverick · Hyundai SANTA CRUZ · Toyota bZ Woodland · Subaru Trailseeker
-
-**Maybe:** Honda CR-V · Honda Pilot · Toyota Sequoia · Lexus GX · Nissan Pathfinder · Volkswagen Atlas · Kia Sorento · Hyundai PALISADE · Nissan Rogue · Jeep Compass · Toyota Grand Highlander · Ford Explorer
-
-**Your call:** Tight list like this, or the wide rule (every SUV and truck with AWD or 4WD)?
+**In:** Subaru Outback · Subaru Forester · Subaru Crosstrek · Subaru Ascent · Ford Bronco Sport · Ford Bronco · Honda Passport · Toyota RAV4 · Toyota 4Runner · Toyota Land Cruiser · Toyota Tacoma · Jeep Wrangler · Jeep Gladiator · Jeep Grand Cherokee · Jeep Cherokee · Mazda CX-50 · Kia Telluride · Hyundai SANTA FE · Ford Ranger · Chevrolet Colorado · GMC Canyon · Nissan Frontier · Honda Ridgeline · Ford Maverick · Hyundai SANTA CRUZ · Toyota bZ Woodland · Subaru Trailseeker · Honda CR-V (TrailSport Hybrid) · Honda Pilot (TrailSport) · Toyota Sequoia (TRD Pro) · Lexus GX (GX 550 OVERTRAIL, GX 550 OVERTRAIL+) · Nissan Pathfinder (Rock Creek 4WD) · Volkswagen Atlas · Kia Sorento (X-Pro SX Prestige AWD) · Hyundai PALISADE (XRT PRO) · Nissan Rogue (Rock Creek Intelligent AWD) · Jeep Compass (Trailhawk 4x4) · Toyota Grand Highlander · Ford Explorer (Tremor)
 
 ### 7. The Scenic Route
 *Because getting there is half the fun.*  
@@ -324,11 +300,11 @@ Budget · By rule · 20 in
 
 ### 28. Less Time at the Pump
 *The highest MPG numbers we list.*  
-Budget · By rule · 16 in
+Budget · By rule · 19 in
 
 **How:** EPA rating of 40 MPG combined or better. Not electric, not plug-in.
 
-**In:** Honda Accord · Honda CR-V · Honda Prelude · Hyundai ELANTRA Hybrid · Hyundai SONATA · Kia Niro · Kia Sportage Hybrid · Lexus ES · Lexus NX · Lexus UX · Toyota Camry · Toyota Corolla · Toyota Corolla Cross · Toyota Corolla Cross Hybrid · Toyota Prius · Toyota RAV4
+**In:** Honda Accord · Honda CR-V · Honda Civic · Honda Prelude · Hyundai ELANTRA Hybrid · Hyundai SONATA · Kia Niro · Kia Seltos · Kia Sportage Hybrid · Lexus ES · Lexus NX · Lexus UX · Toyota Camry · Toyota Corolla · Toyota Corolla Cross · Toyota Corolla Cross Hybrid · Toyota Prius · Toyota RAV4 · Toyota Crown
 
 **Your call:** This is the top end of The Daily Grind (35+). Keep both, or one list?
 
@@ -426,13 +402,13 @@ Unconventional · By rule · 41 in
 
 ### 37. Best of Both
 *Electric for the errands, gas for the road trip.*  
-Everyday · By rule · 7 in, 9 maybe
+Everyday · By rule · 11 in, 7 maybe
 
 **How:** Every plug-in hybrid we list.
 
-**In:** BMW XM · Hyundai TUCSON Plug-in Hybrid · Kia Sorento Plug-in Hybrid · Kia Sportage Plug-in Hybrid · Nissan Rogue Plug-in Hybrid · Toyota Prius Plug-in Hybrid · Toyota RAV4 Plug-in Hybrid
+**In:** BMW 5 Series · BMW 7 Series · BMW M5 · BMW X5 · BMW XM · Hyundai TUCSON Plug-in Hybrid · Kia Sorento Plug-in Hybrid · Kia Sportage Plug-in Hybrid · Nissan Rogue Plug-in Hybrid · Toyota Prius Plug-in Hybrid · Toyota RAV4 Plug-in Hybrid
 
-**Maybe:** Mazda CX-90 · Mazda CX-70 · Jeep Wrangler · Jeep Grand Cherokee · BMW 5 Series · BMW X5 · Lexus NX · Lexus RX · Lexus TX
+**Maybe:** Mazda CX-90 · Mazda CX-70 · Jeep Wrangler · Jeep Grand Cherokee · Lexus NX · Lexus RX · Lexus TX
 
 **Your call:** The maybes are models I believe have a plug-in version that our EPA data does not tag yet. I can check each.
 
