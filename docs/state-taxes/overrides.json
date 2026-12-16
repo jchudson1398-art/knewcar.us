@@ -1,0 +1,180 @@
+{
+ "AK": {
+  "why": "No state tax, so the trade-in rule is moot; the research left it blank. Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json).",
+  "tax.tradeIn": "none",
+  "tax.label": "Alaska state sales tax",
+  "docFee.typicalDollars": 257,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge average, July 2026 (62 quotes, 22 dealers); index page shows $262. No cap per third-party table; not officially confirmed."
+ },
+ "MT": {
+  "why": "Shorter label for the row. Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json).",
+  "tax.label": "Montana sales tax",
+  "docFee.typicalDollars": 341,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge average, July 2026; other CarEdge pages show $299 to $360 on small samples. Cap not confirmed either way."
+ },
+ "NH": {
+  "why": "Shorter label for the row. Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json).",
+  "tax.label": "New Hampshire sales tax",
+  "docFee.typicalDollars": 613,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge average, November 2026 (463 quotes, 116 dealers). Cap not confirmed either way."
+ },
+ "HI": {
+  "why": "The research found every county adds the same 0.5% surcharge, so it is folded into the rate (4% + 0.5%) instead of asking the shopper for a local rate. Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json).",
+  "tax.stateRate": 4.5,
+  "tax.label": "Hawaii general excise tax with county surcharge",
+  "tax.local.applies": false,
+  "tax.local.note": "The 0.5% county surcharge is already in the rate.",
+  "docFee.typicalDollars": 486,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge average, July 2026 (238 quotes); an undated CarEdge page shows $395. Cap not confirmed either way."
+ },
+ "TN": {
+  "why": "The single article tax is 2.75% of the price between $1,600 and $3,200 only, so it is a fixed $44 on any new car; local tax applies to the first $1,600 only.",
+  "surcharge:State single article": {
+   "label": "State single article tax (2.75% of the price from $1,600 to $3,200)",
+   "flatDollars": 44,
+   "priceOverDollars": 3200
+  },
+  "tax.local.capBasisDollars": 1600
+ },
+ "AR": {
+  "why": "Local tax applies only to the first $2,500 (research note).",
+  "tax.local.capBasisDollars": 2500
+ },
+ "WA": {
+  "why": "The luxury tax is on the part of the price over the line and is not reduced by a trade-in; the 0.5% motor vehicle tax applies at any price. The Sound Transit tax applies only inside its district, so it is listed, not added.",
+  "surcharge:Luxury": {
+   "onExcess": true,
+   "beforeTradeIn": true
+  },
+  "surcharge:Motor vehicle": {
+   "priceOverDollars": null
+  },
+  "fee:Regional Transit": {
+   "kind": "notIncluded",
+   "note": "Only inside the Sound Transit district (parts of King, Pierce and Snohomish counties): about 1.1% of MSRP a year."
+  }
+ },
+ "NJ": {
+  "why": "Zero-emission vehicles are exempt from the surcharge (research note). The $45,000 test is on the price before trade-in (second research round).",
+  "surcharge:Luxury": {
+   "evExempt": true,
+   "beforeTradeIn": true
+  }
+ },
+ "NM": {
+  "why": "The new electric and plug-in hybrid fees start January 1, 2027, so they are listed, not added, until then.",
+  "fee:Electric vehicle fee": {
+   "kind": "notIncluded",
+   "note": "Starts January 1, 2027 at $70 a year."
+  },
+  "fee:Plug-in hybrid fee": {
+   "kind": "notIncluded",
+   "note": "Starts January 1, 2027 at $35 a year."
+  }
+ },
+ "MN": {
+  "why": "The surcharges have minimums (research note).",
+  "fee:Electric vehicle surcharge": {
+   "min": 150
+  },
+  "fee:Plug-in hybrid surcharge": {
+   "min": 75
+  }
+ },
+ "DC": {
+  "why": "The real rate depends on weight and city MPG, which the site does not have for every car; the middle of the table is used and marked as an estimate. Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json).",
+  "confidence": "low",
+  "tax.label": "DC vehicle excise tax (typical; set by weight and MPG)",
+  "docFee.typicalDollars": 800,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge figure, August 2026, based on ONE quote from one dealer: low confidence. No cap per CarEdge."
+ },
+ "AL": {
+  "docFee.typicalDollars": 702,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge doc-fee page average (149 dealers, undated); other CarEdge snapshots $572 (Jul 2026) and $688 (Aug 2026). No cap per CarEdge.",
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json)."
+ },
+ "CT": {
+  "docFee.typicalDollars": 759,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge average, November 2026 (1,179 quotes, 290 dealers). Cap: third-party sources conflict (most say none); not confirmed.",
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json)."
+ },
+ "KY": {
+  "docFee.typicalDollars": 587,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge average (141 dealers); 2026 snapshots $584 to $598. No cap per two third-party sources.",
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json)."
+ },
+ "ME": {
+  "docFee.typicalDollars": 551,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge average, October 2026 (205 quotes). No cap per one third-party source.",
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json)."
+ },
+ "NC": {
+  "docFee.typicalDollars": 751,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge average, October 2026 (3,025 quotes, 671 dealers). No cap per CarEdge and CarWhere.",
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json)."
+ },
+ "ND": {
+  "docFee.typicalDollars": 293,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge average, November 2026 (93 quotes, 48 dealers); older pages $299 to $314. Cap not confirmed either way.",
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json)."
+ },
+ "OK": {
+  "docFee.typicalDollars": 535,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge average (616 quotes, 132 dealers). No cap per third-party guide.",
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json)."
+ },
+ "SD": {
+  "docFee.typicalDollars": 286,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge average; snapshots range $283 to $313 on small samples. Cap not confirmed either way.",
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json)."
+ },
+ "UT": {
+  "docFee.typicalDollars": 447,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge average, October 2026 (995 quotes, 305 dealers). One third-party site claims a $299 cap, which the observed average contradicts; treated as unconfirmed, no cap recorded.",
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json)."
+ },
+ "VT": {
+  "docFee.typicalDollars": 553,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge average, November 2026 (193 quotes, 62 dealers). No cap per CarWhere.",
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json)."
+ },
+ "WV": {
+  "docFee.typicalDollars": 529,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge average, September 2026 (203 quotes, 88 dealers). Cap not confirmed either way.",
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json)."
+ },
+ "WY": {
+  "docFee.typicalDollars": 470,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge average, November 2026 (97 quotes, 46 dealers). Cap not confirmed either way.",
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json)."
+ },
+ "GA": {
+  "docFee.typicalDollars": 769,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge average, August 2026 (3,088 quotes); index page shows $800. No cap per CarEdge.",
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json)."
+ },
+ "NE": {
+  "docFee.typicalDollars": 330,
+  "docFee.capDollars": null,
+  "docFee.note": "CarEdge average, August 2026 (173 quotes, 43 dealers); undated page shows $372. Cap not confirmed either way.",
+  "why": "Typical dealer fee added from a second research round (average of dealer quotes; see research-docfees.json)."
+ }
+}

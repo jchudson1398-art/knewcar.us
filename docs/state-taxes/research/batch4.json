@@ -1,0 +1,701 @@
+[
+ {
+  "code": "MD",
+  "name": "Maryland",
+  "tax": {
+   "label": "Maryland vehicle excise (titling) tax",
+   "stateRate": 6.5,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in allowance on a non-leased vehicle comes off the taxed price; dealer discounts also reduce it.",
+   "docFeeTaxed": true,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "No county or city tax on vehicle purchases."
+   },
+   "note": "Rate rose from 6% to 6.5% on July 1, 2025. Charged on the dealer-certified price including the dealer processing charge, less trade-in allowance; collected at titling (the dealer normally handles it)."
+  },
+  "fees": [
+   {
+    "label": "Certificate of title fee",
+    "kind": "flat",
+    "amount": 200,
+    "note": "Doubled from $100 on July 1, 2025 (HB 352)."
+   },
+   {
+    "label": "Registration fee (Class A passenger)",
+    "kind": "typical",
+    "amount": 251,
+    "low": 241,
+    "high": 383,
+    "period": "2 years",
+    "note": "By shipping weight. MVA annual amounts effective Sept 1, 2025, including the $40/yr EMS surcharge: $120.50 up to 3,500 lb, $125.50 for 3,501-3,700 lb, $191.50 over 3,700 lb; figures here are two years of those. MVA announced final adjustments from July 1, 2026 that were not retrieved, so current amounts may be somewhat higher."
+   },
+   {
+    "label": "New tire fee and tire recycling fee",
+    "kind": "typical",
+    "amount": 24,
+    "low": 24,
+    "high": 30,
+    "note": "From Jan 1, 2026: $5.00 new tire fee plus $1.00 recycling fee per tire, including tires sold on a new vehicle (4 tires, 5 with a full spare)."
+   },
+   {
+    "label": "Zero-emission vehicle surcharge",
+    "kind": "flat",
+    "amount": 125,
+    "evOnly": true,
+    "annual": true,
+    "note": "Since July 1, 2025, collected with registration (so $250 on a two-year registration)."
+   },
+   {
+    "label": "Plug-in hybrid surcharge",
+    "kind": "flat",
+    "amount": 100,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Plug-in hybrids only; collected with registration."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 800,
+   "capDollars": 800,
+   "note": "Dealer processing charge capped at $800 since July 1, 2024 (SB 362); taxable. Most dealers are believed to charge at or near the cap (not confirmed). A January 2026 MVA bulletin mentions an increase in dealer processing fees; no amount above $800 was found."
+  },
+  "notes": [
+   "Maryland has no yearly property tax on cars, but the one-time 6.5% excise tax and $200 title fee are due at purchase.",
+   "If you finance, a lien recording fee applies (reported as $40 by third-party sites)."
+  ],
+  "sources": [
+   {
+    "what": "6.5% excise tax from July 1, 2025",
+    "url": "https://mva.maryland.gov/title-registration/fees-payment-options/excise-tax"
+   },
+   {
+    "what": "taxable price: processing charge included, trade-in deducted",
+    "url": "https://mva.maryland.gov/your-mva-guide/businesses/bulletins-businesses/taxable-price"
+   },
+   {
+    "what": "title fee $200, $40 surcharge, registration changes, $800 processing fee",
+    "url": "https://mva.maryland.gov/your-mva-guide/businesses/bulletins-businesses/new-vehicle-registration-fees-and-term"
+   },
+   {
+    "what": "MVA fee listing (registration by weight)",
+    "url": "https://mva.maryland.gov/fees-payment-options"
+   },
+   {
+    "what": "HB 352 fiscal note",
+    "url": "https://mgaleg.maryland.gov/2025RS/fnotes/bil_0002/hb0352.pdf"
+   },
+   {
+    "what": "EV/PHEV surcharge",
+    "url": "https://mva.maryland.gov/your-mva-guide/businesses/bulletins-businesses/annual-surcharge-certain-electric-vehicles-payment-schedule-vehicle-registration-fees-and-certain"
+   },
+   {
+    "what": "EV surcharge amounts",
+    "url": "https://afdc.energy.gov/laws/13482"
+   },
+   {
+    "what": "tire fees from Jan 1, 2026",
+    "url": "https://www.marylandcomptroller.gov/legal-library/tb-61-dec-19-2025.html"
+   },
+   {
+    "what": "processing charge statute",
+    "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtr/15-311.1.pdf"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Registration amounts after the July 1, 2026 'final adjustments' were not retrieved; figures are the Sept 2025 MVA schedule, and one news report gives different two-year totals ($221/$241/$323).",
+   "Whether new-vehicle registration is always two years was not confirmed.",
+   "Whether the destination charge is in the taxed price (expected yes, as part of the certified price) was not confirmed.",
+   "Lien fee $40 is from third-party sites only.",
+   "Whether the dealer processing cap rose above $800 in 2026 (January 2026 MVA bulletin; Chapter 118 of 2026 effective Oct 1, 2026 touches the charge)."
+  ]
+ },
+ {
+  "code": "MA",
+  "name": "Massachusetts",
+  "tax": {
+   "label": "Massachusetts motor vehicle sales tax",
+   "stateRate": 6.25,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in credit applies when buying from a dealer registered in Massachusetts.",
+   "docFeeTaxed": true,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "No local sales tax on vehicles."
+   },
+   "note": "6.25% of the price after trade-in. Separately stated dealer document and title preparation fees are taxed (DOR Directive 14-1)."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 75,
+    "note": ""
+   },
+   {
+    "label": "Registration fee (standard passenger plate)",
+    "kind": "flat",
+    "amount": 60,
+    "period": "2 years",
+    "note": "Varies by plate type; $60 for two years is the standard passenger figure reported by third-party guides."
+   },
+   {
+    "label": "Safety and emissions inspection",
+    "kind": "flat",
+    "amount": 35,
+    "annual": true,
+    "note": "Required within 7 days of registration; paid to the inspection station, not at the dealer."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 554,
+   "capDollars": null,
+   "note": "No legal cap. CarEdge average $554 (Sept 2026 sample); bill H.3690 to cap at $400 is still in committee."
+  },
+  "notes": [
+   "Massachusetts cities and towns bill a yearly motor vehicle excise (commonly stated as $25 per $1,000 of valuation); it is billed after registration and is not part of the purchase."
+  ],
+  "sources": [
+   {
+    "what": "6.25% rate and dealer sales",
+    "url": "https://www.mass.gov/guides/motor-vehicle-and-trailer-sales-and-use-tax"
+   },
+   {
+    "what": "doc/title prep fees taxable",
+    "url": "https://www.mass.gov/directive/directive-14-1-document-and-title-preparation-fees-charged-by-motor-vehicle-dealers"
+   },
+   {
+    "what": "trade-in deduction",
+    "url": "https://www.mass.gov/directive/directive-02-4-calculation-of-trade-in-allowance-on-purchase-of-a-motor-vehicle"
+   },
+   {
+    "what": "title fee $75, registration varies by plate",
+    "url": "https://www.mass.gov/how-to/apply-for-a-registration-and-title-for-a-vehicle-purchased-from-a-dealer"
+   },
+   {
+    "what": "RMV schedule of fees (not opened)",
+    "url": "https://www.mass.gov/doc/rmv-schedule-of-fees/download"
+   },
+   {
+    "what": "$60 two-year registration (third-party)",
+    "url": "https://carregistrationfee.com/states/massachusetts.html"
+   },
+   {
+    "what": "doc fee average (third-party)",
+    "url": "https://caredge.com/reports/states/massachusetts"
+   },
+   {
+    "what": "doc fee bill",
+    "url": "https://malegislature.gov/Bills/194/H3690"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "$60 two-year registration and $35 inspection come from third-party sites; the official RMV schedule could not be opened.",
+   "Whether the destination charge is taxed (expected yes as part of the sales price) was not confirmed.",
+   "Plate fee and any electric-vehicle fee were not confirmed (none found).",
+   "Annual excise rate of $25 per $1,000 was not checked against a source in this session."
+  ]
+ },
+ {
+  "code": "MI",
+  "name": "Michigan",
+  "tax": {
+   "label": "Michigan sales tax",
+   "stateRate": 6.0,
+   "evStateRate": null,
+   "tradeIn": "cap",
+   "tradeInCapDollars": 12000,
+   "tradeInNote": "Trade-in credit limited to $12,000 of trade-in value in 2026; rises to $13,000 in 2027, $14,000 in 2028, unlimited from 2029.",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "Michigan has no local sales taxes."
+   },
+   "note": "6% on the price less the capped trade-in credit."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 15,
+    "note": ""
+   },
+   {
+    "label": "Registration (license plate) fee",
+    "kind": "typical",
+    "amount": 238,
+    "low": 150,
+    "high": 420,
+    "period": "1 year",
+    "note": "Based on the MSRP when first titled: third-party calculators show about $178 at $30,000 and about $210 at $35,000, i.e. roughly $6 more per $1,000 of MSRP (about 0.6%). The typical figure assumes a $40,000 MSRP. The Secretary of State makes the final calculation."
+   },
+   {
+    "label": "License plate fee",
+    "kind": "flat",
+    "amount": 5,
+    "note": "New standard plate; third-party figure."
+   },
+   {
+    "label": "Electric vehicle fee",
+    "kind": "flat",
+    "amount": 267,
+    "evOnly": true,
+    "annual": true,
+    "note": "2026 amount for passenger EVs, up from $160 in 2025 (tied to the fuel tax under 2025 PA 17-20); added to regular registration."
+   },
+   {
+    "label": "Plug-in hybrid fee",
+    "kind": "flat",
+    "amount": 113,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Plug-in hybrids only; 2026 amount, up from $60."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 280,
+   "capDollars": 280,
+   "note": "Capped at the lesser of $280 or 5% of the cash price (DIFS Bulletin 2025-03-CF; adjusted every two years, so a new figure may apply in 2027). Most dealers are believed to charge the maximum (not confirmed)."
+  },
+  "notes": [
+   "Michigan limits how much of your trade-in reduces sales tax: $12,000 in 2026, $13,000 in 2027.",
+   "Yearly plate renewal stays tied to the original MSRP, so pricier cars cost more to register every year."
+  ],
+  "sources": [
+   {
+    "what": "trade-in credit bulletin RAB 2026-11",
+    "url": "https://www.michigan.gov/taxes/rep-legal/rab/2026-revenue-administrative-bulletins/revenue-administrative-bulletin-2026-11"
+   },
+   {
+    "what": "trade-in caps by year (summary of RAB 2026-11)",
+    "url": "https://sales.tax/sales-tax-updates/michigan-rab-2026-11-trade-in-sales-tax-credit/"
+   },
+   {
+    "what": "trade-in $1,000 yearly step rule",
+    "url": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-205-15"
+   },
+   {
+    "what": "title fee $15; registration by MSRP",
+    "url": "https://www.michigan.gov/sos/all-services/title-transfer-and-vehicle-registration"
+   },
+   {
+    "what": "doc fee cap $280",
+    "url": "https://www.michigan.gov/difs/-/media/Project/Websites/difs/Bulletins/2025/Bulletin_2025-03-CF.pdf"
+   },
+   {
+    "what": "EV fee increase 2026",
+    "url": "https://www.usnews.com/news/best-states/michigan/articles/2026-01-08/michigan-ev-fees-spike-under-road-funding-deal-now-nations-highest"
+   },
+   {
+    "what": "registration estimates and EV $267/$113 (third-party)",
+    "url": "https://michiganporch.com/vehicle-registration/"
+   },
+   {
+    "what": "registration estimate (third-party)",
+    "url": "https://www.tagcostcalculator.com/state/michigan-vehicle-registration-fees-calculator"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "The official registration fee table (MCL 257.801) was not retrieved; amounts are inferred from two third-party data points.",
+   "EV $267 / PHEV $113 are third-party figures attributed to the Secretary of State; an earlier news report said $260/$110.",
+   "Whether the dealer documentary fee and destination charge are taxed (both expected yes) was not confirmed.",
+   "6% rate and absence of local tax are well known but were only seen in third-party results this session.",
+   "Whether first registration is prorated to the owner's birthday was not confirmed.",
+   "SB 997/998 (2026) would amend the trade-in credit; status not checked.",
+   "$5 plate fee is third-party only."
+  ]
+ },
+ {
+  "code": "MN",
+  "name": "Minnesota",
+  "tax": {
+   "label": "Minnesota motor vehicle sales tax",
+   "stateRate": 6.875,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Only a registered or previously registered motor vehicle counts as a trade-in.",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "No percentage local tax on vehicles, but some cities and counties charge a flat $20 vehicle excise tax collected by the dealer."
+   },
+   "note": "6.875% (since July 1, 2023) on the price less rebates and trade-in allowance; dealer preparation charges are taxable."
+  },
+  "fees": [
+   {
+    "label": "Registration tax",
+    "kind": "percentOfMsrp",
+    "percent": 1.575,
+    "amount": 10,
+    "period": "1 year",
+    "annual": true,
+    "note": "$10 plus 1.575% of the manufacturer's suggested retail price (destination charge not included) in the first year; the percentage base steps down as the vehicle ages (Minn. Stat. 168.013 subd. 1a). May be prorated to the registration month."
+   },
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 8.25,
+    "note": ""
+   },
+   {
+    "label": "Filing fee",
+    "kind": "flat",
+    "amount": 12,
+    "note": "Due with each title transaction (a 2023 chart showed $11)."
+   },
+   {
+    "label": "Technology surcharge",
+    "kind": "flat",
+    "amount": 2.25,
+    "note": "Third-party figure."
+   },
+   {
+    "label": "Transfer tax, public safety vehicle fee and plate fee",
+    "kind": "notIncluded",
+    "note": "DVS also charges a transfer tax, a public safety vehicle fee and a plate fee at titling; amounts were not confirmed (together roughly $30)."
+   },
+   {
+    "label": "County wheelage tax",
+    "kind": "typical",
+    "amount": 20,
+    "low": 0,
+    "high": 20,
+    "annual": true,
+    "note": "Many counties add $10 or $20 a year, collected with registration."
+   },
+   {
+    "label": "Electric vehicle surcharge",
+    "kind": "percentOfMsrp",
+    "percent": 0.5,
+    "amount": 0,
+    "evOnly": true,
+    "annual": true,
+    "note": "Since Jan 1, 2026: 0.5% of MSRP, minimum $150 (minimum drops to $100 for periods starting July 1, 2027). Replaced the old flat $75."
+   },
+   {
+    "label": "Plug-in hybrid surcharge",
+    "kind": "percentOfMsrp",
+    "percent": 0.25,
+    "amount": 0,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Plug-in hybrids only, since Jan 1, 2026: 0.25% of MSRP, minimum $75 (minimum $50 from July 1, 2027)."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 350,
+   "capDollars": 350,
+   "note": "Maximum is the lesser of $350 or 10% of the sale value for sales on or after July 1, 2025 (Minn. Stat. 168.27 subd. 31; amount seen in the 2023 bill text). Most dealers are believed to charge the maximum (not confirmed)."
+  },
+  "notes": [
+   "Minnesota's yearly registration ('tabs') is a tax on the car's MSRP, so it is highest when the car is new and falls as it ages.",
+   "Electric and plug-in hybrid surcharges changed to a percent of MSRP on Jan 1, 2026; the minimums drop on July 1, 2027."
+  ],
+  "sources": [
+   {
+    "what": "6.875% rate and trade-in rule",
+    "url": "https://dps.mn.gov/divisions/dvs/vehicle/vehicle-fees/vehicle-sales-tax"
+   },
+   {
+    "what": "taxable price formula",
+    "url": "https://www.revenue.state.mn.us/guide/motor-vehicle-sales"
+   },
+   {
+    "what": "registration tax statute 168.013",
+    "url": "https://www.revisor.mn.gov/statutes/cite/168.013"
+   },
+   {
+    "what": "title and filing fees",
+    "url": "https://dps.mn.gov/divisions/dvs/vehicle/vehicle-fees"
+   },
+   {
+    "what": "EV surcharge amounts by period (House Research)",
+    "url": "https://www.house.mn.gov/comm/docs/l2H7A9107UqVydN3M1GRPQ.pdf"
+   },
+   {
+    "what": "EV surcharge percent of MSRP (third-party)",
+    "url": "https://evfees.com/minnesota-ev-fee-calculator/"
+   },
+   {
+    "what": "documentary fee schedule (bill text)",
+    "url": "https://www.revisor.mn.gov/bills/93/2023/0/HF/1513/versions/latest"
+   },
+   {
+    "what": "fee breakdown incl. technology surcharge (third-party)",
+    "url": "https://carregistrationfee.com/states/minnesota.html"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Whether the dealer documentary fee and destination charge are subject to motor vehicle sales tax (expected yes) was not confirmed.",
+   "Transfer tax, public safety vehicle fee and plate fee amounts were not confirmed.",
+   "$350 documentary fee cap is from the 2023 bill text; enacted statute text was not retrieved.",
+   "EV surcharge percent-of-MSRP formula is from third-party sites; House Research confirms the $150/$75 and later $100/$50 amounts. Pending bill HF 3430 would change it; status unknown.",
+   "HF 4208 (2026) would amend the registration tax for periods from Jan 1, 2027; status unknown.",
+   "Some third-party sites still quote a 1.25% registration rate; the Revisor statute text says 1.575% for vehicles first registered after Nov 16, 2020.",
+   "Technology surcharge reported as $2.25 or $2 by third parties."
+  ]
+ },
+ {
+  "code": "MS",
+  "name": "Mississippi",
+  "tax": {
+   "label": "Mississippi sales tax on motor vehicles",
+   "stateRate": 5.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Tax applies to the difference between the price and the trade-in allowance.",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "No local sales tax found on vehicle purchases."
+   },
+   "note": "5% of the net price after dealer discounts and trade-in (cars and light trucks 10,000 lb or less)."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 9,
+    "note": ""
+   },
+   {
+    "label": "Registration fee",
+    "kind": "flat",
+    "amount": 14,
+    "period": "1 year",
+    "note": "First registration $14; renewals $12.75."
+   },
+   {
+    "label": "Road and bridge privilege tax",
+    "kind": "flat",
+    "amount": 15,
+    "annual": true,
+    "note": "Passenger vehicles."
+   },
+   {
+    "label": "Ad valorem (tag) tax",
+    "kind": "notIncluded",
+    "annual": true,
+    "note": "County property tax paid with the tag: assessed value is 30% of MSRP (depreciated yearly) times the local millage rate, less a legislative tag credit. Usually the largest part of the tag cost on a new car, often several hundred dollars; varies by county and city."
+   },
+   {
+    "label": "Electric vehicle tax",
+    "kind": "typical",
+    "amount": 150,
+    "low": 150,
+    "high": null,
+    "evOnly": true,
+    "annual": true,
+    "note": "$150 base set in 2018 and indexed to inflation, so the current amount is higher; exact 2026 figure not confirmed."
+   },
+   {
+    "label": "Hybrid vehicle tax",
+    "kind": "typical",
+    "amount": 75,
+    "low": 75,
+    "high": null,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "$75 base, indexed to inflation; exact 2026 figure not confirmed."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 425,
+   "capDollars": 425,
+   "note": "Mississippi Motor Vehicle Commission Regulation 8 is reported (dealer association publication) to cap the documentary/service fee at $425; some consumer guides say there is no cap."
+  },
+  "notes": [
+   "Your first tag includes county ad valorem (property) tax based on the car's MSRP and where you live; it is not in this estimate and can add several hundred dollars."
+  ],
+  "sources": [
+   {
+    "what": "5% rate, title fee, FAQ",
+    "url": "https://www.dor.ms.gov/motor-vehicle/motor-vehicle-frequently-asked-questions"
+   },
+   {
+    "what": "trade-in rule",
+    "url": "https://regulations.justia.com/states/mississippi/title-35/part-4/subpart-11/chapter-02/section-35-4-11-02-100/section-35-4-11-02-103"
+   },
+   {
+    "what": "registration, privilege tax, ad valorem (third-party)",
+    "url": "https://platealmanac.com/mississippi/"
+   },
+   {
+    "what": "EV/hybrid tax",
+    "url": "https://afdc.energy.gov/laws/12141"
+   },
+   {
+    "what": "EV fee by state chart",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2025/fintrans/20250326/fintrans_20250326_SF2092-EV-Fees-by-State.pdf"
+   },
+   {
+    "what": "Regulation 8 doc fee",
+    "url": "https://www.mmvc.ms.gov/sites/mmvc/files/rules/Regulation8.pdf"
+   },
+   {
+    "what": "Regulation 8 $425 maximum (dealer association)",
+    "url": "https://mississippi-auto-dealer.thenewslinkgroup.org/regulation-8-a-guide-for-mississippi-franchised-automobile-dealers/"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Current inflation-indexed EV and hybrid tax amounts for 2026; also whether 2026 HB 1290 (repeal) passed (appears dead).",
+   "$425 doc fee cap: Regulation 8 text not read; sources conflict.",
+   "Whether the documentary fee and destination charge are taxed was not confirmed.",
+   "$14 registration and $15 privilege tax are from third-party sites.",
+   "Absence of local tax on vehicle sales not explicitly confirmed.",
+   "Ad valorem amount cannot be estimated without county millage."
+  ]
+ },
+ {
+  "code": "MO",
+  "name": "Missouri",
+  "tax": {
+   "label": "Missouri state and local motor vehicle sales tax",
+   "stateRate": 4.225,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in allowance comes off the taxed price; a vehicle you sell yourself within 180 days can also be credited (RSMo 144.025).",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": true,
+    "typicalPercent": 4.0,
+    "minPercent": 0,
+    "maxPercent": 6.5,
+    "capNote": "",
+    "note": "Local rate is set by the buyer's home address, not the dealer's location. Range and typical figure are from third-party guides (one gives a maximum of 5.875%)."
+   },
+   "note": "The buyer normally pays the tax at a license office when titling the car, not at the dealership. The Department of Revenue plans to move collection to dealers once its new system's Phase 2 is live (estimated late 2026 or early 2027)."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 8.5,
+    "note": "A separate license-office processing fee is added; amount not confirmed."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "typical",
+    "amount": 33,
+    "low": 18.25,
+    "high": 51.25,
+    "period": "1 year",
+    "note": "By taxable horsepower for passenger vehicles; two-year registration is available. A per-year processing fee is added (amount not confirmed)."
+   },
+   {
+    "label": "Alternative fuel decal (electric and plug-in hybrid)",
+    "kind": "notIncluded",
+    "evOnly": true,
+    "annual": true,
+    "note": "Missouri charges electric vehicles a yearly alternative fuel decal fee (plug-in hybrids pay half); the 2026 amount was not confirmed."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 620.79,
+   "capDollars": 620.79,
+   "note": "Dealer administrative fee maximum is $620.79 for 2026 (12 CSR 10-26.231; $604.47 in 2025), adjusted yearly for inflation. Many dealers are believed to charge at or near the maximum (not confirmed)."
+  },
+  "notes": [
+   "In Missouri you usually pay sales tax yourself at the license office when you title the car, so it may not appear on the dealer's paperwork.",
+   "Counties also bill yearly personal property tax on vehicles; it is not part of the purchase."
+  ],
+  "sources": [
+   {
+    "what": "2026 maximum dealer administrative fee",
+    "url": "https://dor.mo.gov/resources/official-final-rules/documents/12_CSR_10-26_231_Maximum_Dealer_Administrative_Fee.pdf"
+   },
+   {
+    "what": "administrative fee statute",
+    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=301.558"
+   },
+   {
+    "what": "state rate, local range, title fee (third-party)",
+    "url": "https://carworthit.com/car-sales-tax-calculator/missouri"
+   },
+   {
+    "what": "local rate by home address, 180-day rule (third-party)",
+    "url": "https://sumcompass.com/guides/missouri-vehicle-sales-tax/"
+   },
+   {
+    "what": "registration by taxable horsepower (third-party)",
+    "url": "https://platealmanac.com/missouri/"
+   },
+   {
+    "what": "tax paid at license office; planned dealer collection (third-party)",
+    "url": "https://stateslaws.com/do-you-pay-sales-tax-at-the-dealership-or-dmv-in-missouri/"
+   }
+  ],
+  "confidence": "low",
+  "unconfirmed": [
+   "State rate, local range, title and registration fees come from third-party guides; no dor.mo.gov page was retrieved for them.",
+   "Local add-on range (0-6.5% vs 0-5.875%) and the ~4% typical figure are third-party and conflict.",
+   "Title and registration processing fee amounts not confirmed.",
+   "Whether the dealer administrative fee and destination charge are taxed was not confirmed.",
+   "Alternative fuel decal amount for 2026 not confirmed.",
+   "Date dealers begin collecting the tax at sale (Phase 2, late 2026 or early 2027) not confirmed.",
+   "Yearly county personal property tax note was not checked against a source this session."
+  ]
+ }
+]

@@ -1,8 +1,9 @@
 ---
-// Tax, fee and payment estimator (part of Premium) for purchases in Texas, California, Virginia, New York and
-// Florida. The rules live in src/lib/estimate.ts and the county tables and fees in src/data/state-rates.json.
-// State tax is included; local tax is assumed from the shopper's county and labeled; anything not confirmed from
-// official sources is listed as not included instead of being guessed.
+// Tax, fee and payment estimator (part of Premium) for a purchase in any state or DC. Texas, California, Virginia,
+// New York and Florida have their own rules in src/lib/estimate.ts with county tables in src/data/state-rates.json;
+// every other state runs from its record in src/data/state-rules.json (researched 2026-12-16, docs/state-taxes/).
+// State tax is included; local tax comes from the shopper's county, or the rate they type, and is labeled; anything
+// not confirmed is listed as not included instead of being guessed.
 import Base from "../layouts/Base.astro";
 import { APP_STORE_URL } from "../site";
 import rates from "../data/rates.json";
@@ -10,12 +11,12 @@ import { STATE_NAMES } from "../lib/estimate";
 const states = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1]));
 ---
 
-<Base title="Tax, fee and payment estimator" description="Estimate sales tax, government fees, the dealer documentary fee and a monthly payment for a new car in Texas, California, Virginia, New York or Florida.">
+<Base title="Tax, fee and payment estimator" description="Estimate sales tax, government fees, the dealer documentary fee and a monthly payment for a new car in any state.">
   <section class="page-head">
     <div class="wrap">
       <p class="eyebrow">Premium</p>
       <h1>Estimate tax, fees <span class="mint">and your payment.</span></h1>
-      <p class="lead">State tax is included. Local tax is assumed from your county, not verified. These are estimates; the dealer, the state and the lender set the final numbers.</p>
+      <p class="lead">Every state's tax is included. Local tax is assumed from your county or the rate you enter, not verified. These are estimates; the dealer, the state and the lender set the final numbers.</p>
     </div>
   </section>
 
@@ -26,10 +27,10 @@ const states = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
         <label>State
           <select name="state">
             {states.map(([code, name]) => <option value={code} selected={code === "TX"}>{name}</option>)}
-            <option value="other">Another state (not available yet)</option>
           </select>
         </label>
         <label data-county-wrap hidden>County <select name="county"><option value="">Choose your county</option></select></label>
+        <label data-local-wrap hidden>Your local tax rate (%) <input name="local" inputmode="decimal" placeholder="County and city add-on" /></label>
         <label>Trim <select name="trim" disabled><option value="">Enter a price below</option></select></label>
         <label>Vehicle price (MSRP or agreed price) <input name="price" inputmode="decimal" placeholder="35,000" /></label>
         <label>Destination charge (on the window sticker) <input name="destination" inputmode="decimal" placeholder="1,395" /></label>
@@ -54,7 +55,7 @@ const states = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
 
     <div class="card out" aria-live="polite">
       <p class="hold" data-hold>Enter a price and the destination charge to see the estimate.</p>
-      <p class="hold" data-soon hidden>This state isn't available yet. We add a state only after its tax and fee rules are checked against official sources.</p>
+      <p class="hold" data-soon hidden>This state isn't available yet.</p>
       <div data-result hidden>
         <dl data-lines></dl>
         <p class="pay" data-pay></p>
@@ -65,7 +66,7 @@ const states = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
       </div>
       <ul class="fine" data-notes></ul>
       <ul class="fine">
-        <li>Government fees and tax rules were read from each state's official pages in November 2026. Fees change, usually on January 1 or July 1.</li>
+        <li>Tax rules and government fees for Texas, California, Virginia, New York and Florida were read from each state's official pages in November 2026. The other states were researched in December 2026 and are marked "Researched". Fees change, usually on January 1 or July 1.</li>
         <li>The dealer documentary fee is a planning estimate. Your dealer's fee may differ.</li>
         <li>Dealer discounts, rebates, add-ons and offers aren't included. <a href={APP_STORE_URL}>Offers are in the app</a> for Texas shoppers.</li>
         <li>If you pick a credit range, the rate is an estimate: Experian's average new-car rate for that credit range, adjusted for loan length using rates advertised by {rates.lenders.length} lenders on {rates.collected}. You can type your own rate at any time. It is not an offer of credit.</li>
@@ -110,7 +111,11 @@ const states = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   import type { Car } from "../lib/catalog";
   import rates from "../data/rates.json";
   import stateRates from "../data/state-rates.json";
-  import { estimate, feesFor, STATE_NAMES, type Line, type RatesFile, type StateCode } from "../lib/estimate";
+  import stateRules from "../data/state-rules.json";
+  import { estimate, feesFor, isCore, STATE_NAMES, type Line, type RatesFile, type Rules, type StateCode } from "../lib/estimate";
+  const RULES = stateRules as unknown as Rules;
+  const DATA = { ...(stateRates as unknown as RatesFile), rules: RULES };
+  const STATE_KEY = "kc_state";
 
   // Whole cents throughout, so the arithmetic is exact.
   const cents = (s: string): number | null => {
@@ -123,6 +128,7 @@ const states = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
   const TAGS: Record<Line["tag"], [string, string]> = {
     verified: ["ok", "Verified"],
+    researched: ["ok", "Researched"],
     assumed: ["", "Assumed"],
     estimate: ["", "Estimate"],
     not_included: ["", "Not included"],
@@ -197,9 +203,16 @@ const states = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
       const places = PLACES[f("state").value as StateCode];
       q("[data-county-wrap]").hidden = !places;
       q("[data-plate-wrap]").hidden = f("state").value !== "FL";
+      // A state that runs from its record: the shopper types their own county and city add-on, where there is one.
+      const local = RULES[f("state").value]?.tax.local;
+      q("[data-local-wrap]").hidden = isCore(f("state").value) || !local?.applies;
+      f("local").value = "";
+      f("local").placeholder = local?.typicalPercent != null ? `Typical: ${local.typicalPercent}` : "County and city add-on";
       f("county").replaceChildren(new Option("Choose your county", ""), ...(places ?? []).map((p, i) => new Option(p.name, String(i))));
     }
-    f("state").addEventListener("change", () => { fillCounties(); calc(); });
+    f("state").addEventListener("change", () => { try { localStorage.setItem(STATE_KEY, f("state").value); } catch { /* ignore */ } fillCounties(); calc(); });
+    // Start on the state the shopper last chose anywhere on the site.
+    try { const s = localStorage.getItem(STATE_KEY); if (s && s in STATE_NAMES) f("state").value = s; } catch { /* ignore */ }
     fillCounties();
 
     // Fill the rate from the credit range: Experian's average for the range, adjusted for loan length.
@@ -221,7 +234,7 @@ const states = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
 
     function calc() {
       const state = f("state").value;
-      const known = state in STATE_NAMES;
+      const known = isCore(state) || state in RULES;
       soon.hidden = known;
       const price = cents(f("price").value);
       const dest = cents(f("destination").value);
@@ -245,6 +258,7 @@ const states = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
         tradePayoff: payoff,
         localCombinedRate: code === "CA" || code === "NY" ? place?.rate ?? null : null,
         flSurtaxRate: code === "FL" ? place?.rate ?? null : null,
+        localRate: (() => { const n = Number(f("local").value.replace(/[%\s]/g, "")); return f("local").value.trim() !== "" && Number.isFinite(n) && n > 0 && n <= 15 ? n : null; })(),
         electric: f("electric").checked,
         hasPlateToTransfer: f("plate").checked,
         nyMctd: !!place?.mctd,
@@ -253,7 +267,7 @@ const states = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
         truck,
         passengerCar,
       };
-      const e = estimate(input, feesFor(input, stateRates as unknown as RatesFile, place?.county ?? null));
+      const e = estimate(input, feesFor(input, DATA, place?.county ?? null));
       const equity = trade - payoff;
       const financed = Math.max(0, e.outTheDoor - down - equity);
 

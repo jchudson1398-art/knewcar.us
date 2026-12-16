@@ -1,0 +1,702 @@
+[
+ {
+  "code": "IN",
+  "name": "Indiana",
+  "tax": {
+   "label": "Indiana sales tax",
+   "stateRate": 7.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in must be a like-kind vehicle owned and titled in the buyer's name.",
+   "docFeeTaxed": true,
+   "destinationTaxed": true,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "No county or city sales tax in Indiana."
+   },
+   "note": "Manufacturer rebates do not reduce the taxed price. A dealer fee that qualifies as a BMV 'convenience fee' is not taxed; an ordinary documentation fee is treated as a taxable seller service charge."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 15.0,
+    "note": ""
+   },
+   {
+    "label": "Registration fee",
+    "kind": "flat",
+    "amount": 21.35,
+    "period": "1 year",
+    "annual": true,
+    "note": "Passenger vehicle base fee; first year may be prorated to the owner's renewal month."
+   },
+   {
+    "label": "Transportation Infrastructure Improvement Fee",
+    "kind": "flat",
+    "amount": 15.0,
+    "annual": true,
+    "note": "Charged with every registration."
+   },
+   {
+    "label": "Vehicle excise tax",
+    "kind": "typical",
+    "amount": 532,
+    "low": 12,
+    "high": 532,
+    "annual": true,
+    "note": "Paid to the BMV at registration, set by a 17-class table on the manufacturer's original retail price and vehicle age. Class XVII ($42,500 and over) is $532 for the newest age column; cheaper new cars fall in lower classes. Amounts for the other classes were not confirmed. Drops each year."
+   },
+   {
+    "label": "County/municipal wheel tax and excise surtax",
+    "kind": "notIncluded",
+    "note": "Most counties (and some cities) add a wheel tax and/or excise surtax at registration; flat amount or a percent of the excise tax, varies by county."
+   },
+   {
+    "label": "Electric vehicle supplemental fee",
+    "kind": "flat",
+    "amount": 230.0,
+    "evOnly": true,
+    "annual": true,
+    "note": "BMV fee chart figure; indexed yearly. An older chart shows $221 and a third-party guide estimates about $242 for 2026."
+   },
+   {
+    "label": "Hybrid vehicle supplemental fee",
+    "kind": "flat",
+    "amount": 77.0,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "BMV fee chart figure (hybrids and plug-in hybrids); indexed yearly, older chart shows $74."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 262,
+   "capDollars": null,
+   "note": "No hard legal cap, but the Secretary of State takes no enforcement action at or below $261.72 (as of July 1, 2026, CPI-adjusted each year); most dealers charge about that."
+  },
+  "notes": [
+   "Indiana charges a yearly vehicle excise tax plus county wheel tax/surtax with registration instead of property tax; the first payment is due when the car is registered."
+  ],
+  "sources": [
+   {
+    "what": "sales tax, trade-in, rebates (Sales Tax Information Bulletin 28S)",
+    "url": "https://www.in.gov/dor/files/reference/sib28s.pdf"
+   },
+   {
+    "what": "doc fee enforcement threshold 2026",
+    "url": "https://www.in.gov/sos/dealer/files/Doc-Fees-in-2026.pdf"
+   },
+   {
+    "what": "registration fees and excise tax",
+    "url": "https://in.gov/bmv/fees-taxes/vehicle-registration-fees-and-taxes"
+   },
+   {
+    "what": "BMV fee chart (TIIF, EV, hybrid fees)",
+    "url": "https://secure.in.gov/bmv/files/Fee_Chart.pdf"
+   },
+   {
+    "what": "excise class XVII threshold (IC 6-6-5-3)",
+    "url": "https://codes.findlaw.com/in/title-6-taxation/in-code-sect-6-6-5-3/"
+   },
+   {
+    "what": "doc fee taxability summary (third party)",
+    "url": "https://www.ksmcpa.com/insights/indiana-changes-policy-on-taxability-of-documentation-fees/"
+   },
+   {
+    "what": "delivery charges (Bulletin 92)",
+    "url": "https://secure.in.gov/dor/files/reference/sib92.pdf"
+   },
+   {
+    "what": "EV fee federal summary",
+    "url": "https://www.afdc.energy.gov/laws/11931"
+   },
+   {
+    "what": "third-party 2026 fee guide",
+    "url": "https://carregistrationfee.com/articles/indiana-car-registration-complete-guide.html"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Exact 2026 EV ($221 / $230 / ~$242) and hybrid ($74 / $77 / ~$81) supplemental fees: sources conflict.",
+   "Excise tax amounts for classes below XVII, and that $532 is the first-year column.",
+   "Doc fee taxability rests on accounting-firm summaries of Bulletin 28S; destination taxability rests on the general delivery-charge rule (Bulletin 92), not a dealer-specific statement.",
+   "$21.35 registration and $15 title come from third-party pages consistent with BMV excerpts.",
+   "County wheel tax/surtax amounts not gathered.",
+   "Web-search budget ran out before a second verification pass; items below were not re-checked."
+  ]
+ },
+ {
+  "code": "IA",
+  "name": "Iowa",
+  "tax": {
+   "label": "Iowa fee for new registration",
+   "stateRate": 5.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in must be titled to the same person as the new vehicle; the full trade-in allowance is deducted even if it pays off a loan.",
+   "docFeeTaxed": false,
+   "destinationTaxed": true,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "Local option sales tax does not apply to vehicles subject to registration."
+   },
+   "note": "Vehicles are exempt from Iowa sales tax and pay this one-time 5% fee at the county treasurer instead. Dealer document fees and manufacturer cash rebates applied to the price are excluded from the taxed amount."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 35.0,
+    "note": "Raised from $25 to $35 on January 1, 2025."
+   },
+   {
+    "label": "Fee for new registration, flat part",
+    "kind": "flat",
+    "amount": 10.0,
+    "note": "A search excerpt of 2026 Iowa Code 321.105A reads '$10 plus 5% of the purchase price'; the $10 part is not confirmed elsewhere."
+   },
+   {
+    "label": "Annual registration fee",
+    "kind": "typical",
+    "amount": 500,
+    "low": 250,
+    "high": 900,
+    "period": "1 year",
+    "annual": true,
+    "note": "1% of the manufacturer's list price plus $0.40 per 100 lb of weight for a new vehicle (percentage falls as the vehicle ages); first year is prorated by month to the owner's registration month. Example: $48,000 list, 4,000 lb = $496."
+   },
+   {
+    "label": "Lien notation fee",
+    "kind": "flat",
+    "amount": 20.0,
+    "note": "Only if the vehicle is financed."
+   },
+   {
+    "label": "Electric vehicle supplemental registration fee",
+    "kind": "flat",
+    "amount": 130.0,
+    "evOnly": true,
+    "annual": true,
+    "note": "Battery electric vehicles."
+   },
+   {
+    "label": "Plug-in hybrid supplemental registration fee",
+    "kind": "flat",
+    "amount": 65.0,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Plug-in hybrids only; ordinary hybrids pay no supplement."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 180,
+   "capDollars": 180,
+   "note": "Iowa Code 322.19A caps the documentary fee at $180 per vehicle. A 2025 bill (SSB 1059/HF 758) proposed removing the cap; enactment not confirmed."
+  },
+  "notes": [
+   "Iowa's 5% 'fee for new registration' replaces sales tax on the car and is paid when the vehicle is titled; yearly registration is based on list price and weight, so it is high for a new car and falls with age."
+  ],
+  "sources": [
+   {
+    "what": "fee for new registration statute (Iowa Code 321.105A)",
+    "url": "https://www.legis.iowa.gov/docs/code/2026/321.105A.pdf"
+   },
+   {
+    "what": "purchase price exclusions, trade-ins, rebates (IAC 701-250)",
+    "url": "https://www.legis.iowa.gov/docs/iac/chapter/02-18-2026.701.250.pdf"
+   },
+   {
+    "what": "manufacturer rebate rule",
+    "url": "https://www.law.cornell.edu/regulations/iowa/Iowa-Admin-Code-r-701-250.4"
+   },
+   {
+    "what": "registration formula",
+    "url": "https://www.iowataxandtags.org/vehicle-registration/registration-fees-by-vehicle-type"
+   },
+   {
+    "what": "registering a vehicle, EV fees",
+    "url": "https://iowadot.gov/registration-plates/vehicle-registration-titles/register-vehicle"
+   },
+   {
+    "what": "title and lien fees (county)",
+    "url": "https://www.woodburycountyiowa.gov/treasurer/title_and_registration_fees/"
+   },
+   {
+    "what": "doc fee cap statute",
+    "url": "https://www.legis.iowa.gov/docs/code/322.19A.pdf"
+   },
+   {
+    "what": "doc fee cap text (third-party copy)",
+    "url": "https://codes.findlaw.com/ia/title-viii-transportation-chs-306-330b/ia-code-sect-322-19a/"
+   },
+   {
+    "what": "bill to remove doc fee cap",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGI/91/attachments/SSB1059.html"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Whether the '$10 plus 5%' wording is the current statute (only one search excerpt).",
+   "Whether the $180 doc fee cap is still in force after the 2025 bill to strike it; one third-party page claims no cap.",
+   "Whether the destination charge is in the 'purchase price' (assumed yes as part of the vehicle price; no source addressed it).",
+   "First-registration proration rule and the exact age tiers of the list-price percentage.",
+   "Any separate plate fee for new plates.",
+   "Web-search budget ran out before a second verification pass; items below were not re-checked."
+  ]
+ },
+ {
+  "code": "KS",
+  "name": "Kansas",
+  "tax": {
+   "label": "Kansas retailers' sales tax",
+   "stateRate": 6.5,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Tax is charged on the trade difference after the trade-in allowance.",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": true,
+    "typicalPercent": 2.0,
+    "minPercent": 0,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "City and county sales taxes are added at the rate for the address where the vehicle is registered. Typical figure is an estimate; third-party sources give conflicting ranges."
+   },
+   "note": "A manufacturer's cash rebate shown as a deduction on the bill of sale (paid to the dealer) is not taxed; a rebate paid to the buyer does not reduce the taxed price."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 10.0,
+    "note": ""
+   },
+   {
+    "label": "Registration fee",
+    "kind": "typical",
+    "amount": 44,
+    "low": 39,
+    "high": 49,
+    "period": "1 year",
+    "annual": true,
+    "note": "By weight (two tiers for passenger vehicles) including county and modernization add-ons; Johnson County quotes $39 to $49 a year. A 2026 law (SB 325) lets county treasurers charge increased transaction fees."
+   },
+   {
+    "label": "Personal property tax on the vehicle",
+    "kind": "notIncluded",
+    "note": "Kansas charges annual property tax on vehicles by value and county mill levy; a prorated amount is due at first registration. Use the county treasurer's estimator."
+   },
+   {
+    "label": "Electric vehicle fee",
+    "kind": "flat",
+    "amount": 165.0,
+    "evOnly": true,
+    "annual": true,
+    "note": "Raised from $100 on January 1, 2026 by HB 2122 per legislative documents; a KDOR truck fee chart shows $200 for electric trucks."
+   },
+   {
+    "label": "Plug-in hybrid fee",
+    "kind": "flat",
+    "amount": 100.0,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Per HB 2122 conference report (ordinary hybrids $70); a KDOR truck chart shows $125 for hybrid trucks."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 285,
+   "capDollars": null,
+   "note": "No legal cap; typical figure is from a third-party average."
+  },
+  "notes": [
+   "Kansas charges yearly personal property tax on vehicles, and the first (prorated) bill is due when you register, on top of sales tax.",
+   "Local sales tax follows your home address, not the dealer's."
+  ],
+  "sources": [
+   {
+    "what": "sales tax, trade-in, rebates (Pub. KS-1526)",
+    "url": "https://www.ksrevenue.gov/pub1526.html"
+   },
+   {
+    "what": "rebate notice 24-01",
+    "url": "https://ksrevenue.gov/taxnotices/notice24-01.pdf"
+   },
+   {
+    "what": "6.5% on vehicles (legislative audit)",
+    "url": "https://www.kslpa.gov/audit-report-library/reviewing-the-department-of-revenues-procedures-to-ensure-correct-payment-of-sales-and-compensating-use-taxes-on-motor-vehicle-sales/"
+   },
+   {
+    "what": "title fee $10",
+    "url": "https://www.wycokck.org/Departments/Treasury/Motor-Vehicle/Vehicle-Fees"
+   },
+   {
+    "what": "registration $39-$49",
+    "url": "https://www.jocogov.org/department/treasury-taxation-and-vehicles/vehicle-registrations-and-titling/renew-your-vehicle-registration"
+   },
+   {
+    "what": "property tax and fee estimator",
+    "url": "https://dgcoks.gov/treasurer/new-vehicle-purchase-estimator"
+   },
+   {
+    "what": "EV/hybrid fees HB 2122",
+    "url": "https://kslegislature.gov/li/b2025_26/measures/documents/ccr_2025_hb2122_s_2174"
+   },
+   {
+    "what": "HB 2122 session law",
+    "url": "https://kssos.org/publications/sessionlaws/2025/Chapter-64-HB-2122.html"
+   },
+   {
+    "what": "KDOR truck fee chart 2026",
+    "url": "https://www.dgcoks.gov/sites/default/files/2026-03/12M%20Reg%20Truck%20%26%20Bus%20Reg%20Fees%202-16-26.pdf"
+   },
+   {
+    "what": "county fee increase law SB 325 (2026)",
+    "url": "https://sos.ks.gov/publications/sessionlaws/2026/Chapter-85-SB-325.html"
+   },
+   {
+    "what": "doc fee, third party",
+    "url": "https://world.salestaxhandbook.com/kansas/sales-tax-vehicles"
+   }
+  ],
+  "confidence": "low",
+  "unconfirmed": [
+   "Whether the dealer doc fee and destination charge are taxed (no source found).",
+   "Local rate range and typical local add-on (2.0 is an estimate; max not confirmed).",
+   "Exact passenger registration fee by weight tier and the effect of SB 325 (2026).",
+   "Passenger EV ($165 vs $200) and hybrid ($70/$100 vs $125) fees: legislative report and KDOR truck chart conflict.",
+   "Typical doc fee ($285 from one third-party page).",
+   "Web-search budget ran out before a second verification pass; items below were not re-checked."
+  ]
+ },
+ {
+  "code": "KY",
+  "name": "Kentucky",
+  "tax": {
+   "label": "Kentucky motor vehicle usage tax",
+   "stateRate": 6.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "For a new vehicle the tax is on total consideration less the trade-in allowance (rule since July 1, 2014); the trade must be part of the purchase, no credit after the sale.",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "No local tax on vehicle purchases."
+   },
+   "note": "Paid to the county clerk when the vehicle is titled, instead of sales tax (KRS 138.460)."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 9.0,
+    "note": "KRS 186A.130 has new fee schedules from July 15, 2026 and January 1, 2027 whose amounts were not confirmed; an optional speed title costs extra."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "flat",
+    "amount": 21.0,
+    "period": "1 year",
+    "annual": true,
+    "note": "Standard plate, vehicles under 10,000 lb."
+   },
+   {
+    "label": "Lien filing fee",
+    "kind": "flat",
+    "amount": 22.0,
+    "note": "Only if the vehicle is financed."
+   },
+   {
+    "label": "Electric vehicle ownership fee",
+    "kind": "flat",
+    "amount": 126.0,
+    "evOnly": true,
+    "annual": true,
+    "note": "2025 amount ($120 base, inflation-adjusted each year); 2026 figure not confirmed. Plus $1 clerk fee."
+   },
+   {
+    "label": "Plug-in hybrid ownership fee",
+    "kind": "flat",
+    "amount": 63.0,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Half the EV fee when introduced ($60 in 2024); current treatment of plug-in hybrids is unclear in state sources."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "No legal cap found; typical amount not confirmed."
+  },
+  "notes": [
+   "Kentucky also bills annual property (ad valorem) tax on vehicles with each registration renewal; it is not part of the purchase."
+  ],
+  "sources": [
+   {
+    "what": "usage tax overview",
+    "url": "https://revenue.ky.gov/Property/Motor-Vehicles/Pages/Motor-Vehicle-Usage-Tax.aspx"
+   },
+   {
+    "what": "usage tax guide 2025",
+    "url": "https://revenue.ky.gov/ClerkNetwork/Documents/Motor%20Vehicle%20Usage%20Tax%20(2025).pdf"
+   },
+   {
+    "what": "retail price of new vehicles, trade-in (KRS 138.4603)",
+    "url": "https://law.justia.com/codes/kentucky/2016/chapter-138/section-.4603/"
+   },
+   {
+    "what": "title, plate, lien fees (McCracken County Clerk)",
+    "url": "https://mccrackencountyclerk.ky.gov/motor/new-vehicle/"
+   },
+   {
+    "what": "fees (Jefferson County Clerk)",
+    "url": "https://jeffersoncountyclerk.org/motor-vehicle-fees/"
+   },
+   {
+    "what": "EV fee",
+    "url": "https://drive.ky.gov/Pages/EV-HV-Fee.aspx"
+   },
+   {
+    "what": "EV fee statute KRS 138.475",
+    "url": "https://law.justia.com/codes/kentucky/chapter-138/section-138-475/"
+   },
+   {
+    "what": "EV fee federal summary",
+    "url": "https://afdc.energy.gov/laws/12948"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Whether the dealer doc fee and destination charge are in the taxed 'total consideration' (no source found).",
+   "2026 EV ownership fee (2025 was $126) and the current plug-in hybrid fee.",
+   "Title fee amounts under the July 15, 2026 and January 1, 2027 schedules in KRS 186A.130: the $9 figure may already be out of date.",
+   "Typical dealer doc fee.",
+   "Web-search budget ran out before a second verification pass; items below were not re-checked."
+  ]
+ },
+ {
+  "code": "LA",
+  "name": "Louisiana",
+  "tax": {
+   "label": "Louisiana sales tax",
+   "stateRate": 5.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Tax is on the price less a qualifying trade-in (OMV).",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": true,
+    "typicalPercent": 5.0,
+    "minPercent": 0,
+    "maxPercent": 7.0,
+    "capNote": "",
+    "note": "Parish and city tax follows the address where the vehicle is domiciled. Roughly 4 to 7% in most parishes; Cameron Parish has none. Range is from third-party sources."
+   },
+   "note": "State rate rose from 4.45% to 5% on January 1, 2025 and is scheduled to drop to 4.75% in 2030. The OMV page also says rebates come off the taxed price."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 68.5,
+    "note": ""
+   },
+   {
+    "label": "Handling fee",
+    "kind": "flat",
+    "amount": 8.0,
+    "note": "OMV handling fee per transaction."
+   },
+   {
+    "label": "License plate (registration) fee",
+    "kind": "percentOfMsrp",
+    "percent": 0.2,
+    "amount": 0,
+    "period": "2 years",
+    "note": "0.1% of the selling price per year, sold in two-year terms, minimum $20 for two years (price treated as at least $10,000). Formula from third-party sources."
+   },
+   {
+    "label": "Lien (UCC) recording fee",
+    "kind": "flat",
+    "amount": 15.0,
+    "note": "Only if the vehicle is financed."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 436,
+   "capDollars": 436,
+   "note": "Capped by R.S. 6:969.18; $436 for calendar year 2026 ($425 base, adjusted each January by CPI up to 3%), so a 2027 figure will follow. Most dealers charge the maximum."
+  },
+  "notes": [
+   "Local parish/city tax can roughly double the state tax, so the total is often 9 to 11%.",
+   "Louisiana has a yearly road usage fee for electric and hybrid vehicles that is not paid at purchase; amount not confirmed here."
+  ],
+  "sources": [
+   {
+    "what": "OMV new title and registration",
+    "url": "https://expresslane.la.gov/omv/vehicles/title-and-registration/new-title-registration"
+   },
+   {
+    "what": "OMV fee page",
+    "url": "https://expresslane.la.gov/omv/vehicles/vehicle-registration-title-plate-fees"
+   },
+   {
+    "what": "doc fee cap 2026 (LMVC bulletin)",
+    "url": "https://www.lmvc.la.gov/wp-content/uploads/2026/01/Bulletin-2026-001-Maximum-Documentary-Fee-for-2026-Calendar-Year.pdf"
+   },
+   {
+    "what": "doc fee statute",
+    "url": "https://legis.la.gov/Legis/Law.aspx?d=106286"
+   },
+   {
+    "what": "state rate and parish rates (third party)",
+    "url": "https://vehicletaxcalculator.com/louisiana-vehicle-sales-tax-by-parish-2026-guide/"
+   },
+   {
+    "what": "rate and trade-in (third party)",
+    "url": "https://otdcheck.com/car-sales-tax/louisiana"
+   },
+   {
+    "what": "plate fee formula (third party)",
+    "url": "https://carregistrationfee.com/states/louisiana.html"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "5% state rate and its 2030 drop to 4.75% are from third-party pages citing the Department of Revenue, not an official page.",
+   "Local rate range and typical add-on (third-party).",
+   "Whether the dealer doc fee and destination charge are taxed.",
+   "Plate fee formula (0.1% a year, two-year term, $10,000 minimum value) is third-party only.",
+   "Electric/hybrid road usage fee amounts.",
+   "Web-search budget ran out before a second verification pass; items below were not re-checked."
+  ]
+ },
+ {
+  "code": "ME",
+  "name": "Maine",
+  "tax": {
+   "label": "Maine sales tax",
+   "stateRate": 5.5,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in must be the same category of vehicle (a trailer does not offset a car).",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "No local sales tax in Maine."
+   },
+   "note": "The dealer collects the 5.5% tax on the purchase price net of trade-in."
+  },
+  "fees": [
+   {
+    "label": "Title application fee",
+    "kind": "flat",
+    "amount": 33.0,
+    "note": "Vehicles 25 model years old and newer."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "flat",
+    "amount": 35.0,
+    "period": "1 year",
+    "annual": true,
+    "note": "Passenger car; figure from a third-party page."
+   },
+   {
+    "label": "Municipal excise tax",
+    "kind": "percentOfMsrp",
+    "percent": 2.4,
+    "amount": 0,
+    "annual": true,
+    "note": "Paid to your town before registering: MSRP (maker's list price, not what you paid) x 24 mills in year 1; then 17.5, 13.5, 10, 6.5 and 4 mills in years 2 to 6+."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "No cap found; typical amount not confirmed."
+  },
+  "notes": [
+   "Maine's yearly excise tax goes to your town and is figured on the sticker MSRP, about 2.4% in the first year, so it is often the largest fee after sales tax."
+  ],
+  "sources": [
+   {
+    "what": "sales tax 5.5%, title fee, dealer purchase",
+    "url": "https://www.maine.gov/sos/bmv/vehicles/register-a-passenger-vehicle"
+   },
+   {
+    "what": "excise tax mill rates",
+    "url": "https://www.maine.gov/revenue/taxes/property-tax/excise-tax"
+   },
+   {
+    "what": "excise statute 36 MRSA 1482",
+    "url": "https://legislature.maine.gov/legis/statutes/36/title36sec1482.pdf"
+   },
+   {
+    "what": "trade-in (third party)",
+    "url": "https://www.salestaxhandbook.com/maine/sales-tax-vehicles"
+   },
+   {
+    "what": "registration fee $35 (third party)",
+    "url": "https://vehicletaxcalculator.com/maine-vehicle-title-tax-and-license-calculator/"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Registration fee: $35 from a third-party calculator, another cites $30; official BMV schedule not seen.",
+   "Whether the dealer doc fee and destination charge are taxed.",
+   "Doc fee cap/typical amount, municipal agent fees, plate fee, and whether any EV fee exists.",
+   "Trade-in rule details come from third-party pages.",
+   "Web-search budget ran out before a second verification pass; items below were not re-checked."
+  ]
+ }
+]

@@ -41,7 +41,7 @@ const slides = years.flatMap((y) => mine.filter((c) => c.year === y));
 const first = slides[0];
 const price = modelPrice(car);
 // The states the estimator covers, for the back of each configuration card.
-const STATES = Object.entries(STATE_NAMES);
+const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1]));
 const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join(" · ");
 ---
 
@@ -430,7 +430,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
   const myState = () => { try { return localStorage.getItem(STATE_KEY) || "TX"; } catch { return "TX"; } };
   const usd = (cents: number) => `$${Math.round(cents / 100).toLocaleString("en-US")}`;
   let sums: Promise<[typeof import("../../lib/estimate"), any, any]> | undefined;
-  const loadSums = () => (sums ??= Promise.all([import("../../lib/estimate"), import("../../data/state-rates.json").then((m) => m.default), import("../../data/rates.json").then((m) => m.default)]));
+  const loadSums = () => (sums ??= Promise.all([import("../../lib/estimate"), Promise.all([import("../../data/state-rates.json"), import("../../data/state-rules.json")]).then(([a, b]) => ({ ...a.default, rules: b.default })), import("../../data/rates.json").then((m) => m.default)]));
 
   async function fill(li: HTMLElement) {
     const put = (name: string, text: string, locked = false) => {
@@ -496,7 +496,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
       moreRows[i].querySelector("dt")!.textContent = `Est. payment, ${x.term} months`;
       moreRows[i].querySelector("dd")!.textContent = `${usd(x.payment)}/mo`;
     });
-    li.querySelector<HTMLElement>('[data-line="tax"] dt')!.textContent = `${lib.STATE_NAMES[state]} sales tax`;
+    li.querySelector<HTMLElement>('[data-line="tax"] dt')!.textContent = lib.taxLabel(state, stateRates.rules);
     if (d.overGoal !== null) {
       const g = `$${mine.goal.toLocaleString("en-US")}`;
       const fits = all.filter((x) => x.overGoal! <= 0), closest = all[all.length - 1];
@@ -511,7 +511,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     }
     // How this state treats a trade-in, in the estimator's own words.
     const tradeRule = mine.trade ? e.notes.filter((t: string) => /trade-in/.test(t)).join(" ") : "";
-    note.textContent = `Estimates. ${li.dataset.from ? "These numbers use this trim's lowest-priced build; other cabs, beds, engines and drives cost more. " : ""}${tradeRule ? `${tradeRule} ` : ""}State tax only: county or city tax is not included${dest ? "" : ", and neither is a destination charge, because none is recorded for this car"}. ${many ? "Payments are" : "Payment is"} ${all.map((x) => `${x.term} months at ${x.apr.toFixed(2)}%`).join(", ")} (average for ${d.creditLabel.replace(/ \(.*/, "").toLowerCase()} credit)${d.down ? "" : ", nothing down"}. The dealer, the state and the lender set the final numbers. `;
+    note.textContent = `Estimates. ${li.dataset.from ? "These numbers use this trim's lowest-priced build; other cabs, beds, engines and drives cost more. " : ""}${tradeRule ? `${tradeRule} ` : ""}${e.notIncluded.some((l: { label: string }) => l.label === "Local tax") || lib.isCore(state) ? "State tax only: county or city tax is not included" : "This state has no county or city tax on a vehicle"}${dest ? "" : ", and neither is a destination charge, because none is recorded for this car"}. ${many ? "Payments are" : "Payment is"} ${all.map((x) => `${x.term} months at ${x.apr.toFixed(2)}%`).join(", ")} (average for ${d.creditLabel.replace(/ \(.*/, "").toLowerCase()} credit)${d.down ? "" : ", nothing down"}. The dealer, the state and the lender set the final numbers. `;
     const change = document.createElement("button");
     change.type = "button"; change.dataset.myNumbers = ""; change.textContent = "Change my numbers";
     note.append(change);

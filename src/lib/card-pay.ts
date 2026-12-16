@@ -15,6 +15,8 @@ export const myState = (): StateCode => { try { return (localStorage.getItem("kc
 /** Loads the sums once, then answers for any car. `from` marks a card whose MSRP is the lowest of several builds. */
 export async function payer() {
   const [lib, stateRates, rates] = await Promise.all([import("./estimate"), import("../data/state-rates.json").then((m) => m.default), import("../data/rates.json").then((m) => m.default)]);
+  const rules = (await import("../data/state-rules.json")).default;
+  const data = { ...(stateRates as any), rules };
   const usd = (cents: number) => `$${Math.round(cents / 100).toLocaleString("en-US")}`;
   return {
     stateName: () => lib.STATE_NAMES[myState()] ?? lib.STATE_NAMES.TX,
@@ -27,7 +29,7 @@ export async function payer() {
         electric: car.electric, hasPlateToTransfer: false, nyMctd: false, weightLb: null, weightBasis: "approximate" as const,
         truck: car.type === "Truck" || car.type === "Van", passengerCar: ["Sedan", "Hatchback", "Coupe", "Convertible"].includes(car.type),
       };
-      const e = lib.estimate(input, lib.feesFor(input, stateRates as any, null));
+      const e = lib.estimate(input, lib.feesFor(input, data, null));
       const all = deals(e.outTheDoor, mine, rates);
       // With a goal: the shortest chosen loan length that fits it. Otherwise, or when none fits, the shortest chosen.
       const d = all.find((x) => x.overGoal !== null && x.overGoal <= 0) ?? all[0];

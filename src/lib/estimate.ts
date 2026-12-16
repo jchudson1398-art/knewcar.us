@@ -5,8 +5,12 @@
 // Rules that research could not confirm are never guessed: the line is returned with amount null and the tag
 // "not_included", so the page can say so. Money is whole cents throughout.
 
-export type StateCode = "TX" | "CA" | "VA" | "NY" | "FL";
-export type Tag = "verified" | "assumed" | "estimate" | "not_included";
+/** The five states with their own hand-written rules below. Every other state runs from src/data/state-rules.json. */
+export type CoreState = "TX" | "CA" | "VA" | "NY" | "FL";
+/** A two-letter code: any of the 50 states or DC (STATE_NAMES). */
+export type StateCode = string;
+/** "researched" = read from official and published sources for the 50-state build (2026-12-16); not yet signed off. */
+export type Tag = "verified" | "researched" | "assumed" | "estimate" | "not_included";
 
 export interface Line {
   label: string;
@@ -25,6 +29,8 @@ export interface EstimateInput {
   tradePayoff: number;
   /** Combined state and local rate, in percent, for the shopper's county or city. null when none is chosen. */
   localCombinedRate: number | null;
+  /** States that run from state-rules.json: the shopper's own county and city add-on, in percent. null when none is entered. */
+  localRate?: number | null;
   /** Florida only: the county surtax rate in percent. null when no county is chosen. */
   flSurtaxRate: number | null;
   electric: boolean;
@@ -55,18 +61,158 @@ export interface Estimate {
 }
 
 /** Planning numbers for the dealer documentary fee, approved by Jacob Hudson on 2026-11-17. Estimates. */
-export const DOC_FEE: Record<StateCode, number> = { TX: 22500, CA: 8500, VA: 85000, NY: 17500, FL: 99500 };
+export const DOC_FEE: Record<CoreState, number> = { TX: 22500, CA: 8500, VA: 85000, NY: 17500, FL: 99500 };
 
+/** All 50 states and the District of Columbia. */
 export const STATE_NAMES: Record<StateCode, string> = {
-  TX: "Texas",
-  CA: "California",
-  VA: "Virginia",
-  NY: "New York",
-  FL: "Florida",
+  AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware",
+  DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa",
+  KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota",
+  MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey",
+  NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon",
+  PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah",
+  VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
 };
+export const CORE_STATES = ["TX", "CA", "VA", "NY", "FL"];
+export const isCore = (state: string): state is CoreState => CORE_STATES.includes(state);
 
 /** State rates in percent. */
-const STATE_RATE: Record<StateCode, number> = { TX: 6.25, CA: 7.25, VA: 4.15, NY: 4, FL: 6 };
+const STATE_RATE: Record<CoreState, number> = { TX: 6.25, CA: 7.25, VA: 4.15, NY: 4, FL: 6 };
+
+// ---- The other 45 states and DC: one record each in src/data/state-rules.json ----------------------------------
+// Researched on 2026-12-16 (docs/state-taxes/). One calculator reads every record: the state rate (with any price
+// tier, minimum or maximum), how a trade-in is treated, whether the dealer documentary fee and destination are
+// taxed, extra percent charges, the shopper's local rate when they enter one, and the government fees.
+
+export interface RuleFee {
+  label: string;
+  /** flat: everyone pays it. percentOfMsrp: MSRP x percent, plus amount. typical: varies; a fair figure with its range. notIncluded: cannot be estimated. */
+  kind: "flat" | "percentOfMsrp" | "typical" | "notIncluded";
+  amount?: number | null; percent?: number | null; low?: number | null; high?: number | null;
+  /** percentOfMsrp only: the least it can be, in dollars. */
+  min?: number | null;
+  note?: string; evOnly?: boolean; gasOnly?: boolean; hybridOnly?: boolean; truckOnly?: boolean; carOnly?: boolean;
+}
+export interface StateRule {
+  name: string;
+  tax: {
+    label: string;
+    stateRate: number;
+    evStateRate?: number | null;
+    tradeIn: "full" | "none" | "cap";
+    tradeInCapDollars?: number | null;
+    tradeInNote?: string;
+    docFeeTaxed: boolean | null;
+    destinationTaxed: boolean | null;
+    minTaxDollars?: number | null;
+    maxTaxDollars?: number | null;
+    /** The rate depends on price: on the whole taxed amount, or only on the part over the line. */
+    priceTiers?: { priceOverDollars: number; rate: number; appliesTo: "whole" | "excess" }[];
+    /** Extra percent charges. beforeTradeIn: figured on the price with destination, not reduced by a trade-in. */
+    surcharges?: { label: string; percent: number; priceOverDollars?: number | null; beforeTradeIn?: boolean; evExempt?: boolean; onExcess?: boolean; flatDollars?: number | null; note?: string }[];
+    local: { applies: boolean; typicalPercent?: number | null; minPercent?: number | null; maxPercent?: number | null; capBasisDollars?: number | null; capNote?: string; note?: string };
+    note?: string;
+  };
+  fees: RuleFee[];
+  docFee: { typicalDollars: number | null; capDollars: number | null; note?: string };
+  notes: string[];
+  confidence: "high" | "medium" | "low";
+}
+export type Rules = Record<string, StateRule>;
+
+/** What the tax on the purchase is called in a state, for a short row label ("Georgia title ad valorem tax"). */
+export const taxLabel = (state: string, rules?: Rules) => rules?.[state]?.tax.label ?? `${STATE_NAMES[state] ?? state} sales tax`;
+
+const docCents = (r: StateRule) => (r.docFee.typicalDollars === null ? null : Math.round(Math.min(r.docFee.typicalDollars, r.docFee.capDollars ?? Infinity) * 100));
+
+function estimateByRule(input: EstimateInput, fees: StateFees, r: StateRule): Estimate {
+  const { price, destination, tradeValue } = input;
+  const t = r.tax;
+  const gross = price + destination;
+  const doc = docCents(r);
+  const tax: Line[] = [];
+  const notIncluded: Line[] = [];
+  const notes: string[] = [];
+  const tag: Tag = r.confidence === "low" ? "estimate" : "researched";
+  // What is taxed: the price; destination unless the state leaves it out; the dealer fee where the state taxes it.
+  const before = price + (t.destinationTaxed === false ? 0 : destination) + (t.docFeeTaxed === true ? doc ?? 0 : 0);
+  const off = t.tradeIn === "full" ? tradeValue : t.tradeIn === "cap" ? Math.min(tradeValue, (t.tradeInCapDollars ?? 0) * 100) : 0;
+  const basis = Math.max(0, before - off);
+  let rate = input.electric && t.evStateRate != null ? t.evStateRate : t.stateRate;
+  let amount: number;
+  const tiers = [...(t.priceTiers ?? [])].sort((a, b) => a.priceOverDollars - b.priceOverDollars);
+  const whole = tiers.filter((x) => x.appliesTo === "whole" && basis > x.priceOverDollars * 100).pop();
+  if (whole) rate = whole.rate;
+  amount = pct(basis, rate);
+  let tierNote = "";
+  for (const x of tiers.filter((y) => y.appliesTo === "excess")) {
+    const over = Math.max(0, basis - x.priceOverDollars * 100);
+    if (over > 0) { amount += pct(over, x.rate) - pct(over, rate); tierNote = ` ${x.rate}% on the part over $${x.priceOverDollars.toLocaleString("en-US")}.`; }
+  }
+  if (t.minTaxDollars != null) amount = Math.max(amount, t.minTaxDollars * 100);
+  const capped = t.maxTaxDollars != null && amount > t.maxTaxDollars * 100;
+  if (capped) amount = t.maxTaxDollars! * 100;
+  const rateWords = rate === 0 && amount === 0 ? "none" : capped ? `${rate}%, $${t.maxTaxDollars!.toLocaleString("en-US")} at most` : `${rate}%`;
+  tax.push({ label: `${t.label} (${rateWords})`, amount, tag, note: `State tax, included.${tierNote}` });
+  for (const x of t.surcharges ?? []) {
+    if (x.evExempt && input.electric) continue;
+    if (x.priceOverDollars != null && gross <= x.priceOverDollars * 100) continue;
+    // onExcess: only on the part of the price over the line. flatDollars: a fixed amount (Tennessee's single article tax).
+    if (x.flatDollars != null) { tax.push({ label: x.label, amount: Math.round(x.flatDollars * 100), tag, note: x.note }); continue; }
+    const on = Math.max(0, (x.beforeTradeIn ? gross : basis) - (x.onExcess ? (x.priceOverDollars ?? 0) * 100 : 0));
+    tax.push({ label: `${x.label} (${x.percent}%${x.onExcess ? ` of the part over $${(x.priceOverDollars ?? 0).toLocaleString("en-US")}` : ""})`, amount: pct(on, x.percent), tag, note: x.note });
+  }
+  if (t.local.applies) {
+    const range = t.local.minPercent != null && t.local.maxPercent != null ? ` Local rates here run from ${t.local.minPercent}% to ${t.local.maxPercent}%.` : "";
+    const cap = t.local.capNote ? ` ${t.local.capNote}` : "";
+    if (input.localRate != null && input.localRate > 0) {
+      const localBasis = t.local.capBasisDollars != null ? Math.min(basis, t.local.capBasisDollars * 100) : basis;
+      tax.push({ label: `Local tax (${input.localRate}%)`, amount: pct(localBasis, input.localRate), tag: "assumed", note: `The local rate you entered, not verified.${cap}` });
+    } else {
+      const typical = t.local.typicalPercent != null ? ` A typical add-on is about ${t.local.typicalPercent}%.` : "";
+      notIncluded.push({ label: "Local tax", amount: null, tag: "not_included", note: `Counties and cities in ${r.name} add their own tax on a vehicle. Enter your local rate to add it.${typical}${range}${cap}` });
+    }
+  } else {
+    tax.push({ label: "Local tax", amount: 0, tag, note: t.local.note || `None on vehicles in ${r.name}` });
+  }
+  if (tradeValue > 0) {
+    notes.push(
+      t.tradeIn === "full" ? `${r.name} taxes the price less your trade-in's value.`
+      : t.tradeIn === "cap" ? `${r.name} takes up to $${(t.tradeInCapDollars ?? 0).toLocaleString("en-US")} of your trade-in's value off the taxed amount.`
+      : `${r.name} does not reduce the tax for a trade-in. Your trade-in still lowers what you finance.`);
+    if (t.tradeInNote) notes.push(t.tradeInNote);
+  }
+  if (t.docFeeTaxed === true && doc) notes.push(`${r.name} taxes the dealer documentary fee, so it is part of the taxed amount.`);
+  if (t.destinationTaxed === false) notes.push(`${r.name} does not tax the destination charge.`);
+  if (t.note) notes.push(t.note);
+  notes.push(...r.notes);
+
+  const feeLines: Line[] = fees.fixed.map((f) => ({ label: f.label, amount: Math.round(f.amount * 100), tag: f.tag ?? tag, note: f.note }));
+  if (doc === null) notIncluded.push({ label: "Dealer documentary fee", amount: null, tag: "not_included", note: r.docFee.note || "No typical amount on record for this state." });
+  else feeLines.push({ label: "Dealer documentary fee", amount: doc, tag: "estimate", note: `${r.docFee.capDollars != null ? `The legal limit is $${r.docFee.capDollars.toLocaleString("en-US")}. ` : ""}A typical amount. Your dealer's fee may differ.` });
+  for (const f of fees.notIncluded) notIncluded.push({ label: f.label, amount: null, tag: "not_included", note: f.note });
+  const sum = (ls: Line[]) => ls.reduce((n, l) => n + (l.amount ?? 0), 0);
+  const taxTotal = sum(tax), feesTotal = sum(feeLines);
+  return { gross, tax, fees: feeLines, taxTotal, feesTotal, outTheDoor: gross + taxTotal + feesTotal, notIncluded, notes };
+}
+
+function feesByRule(input: EstimateInput, r: StateRule): StateFees {
+  const fixed: StateFees["fixed"] = [];
+  const notIncluded: StateFees["notIncluded"] = [];
+  const msrp = input.price / 100;
+  for (const f of r.fees) {
+    if (f.evOnly && !input.electric) continue;
+    if (f.gasOnly && input.electric) continue;
+    if (f.truckOnly && !input.truck) continue;
+    if (f.carOnly && input.truck) continue;
+    if (f.hybridOnly) { notIncluded.push({ label: f.label, note: `${f.amount != null ? `$${f.amount.toLocaleString("en-US")}. ` : ""}Hybrids only. ${f.note ?? ""}`.trim() }); continue; }
+    if (f.kind === "notIncluded" || (f.kind !== "percentOfMsrp" && f.amount == null)) { notIncluded.push({ label: f.label, note: f.note ?? "Varies; not estimated here." }); continue; }
+    if (f.kind === "flat") fixed.push({ label: f.label, amount: f.amount!, note: f.note });
+    else if (f.kind === "percentOfMsrp") fixed.push({ label: f.label, amount: Math.max(Math.round(msrp * (f.percent ?? 0)) / 100 + (f.amount ?? 0), f.min ?? 0), tag: "estimate", note: f.note });
+    else fixed.push({ label: f.label, amount: f.amount!, tag: "estimate", note: `A typical amount${f.low != null && f.high != null ? `; it runs from $${f.low.toLocaleString("en-US")} to $${f.high.toLocaleString("en-US")}` : ""}. ${f.note ?? ""}`.trim() });
+  }
+  return { fixed, notIncluded, rule: r };
+}
 
 /** Exact percent of a cents amount: the rate is carried as thousandths of a percent. */
 export const pct = (cents: number, rate: number) => Math.round((cents * Math.round(rate * 1000)) / 100000);
@@ -78,10 +224,14 @@ export interface StateFees {
   fixed: { label: string; amount: number; note?: string; tag?: Tag }[];
   /** Government fees that could not be worked out here, with the reason. */
   notIncluded: { label: string; note: string }[];
+  /** Set for a state that runs from state-rules.json: its record. */
+  rule?: StateRule;
 }
 
 export function estimate(input: EstimateInput, fees: StateFees): Estimate {
-  const { state, price, destination, tradeValue, tradePayoff } = input;
+  if (fees.rule) return estimateByRule(input, fees, fees.rule);
+  const { price, destination, tradeValue } = input;
+  const state = input.state as CoreState;
   const gross = price + destination;
   const doc = DOC_FEE[state];
   const tax: Line[] = [];
@@ -165,6 +315,8 @@ export function estimate(input: EstimateInput, fees: StateFees): Estimate {
 // on something the website does not know yet (vehicle weight, MPG, county fee schedules) is listed as not included.
 
 export interface RatesFile {
+  /** The other 45 states and DC (src/data/state-rules.json), passed in beside the five states' own tables. */
+  rules?: Rules;
   CA: { fees: { registration: { amount: number }; chp: { amount: number }; vlfPercentOfPrice: number; transportationImprovementFee: { valueFrom: number; valueTo: number | null; fee: number }[]; smogAbatement: { amount: number }; tireFeePerTire: number; tiresCharged: number; plate: number } };
   NY: { fees: { title: number; plates: number; tireFeePerTire: number; tiresCharged: number; mctdFeeTwoYears: number; registrationByWeight: WeightBand<{ twoYearFee: number }>[]; countyUseTaxTwoYears: { county: string; amount: number; amountOver3500lb: number }[] } };
   FL: { fees: { title: number; newPlate: number; initialRegistration: number; tempTag: number; tireFeePerTire: number; registrationByWeight: WeightBand<{ annualFee: number }>[] } };
@@ -177,6 +329,8 @@ function band<T>(bands: WeightBand<T>[], lb: number): WeightBand<T> | undefined 
 }
 
 export function feesFor(input: EstimateInput, data: RatesFile, county: string | null): StateFees {
+  const rule = isCore(input.state) ? undefined : data.rules?.[input.state];
+  if (rule) return feesByRule(input, rule);
   const fixed: StateFees["fixed"] = [];
   const notIncluded: StateFees["notIncluded"] = [];
   const dollars = input.price / 100;

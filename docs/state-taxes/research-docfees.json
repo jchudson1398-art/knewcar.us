@@ -1,0 +1,116 @@
+{
+ "AL": {
+  "typicalDollars": 702,
+  "capDollars": null,
+  "source": "https://caredge.com/fees/in/alabama",
+  "note": "CarEdge doc-fee page average (149 dealers, undated); other CarEdge snapshots $572 (Jul 2026) and $688 (Aug 2026). No cap per CarEdge."
+ },
+ "AK": {
+  "typicalDollars": 257,
+  "capDollars": null,
+  "source": "https://caredge.com/reports/states/alaska",
+  "note": "CarEdge average, July 2026 (62 quotes, 22 dealers); index page shows $262. No cap per third-party table; not officially confirmed."
+ },
+ "CT": {
+  "typicalDollars": 759,
+  "capDollars": null,
+  "source": "https://caredge.com/reports/states/connecticut",
+  "note": "CarEdge average, November 2026 (1,179 quotes, 290 dealers). Cap: third-party sources conflict (most say none); not confirmed."
+ },
+ "KY": {
+  "typicalDollars": 587,
+  "capDollars": null,
+  "source": "https://caredge.com/fees/in/kentucky",
+  "note": "CarEdge average (141 dealers); 2026 snapshots $584 to $598. No cap per two third-party sources."
+ },
+ "ME": {
+  "typicalDollars": 551,
+  "capDollars": null,
+  "source": "https://caredge.com/reports/states/maine",
+  "note": "CarEdge average, October 2026 (205 quotes). No cap per one third-party source."
+ },
+ "NC": {
+  "typicalDollars": 751,
+  "capDollars": null,
+  "source": "https://caredge.com/reports/states/north-carolina",
+  "note": "CarEdge average, October 2026 (3,025 quotes, 671 dealers). No cap per CarEdge and CarWhere."
+ },
+ "ND": {
+  "typicalDollars": 293,
+  "capDollars": null,
+  "source": "https://caredge.com/reports/states/north-dakota",
+  "note": "CarEdge average, November 2026 (93 quotes, 48 dealers); older pages $299 to $314. Cap not confirmed either way."
+ },
+ "OK": {
+  "typicalDollars": 535,
+  "capDollars": null,
+  "source": "https://caredge.com/fees/in/oklahoma",
+  "note": "CarEdge average (616 quotes, 132 dealers). No cap per third-party guide."
+ },
+ "SD": {
+  "typicalDollars": 286,
+  "capDollars": null,
+  "source": "https://caredge.com/fees/in/south-dakota",
+  "note": "CarEdge average; snapshots range $283 to $313 on small samples. Cap not confirmed either way."
+ },
+ "UT": {
+  "typicalDollars": 447,
+  "capDollars": null,
+  "source": "https://caredge.com/reports/states/utah",
+  "note": "CarEdge average, October 2026 (995 quotes, 305 dealers). One third-party site claims a $299 cap, which the observed average contradicts; treated as unconfirmed, no cap recorded."
+ },
+ "VT": {
+  "typicalDollars": 553,
+  "capDollars": null,
+  "source": "https://caredge.com/reports/states/vermont",
+  "note": "CarEdge average, November 2026 (193 quotes, 62 dealers). No cap per CarWhere."
+ },
+ "WV": {
+  "typicalDollars": 529,
+  "capDollars": null,
+  "source": "https://caredge.com/reports/states/west-virginia",
+  "note": "CarEdge average, September 2026 (203 quotes, 88 dealers). Cap not confirmed either way."
+ },
+ "WY": {
+  "typicalDollars": 470,
+  "capDollars": null,
+  "source": "https://caredge.com/reports/states/wyoming",
+  "note": "CarEdge average, November 2026 (97 quotes, 46 dealers). Cap not confirmed either way."
+ },
+ "DC": {
+  "typicalDollars": 800,
+  "capDollars": null,
+  "source": "https://caredge.com/reports/states/washington-dc",
+  "note": "CarEdge figure, August 2026, based on ONE quote from one dealer: low confidence. No cap per CarEdge."
+ },
+ "GA": {
+  "typicalDollars": 769,
+  "capDollars": null,
+  "source": "https://caredge.com/reports/states/georgia",
+  "note": "CarEdge average, August 2026 (3,088 quotes); index page shows $800. No cap per CarEdge."
+ },
+ "HI": {
+  "typicalDollars": 486,
+  "capDollars": null,
+  "source": "https://caredge.com/dealers/in/hawaii",
+  "note": "CarEdge average, July 2026 (238 quotes); an undated CarEdge page shows $395. Cap not confirmed either way."
+ },
+ "MT": {
+  "typicalDollars": 341,
+  "capDollars": null,
+  "source": "https://caredge.com/dealers/in/montana",
+  "note": "CarEdge average, July 2026; other CarEdge pages show $299 to $360 on small samples. Cap not confirmed either way."
+ },
+ "NE": {
+  "typicalDollars": 330,
+  "capDollars": null,
+  "source": "https://caredge.com/dealers/in/nebraska",
+  "note": "CarEdge average, August 2026 (173 quotes, 43 dealers); undated page shows $372. Cap not confirmed either way."
+ },
+ "NH": {
+  "typicalDollars": 613,
+  "capDollars": null,
+  "source": "https://caredge.com/reports/states/new-hampshire",
+  "note": "CarEdge average, November 2026 (463 quotes, 116 dealers). Cap not confirmed either way."
+ }
+}

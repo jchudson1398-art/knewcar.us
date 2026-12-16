@@ -1,0 +1,263 @@
+[
+ {
+  "code": "NM",
+  "name": "New Mexico",
+  "tax": {
+   "label": "New Mexico motor vehicle excise tax",
+   "stateRate": 4.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Price paid is reduced by the trade-in value and by discounts or rebates applied at the time of sale (NMAC 3.11.4.7).",
+   "docFeeTaxed": null,
+   "destinationTaxed": true,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "The excise tax is a single state rate paid at titling; no county or city add-on was found in state sources."
+   },
+   "note": "4% of the price paid less trade-in, paid to MVD when the title is applied for (rate raised from 3% on July 1, 2019). Titling late adds a 50% penalty on the tax. 'Price paid' includes accessories, transportation, delivery and dealer preparation charges."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "typical",
+    "amount": 5,
+    "low": 5,
+    "high": 7,
+    "note": "Amount not confirmed from an official page: two third-party sites say $5, one says $7."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "typical",
+    "amount": 70,
+    "low": 26,
+    "high": 70,
+    "period": "1 year",
+    "annual": true,
+    "note": "By weight and model year; a 1-year or 2-year registration can be chosen (2 years = double). Fees rose 25% on July 1, 2026 (Senate Bill 2): the state says about $26 to $70 a year, up from $21 to $56. The top of the range applies to newer, heavier vehicles (inferred; exact tiers not retrieved). Renewing online gives 5% off."
+   },
+   {
+    "label": "Electric vehicle fee",
+    "kind": "flat",
+    "amount": 70,
+    "evOnly": true,
+    "annual": true,
+    "note": "New under 2026 Senate Bill 2: starts January 1, 2027 ($70), $80 in 2028, $90 from 2029. No EV fee through December 31, 2026."
+   },
+   {
+    "label": "Plug-in hybrid fee",
+    "kind": "flat",
+    "amount": 35,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Plug-in hybrids only. Starts January 1, 2027 ($35), $40 in 2028, $45 from 2029."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 394,
+   "capDollars": null,
+   "note": "CarEdge average, October 2026 (345 quotes, 104 dealers); other CarEdge pages show $347 to $365. No cap found."
+  },
+  "notes": [
+   "New Mexico charges a 4% motor vehicle excise tax instead of gross receipts (sales) tax on a vehicle purchase.",
+   "From January 1, 2027 electric vehicles pay an extra $70 a year and plug-in hybrids $35 a year at registration."
+  ],
+  "sources": [
+   {
+    "what": "excise tax rate 4% less trade-in",
+    "url": "https://www.tax.newmexico.gov/?p=1820"
+   },
+   {
+    "what": "statute, rate",
+    "url": "https://law.justia.com/codes/new-mexico/chapter-7/article-14/section-7-14-4"
+   },
+   {
+    "what": "definition of price paid (transportation, delivery, trade-in, rebates)",
+    "url": "https://www.law.cornell.edu/regulations/new-mexico/N-M-Admin-Code-SS-3.11.4.7"
+   },
+   {
+    "what": "MVD fees, penalties and excise tax chapter",
+    "url": "https://www.mvd.newmexico.gov/chapter-6-fees-penalties-and-excise-tax/"
+   },
+   {
+    "what": "registration fees +25% on July 1, 2026; range $26-$70",
+    "url": "https://www.dot.nm.gov/blog/2026/06/30/vehicle-registration-fees-weight-distance-tax-to-increase-july-1/"
+   },
+   {
+    "what": "same, Taxation and Revenue release",
+    "url": "https://www.tax.newmexico.gov/wp-content/uploads/2026/06/20260629_Increased-vehicle-registration-fees-to-take-effect-July-1.pdf"
+   },
+   {
+    "what": "EV and plug-in hybrid fee schedule from 2027 (SB 2 fiscal report)",
+    "url": "https://www.nmlegis.gov/Sessions/26%20Regular/firs/SB0002.PDF"
+   },
+   {
+    "what": "EV surcharge news report",
+    "url": "https://www.krqe.com/news/new-mexico/registration-costs-for-motor-vehicles-to-increase-in-new-mexico/"
+   },
+   {
+    "what": "MVD fee manual (not readable in search)",
+    "url": "https://www.mvd.newmexico.gov/wp-content/uploads/2020/12/MVD-Fee-Manual-Revised-08_24_26Vehicles1.pdf"
+   },
+   {
+    "what": "title fee, third-party",
+    "url": "https://carregistrationfee.com/states/new-mexico.html"
+   },
+   {
+    "what": "doc fee average",
+    "url": "https://caredge.com/reports/states/new-mexico"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Title fee amount: only third-party figures ($5 or $7); not confirmed on an official page.",
+   "Exact registration fee per weight/model-year tier after the July 1, 2026 increase; only the state's range ($26-$70 a year) was confirmed. An MVD page still shows $27-$62 (1 year) / $54-$124 (2 years), which may predate the increase.",
+   "Plate fee for a new standard plate, and any small add-on fees (tire recycling, admin): not found.",
+   "Whether the dealer documentary fee is part of the taxed 'price paid': not stated in sources found.",
+   "Destination taxed is read from the rule wording ('transportation, delivery'), not from a statement that names destination charges.",
+   "Whether New Mexico has a legal cap on dealer doc fees: none found, not confirmed."
+  ]
+ },
+ {
+  "code": "NJ",
+  "name": "New Jersey",
+  "tax": {
+   "label": "New Jersey sales tax",
+   "stateRate": 6.625,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Tax is on the price less a traded-in motor vehicle (N.J.A.C. 18:24-7.4); a 2026 budget proposal to end the credit was not adopted.",
+   "docFeeTaxed": true,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [
+    {
+     "label": "Luxury and fuel-inefficient vehicle surcharge",
+     "percent": 0.4,
+     "priceOverDollars": 45000,
+     "note": "One-time 0.4% on a new passenger car priced $45,000 or more, or rated under 19 mpg. The $45,000 test uses the price BEFORE trade-in and rebates. Zero-emission vehicles and vehicles rated 40 mpg or more are exempt."
+    }
+   ],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "No county or city vehicle tax found (third-party statement)."
+   },
+   "note": "Electric (zero-emission) vehicles pay the full 6.625% since July 1, 2025; the exemption was repealed (3.3125% applied October 1, 2024 to June 30, 2025)."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 60,
+    "note": "$85 when the vehicle is financed (one lien recorded)."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "typical",
+    "amount": 336,
+    "low": 236,
+    "high": 336,
+    "period": "4 years",
+    "note": "New vehicles get a 4-year registration. Yearly amount by weight for a vehicle within two model years: $59 (3,500 lb or less) or $84 (over 3,500 lb), per third-party tables; 4-year totals here are those times four. Use the MVC fee calculator for the exact figure."
+   },
+   {
+    "label": "Tire fee",
+    "kind": "flat",
+    "amount": 7.5,
+    "note": "$1.50 per tire including the spare ($7.50 for five tires; $6 with no spare). Not subject to sales tax."
+   },
+   {
+    "label": "Electric vehicle fee",
+    "kind": "flat",
+    "amount": 1130,
+    "evOnly": true,
+    "period": "4 years",
+    "note": "Zero-emission vehicles pay an annual fee on top of registration: $250 from July 1, 2024, rising $10 a year for four years ($270 for the year starting July 1, 2026). Four years are collected up front on a new vehicle; $1,130 = 270+280+290+290 is our arithmetic from the MVC schedule (MVC's own example for July 2024-June 2025 registrations is $1,060)."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 715,
+   "capDollars": null,
+   "note": "CarEdge average (pages show $712 to $718, 2026). No legal cap."
+  },
+  "notes": [
+   "A new car priced $45,000 or more (before trade-in), or rated under 19 mpg, pays an extra one-time 0.4% fee; electric vehicles are exempt from it.",
+   "Electric vehicles now pay full sales tax plus four years of the annual EV fee up front."
+  ],
+  "sources": [
+   {
+    "what": "ZEV sales tax phase-out schedule",
+    "url": "https://www.nj.gov/treasury/taxation/zevnotice.shtml"
+   },
+   {
+    "what": "luxury and fuel-inefficient surcharge",
+    "url": "https://www.nj.gov/mvc/business/lfis.htm"
+   },
+   {
+    "what": "surcharge: price before trade-in, ZEV and 40 mpg exemptions",
+    "url": "https://afdc.energy.gov/laws/11061"
+   },
+   {
+    "what": "surcharge, Division of Taxation",
+    "url": "https://www.nj.gov/treasury/taxation/luxury.shtml"
+   },
+   {
+    "what": "trade-in rule",
+    "url": "https://regulations.justia.com/states/new-jersey/title-18/chapter-24/subchapter-7/section-18-24-7-4"
+   },
+   {
+    "what": "documentary fees taxable (consumer automotive tax guide)",
+    "url": "https://nj.gov/treasury/taxation/documents/pdf/guides/New-Jersey-Consumer-Automotive-Tax-Guide.pdf"
+   },
+   {
+    "what": "dealer notice on documentary fees",
+    "url": "https://www.nj.gov/treasury/taxation/pdf/Noticemotorvehicledealerships.pdf"
+   },
+   {
+    "what": "title fee $60 / $85, registration fees",
+    "url": "https://www.nj.gov/mvc/vehicles/regfees.htm"
+   },
+   {
+    "what": "4-year registration and ZEV fee",
+    "url": "https://www.nj.gov/mvc/regfee/ev/"
+   },
+   {
+    "what": "registration amounts by weight (third-party)",
+    "url": "https://carregistrationfee.com/states/new-jersey.html"
+   },
+   {
+    "what": "tire fee $1.50 per tire",
+    "url": "https://www.nj.gov/treasury/taxation/pdf/mvtirenotice.pdf"
+   },
+   {
+    "what": "doc fee average",
+    "url": "https://caredge.com/reports/states/new-jersey"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Registration amounts ($59 / $84 a year by weight for newer vehicles) come from third-party tables; the official MVC table could not be read. Whether the 4-year total is exactly 4x the first-year rate is not confirmed.",
+   "EV fee 4-year prepayment of $1,130 for a December 2026 purchase is computed from the MVC schedule, not quoted by MVC.",
+   "Whether the destination charge is in the taxed price: not addressed by sources found.",
+   "Whether the 0.4% surcharge base is the full price before or after trade-in (the $45,000 threshold test is before trade-in; the base was not stated).",
+   "Assembly Bill 923 (2026) would change the surcharge price threshold; only its introduction was found.",
+   "Tire fee on a new zero-emission vehicle: the Division's notice exempted qualified ZEVs when they were sales-tax exempt; current treatment not confirmed.",
+   "An NJ CAR article says documentary fees are exempt in an EV-sale context, conflicting with the Division of Taxation guide; the Division's position was used."
+  ]
+ }
+]

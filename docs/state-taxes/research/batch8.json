@@ -1,0 +1,534 @@
+[
+ {
+  "code": "WA",
+  "name": "Washington",
+  "tax": {
+   "label": "Washington retail sales tax (plus motor vehicle sales tax)",
+   "stateRate": 6.5,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "A separately stated like-kind trade-in comes off the price for sales tax and the 0.5% motor vehicle tax, but NOT for the 8% luxury tax, where the trade-in value is not deductible.",
+   "docFeeTaxed": null,
+   "destinationTaxed": true,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [
+    {
+     "label": "Motor vehicle sales/use tax",
+     "percent": 0.5,
+     "priceOverDollars": 0,
+     "note": "Statewide add-on on every vehicle sale or lease; raised from 0.3% to 0.5% on Jan 1, 2026."
+    },
+    {
+     "label": "Luxury motor vehicle tax",
+     "percent": 8.0,
+     "priceOverDollars": 102000,
+     "note": "8% of the part of the selling price above the deduction (only the excess). Deduction was $100,000 Jan 1-Jun 30, 2026 and rises 2% each July 1; $102,000 from Jul 1, 2026 is computed from the statute, not seen published by DOR. Price is measured before trade-in. Next step about $104,040 on Jul 1, 2027."
+    }
+   ],
+   "local": {
+    "applies": true,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "Cities/counties add local sales tax, by the buyer's location; DOR publishes a quarterly motor-vehicle rate flyer. Confirmed example: Maple Valley (King County) local 2.6% + state 6.5% = 9.1%, plus the 0.5% vehicle tax. Statewide range not confirmed."
+   },
+   "note": "Total on a typical purchase = 6.5% state + local rate + 0.5% motor vehicle tax; add 8% on the amount over about $102,000."
+  },
+  "fees": [
+   {
+    "label": "Title application fee (dealer sale)",
+    "kind": "flat",
+    "amount": 40,
+    "note": "Raised from $15 to $40 on dealer sales/leases from Oct 1, 2026 through Dec 31, 2036 (ESSB 6354, 2026). Source: House bill report and a dealer-association alert, not a DOL fee page."
+   },
+   {
+    "label": "Title/registration filing and service fees",
+    "kind": "typical",
+    "amount": 41.5,
+    "low": 12.5,
+    "high": 41.5,
+    "note": "Since Jan 1, 2026: title filing $6.50, registration filing $6.00, title service fee $18, registration service fee $11 (title with registration: $12.50 filing + $29 service). Service fees apply at subagent offices/dealer filings."
+   },
+   {
+    "label": "License tab (registration) fee",
+    "kind": "flat",
+    "amount": 30,
+    "period": "1 year",
+    "annual": true,
+    "note": "Basic passenger vehicle license fee."
+   },
+   {
+    "label": "Vehicle weight fee",
+    "kind": "typical",
+    "amount": 65,
+    "low": 35,
+    "high": 82.5,
+    "period": "1 year",
+    "annual": true,
+    "note": "From Jan 1, 2026: $35 up to 4,000 lb, $65 4,001-6,000 lb, $82.50 6,001-8,000 lb (third-party figures; pickups registered as trucks pay by declared gross weight instead)."
+   },
+   {
+    "label": "License plates",
+    "kind": "flat",
+    "amount": 50,
+    "note": "New standard plates; third-party figure, not confirmed on a DOL page."
+   },
+   {
+    "label": "Regional Transit Authority (Sound Transit) excise tax",
+    "kind": "percentOfMsrp",
+    "percent": 1.1,
+    "amount": 0,
+    "annual": true,
+    "note": "Only for residents inside the Sound Transit district (parts of King, Pierce, Snohomish counties). 1.1% of MSRP multiplied by a depreciation factor for the vehicle's age; the first-year factor was not confirmed, so 1.1% of full MSRP is an upper bound."
+   },
+   {
+    "label": "Electric vehicle registration fees",
+    "kind": "flat",
+    "amount": 225,
+    "evOnly": true,
+    "annual": true,
+    "note": "$150 EV fees + $75 transportation electrification fee. A 2% yearly inflation adjustment from Jul 1, 2026 is described in the 2025 bill reports (about $229.50 total) but the post-July amount was not confirmed."
+   },
+   {
+    "label": "Local transportation benefit district fee",
+    "kind": "notIncluded",
+    "note": "Many cities add a yearly car-tab fee; not researched."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 200,
+   "capDollars": 200,
+   "note": "RCW 46.70.180 caps the documentary service fee at $200. ESSB 6354 (2026) at different stages raised it to $250 or $225; the last bill report found says the House removed the increase, and November 2026 dealer data still averages $201, so $200 is used. Final enrolled text not seen."
+  },
+  "notes": [
+   "Washington raised several vehicle charges in 2026: the vehicle add-on tax went to 0.5%, a new 8% luxury tax applies above about $100,000, weight and filing fees rose, and the dealer-sale title fee rose to $40 in October.",
+   "Residents of the Sound Transit district pay a yearly 1.1% RTA excise tax on the vehicle's depreciated value at registration."
+  ],
+  "sources": [
+   {
+    "what": "0.5% motor vehicle sales/use tax from Jan 1, 2026",
+    "url": "https://www.dor.wa.gov/taxes-rates/other-taxes/motor-vehicle-salesuse-tax"
+   },
+   {
+    "what": "state 6.5% and local rates for vehicles (Q4 2026 flyer)",
+    "url": "https://dor.wa.gov/sites/default/files/2026-08/Q426_MVET-flyer-by-county.pdf"
+   },
+   {
+    "what": "luxury motor vehicle tax",
+    "url": "https://dor.wa.gov/taxes-rates/other-taxes/luxury-motor-vehicle-tax"
+   },
+   {
+    "what": "luxury tax special notice",
+    "url": "https://dor.wa.gov/forms-publications/publications-subject/special-notices/new-luxury-motor-vehicle-tax"
+   },
+   {
+    "what": "luxury tax changes Jul 1, 2026 (ESHB 2711)",
+    "url": "https://dor.wa.gov/forms-publications/publications-subject/special-notices/changes-luxury-motor-vehicle-tax"
+   },
+   {
+    "what": "trade-in rule",
+    "url": "https://dor.wa.gov/education/industry-guides/auto-dealers/trade-ins"
+   },
+   {
+    "what": "freight charge taxable",
+    "url": "https://dor.wa.gov/education/industry-guides/auto-dealers/freight-and-delivery-charges"
+   },
+   {
+    "what": "doc fee cap statute",
+    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.70.180"
+   },
+   {
+    "what": "ESSB 6354 as amended by House (doc fee increase removed; title fee)",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bill%20Reports/Senate/6354-S.E%20SBR%20HA%2026.pdf"
+   },
+   {
+    "what": "ESSB 6354 House report (title application fee)",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bill%20Reports/House/6354-S.E%20HBR%20APH%2026.pdf"
+   },
+   {
+    "what": "dealer alert on $40 title fee",
+    "url": "https://autodealeredu.com/dealeralerts"
+   },
+   {
+    "what": "DOL tab fees, service fees, RTA",
+    "url": "https://www.dol.wa.gov/vehicleregistration/fees"
+   },
+   {
+    "what": "2026 filing/service fee and EV fee changes (ESSB 5801 report)",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bill%20Reports/Senate/5801%20SBA%20TRAN%2025.htm"
+   },
+   {
+    "what": "EV fees summary",
+    "url": "https://www.afdc.energy.gov/laws/9974"
+   },
+   {
+    "what": "weight fee and plate figures (third party)",
+    "url": "https://vehiclefeecalculator.com/washington/"
+   },
+   {
+    "what": "doc fee average Nov 2026 (third party)",
+    "url": "https://caredge.com/fees/in/washington"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Whether the dealer documentary service fee is in the taxed amount (DOR guide section not readable; generally treated as taxable).",
+   "Final enacted doc fee under ESSB 6354 (Chapter 186, Laws of 2026): $200 assumed; $250 and $225 appeared in earlier versions.",
+   "Luxury tax deduction of $102,000 from Jul 1, 2026 is computed (2% indexing), not read from DOR.",
+   "Range and typical local sales tax add-on for vehicles.",
+   "RTA first-year depreciation factor; EV fee amounts after the Jul 1, 2026 2% adjustment; $50 plate fee and weight-fee tiers come from third-party sites.",
+   "$40 title application fee comes from a bill report and dealer alert, not a DOL fee schedule."
+  ]
+ },
+ {
+  "code": "WV",
+  "name": "West Virginia",
+  "tax": {
+   "label": "West Virginia motor vehicle sales tax (titling tax)",
+   "stateRate": 6.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in value comes off only if the trade-in is titled in West Virginia in the buyer's name; manufacturer rebates do not reduce the taxed amount.",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": 30,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "The 6% is collected by the DMV at titling; no local add-on found (municipal sales taxes not confirmed as excluded)."
+   },
+   "note": "6% of the net purchase price, paid when the vehicle is titled; a flat $30 applies when the net price is under $500. No 2026 rate change found (HB 4064 of 2026 was only seen as introduced)."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 15,
+    "note": ""
+   },
+   {
+    "label": "Lien recording fee",
+    "kind": "flat",
+    "amount": 10,
+    "note": "Only if the vehicle is financed."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "flat",
+    "amount": 51.5,
+    "period": "1 year",
+    "annual": true,
+    "note": "Class A (cars and trucks up to 10,000 lb)."
+   },
+   {
+    "label": "Electric vehicle fee",
+    "kind": "flat",
+    "amount": 200,
+    "evOnly": true,
+    "annual": true,
+    "note": "On top of registration (W. Va. Code 17A-10-3c); third-party sources."
+   },
+   {
+    "label": "Plug-in hybrid fee",
+    "kind": "flat",
+    "amount": 100,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Plug-in hybrids only; third-party sources."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": 575,
+   "note": "Cap set by the Motor Vehicle Dealers Advisory Board: $575 since Jul 1, 2024 (was $499). Reported as CPI-indexed, so the 2026 cap may be higher. Third-party sources only."
+  },
+  "notes": [
+   "West Virginia counties bill yearly personal property tax on vehicles; it is not part of the purchase."
+  ],
+  "sources": [
+   {
+    "what": "title fee, 6% tax, trade-in rule, lien fee",
+    "url": "https://transportation.wv.gov/dmv/vehicle-services/titles"
+   },
+   {
+    "what": "registration $51.50",
+    "url": "https://transportation.wv.gov/DMV/Vehicle-Services/Pages/New-Residents.aspx"
+   },
+   {
+    "what": "statute for the vehicle sales tax",
+    "url": "https://code.wvlegislature.gov/pdf/11-15-3C/"
+   },
+   {
+    "what": "title application form ($30 under $500)",
+    "url": "https://webapps.transportation.wv.gov/TWS/WVDOTDocumentStorageMigration/PDF/Transportation/DMV/DMVFormSearch/DMV-1-TR_Certificate-for-Title-of-Motor-Vehicle-wf.pdf"
+   },
+   {
+    "what": "HB 4064 (2026, introduced)",
+    "url": "https://www.wvlegislature.gov/Bill_Text_HTML/2026_SESSIONS/RS/bills/hb4064 intr.pdf"
+   },
+   {
+    "what": "EV/PHEV fees, doc fee cap (third party)",
+    "url": "https://westvirginialicenseplate.org/vehicle-registration-fees"
+   },
+   {
+    "what": "doc fee cap $575 (third party)",
+    "url": "https://quotedefender.com/blog/doc-fee-map-2026"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Whether the dealer documentary fee and destination charge are in the amount taxed at titling.",
+   "Current (2026) doc fee cap; $575 is the July 2024 figure from third-party sites.",
+   "EV $200 / PHEV $100 fees and the absence of any local tax on vehicles were not confirmed on an official page.",
+   "Whether HB 4064 (2026) passed; one third-party site claims vehicle personal property tax was eliminated for 2026, not corroborated.",
+   "Typical doc fee charged."
+  ]
+ },
+ {
+  "code": "WI",
+  "name": "Wisconsin",
+  "tax": {
+   "label": "Wisconsin sales tax",
+   "stateRate": 5.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in allowance comes off when the trade and the purchase are one transaction (Tax 11.83).",
+   "docFeeTaxed": true,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": true,
+    "typicalPercent": 0.5,
+    "minPercent": 0,
+    "maxPercent": 2.9,
+    "capNote": "",
+    "note": "County tax is 0.5% (Milwaukee County 0.9%); the City of Milwaukee adds 2%, so Milwaukee city residents pay 7.9% in total. Based on where the vehicle is kept."
+   },
+   "note": "5% state plus county tax; typical total 5.5%."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 214.5,
+    "note": "Raised from $164.50 on Oct 1, 2025 (2025 Act 15)."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "flat",
+    "amount": 85,
+    "period": "1 year",
+    "annual": true,
+    "note": "Automobiles; light trucks pay by weight class."
+   },
+   {
+    "label": "Local wheel tax",
+    "kind": "typical",
+    "amount": 25,
+    "low": 0,
+    "high": 35,
+    "period": "1 year",
+    "annual": true,
+    "note": "Only in the roughly 63 counties/municipalities that levy one; official examples run $20-$35 (Pierce County $35 from Jan 1, 2026). City and county wheel taxes can stack; the full list and maximum were not confirmed."
+   },
+   {
+    "label": "Electric vehicle surcharge",
+    "kind": "flat",
+    "amount": 175,
+    "evOnly": true,
+    "annual": true,
+    "note": "Autos and light trucks up to 8,000 lb."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 365,
+   "capDollars": null,
+   "note": "No dollar cap; the dealer 'service fee' must be disclosed as not required by law and be reasonable. CarEdge averages $365-$391 in 2026."
+  },
+  "notes": [
+   "Wisconsin's title fee rose to $214.50 in October 2025, one of the highest in the country.",
+   "Check whether your city or county adds a yearly wheel tax to registration."
+  ],
+  "sources": [
+   {
+    "what": "county and Milwaukee rates",
+    "url": "https://revenue.wi.gov/Pages/FAQS/pcs-county.aspx"
+   },
+   {
+    "what": "Milwaukee city 2% / county 0.9%",
+    "url": "https://www.revenue.wi.gov/Pages/News/2023/Milwaukee-City-County-Sales-Tax-2024.pdf"
+   },
+   {
+    "what": "motor vehicle sales tax guide (Pub 202)",
+    "url": "https://revenue.wi.gov/DOR Publications/pb202.pdf"
+   },
+   {
+    "what": "title fee",
+    "url": "https://wisconsindot.gov/pages/dmv/vehicles/title-plates/titles.aspx"
+   },
+   {
+    "what": "registration fee and EV surcharge",
+    "url": "https://wisconsindot.gov/pages/dmv/vehicles/title-plates/dmv-fees.aspx"
+   },
+   {
+    "what": "wheel tax",
+    "url": "https://wisconsindot.gov/Pages/dmv/vehicles/title-plates/wheeltax.aspx"
+   },
+   {
+    "what": "wheel tax count",
+    "url": "https://wispolicyforum.org/wp-content/uploads/2025/11/Focus_25_16_WheelTax.pdf"
+   },
+   {
+    "what": "Oct 2025 fee changes (dealer bulletin)",
+    "url": "https://wisconsindot.gov/Documents/dmv/dlr-agents/tips-tls-dlr/pp-oct-2025.pdf"
+   },
+   {
+    "what": "doc fee averages (third party)",
+    "url": "https://caredge.com/reports/states/wisconsin"
+   },
+   {
+    "what": "service fee taxed (third party)",
+    "url": "https://otdcheck.com/guides/wisconsin-dealer-fees"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Service fee taxable: from a third-party guide, not DOR.",
+   "Destination charge taxability (expected taxable as part of the price, not confirmed).",
+   "Whether any county still has no county tax (minPercent 0 assumed).",
+   "Wheel tax maximum and full list; hybrid surcharge amount; any new-plate fee."
+  ]
+ },
+ {
+  "code": "WY",
+  "name": "Wyoming",
+  "tax": {
+   "label": "Wyoming sales tax",
+   "stateRate": 4.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in credit assumed; not confirmed in this research.",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": true,
+    "typicalPercent": 1.0,
+    "minPercent": 0,
+    "maxPercent": 3.0,
+    "capNote": "",
+    "note": "County option taxes bring most counties to 5% or 6% in total; Teton County about 7%. Rates change quarterly and secondary sources conflict (e.g. Laramie 4% vs 5%, Albany 5% vs 6% after July 2026). The 9% rate applies only inside resort districts. Paid to the county treasurer of the buyer's residence."
+   },
+   "note": "4% state plus county option tax, paid to the county treasurer when the vehicle is registered."
+  },
+  "fees": [
+   {
+    "label": "County registration fee",
+    "kind": "percentOfMsrp",
+    "percent": 1.8,
+    "amount": 0,
+    "period": "1 year",
+    "annual": true,
+    "note": "First year: 3% of 60% of factory price (MSRP) plus special equipment = 1.8% of MSRP. The 60% drops to 50, 40, 30, 20, then 15% from year six."
+   },
+   {
+    "label": "State registration fee",
+    "kind": "flat",
+    "amount": 30,
+    "period": "1 year",
+    "annual": true,
+    "note": "Passenger vehicles; trucks vary by weight."
+   },
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 15,
+    "note": "Third-party figure."
+   },
+   {
+    "label": "Electric vehicle decal",
+    "kind": "flat",
+    "amount": 100,
+    "evOnly": true,
+    "annual": true,
+    "note": "Cut from $200 to $100 by 2026 HB0145 (signed March 2026); effective date not confirmed."
+   },
+   {
+    "label": "Plug-in hybrid decal",
+    "kind": "flat",
+    "amount": 50,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Plug-in hybrids only, per 2026 HB0145."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "Not researched (search budget ran out)."
+  },
+  "notes": [
+   "The county registration fee works like a yearly property tax: 1.8% of the original MSRP in year one, falling each year."
+  ],
+  "sources": [
+   {
+    "what": "county fee formula and state fee statute",
+    "url": "https://law.justia.com/codes/wyoming/2022/title-31/chapter-3/section-31-3-101/"
+   },
+   {
+    "what": "county fee worked example",
+    "url": "https://www.laramiecountywy.gov/County-Government/Elected-Officials/County-Treasurer/Vehicle-Registration"
+   },
+   {
+    "what": "county fee schedule",
+    "url": "https://uintacountywy.gov/467/Fees"
+   },
+   {
+    "what": "HB0145 enrolled (EV decal)",
+    "url": "https://wyoleg.gov/2026/Enroll/HB0145.pdf"
+   },
+   {
+    "what": "HB0145 signed",
+    "url": "https://news.bloombergtax.com/daily-tax-report/wyoming-enacts-law-amending-ev-charging-hybrid-vehicle-tax-laws"
+   },
+   {
+    "what": "county rates (third party)",
+    "url": "https://stripe.com/us/resources/more/wyoming-sales-tax-rate"
+   },
+   {
+    "what": "July 2026 county rate changes (third party)",
+    "url": "https://vehicletaxcalculator.com/wyoming-vehicle-tax-rates-change-july-2026/"
+   },
+   {
+    "what": "title fee, state fee (third party)",
+    "url": "https://carregistrationfee.com/states/wyoming.html"
+   }
+  ],
+  "confidence": "low",
+  "unconfirmed": [
+   "County rates: the Department of Revenue chart was not seen; typical 1% and max 3% local are estimates from conflicting secondary sources.",
+   "Trade-in treatment, and whether doc fee and destination are taxed.",
+   "Title fee $15; any plate fee; doc fee cap and typical amount.",
+   "HB0145 effective date (EV decal $100 / PHEV $50); HB0030 (2026) on later-year county fee tiers was only seen as introduced."
+  ]
+ }
+]

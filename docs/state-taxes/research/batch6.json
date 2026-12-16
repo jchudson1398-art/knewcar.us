@@ -1,0 +1,711 @@
+[
+ {
+  "code": "NC",
+  "name": "North Carolina",
+  "tax": {
+   "label": "North Carolina highway use tax",
+   "stateRate": 3.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Tax is on the sales price less the trade-in allowance on a dealer sale.",
+   "docFeeTaxed": true,
+   "destinationTaxed": true,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": 0,
+    "minPercent": 0,
+    "maxPercent": 0,
+    "capNote": "",
+    "note": "No county or city tax on the purchase; vehicles are exempt from regular sales tax."
+   },
+   "note": "Highway use tax (3%) replaces sales tax and is collected with the title. NCDMV form MVR-106 describes the base as sale price plus any dealer administrative/document fee, less trade-in."
+  },
+  "fees": [
+   {
+    "label": "Certificate of title fee",
+    "kind": "flat",
+    "amount": 66.75,
+    "note": "Rate set July 1, 2024; NC DMV fees are re-indexed every four years (next July 2028)."
+   },
+   {
+    "label": "Registration / license plate fee (private passenger)",
+    "kind": "flat",
+    "amount": 46.25,
+    "period": "1 year",
+    "annual": true,
+    "note": "The plate fee is the registration fee; no separate plate charge. Pickups are charged by weight and cost more."
+   },
+   {
+    "label": "Electric vehicle fee",
+    "kind": "flat",
+    "amount": 214.5,
+    "evOnly": true,
+    "annual": true,
+    "note": "G.S. 20-87(13), paid at first registration and each renewal."
+   },
+   {
+    "label": "Plug-in hybrid fee",
+    "kind": "flat",
+    "amount": 107.25,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Plug-in hybrids only (G.S. 20-87); ordinary hybrids do not pay it."
+   },
+   {
+    "label": "County / regional transit registration taxes",
+    "kind": "notIncluded",
+    "note": "Some counties (e.g. Triangle-area) add small yearly registration taxes; amounts not confirmed."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "No legal cap found. Typical amount not confirmed this session (commonly reported in the $600-$900 range)."
+  },
+  "notes": [
+   "North Carolina charges yearly county property tax on vehicles, billed with registration renewal; it is not part of the purchase total.",
+   "A yearly safety inspection (and emissions in some counties) is required; cost not included here."
+  ],
+  "sources": [
+   {
+    "what": "Highway use tax statute (rate, base)",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_105/Article_5A.html"
+   },
+   {
+    "what": "NCDMV taxes page",
+    "url": "https://www.ncdot.gov/dmv/title-registration/taxes/Pages/default.aspx"
+   },
+   {
+    "what": "MVR-106 highway use tax form (doc fee in base)",
+    "url": "https://www.ncdot.gov/dmv/downloads/Documents/MVR-106.pdf"
+   },
+   {
+    "what": "2024 fee increase press release (title $66.75)",
+    "url": "https://www.ncdot.gov/news/press-releases/Documents/2024-04-02-dmv-fees-increasing.pdf"
+   },
+   {
+    "what": "G.S. 20-87 EV $214.50 / PHEV $107.25",
+    "url": "https://www.ncleg.gov/enactedlegislation/statutes/html/bysection/chapter_20/gs_20-87.html"
+   },
+   {
+    "what": "NCDMV fees page",
+    "url": "https://www.ncdot.gov/dmv/title-registration/vehicle/Pages/fees.aspx"
+   },
+   {
+    "what": "Third-party summary of $46.25 plate fee",
+    "url": "https://fedratecalc.com/car-registration-fees/north-carolina/"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Doc fee inside the highway-use-tax base rests on a search summary of form MVR-106, not the statute text.",
+   "Destination charge taxed: assumed as part of the sales price; no source read this session.",
+   "$46.25 private passenger plate fee comes from third-party summaries of the July 2024 schedule.",
+   "County/regional transit registration taxes and typical dealer doc fee were not confirmed (search budget ran out).",
+   "No 2027 change found; not specifically searched."
+  ]
+ },
+ {
+  "code": "ND",
+  "name": "North Dakota",
+  "tax": {
+   "label": "North Dakota motor vehicle excise tax",
+   "stateRate": 5.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Purchase price is the sales price less any trade-in amount.",
+   "docFeeTaxed": null,
+   "destinationTaxed": true,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": 0,
+    "minPercent": 0,
+    "maxPercent": 0,
+    "capNote": "",
+    "note": "The state motor vehicle excise tax applies instead of sales tax; no city or county add-on found."
+   },
+   "note": "5% excise tax (NDCC 57-40.3) is paid when the vehicle is titled and registered."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 5.0,
+    "note": "Third-party figure citing NDDOT form SFN 2872."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "typical",
+    "amount": 93.0,
+    "low": 73.0,
+    "high": null,
+    "period": "1 year",
+    "annual": true,
+    "note": "By weight and year first registered. 2026 NDDOT schedule, vehicles first registered 2021 or newer: $73 up to 3,199 lb, $93 for 3,200-4,499 lb; heavier vehicles cost more (tiers not confirmed). Prorated by month."
+   },
+   {
+    "label": "Electric vehicle road use fee",
+    "kind": "flat",
+    "amount": 120.0,
+    "evOnly": true,
+    "annual": true,
+    "note": "NDDOT 2026 schedule."
+   },
+   {
+    "label": "Plug-in hybrid road use fee",
+    "kind": "flat",
+    "amount": 50.0,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Plug-in hybrids only."
+   },
+   {
+    "label": "Abandoned vehicle disposal fee",
+    "kind": "flat",
+    "amount": 1.5,
+    "note": "Charged on a first North Dakota title; third-party figure."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "Cap and typical amount not confirmed."
+  },
+  "notes": [
+   "North Dakota has no yearly property tax on personal vehicles."
+  ],
+  "sources": [
+   {
+    "what": "Excise tax statute NDCC 57-40.3",
+    "url": "https://ndlegis.gov/cencode/t57c40-3.pdf"
+   },
+   {
+    "what": "Tax Commissioner motor vehicle excise tax page",
+    "url": "https://www.tax.nd.gov/node/256"
+   },
+   {
+    "what": "NDDOT 2026 passenger fee schedule (registration, EV fees)",
+    "url": "https://www.dot.nd.gov/sites/www/files/documents/Motor%20Vehicle%20Services/mvd-2-passenger-fee-2026.pdf"
+   },
+   {
+    "what": "NDDOT fee calculator",
+    "url": "https://apps.nd.gov/dot/mv/mvrenewal/feeCalc.htm"
+   },
+   {
+    "what": "Third-party: title $5, abandoned vehicle fee",
+    "url": "https://platealmanac.com/north-dakota/"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Whether the dealer documentary fee is in the excise tax base (one aggregator says document fees are excluded, citing Tax Commissioner guideline GL-21963; not verified).",
+   "Destination taxed: assumed part of purchase price; not read in a source.",
+   "Dealer doc fee cap / typical amount (search budget ran out).",
+   "Registration fees above 4,500 lb; $5 title fee and $1.50 abandoned vehicle fee are third-party.",
+   "2027 fee schedule not yet seen (NDDOT schedule is published per calendar year)."
+  ]
+ },
+ {
+  "code": "OH",
+  "name": "Ohio",
+  "tax": {
+   "label": "Ohio sales and use tax",
+   "stateRate": 5.75,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in credit applies to a NEW vehicle bought from a new-vehicle dealer; used-car purchases get no trade-in credit.",
+   "docFeeTaxed": false,
+   "destinationTaxed": true,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": true,
+    "typicalPercent": 1.5,
+    "minPercent": 0.75,
+    "maxPercent": 2.25,
+    "capNote": "",
+    "note": "County (and transit authority) tax is based on the buyer's county of residence. Combined rates run 6.5% to 8.0% (Cuyahoga and Franklin 8.0%, Hamilton 7.8%)."
+   },
+   "note": "Combined rate is 5.75% state plus the county of residence's rate. Several sources say the dealer documentary service charge has been exempt from sales tax since May 1, 2023."
+  },
+  "fees": [
+   {
+    "label": "Certificate of title fee",
+    "kind": "typical",
+    "amount": 18.0,
+    "low": 18.0,
+    "high": 23.0,
+    "note": "$18 from 2026 (was $15); counties may add $5, making it $23."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "typical",
+    "amount": 64.0,
+    "low": 44.0,
+    "high": 74.0,
+    "period": "1 year",
+    "annual": true,
+    "note": "2026: $36 state fee ($20 license tax + $16 additional fee) + $8 deputy registrar service fee + local permissive tax of $0-$30 in $5 steps ($20 assumed)."
+   },
+   {
+    "label": "Electric vehicle registration fee",
+    "kind": "flat",
+    "amount": 200.0,
+    "evOnly": true,
+    "annual": true,
+    "note": "Per Ohio BMV."
+   },
+   {
+    "label": "Plug-in hybrid registration fee",
+    "kind": "flat",
+    "amount": 150.0,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Plug-in hybrids $150; ordinary hybrids $100."
+   },
+   {
+    "label": "License plate and lien notation fees",
+    "kind": "notIncluded",
+    "note": "Plate issue fee and lien notation fee not confirmed this session."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 398,
+   "capDollars": 398,
+   "note": "Capped at the lesser of $398 (2026; $412 for 2027) or 10% of the price. Dealers may also charge a separate registration/titling service fee of up to $50 (OAC 4501:1-6-12, effective March 1, 2026)."
+  },
+  "notes": [
+   "Ohio's doc-fee cap is inflation-indexed each January; reported as $412 for 2027.",
+   "Ohio has no yearly property tax on vehicles."
+  ],
+  "sources": [
+   {
+    "what": "Doc fee statute ORC 4517.261",
+    "url": "https://codes.ohio.gov/ohio-revised-code/section-4517.261/10-24-2024"
+   },
+   {
+    "what": "Dealer registration/titling service fee rule",
+    "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4501%3A1-6-12"
+   },
+   {
+    "what": "2026/2027 doc fee cap (dealer page)",
+    "url": "https://www.donwood.com/documentary-fee"
+   },
+   {
+    "what": "Doc fee exempt from sales tax (law firm)",
+    "url": "https://www.alhlaw.com/post/is-the-dealer-doc-fee-taxable"
+   },
+   {
+    "what": "Ohio BMV fees (title $18/$23, EV/hybrid fees)",
+    "url": "https://bmv.ohio.gov/doc-fees.aspx"
+   },
+   {
+    "what": "Ohio BMV first issuance",
+    "url": "https://bmv.ohio.gov/vr-firstissuance.aspx"
+   },
+   {
+    "what": "Ohio Dept. of Taxation county rate map (Oct 2025)",
+    "url": "https://dam.assets.ohio.gov/image/upload/v1755101156/tax.ohio.gov/tax_analysis/tax_data_series/sales_and_use/Sales%20Tax%20Maps/October_2025_sales_tax_rate_map.pdf"
+   },
+   {
+    "what": "2026 BMV fee increases (news)",
+    "url": "https://www.wfmj.com/story/53349280/new-year-brings-higher-vehicle-registration-and-title-fees-in-ohio"
+   },
+   {
+    "what": "Third-party registration breakdown ($36 + $8)",
+    "url": "https://statecalc.com/vehicle-registration/ohio-vehicle-registration-calculator/"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "$398 (2026) and $412 (2027) doc fee caps come from dealer/third-party pages, not the Ohio BMV page itself.",
+   "Doc fee exempt from sales tax: law firm and dealer sources say yes (since May 1, 2023); two calculator sites say taxable; official Dept. of Taxation text not seen.",
+   "Trade-in credit limited to new vehicles: from prior knowledge of ORC 5739.01(H); not confirmed in a search this session.",
+   "Destination taxed: assumed part of price.",
+   "County rate range is from the October 2025 map; 2026 quarterly changes not checked.",
+   "Plate fee, lien notation fee, and the $36 base registration figure (third-party) not confirmed on bmv.ohio.gov."
+  ]
+ },
+ {
+  "code": "OK",
+  "name": "Oklahoma",
+  "tax": {
+   "label": "Oklahoma motor vehicle excise tax",
+   "stateRate": 3.25,
+   "evStateRate": null,
+   "tradeIn": "none",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Excise tax is on the actual sales price before any trade-in credit (68 O.S. 2104; OAC 710:60).",
+   "docFeeTaxed": null,
+   "destinationTaxed": true,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [
+    {
+     "label": "Oklahoma state sales tax on motor vehicles",
+     "percent": 1.25,
+     "priceOverDollars": 0,
+     "note": "Charged on top of the excise tax, 4.5% in total. Sources conflict on whether a trade-in reduces this 1.25% part."
+    }
+   ],
+   "local": {
+    "applies": false,
+    "typicalPercent": 0,
+    "minPercent": 0,
+    "maxPercent": 0,
+    "capNote": "",
+    "note": "City and county sales taxes do not apply to vehicle purchases."
+   },
+   "note": "A new vehicle pays 3.25% excise tax plus 1.25% state sales tax. Since July 1, 2026 (HB 1183) excise tax is figured on the actual sales price on the bill of sale, with no book-value adjustment."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 11.0,
+    "note": "Third-party figure; tag agencies add small processing fees (one agency example shows $15)."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "flat",
+    "amount": 96.0,
+    "period": "1 year",
+    "annual": true,
+    "note": "Years 1-4 of a vehicle's life; lower as the vehicle ages. Tag agency and small statutory add-on fees are extra."
+   },
+   {
+    "label": "License plate fee",
+    "kind": "flat",
+    "amount": 4.0,
+    "note": "Third-party figure."
+   },
+   {
+    "label": "Electric vehicle fee",
+    "kind": "flat",
+    "amount": 110.0,
+    "evOnly": true,
+    "annual": true,
+    "note": "Under 6,000 lb; heavier EVs pay more. Plug-in hybrid fee not confirmed."
+   },
+   {
+    "label": "Lien filing and tag agency fees",
+    "kind": "notIncluded",
+    "note": "Not confirmed this session."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "No cap found; typical amount not confirmed."
+  },
+  "notes": [
+   "Oklahoma gives no trade-in credit against the 3.25% excise tax, so the tax is on the full price of the new car."
+  ],
+  "sources": [
+   {
+    "what": "Service Oklahoma notice on HB 1183 (July 1, 2026)",
+    "url": "https://content.govdelivery.com/accounts/OKSERVICE/bulletins/41cd9ff"
+   },
+   {
+    "what": "HB 1183 enrolled text",
+    "url": "https://www.oklegislature.gov/cf_pdf/2025-26%20ENR/hB/HB1183%20ENR.PDF"
+   },
+   {
+    "what": "HB 1183 bill summary",
+    "url": "https://www.oklegislature.gov/cf_pdf/2025-26%20SUPPORT%20DOCUMENTS/BILLSUM/House/HB1183%20SAHB%20BILLSUM.PDF"
+   },
+   {
+    "what": "68 O.S. 2103 excise tax",
+    "url": "https://law.justia.com/codes/oklahoma/title-68/section-68-2103/"
+   },
+   {
+    "what": "OAC 710:60 motor vehicle rules (no trade-in in excise value)",
+    "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/rules-and-policies/motor-vehicle-policy/Chapter60-MotorVehicles.pdf"
+   },
+   {
+    "what": "Tag agency explanation of July 1 change",
+    "url": "https://classentag.com/oklahoma-vehicle-excise-tax-changes-what-changed-on-july-1-and-what-buyers-need-to-bring/"
+   },
+   {
+    "what": "Third-party fees (registration $96, title $11, plate $4)",
+    "url": "https://carregistrationfee.com/states/oklahoma.html"
+   },
+   {
+    "what": "EV fee (AFDC)",
+    "url": "https://afdc.energy.gov/laws/12650"
+   }
+  ],
+  "confidence": "low",
+  "unconfirmed": [
+   "Whether the trade-in reduces the 1.25% sales tax: one calculator says yes, tag-agency pages say no, one site says a trade-in reduces excise tax (contradicted by statute and OTC rule). My recollection is that the 1.25% is on price minus trade-in since 2022, but this was not confirmed.",
+   "Doc fee taxed; destination taxed (assumed part of actual sales price).",
+   "Title $11, plate $4 and registration $96 are third-party figures; official Service Oklahoma schedule not seen.",
+   "EV fee $110 is from AFDC summary; plug-in hybrid fee (believed $82) not confirmed.",
+   "Dealer doc fee typical amount; lien fee (search budget ran out)."
+  ]
+ },
+ {
+  "code": "OR",
+  "name": "Oregon",
+  "tax": {
+   "label": "Oregon vehicle privilege tax",
+   "stateRate": 0.5,
+   "evStateRate": null,
+   "tradeIn": "none",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Tax is on the retail sales price; third-party sources say a trade-in does not reduce it (one says rebates/discounts do).",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": 0,
+    "minPercent": 0,
+    "maxPercent": 0,
+    "capNote": "",
+    "note": "Oregon has no sales tax, state or local."
+   },
+   "note": "Oregon has no sales tax. Dealers owe a 0.5% privilege tax on new vehicles (7,500 miles or less) and may pass it to the buyer. The matching 0.5% vehicle use tax applies only to new vehicles bought out of state."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "typical",
+    "amount": 106.0,
+    "low": 101.0,
+    "high": 116.0,
+    "note": "By EPA combined MPG: $101 (0-19), $106 (20-39), $116 (40+). Electric: $192."
+   },
+   {
+    "label": "Registration fee (new vehicle, 4 years)",
+    "kind": "typical",
+    "amount": 272.0,
+    "low": 252.0,
+    "high": 432.0,
+    "period": "4 years",
+    "note": "New passenger vehicles register for 4 years at double the 2-year fee. 2-year fees by MPG: $126 (0-19), $136 (20-39), 40+ MPG reported as $216 by most sources and $156 by one. Renewals are 2 years."
+   },
+   {
+    "label": "Electric vehicle title and registration difference",
+    "kind": "typical",
+    "amount": 566.0,
+    "low": null,
+    "high": null,
+    "evOnly": true,
+    "period": "4 years",
+    "note": "EV title $192 (vs $106) and EV registration $376 per 2 years = $752 for 4 years (vs $272). EVs enrolled in the OReGO per-mile program pay a lower registration fee instead."
+   },
+   {
+    "label": "License plate fee",
+    "kind": "flat",
+    "amount": 26.0,
+    "note": "Two new plates; third-party figure."
+   },
+   {
+    "label": "County registration fee",
+    "kind": "notIncluded",
+    "note": "Multnomah County adds $56 per year of registration ($224 on a 4-year new registration); some other counties also charge a fee."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 238,
+   "capDollars": 250,
+   "note": "Capped at $250 if the dealer uses an electronic integrator, $200 if not. Average about $238 (CarEdge)."
+  },
+  "notes": [
+   "Most of the 2025 transportation package (HB 3991) fee increases were rejected by voters in May 2026 (Measure 120), so the pre-2026 title and base registration fees remain.",
+   "Oregon has no yearly property tax on vehicles."
+  ],
+  "sources": [
+   {
+    "what": "ORS 320.405 privilege tax 0.5%",
+    "url": "https://oregon.public.law/statutes/ors_320.405"
+   },
+   {
+    "what": "Oregon DOJ buying a vehicle (privilege tax pass-through)",
+    "url": "https://www.doj.state.or.us/consumer-protection/motor-vehicles/buying-a-vehicle/"
+   },
+   {
+    "what": "ODOT HB 3991 page (repeals May 2026)",
+    "url": "https://www.oregon.gov/odot/Pages/HB3991.aspx"
+   },
+   {
+    "what": "Oregon DMV vehicle fees",
+    "url": "https://www.oregon.gov/odot/dmv/Pages/fees/vehicle.aspx"
+   },
+   {
+    "what": "Oregon DMV Chapter M fees (07/01/26)",
+    "url": "https://www.oregon.gov/odot/dmv/docs/chapter_m.pdf"
+   },
+   {
+    "what": "ORS 822.043 doc fee cap",
+    "url": "https://oregon.public.law/statutes/ors_822.043"
+   },
+   {
+    "what": "OAR 735-150-0055",
+    "url": "https://oregon.public.law/oar_735-150-0055"
+   },
+   {
+    "what": "Third-party fee summary",
+    "url": "https://statefeecalculator.com/vehicle-registration/oregon/"
+   },
+   {
+    "what": "CarEdge Oregon doc fees",
+    "url": "https://caredge.com/fees/in/oregon"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Privilege/use tax rate of 0.5% is from ORS 320.405 and third-party 2026 pages; the Department of Revenue page was not seen, and whether any 2025-26 legislation changed the rate could not be ruled out (2025 bills proposing 1% / 2.25% appear not to have been enacted).",
+   "Trade-in, doc fee and destination treatment under the privilege tax (third-party only / not found).",
+   "40+ MPG 2-year registration: $216 (most sources) vs $156 (one source); EV $376 per 2 years. These may reflect an HB 3991 supplemental fee that survived Measure 120; not verified on the DMV page.",
+   "Plate fee $26 is third-party; other county fees (Washington, Clackamas) not confirmed.",
+   "Status of HB 3991 mandatory road usage charge for EVs (possible 2027-28 start) not confirmed."
+  ]
+ },
+ {
+  "code": "PA",
+  "name": "Pennsylvania",
+  "tax": {
+   "label": "Pennsylvania sales and use tax",
+   "stateRate": 6.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in value comes off the taxed amount.",
+   "docFeeTaxed": null,
+   "destinationTaxed": true,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": true,
+    "typicalPercent": 0,
+    "minPercent": 0,
+    "maxPercent": 2.0,
+    "capNote": "",
+    "note": "Only two local add-ons, based on where the buyer lives: Allegheny County +1% (7% total) and Philadelphia +2% (8% total). Everywhere else 0."
+   },
+   "note": "6% statewide; 7% for Allegheny County residents and 8% for Philadelphia residents."
+  },
+  "fees": [
+   {
+    "label": "Certificate of title fee",
+    "kind": "flat",
+    "amount": 72.0,
+    "note": "PennDOT MV-70S."
+   },
+   {
+    "label": "Lien recording fee",
+    "kind": "flat",
+    "amount": 36.0,
+    "note": "Only if the car is financed; per lien, in addition to the title fee."
+   },
+   {
+    "label": "Registration fee (passenger car)",
+    "kind": "flat",
+    "amount": 48.0,
+    "period": "1 year",
+    "annual": true,
+    "note": "Two-year option $96. Pickups registered as trucks pay by weight class. Transferring an existing plate costs $11."
+   },
+   {
+    "label": "County fee for local use",
+    "kind": "typical",
+    "amount": 5.0,
+    "low": 0.0,
+    "high": 5.0,
+    "annual": true,
+    "note": "$5 per year in participating counties only."
+   },
+   {
+    "label": "Tire fee",
+    "kind": "flat",
+    "amount": 4.0,
+    "note": "$1 per new tire (third-party figure; count of tires charged on a new car not confirmed)."
+   },
+   {
+    "label": "Electric vehicle road user charge",
+    "kind": "flat",
+    "amount": 250.0,
+    "evOnly": true,
+    "annual": true,
+    "note": "2026 amount under Act 85 of 2024; indexed to inflation from 2027."
+   },
+   {
+    "label": "Plug-in hybrid road user charge",
+    "kind": "flat",
+    "amount": 63.0,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Plug-in hybrids only; 2026 amount, indexed from 2027."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 490,
+   "capDollars": 490,
+   "note": "2026 cap: $490 when the dealer processes registration electronically, $409 otherwise (63 P.S. 818.327; adjusted each January by CPI)."
+  },
+  "notes": [
+   "Pennsylvania's doc fee cap and EV road user charge are re-indexed each January; 2027 amounts were not yet found.",
+   "Pennsylvania has no yearly property tax on vehicles; an annual safety inspection (and emissions in some counties) is required."
+  ],
+  "sources": [
+   {
+    "what": "PennDOT MV-70S schedule of fees",
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/public/dvspubsforms/bmv/bmv-forms/mv-70s.pdf"
+   },
+   {
+    "what": "PennDOT road user charge (EV/PHEV)",
+    "url": "https://www.pa.gov/agencies/dmv/vehicle-services/road-user-charge"
+   },
+   {
+    "what": "PA Revenue PTA fund taxes and fees (tire fee)",
+    "url": "https://www.pa.gov/agencies/revenue/resources/tax-rates/pta-fund-taxes-and-fees"
+   },
+   {
+    "what": "Dept. of State doc fee annual notice (2025 and earlier)",
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dos/department-and-offices/bpoa/vehicle/Annual%20Fee.pdf"
+   },
+   {
+    "what": "2026 doc fee caps $490/$409",
+    "url": "https://www.notary.org/article-pennsylvania-documentary-fee-increases-for-2026-what-dealers-need-to-know"
+   },
+   {
+    "what": "Third-party: 6/7/8% and trade-in",
+    "url": "https://www.etags.com/blog/what-is-the-pennsylvania-sales-tax-on-a-vehicle-purchase/"
+   },
+   {
+    "what": "Third-party registration $48",
+    "url": "https://dmvforms.org/penndot-form-mv-70s-pa-bmv-schedule-of-fees-2026/"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Doc fee taxed: third-party pages call it non-taxable, but my understanding is PA Revenue treats dealer documentary fees as part of the taxable purchase price; not resolved (search budget ran out).",
+   "Destination taxed: assumed part of purchase price.",
+   "$48 passenger registration is from third-party summaries of MV-70S; the official line was not seen.",
+   "EV $250 / PHEV $63 road user charge for 2026 is from prior knowledge of Act 85 of 2024; amounts did not appear in search results. 2027 indexed amounts unknown.",
+   "2026 doc fee caps ($490/$409) are from third-party reports of the Jan 13, 2026 Department of State notice; 2027 caps not published in results.",
+   "Tire fee on a new vehicle's tires."
+  ]
+ }
+]

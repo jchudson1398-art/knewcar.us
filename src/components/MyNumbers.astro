@@ -5,6 +5,8 @@
 // not shown. Standard rates only; nothing here is an offer.
 import rates from "../data/rates.json";
 import { TERMS, DEFAULTS } from "../lib/numbers";
+import { STATE_NAMES } from "../lib/estimate";
+const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1]));
 ---
 
 <button type="button" class="mn-fab" data-mn-open hidden aria-haspopup="dialog">
@@ -22,6 +24,9 @@ import { TERMS, DEFAULTS } from "../lib/numbers";
     <fieldset data-mn-step="1">
       <legend>Have a <span class="mint">trade-in?</span></legend>
       <p class="mn-lead">In most states it lowers your sales tax too. Tell us what it's worth and we'll do the math.</p>
+      <label>Your state, for tax and fees
+        <select class="input" name="state">{STATES.map(([code, name]) => <option value={code} selected={code === "TX"}>{name}</option>)}</select>
+      </label>
       <label>What it's worth <span class="mn-money"><input class="input" name="trade" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
       <label>What you still owe on it <span class="mn-money"><input class="input" name="owed" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
       <div class="mn-acts">
@@ -116,6 +121,8 @@ import { TERMS, DEFAULTS } from "../lib/numbers";
   };
   const load = (n: Numbers) => {
     for (const k of ["trade", "owed", "goal", "down"] as const) f(k).value = n[k] ? n[k].toLocaleString("en-US") : "";
+    try { f("state").value = localStorage.getItem("kc_state") || "TX"; } catch { /* ignore */ }
+    if (!f("state").value) f("state").value = "TX";
     f("credit").value = n.credit; termBoxes.forEach((b) => { b.checked = n.terms.includes(Number(b.value)); });
     if (!f("credit").value) f("credit").value = DEFAULTS.credit;
   };
@@ -142,6 +149,8 @@ import { TERMS, DEFAULTS } from "../lib/numbers";
     setNumbers(n);
   };
 
+  // The state is kept as soon as it is chosen (even if the step is skipped), and every card's sums follow it.
+  f("state").addEventListener("change", () => { try { localStorage.setItem("kc_state", f("state").value); } catch { /* ignore */ } document.dispatchEvent(new Event("kc:numbers")); });
   fab.addEventListener("click", open);
   box.addEventListener("click", (e) => {
     const el = e.target as HTMLElement;

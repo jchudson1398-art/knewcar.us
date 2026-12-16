@@ -1,0 +1,704 @@
+[
+ {
+  "code": "RI",
+  "name": "Rhode Island",
+  "tax": {
+   "label": "Rhode Island sales tax",
+   "stateRate": 7.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "The trade-in allowance applies only when buying a private passenger automobile (also motorcycles and motor homes); the DMV says all other vehicles, which includes pickups registered as trucks, get no trade-in deduction.",
+   "docFeeTaxed": true,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": 0,
+    "maxPercent": 0,
+    "capNote": "",
+    "note": "No local sales tax on vehicles."
+   },
+   "note": "7% of the purchase price less trade-in and other allowances. Regulation 280-RICR-20-70-28 puts dealer title and documentary fees in the taxable amount."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 53.5,
+    "note": "Two official DMV pages show $52.50 and $53.50; DMV fees changed on 2026-01-01, so the higher figure is assumed current."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "typical",
+    "amount": 123.5,
+    "low": 103.5,
+    "high": 123.5,
+    "period": "2 years",
+    "note": "By vehicle weight; passenger registrations run two years. Third-party tables: 4,001-5,000 lb is $40 a year ($80 for two years) plus a $3.50 technology surcharge and a DOT surcharge that sources put at either $20 or $40. Not confirmed on dmv.ri.gov."
+   },
+   {
+    "label": "License plate fee",
+    "kind": "notIncluded",
+    "note": "Fee for a first set of standard plates not confirmed (a plate remake is listed at $32.50)."
+   },
+   {
+    "label": "Electric vehicle fee",
+    "kind": "flat",
+    "amount": 200,
+    "evOnly": true,
+    "annual": true,
+    "note": "New from 2026-01-01: $200 per registration year for battery electric vehicles, so $400 on a two-year registration."
+   },
+   {
+    "label": "Plug-in hybrid fee",
+    "kind": "flat",
+    "amount": 100,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "$100 per registration year for plug-in hybrids; $50 per year for other hybrids, mild hybrids included."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 400,
+   "capDollars": 400,
+   "note": "Dealer rule caps the documentary preparation fee at $400 and a separate title preparation fee at $20. Some consumer sites wrongly say there is no cap."
+  },
+  "notes": [
+   "Sales tax is paid at the DMV when the vehicle is registered and titled.",
+   "Bills in the 2026 session would have extended the trade-in allowance to pickups and motorcycles; their final status was not confirmed."
+  ],
+  "sources": [
+   {
+    "what": "7% rate, trade-in limited to passenger vehicles",
+    "url": "https://dmv.ri.gov/registrations-plates-titles/sales-tax"
+   },
+   {
+    "what": "doc and title fees in the taxable amount",
+    "url": "https://rules.sos.ri.gov/Regulations/Part/280-20-70-28"
+   },
+   {
+    "what": "title and registration fee pages",
+    "url": "https://dmv.ri.gov/registrations-plates-titles/registration/registration-title-fees"
+   },
+   {
+    "what": "2026 fee changes, EV and hybrid fees",
+    "url": "https://dmv.ri.gov/node/1741"
+   },
+   {
+    "what": "EV fee amounts and start date",
+    "url": "https://afdc.energy.gov/laws/14372"
+   },
+   {
+    "what": "doc fee cap $400",
+    "url": "https://riag.ri.gov/autodealers"
+   },
+   {
+    "what": "doc fee and title prep fee cap text",
+    "url": "https://regulations.justia.com/states/rhode-island/title-280/chapter-30/subchapter-20/part-1/section-280-ricr-30-20-1-6"
+   },
+   {
+    "what": "registration weight fees and surcharges (third party)",
+    "url": "https://dmvcosts.com/registration-fee-calculator/rhode-island"
+   },
+   {
+    "what": "pending pickup trade-in bill",
+    "url": "https://legiscan.com/RI/research/S2231"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Registration fee by weight and the DOT surcharge amount ($20 vs $40) come from third-party sites that disagree.",
+   "Title fee: $52.50 vs $53.50 on two official pages.",
+   "Whether the destination charge is taxed was not found (it normally is, as part of the price).",
+   "First-issue plate fee not found.",
+   "Whether 2026 bills S2231/S2096/H7256 (pickup trade-in) were enacted."
+  ]
+ },
+ {
+  "code": "SC",
+  "name": "South Carolina",
+  "tax": {
+   "label": "Infrastructure Maintenance Fee",
+   "stateRate": 5.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Fee is figured on the price after trade-in, but with the $500 maximum reached at a $10,000 price the trade-in rarely matters on a new car.",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": 500,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": 0,
+    "maxPercent": 0,
+    "capNote": "",
+    "note": "No local tax on the purchase; vehicles subject to the fee are exempt from state and local sales tax."
+   },
+   "note": "5% of the purchase price, never more than $500 (S.C. Code 56-3-627). It replaces sales tax; the dealer collects it for the SCDMV. Almost every new car pays the flat $500."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 15,
+    "note": ""
+   },
+   {
+    "label": "Registration fee",
+    "kind": "flat",
+    "amount": 40,
+    "period": "2 years",
+    "note": "Passenger vehicle; most registrations are paid once every two years."
+   },
+   {
+    "label": "Electric vehicle fee",
+    "kind": "flat",
+    "amount": 120,
+    "evOnly": true,
+    "period": "2 years",
+    "note": "$120 every two years for plug-in and fuel-cell vehicles, on top of registration. A 2026 bill (H.5071 / S.831) proposed $400; enactment not confirmed."
+   },
+   {
+    "label": "Hybrid fee",
+    "kind": "flat",
+    "amount": 60,
+    "hybridOnly": true,
+    "period": "2 years",
+    "note": "$60 every two years. The 2026 bill proposed $200; enactment not confirmed."
+   },
+   {
+    "label": "County vehicle property tax",
+    "kind": "notIncluded",
+    "annual": true,
+    "note": "Yearly county property tax on the vehicle's value; rate depends on county and city millage. Billed separately."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 517,
+   "capDollars": null,
+   "note": "No legal cap. Aggregator sites report a statewide average near $517, with $300 to $800 common."
+  },
+  "notes": [
+   "South Carolina charges yearly county property tax on vehicles; it is not part of the purchase price.",
+   "Whether the doc fee or destination charge is in the fee base seldom matters because the $500 maximum is reached at $10,000."
+  ],
+  "sources": [
+   {
+    "what": "IMF 5% capped at $500, EV and hybrid fees",
+    "url": "https://dmv.sc.gov/Fees"
+   },
+   {
+    "what": "statute for the fee",
+    "url": "https://law.justia.com/codes/south-carolina/2022/title-56/chapter-3/section-56-3-627/"
+   },
+   {
+    "what": "maximum tax items manual",
+    "url": "https://www.dor.sc.gov/sites/dor/files/Documents/Policy%20Manuals/Chapter%2010%20-%20Maximum%20Tax%20Items.pdf"
+   },
+   {
+    "what": "EV $120 / hybrid $60 biennial",
+    "url": "https://www.afdc.energy.gov/laws/11844"
+   },
+   {
+    "what": "title $15 and registration $40 (third party)",
+    "url": "https://carregistrationfee.com/states/south-carolina.html"
+   },
+   {
+    "what": "doc fee average (third party)",
+    "url": "https://otdcheck.com/guides/south-carolina-dealer-fees"
+   },
+   {
+    "what": "2026 bill raising EV fees",
+    "url": "https://www.scstatehouse.gov/sess126_2025-2026/fiscalimpactstatements/H5071%202026-01-29%20introduced.pdf"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Trade-in deduction from the fee base was not confirmed in search results (set from general knowledge; nearly moot given the $500 maximum).",
+   "Whether doc fee and destination are in the fee base.",
+   "Title $15 and registration $40 seen only in third-party summaries of the SCDMV fee page.",
+   "Whether H.5071 / S.831 (EV fee $400, hybrid $200 biennial) became law and from what date.",
+   "Doc fee average is from aggregator sites."
+  ]
+ },
+ {
+  "code": "SD",
+  "name": "South Dakota",
+  "tax": {
+   "label": "South Dakota motor vehicle excise tax",
+   "stateRate": 4.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in value is deducted from the price to arrive at the taxed purchase price (SDCL 32-5B-4, rule 64:29:02:04.01).",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": 0,
+    "maxPercent": 0,
+    "capNote": "",
+    "note": "The excise tax replaces sales tax on the vehicle; no city tax is added."
+   },
+   "note": "4% of the purchase price, paid once when the vehicle is titled. Title and registration fees are not part of the taxed price."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 10,
+    "note": ""
+   },
+   {
+    "label": "Technology fee",
+    "kind": "flat",
+    "amount": 2,
+    "note": "Added 2025-07-01."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "typical",
+    "amount": 108,
+    "low": 36,
+    "high": 144,
+    "period": "1 year",
+    "annual": true,
+    "note": "By shipping weight for cars, pickups and vans (SDCL 32-5-6): $36 up to 2,000 lb, $72 for 2,001-4,000 lb, $108 for 4,001-6,000 lb, $144 above. Amounts are from third-party calculators quoting the statute."
+   },
+   {
+    "label": "Electric vehicle fee",
+    "kind": "flat",
+    "amount": 100,
+    "evOnly": true,
+    "annual": true,
+    "note": "Raised from $50 to $100 by 2026 HB 1227."
+   },
+   {
+    "label": "County wheel tax",
+    "kind": "notIncluded",
+    "annual": true,
+    "note": "Some counties add a per-wheel tax at registration; amount not confirmed."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "No cap or typical amount found in search results."
+  },
+  "notes": [
+   "South Dakota has no yearly property tax on vehicles."
+  ],
+  "sources": [
+   {
+    "what": "4% excise tax, title $10, technology fee $2, EV fee",
+    "url": "https://dor.sd.gov/individuals/motor-vehicle/all-vehicles-title-fees-registration/"
+   },
+   {
+    "what": "excise tax chapter, purchase price defined",
+    "url": "https://sdlegislature.gov/Statutes/32-5B"
+   },
+   {
+    "what": "trade-in deducted from price",
+    "url": "https://sdlegislature.gov/api/Rules/Rule/64:29:02.html?all=true"
+   },
+   {
+    "what": "registration fee statute",
+    "url": "https://sdlegislature.gov/Statutes/32-5-6"
+   },
+   {
+    "what": "registration amounts (third party)",
+    "url": "https://vehiclefeecalculator.com/south-dakota/"
+   },
+   {
+    "what": "EV fee increase to $100 (HB 1227)",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/304125.pdf"
+   },
+   {
+    "what": "tax fact sheet",
+    "url": "https://dor.sd.gov/media/lynnmg3l/motor-vehicle-sales-purchases.pdf"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Registration amounts by weight were not read from the current statute or DOR schedule directly.",
+   "Whether dealer doc fees and destination are in the excise-tax base (bill drafts list administrative fees as taxable; current text not seen).",
+   "Dealer doc fee: no cap or typical figure found.",
+   "County wheel tax amounts.",
+   "Small add-on fees (plate, mailing, solid waste) not confirmed."
+  ]
+ },
+ {
+  "code": "TN",
+  "name": "Tennessee",
+  "tax": {
+   "label": "Tennessee sales tax",
+   "stateRate": 7.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in value comes off before all three parts of the tax are figured.",
+   "docFeeTaxed": true,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [
+    {
+     "label": "State single article tax",
+     "percent": 2.75,
+     "priceOverDollars": 1600,
+     "note": "Applies only to the slice of the price from $1,600 to $3,200, so it is at most $44. Not a charge on the whole price."
+    }
+   ],
+   "local": {
+    "applies": true,
+    "typicalPercent": 2.25,
+    "minPercent": 1.5,
+    "maxPercent": 2.75,
+    "capNote": "Local tax applies only to the first $1,600 of the price (first $300 in Hamblen County outside Morristown, first $375 in Hancock County), so it is at most $44.",
+    "note": "Example: Davidson County 2.25% = $36. The 1.5% to 2.75% range was not confirmed in search results."
+   },
+   "note": "Three parts: 7% state tax on the full price after trade-in; local tax on the first $1,600; 2.75% state single article tax on $1,600 to $3,200. State example: $25,300 net price in Davidson County = $1,771 + $36 + $44 = $1,851."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 14,
+    "note": "Third-party figure; county clerk add-ons may apply."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "flat",
+    "amount": 26.5,
+    "period": "1 year",
+    "annual": true,
+    "note": "Standard passenger registration; county clerk fees are extra."
+   },
+   {
+    "label": "County wheel tax",
+    "kind": "notIncluded",
+    "annual": true,
+    "note": "Set by each county, many charge none; third-party examples: Davidson $55, Shelby $50."
+   },
+   {
+    "label": "Electric vehicle fee",
+    "kind": "flat",
+    "amount": 200,
+    "evOnly": true,
+    "annual": true,
+    "note": "Additional registration fee under the 2023 Transportation Modernization Act. Sources conflict on the step dates; expected to be $274 from 2027 and inflation-adjusted after."
+   },
+   {
+    "label": "Hybrid fee",
+    "kind": "flat",
+    "amount": 100,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Hybrids and plug-in hybrids, through 2027."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 680,
+   "capDollars": null,
+   "note": "No legal cap. Aggregator sites report an average of about $680 to $700."
+  },
+  "notes": [
+   "The local and single article parts together add at most $88, so the total is close to 7% of the price plus $80 to $88.",
+   "Tennessee has no yearly property tax on personal vehicles."
+  ],
+  "sources": [
+   {
+    "what": "single article tax rules and local caps",
+    "url": "https://www.tn.gov/revenue/taxes/sales-and-use-tax/single-article-special-tax-rates.html"
+   },
+   {
+    "what": "motor vehicle tax example and trade-in",
+    "url": "https://tn.gov/content/dam/tn/revenue/documents/countyclerks/SalesUseTaxMotorVehicles.pdf"
+   },
+   {
+    "what": "doc fees are part of the taxed sales price (June 2025 manual)",
+    "url": "https://www.tn.gov/content/dam/tn/revenue/documents/tax_manuals/june-2025/auto-dealership-manual.pdf"
+   },
+   {
+    "what": "registration $26.50, hybrid and EV fees",
+    "url": "https://revenue.support.tn.gov/hc/en-us/articles/360060541291-VR-5-Registration-Fees-for-Hybrid-or-Electric-Vehicles"
+   },
+   {
+    "what": "EV fee schedule notice",
+    "url": "https://www.tennessee.gov/content/dam/tn/revenue/documents/notices/titlereg/tr23-14.pdf"
+   },
+   {
+    "what": "title fee and wheel tax examples (third party)",
+    "url": "https://carregistrationfee.com/states/tennessee.html"
+   },
+   {
+    "what": "doc fee average (third party)",
+    "url": "https://caredge.com/fees/in/tennessee"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "EV fee for 2026: search summaries gave $100, $200 and $274; $200 now and $274 from 2027 is the reading used, and one notice suggests the fee is charged at renewal rather than first registration.",
+   "Title fee $14 is from a third-party site.",
+   "Range of local rates (1.5% to 2.75%) not confirmed in results.",
+   "Whether the destination charge is taxed was not found (it normally is, as part of the price).",
+   "A county-clerk document says separately itemized doc fees are not taxed, which conflicts with the dealer manual; the manual governs dealer sales.",
+   "Wheel tax amounts are third-party."
+  ]
+ },
+ {
+  "code": "UT",
+  "name": "Utah",
+  "tax": {
+   "label": "Utah sales and use tax",
+   "stateRate": 4.85,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in value is deducted before tax (Tax Commission Publication 25, Trade-Ins on Motor Vehicles; rule text not read).",
+   "docFeeTaxed": true,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": true,
+    "typicalPercent": 2.59,
+    "minPercent": 1.25,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "Combined rates reported from 6.1% (Piute County) to 7.44% (Salt Lake County, from 2026-07-01); some cities are higher. Local add-on shown is the combined rate minus 4.85%. Rates change quarterly."
+   },
+   "note": "The dealer collects the combined state and local rate. Publication 5 lists dealer document service fees as taxable."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 6,
+    "note": "Third-party figure."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "typical",
+    "amount": 58.25,
+    "low": 51,
+    "high": 58.25,
+    "period": "1 year",
+    "annual": true,
+    "note": "Passenger vehicle: $44 statutory base plus indexed add-ons; a legislative briefing gives $58.25 for 2026, other sources $51. Fees rose on 2026-01-01 and again on 2026-04-01."
+   },
+   {
+    "label": "Uniform age-based fee",
+    "kind": "flat",
+    "amount": 150,
+    "annual": true,
+    "note": "Paid with registration in place of property tax: $150 for vehicles less than 3 years old, lower as the vehicle ages."
+   },
+   {
+    "label": "Electric vehicle fee",
+    "kind": "flat",
+    "amount": 180,
+    "evOnly": true,
+    "annual": true,
+    "note": "Statutory amount; indexed yearly. A mileage-based road usage charge program can be chosen instead."
+   },
+   {
+    "label": "Plug-in hybrid fee",
+    "kind": "typical",
+    "amount": 64,
+    "low": 56.5,
+    "high": 64,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Statute $56.50 for plug-in hybrids and $21.75 for other hybrids; 2026 indexed amounts reported as about $64 and $25."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "No cap or typical amount found in search results."
+  },
+  "notes": [
+   "Utah charges a yearly age-based fee instead of property tax on vehicles; it is $150 a year while the vehicle is under 3 years old."
+  ],
+  "sources": [
+   {
+    "what": "sales tax rate charts",
+    "url": "https://tax.utah.gov/sales/rates"
+   },
+   {
+    "what": "combined rate chart April 2026",
+    "url": "https://files.tax.utah.gov/tax/salestax/rate/26q2combined.pdf"
+   },
+   {
+    "what": "county rate examples, tax paid where dealer is",
+    "url": "https://cars.ksl.com/resources/local-insights/utah-vehicle-sales-tax-what-you-pay-when-buying-a-car"
+   },
+   {
+    "what": "4.85% state rate (third party)",
+    "url": "https://stripe.com/resources/more/utah-sales-tax-rate"
+   },
+   {
+    "what": "dealer publication, doc fees taxable",
+    "url": "https://tax.utah.gov/forms/form-pubs/pub-05"
+   },
+   {
+    "what": "trade-ins on motor vehicles",
+    "url": "https://files.tax.utah.gov/tax/forms/pubs/pub-25.pdf"
+   },
+   {
+    "what": "age-based uniform fee $150",
+    "url": "https://dmv.utah.gov/taxes-fees/uniform-fees"
+   },
+   {
+    "what": "registration and alternative fuel fees, 2026 amounts",
+    "url": "https://le.utah.gov/interim/2026/pdf/Vehicle_Registration.pdf"
+   },
+   {
+    "what": "fee statute 41-1a-1206",
+    "url": "https://le.utah.gov/xcode/Title41/Chapter1a/C41-1a-S1206_2026050620260506.html"
+   },
+   {
+    "what": "registration taxes and fees",
+    "url": "https://dmv.utah.gov/taxes-fees"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "4.85% state rate is from secondary sources (one says 4.7%); the official chart text was not read.",
+   "Lowest and highest local rates statewide; only two county examples were found.",
+   "Whether tax follows the dealer's location or the buyer's address: two sources disagree.",
+   "2026 registration total ($51 vs $58.25) and the indexed EV fee (statute $180; one site says $142.50).",
+   "Title fee $6 is third-party.",
+   "Destination charge taxability not found.",
+   "Dealer doc fee typical amount and cap."
+  ]
+ },
+ {
+  "code": "VT",
+  "name": "Vermont",
+  "tax": {
+   "label": "Vermont motor vehicle purchase and use tax",
+   "stateRate": 6.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "DMV instructions: 6% of the purchase price minus the value of any trade-in vehicle or other allowable credit.",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": 0,
+    "maxPercent": 0,
+    "capNote": "",
+    "note": "No local tax on vehicle purchases."
+   },
+   "note": "6% of the taxable cost for pleasure cars and vehicles up to 10,099 lb. The $2,486 maximum applies only to heavier vehicles. Paid at registration and titling."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 42,
+    "note": "Not confirmed; third-party sites still show $35, which appears to be the pre-increase amount."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "flat",
+    "amount": 91,
+    "period": "1 year",
+    "annual": true,
+    "note": "Pleasure car: $91 for one year or $167 for two, as shown on the DMV EV fee page. Third-party sites show older $76 / $140."
+   },
+   {
+    "label": "Electric vehicle infrastructure fee",
+    "kind": "flat",
+    "amount": 89,
+    "evOnly": true,
+    "annual": true,
+    "note": "$89 a year ($163 for two) for battery electric vehicles; the DMV says it is collected at renewal. Act 168 of 2026 replaces it with a mileage-based user fee, planned for 2027-01-01."
+   },
+   {
+    "label": "Plug-in hybrid infrastructure fee",
+    "kind": "flat",
+    "amount": 44.5,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "$44.50 a year for plug-in hybrids only; ordinary hybrids pay nothing extra."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "No cap or typical amount found in search results."
+  },
+  "notes": [
+   "Battery electric vehicles are set to move from the flat $89 yearly fee to a per-mile fee (about 1.4 cents a mile) in 2027."
+  ],
+  "sources": [
+   {
+    "what": "6% purchase and use tax",
+    "url": "https://dmv.vermont.gov/tax-title/vehicle-taxation"
+   },
+   {
+    "what": "trade-in deducted (form instructions)",
+    "url": "https://dmv.vermont.gov/sites/dmv/files/documents/VD-119i-Registration_Tax_Title_Instructions.pdf"
+   },
+   {
+    "what": "rate and $2,486 cap for heavier vehicles",
+    "url": "https://legislature.vermont.gov/statutes/section/32/219/08903"
+   },
+   {
+    "what": "EV infrastructure fee and registration $91 / $167",
+    "url": "https://dmv.vermont.gov/registrations/fees/ev-infrastructure-fee"
+   },
+   {
+    "what": "registration fees",
+    "url": "https://dmv.vermont.gov/registrations/fees"
+   },
+   {
+    "what": "mileage-based user fee, Act 168",
+    "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT168/ACT168%20As%20Enacted.pdf"
+   },
+   {
+    "what": "H.944 fiscal note",
+    "url": "https://ljfo.vermont.gov/assets/Publications/2025-2026-House-Bills/H.944-Fiscal-Note-as-passed-GA.pdf"
+   },
+   {
+    "what": "older fee figures (third party)",
+    "url": "https://carregistrationfee.com/articles/vermont-car-registration-complete-guide.html"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Title fee: $42 not confirmed on an official page (third-party sites say $35).",
+   "Registration $91 / $167 seen only via the DMV EV fee page summary; an April 2026 DMV memo mentions a 20% fee increase whose status and date were not confirmed.",
+   "Whether doc fee and destination are in the taxable cost.",
+   "Exact start date and rate of the 2027 mileage-based fee, and whether the $89 fee is charged at first registration.",
+   "Dealer doc fee typical amount and cap.",
+   "Plate and lien fees not confirmed."
+  ]
+ }
+]

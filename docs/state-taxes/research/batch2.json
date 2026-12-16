@@ -1,0 +1,684 @@
+[
+ {
+  "code": "DE",
+  "name": "Delaware",
+  "tax": {
+   "label": "Delaware motor vehicle document fee",
+   "stateRate": 5.25,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in allowance comes off the amount the document fee is charged on, but DMV regulation 2266 denies the credit if no Delaware document fee was paid when the trade-in was registered.",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": 8,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "No county or city tax on vehicle purchases."
+   },
+   "note": "Delaware has no sales tax. Instead the DMV charges a one-time 5.25% document fee at titling (raised from 4.25% on October 1, 2025), on the purchase price or NADA value, whichever is higher; minimum $8."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 35,
+    "note": "$35 with no lien; $55 if a lien is recorded (financed vehicle)."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "flat",
+    "amount": 40,
+    "period": "1 year",
+    "annual": true,
+    "note": "$40 per year for passenger vehicles. A new vehicle may be registered for several years at once (DMV booklet: up to 7 years for a current-model-year vehicle 10,000 lb or less), paying $40 for each year."
+   },
+   {
+    "label": "Alternative fuel vehicle fee (electric)",
+    "kind": "flat",
+    "amount": 110,
+    "evOnly": true,
+    "annual": true,
+    "note": "New October 1, 2025 (HB 164). $110 per year for battery-electric vehicles in the lightest weight class, on top of the $40 registration. Charged at registration renewal per DMV notice; heavier vehicles pay more."
+   },
+   {
+    "label": "Alternative fuel vehicle fee (hybrid)",
+    "kind": "typical",
+    "amount": 60,
+    "low": 60,
+    "high": 115,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "$60 per year for non-plug-in hybrids and $85 for plug-in hybrids at 6,000 lb gross weight or less; plug-in hybrids 6,001-10,000 lb pay $115."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 694,
+   "capDollars": null,
+   "note": "No legal cap on the dealer's own documentary/processing fee (separate from the state's 5.25% document fee). CarEdge reported a $694 average in November 2026."
+  },
+  "notes": [
+   "Delaware has no sales tax and no yearly property tax on vehicles; the 5.25% state document fee at titling takes the place of a sales tax.",
+   "Do not confuse the state's 5.25% 'document fee' with the dealer's own doc/processing fee, which is charged on top."
+  ],
+  "sources": [
+   {
+    "what": "document fee raised to 5.25% on Oct 1, 2025",
+    "url": "https://news.delaware.gov/2025/09/30/dmv-fees-increase-in-october-2025/"
+   },
+   {
+    "what": "DMV fee schedule",
+    "url": "https://dmv.de.gov/Common/DMVFees/index.shtml"
+   },
+   {
+    "what": "registration $40/yr (21 Del. C. 2151), AFV fee (2151A)",
+    "url": "https://delcode.delaware.gov/title21/c021/sc04/index.html"
+   },
+   {
+    "what": "title fee $35 (21 Del. C. 2305)",
+    "url": "https://codes.findlaw.com/de/title-21-motor-vehicles/de-code-sect-21-2305/"
+   },
+   {
+    "what": "title $35/$55 with lien, multi-year registration, document fee base and $8 minimum (new resident booklet)",
+    "url": "https://dmv.de.gov/forms/veh_serv_forms/pdfs/ve_frm_newresid.pdf"
+   },
+   {
+    "what": "document fee on sale price or NADA value, whichever higher",
+    "url": "https://dmv.de.gov/VehicleServices/titles/index.shtml?dc=ve_title_transfer"
+   },
+   {
+    "what": "trade-in allowance credit rule (regulation 2266)",
+    "url": "https://archive.regulations.delaware.gov/register/october2023/final/27%20DE%20Reg%20267%2010-01-23.htm"
+   },
+   {
+    "what": "AFV fee amounts",
+    "url": "https://deldot.gov/Publications/pdfs/DelDOTTollFeeScheduleTollandFeeIncreases.pdf"
+   },
+   {
+    "what": "AFV fee explainer",
+    "url": "https://spotlightdelaware.org/2025/09/17/delaware-explained-ev-fees/"
+   },
+   {
+    "what": "dealer doc fee average (third party)",
+    "url": "https://caredge.com/fees/in/delaware"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Trade-in deduction for dealer sales is inferred from regulation 2266 (which limits the 'trade-in allowance credit') and a third-party calculator; no official page stating it outright was seen.",
+   "Whether the dealer's own doc fee and the destination charge are inside the base for the 5.25% document fee (destination is normally part of the purchase price, but not confirmed).",
+   "Title $35/$55 and registration $40 come from the statute and a DMV booklet; the DMV fee page updated October 2025 could not be read to confirm they were not raised.",
+   "Exact number of years a new vehicle can/must be registered for at purchase (booklets say up to 7; older versions say 5).",
+   "The $110 EV and $60 hybrid AFV amounts come from a search summary of the DelDOT schedule/news coverage; the $85/$115 plug-in hybrid amounts are from the statute.",
+   "One third-party site (otdcheck.com) claims Delaware dealers may not charge doc fees and still lists 4.25%; treated as wrong/outdated."
+  ]
+ },
+ {
+  "code": "DC",
+  "name": "District of Columbia",
+  "tax": {
+   "label": "DC vehicle excise tax",
+   "stateRate": 6.0,
+   "evStateRate": 2.0,
+   "tradeIn": "none",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Excise tax is charged on the vehicle's fair market value at titling; third-party sources say no trade-in credit (not confirmed on a DC DMV page).",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "DC is a single jurisdiction; no additional local tax."
+   },
+   "note": "The rate is NOT one number: it depends on unladen weight and EPA city MPG (table effective Feb 17, 2025). 3,500-4,999 lb: 10.0% (20 MPG or less), 6.0% (21-25), 4.1% (26-30), 3.2% (31-39), 2.5% (40+), electric 2.0%. 3,499 lb or less: 9.0% down to 1.5%, electric 1.0%. 5,000 lb or more: 11.0% down to 3.5%, electric 3.0%. stateRate here (6.0) is the 3,500-4,999 lb / 21-25 city MPG cell, used as a typical figure. Residents who received the DC Earned Income Tax Credit can use older, lower weight-only rates."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 30,
+    "note": "$30 effective March 30, 2026 (was $26)."
+   },
+   {
+    "label": "Lien recordation fee",
+    "kind": "flat",
+    "amount": 20,
+    "note": "$20 per lien, only if the vehicle is financed."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "typical",
+    "amount": 175,
+    "low": 70,
+    "high": 300,
+    "period": "1 year",
+    "annual": true,
+    "note": "By weight, effective March 30, 2026: Class I (3,499 lb or less) $70; Class II (3,500-4,999 lb) $175; Class III (5,000 lb and up) $300. A brand-new battery-electric vehicle under 5,000 lb pays $40 a year for its first two years, then the normal class rate."
+   },
+   {
+    "label": "Inspection fee (new vehicle)",
+    "kind": "flat",
+    "amount": 10,
+    "note": "New vehicles get an inspection sticker without an initial inspection; $10 collected with registration (third-party figure)."
+   },
+   {
+    "label": "Tag (license plate) fee",
+    "kind": "notIncluded",
+    "note": "Could not confirm the current tag fee after the March 30, 2026 fee changes."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "No legal cap found. One third-party site says dealer processing fees are typically about $800; not corroborated."
+  },
+  "notes": [
+   "DC has no sales tax on vehicles; the one-time excise tax at titling replaces it and can be as high as 11% for heavy, low-MPG vehicles.",
+   "Street parking in most neighborhoods needs a residential parking permit ($55 a year for the first vehicle from March 30, 2026), not included here."
+  ],
+  "sources": [
+   {
+    "what": "excise tax formula and table (effective Feb 17, 2025), title fee, lien fee",
+    "url": "https://dmv.dc.gov/book/dmv-fees/vehicle-title-and-excise-tax-fees"
+   },
+   {
+    "what": "excise tax table, EV no longer exempt",
+    "url": "https://dmv.dc.gov/node/155502"
+   },
+   {
+    "what": "registration fees by weight class before/after March 30, 2026",
+    "url": "https://dmv.dc.gov/book/dmv-fees/vehicle-registration-fees"
+   },
+   {
+    "what": "March 30, 2026 fee change notice",
+    "url": "https://dmv.dc.gov/release/dc-dmv-march-30-2026-fee-change-notice"
+   },
+   {
+    "what": "residential parking permit fee",
+    "url": "https://dmv.dc.gov/node/155512"
+   },
+   {
+    "what": "inspection paid with registration",
+    "url": "https://dmv.dc.gov/service/vehicle-registration-and-inspection"
+   },
+   {
+    "what": "trade-in, doc fee, inspection $10 (third party)",
+    "url": "https://voltra.ai/car-sales-tax/washington-dc/"
+   },
+   {
+    "what": "trade-in and doc fee (third party)",
+    "url": "https://caroutlay.com/states/district-of-columbia"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Middle cells of the excise table for the 3,499-lb-or-less and 5,000-lb-plus classes (only the endpoints 9.0%-1.5% and 11.0%-3.5% and the EV rates were seen; the 3,500-4,999 lb row was seen in full, with column order inferred).",
+   "No trade-in credit: third-party sources only, and one calculator site disagrees.",
+   "What 'fair market value' means for a brand-new dealer purchase (sale price vs. guide value) and whether the dealer processing fee and destination charge are in it.",
+   "Lien fee $20 is from a page that may predate the March 30, 2026 changes.",
+   "Whether Class III ($300) covers all passenger vehicles 5,000 lb and up, or only 5,000-5,999 lb with a higher class above it.",
+   "Tag fee amount, new-vehicle inspection fee ($10, third party), and typical dealer processing fee."
+  ]
+ },
+ {
+  "code": "GA",
+  "name": "Georgia",
+  "tax": {
+   "label": "Georgia Title Ad Valorem Tax (TAVT)",
+   "stateRate": 7.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in value comes off the taxed value on dealer sales only (not private sales).",
+   "docFeeTaxed": true,
+   "destinationTaxed": true,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "One statewide 7% TAVT; the revenue is shared with counties but nothing is added locally."
+   },
+   "note": "One-time 7.0% tax at titling instead of sales tax. For a new vehicle the taxed 'fair market value' is the greater of the retail selling price or the state assessment manual value, less trade-in and rebates. New Georgia residents bringing a car pay 3%."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 18,
+    "note": ""
+   },
+   {
+    "label": "License plate / registration fee",
+    "kind": "flat",
+    "amount": 20,
+    "period": "1 year",
+    "annual": true,
+    "note": "Standard passenger plate; specialty plates cost more."
+   },
+   {
+    "label": "Alternative fuel vehicle fee",
+    "kind": "flat",
+    "amount": 238.59,
+    "evOnly": true,
+    "annual": true,
+    "note": "Non-commercial rate for registrations starting or renewing July 1, 2026 - June 30, 2027 (was $234.97 the year before); adjusted every July 1. Applies to electric and other alternative-fuel vehicles; ordinary hybrids are not charged."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "No legal cap; the fee must be included in the advertised price. Georgia doc fees commonly run several hundred dollars (roughly $600-$900 at many dealers, not confirmed)."
+  },
+  "notes": [
+   "TAVT is paid once; vehicles bought since March 2013 owe no yearly ad valorem ('birthday') tax and no sales tax.",
+   "The state can tax its own assessed value if that is higher than the price you negotiated."
+  ],
+  "sources": [
+   {
+    "what": "TAVT rate 7.0%, new-vehicle FMV definition, trade-in rule",
+    "url": "https://dor.georgia.gov/title-ad-valorem-tax-tavt-faq"
+   },
+   {
+    "what": "TAVT overview",
+    "url": "https://dor.georgia.gov/motor-vehicles/vehicle-taxes-title-ad-valorem-tax-tavt-and-annual-ad-valorem-tax"
+   },
+   {
+    "what": "MV-7D state and local TAVT form (trade-in deducted)",
+    "url": "https://dor.georgia.gov/document/document-document/mv-7d-state-and-local-title-ad-valorem-tax-fees/download"
+   },
+   {
+    "what": "consumer guidance on TAVT, rebates",
+    "url": "https://consumer.georgia.gov/node/1911"
+   },
+   {
+    "what": "alternative fuel vehicle fee July 2026",
+    "url": "https://dor.georgia.gov/alternative-fuel-and-low-speed-vehicles-annual-licensing-fees-july-2026"
+   },
+   {
+    "what": "doc fee included in TAVT base (dealer source citing DOR)",
+    "url": "https://www.nalleycars.com/blog/georgia-dealer-doc-fees-what-they-are-what-s-legal-and-what-most-buyers-don-t-know"
+   },
+   {
+    "what": "doc fee not capped, conflicting view on TAVT base (third party)",
+    "url": "https://carrealtalk.com/compliance/georgia/"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Doc fee and destination/freight inside the TAVT base: one dealer site says DOR includes delivery, freight and doc fees in a new vehicle's selling price; another says doc fee inclusion varies. No DOR text seen directly.",
+   "Title fee $18 and plate fee $20 were not returned by an official page in this run (the $20 annual registration fee appears in an older DOR notice; $18 is from prior knowledge).",
+   "Typical dealer doc fee amount (no figure found in search).",
+   "Senate Bill 394 (2026) proposed eliminating the alternative fuel vehicle fee; its outcome was not found. DOR published the July 2026 fee, which suggests the fee still applies.",
+   "Whether manufacturer rebates reduce the TAVT base in every case (older state consumer page says yes)."
+  ]
+ },
+ {
+  "code": "HI",
+  "name": "Hawaii",
+  "tax": {
+   "label": "Hawaii general excise tax (GET)",
+   "stateRate": 4.0,
+   "evStateRate": null,
+   "tradeIn": "none",
+   "tradeInCapDollars": null,
+   "tradeInNote": "GET is a tax on the dealer's gross receipts, so most sources say a trade-in does not reduce it; some third-party calculators disagree.",
+   "docFeeTaxed": true,
+   "destinationTaxed": true,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": true,
+    "typicalPercent": 0.5,
+    "minPercent": 0.5,
+    "maxPercent": 0.5,
+    "capNote": "",
+    "note": "All four counties (Honolulu, Maui, Kauai, Hawaii) add a 0.5% county surcharge, for 4.5% combined."
+   },
+   "note": "The tax is legally on the dealer, who passes it on; because the passed-on tax is itself taxed, the line on the contract can be up to 4.712% of the price rather than 4.5%."
+  },
+  "fees": [
+   {
+    "label": "Registration: state fee, county fee and weight taxes",
+    "kind": "typical",
+    "amount": 405,
+    "low": 225,
+    "high": 570,
+    "period": "1 year",
+    "annual": true,
+    "note": "Sum of: state registration fee $46 (some sources say $45); county fee ($20 in Honolulu); beautification fee about $7; state weight tax 1.75 cents per lb of net weight; county weight tax (7 cents per lb in Honolulu, about half that in Hawaii County). Honolulu's own example: a 3,320 lb vehicle costs $364 a year. Typical figure here is a 3,800 lb vehicle in Honolulu."
+   },
+   {
+    "label": "Electric vehicle registration surcharge",
+    "kind": "flat",
+    "amount": 50,
+    "evOnly": true,
+    "annual": true,
+    "note": "$50 a year for battery-electric vehicles per a third-party guide (which also lists $25 for plug-in hybrids); Hawaii is moving EVs to a per-mile road usage charge."
+   },
+   {
+    "label": "Title / new plates and emblem",
+    "kind": "notIncluded",
+    "note": "Small county charges (about $10 title per one third-party source, plus plates and emblem) could not be confirmed."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "No legal cap found; typical amount not confirmed."
+  },
+  "notes": [
+   "Hawaii has no sales tax; the dealer passes on the 4.5% general excise tax (shown as up to 4.712%).",
+   "Registration is costly because of yearly weight taxes, especially in Honolulu (7 cents per pound). Bills in 2026 proposed cutting Honolulu's rate; check whether it changes in 2027."
+  ],
+  "sources": [
+   {
+    "what": "GET 4% + 0.5% county surcharge, 4.712% pass-on (third party)",
+    "url": "https://stripe.com/ae/resources/more/hawaii-sales-tax-rate"
+   },
+   {
+    "what": "Department of Taxation tax outline",
+    "url": "https://files.hawaii.gov/tax/news/pubs/25outline.pdf"
+   },
+   {
+    "what": "Honolulu registration: $20 county fee, 3,320 lb example = $364",
+    "url": "https://www8.honolulu.gov/csd/?p=3723"
+   },
+   {
+    "what": "Honolulu 7 cents/lb weight tax; proposal to cap county weight tax",
+    "url": "https://www.hawaiinewsnow.com/2026/04/15/lawmakers-moving-slash-city-vehicle-tax-by-75/?outputType=amp"
+   },
+   {
+    "what": "Honolulu Bill 47 weight tax cut proposal",
+    "url": "https://www.staradvertiser.com/2026/08/13/hawaii-news/city-council-advances-vehicle-weight-tax-cut/"
+   },
+   {
+    "what": "registration bill components ($46 state fee, $7 beautification)",
+    "url": "https://staradvertiser.com/2025/02/18/hawaii-news/kokua-line/kokua-line-how-do-i-figure-car-registration-fee-from-taxes-on-total-cost-of-registration"
+   },
+   {
+    "what": "EV surcharge, state fee (third party)",
+    "url": "https://carregistrationfee.com/articles/hawaii-car-registration-complete-guide.html"
+   },
+   {
+    "what": "no trade-in credit (third party)",
+    "url": "https://carworthit.com/car-sales-tax-calculator/hawaii"
+   },
+   {
+    "what": "trade-in reduces tax (conflicting third party)",
+    "url": "https://vehicletaxcalculator.com/hawaii-vehicle-tax-title-registration-calculator/"
+   }
+  ],
+  "confidence": "low",
+  "unconfirmed": [
+   "Trade-in treatment: third-party sources conflict; no Department of Taxation statement found. 'none' is the majority view and matches how a gross-receipts tax works.",
+   "Honolulu county weight tax: Hawaii News Now (Apr 2026) says 7 cents/lb, which reproduces the city's $364 example; a Star-Advertiser summary (Aug 2026) mentions 6 to 5.5 cents under Bill 47. Whether Bill 47 or state bill HB2022 passed, and any 2027 rate, is unknown.",
+   "State weight tax of 1.75 cents/lb is confirmed only for lighter passenger vehicles; heavier vehicles (over 4,000 lb) pay a higher per-pound rate that was not confirmed.",
+   "Weight tax and county fee amounts for Maui, Kauai and Hawaii counties (only 'Honolulu is twice Hawaii County' was seen).",
+   "State registration fee $45 vs $46; beautification fee $7.",
+   "EV surcharge $50 / plug-in hybrid $25 and the road usage charge rules: single third-party source.",
+   "Title, plate and emblem fees; typical dealer doc fee.",
+   "County GET surcharges are set to expire unless extended (2026 bills would extend to 2045); status not confirmed.",
+   "Doc fee and destination charge taxed: follows from GET applying to all of the dealer's gross receipts, not from a vehicle-specific official page."
+  ]
+ },
+ {
+  "code": "ID",
+  "name": "Idaho",
+  "tax": {
+   "label": "Idaho sales tax",
+   "stateRate": 6.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in must be taken by the dealer at the time of sale and go into dealer inventory; no allowance on private sales.",
+   "docFeeTaxed": true,
+   "destinationTaxed": true,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "No county sales tax; a few resort cities have local option taxes, and whether they reach vehicle sales was not confirmed."
+   },
+   "note": "6% of the selling price after trade-in. The State Tax Commission lists dealer document fees as part of the taxable sales price."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 14,
+    "note": ""
+   },
+   {
+    "label": "Registration fee",
+    "kind": "typical",
+    "amount": 69,
+    "low": 69,
+    "high": 85,
+    "period": "1 year",
+    "annual": true,
+    "note": "State fee by vehicle age: $69 a year for vehicles 1-2 years old, $57 for 3-6 years, $45 for 7 and older; 2-year registration available. County administrative, plate and small program fees are added and vary by county."
+   },
+   {
+    "label": "Electric vehicle fee",
+    "kind": "flat",
+    "amount": 140,
+    "evOnly": true,
+    "annual": true,
+    "note": "Idaho Code 49-457, on top of regular registration."
+   },
+   {
+    "label": "Plug-in hybrid fee",
+    "kind": "flat",
+    "amount": 75,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Plug-in hybrids only (Idaho Code 49-457); ordinary hybrids are not charged."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 499,
+   "capDollars": null,
+   "note": "No legal cap; must be disclosed. $499 is from a single third-party 2026 calculator; older sources cite lower averages."
+  },
+  "notes": [
+   "Idaho has no yearly property tax on personal vehicles.",
+   "Ada and Canyon county emissions testing has ended; no inspection fee at purchase is included here."
+  ],
+  "sources": [
+   {
+    "what": "sales tax guide for vehicle transactions (trade-in, doc fees taxable)",
+    "url": "https://tax.idaho.gov/document-mngr/sales-and-use-tax-guide-for-vehicle-transactions"
+   },
+   {
+    "what": "dealer publication: items included in sales price",
+    "url": "https://tax.idaho.gov/wp-content/uploads/pubs/EPB00060/EPB00060_06-07-2023.pdf"
+   },
+   {
+    "what": "ITD registration fees by age",
+    "url": "https://itd.idaho.gov/dmv/vehicle-registration/"
+   },
+   {
+    "what": "registration fee statute",
+    "url": "https://legislature.idaho.gov/statutesrules/idstat/Title49/T49CH4/SECT49-402"
+   },
+   {
+    "what": "EV $140 and plug-in hybrid $75 fee",
+    "url": "https://legislature.idaho.gov/statutesrules/idstat/Title49/T49CH4/SECT49-457"
+   },
+   {
+    "what": "title $14, $69 tier (third party)",
+    "url": "https://carregistrationfee.com/states/idaho.html"
+   },
+   {
+    "what": "doc fee typical, title fee (third party)",
+    "url": "https://otdcheck.com/car-sales-tax/idaho"
+   },
+   {
+    "what": "2026 bill H0717 on registration fees (status unknown)",
+    "url": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0717/"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Title fee $14 and the $69 registration tier for 1-2 year old vehicles: third-party sources only (ITD page results showed just the $57 and $45 tiers).",
+   "County administrative and plate fees added to registration (the $85 'high' is an estimate of state fee plus typical add-ons).",
+   "Destination/freight charge taxed: standard treatment as part of the sales price, but no Idaho page naming it was seen.",
+   "Whether any resort-city local option tax applies to vehicle sales.",
+   "2026 House Bill 717 would amend registration fees; passage and any 2027 effect not confirmed.",
+   "Typical doc fee ($499) is from one third-party calculator.",
+   "Emissions-testing note is from prior knowledge, not checked in this run."
+  ]
+ },
+ {
+  "code": "IL",
+  "name": "Illinois",
+  "tax": {
+   "label": "Illinois sales tax",
+   "stateRate": 6.25,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "The $10,000 cap on trade-in credit for passenger vehicles (2020-2021) was repealed from January 1, 2022; full credit applies on dealer purchases.",
+   "docFeeTaxed": true,
+   "destinationTaxed": true,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": true,
+    "typicalPercent": 1.25,
+    "minPercent": 0,
+    "maxPercent": 2.5,
+    "capNote": "",
+    "note": "Only some local taxes apply to titled vehicles, and the rate follows the buyer's address. From August 1, 2026 the Northern Illinois Transit Authority (NITA) tax rose 0.25 point: 1.25% in Cook County (7.5% total in suburban Cook) and about 1.0% in DuPage, Kane, Lake, McHenry and Will. Chicago residents pay a further 1.25% city tax on titled vehicles (about 8.75% total). Most downstate addresses pay just 6.25%, some slightly more."
+   },
+   "note": "Dealer documentary fee is part of the taxable selling price. General-merchandise rates such as Chicago's 10.5% do not apply to cars."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 165,
+    "note": ""
+   },
+   {
+    "label": "Registration fee",
+    "kind": "flat",
+    "amount": 151,
+    "period": "1 year",
+    "annual": true,
+    "note": "Standard passenger plates. Public Act 104-458 added a $20 charge collected with registration from June 1, 2026; whether it applies to every passenger registration was not confirmed, so the total may be $171."
+   },
+   {
+    "label": "Electric vehicle surcharge",
+    "kind": "flat",
+    "amount": 100,
+    "evOnly": true,
+    "annual": true,
+    "note": "Added to the $151 registration ($251 total a year)."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 377.63,
+   "capDollars": 377.63,
+   "note": "Capped by statute (815 ILCS 375/11.1) and adjusted each January 1 by CPI: $377.63 for 2026 per the Illinois Automobile Dealers Association. Most dealers charge the maximum. The 2027 cap takes effect January 1, 2027 and had not been found yet."
+  },
+  "notes": [
+   "Chicago residents also need a yearly city vehicle sticker (wheel tax), which is not part of the purchase.",
+   "Sales tax depends on where you live, not where the dealer is: about 7.5% in suburban Cook County and about 8.75% in Chicago since August 1, 2026."
+  ],
+  "sources": [
+   {
+    "what": "IDOR vehicle tax FAQ",
+    "url": "https://tax.illinois.gov/research/taxinformation/sales/vehicle-tax-faqs.html"
+   },
+   {
+    "what": "ST-556 instructions",
+    "url": "https://tax.illinois.gov/forms/sales/vehicleusetax/st-556-sales-tax-transaction-return-instructions.html"
+   },
+   {
+    "what": "IDOR bulletin FY 2026-34, NITA rate change Aug 1, 2026",
+    "url": "https://tax.illinois.gov/research/publications/bulletins/fy-2026-34.html"
+   },
+   {
+    "what": "NITA increase and titled-vehicle rate (third party)",
+    "url": "https://blog.portebrown.com/sales-tax-changes-starting-august-1-2026"
+   },
+   {
+    "what": "NITA increase in six counties (third party)",
+    "url": "https://dhjj.com/sales-tax-increase-takes-effect-august-1-2026-in-six-northern-illinois-counties/"
+   },
+   {
+    "what": "vehicle rate and Chicago 1.25% home rule tax on vehicles",
+    "url": "https://www.antioch.il.gov/taxes"
+   },
+   {
+    "what": "doc fee statute",
+    "url": "https://ilga.gov/ftp/ILCS/Ch%200815/Act%200375/081503750K11.1.html"
+   },
+   {
+    "what": "2026 doc fee maximum $377.63 (IADA)",
+    "url": "https://illinoisdealers.com/significant-dealer-issues/"
+   },
+   {
+    "what": "2026 doc fee explained (third party)",
+    "url": "https://www.vknowscars.com/blog/illinois-doc-fee-2026"
+   },
+   {
+    "what": "registration fee statute, EV $100 surcharge",
+    "url": "https://ilga.gov/legislation/ilcs/documents/062500050K3-805.htm"
+   },
+   {
+    "what": "title $165, registration $151 (third party)",
+    "url": "https://carregistrationfee.com/states/illinois.html"
+   },
+   {
+    "what": "full trade-in credit as of 2026 (third party)",
+    "url": "https://joingerald.com/learn/money-basics/illinois-used-auto-sales-tax-guide"
+   },
+   {
+    "what": "Cook County sales tax guide (third party)",
+    "url": "https://www.autosofchicago.com/blog/illinois-car-sales-tax-dealer-fees-2026-cook-county"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Full trade-in credit: an administrative-code page in results still shows the old $10,000 limit; repeal from Jan 1, 2022 is from prior knowledge plus one third-party guide, not an IDOR page seen in this run.",
+   "Chicago total: computed as 6.25 + 1.25 NITA + 1.25 Chicago = 8.75%; one third-party guide says 9.5% for Chicago and 8.25% for suburban Cook, which conflicts. Check the IDOR ST-556 rate finder.",
+   "Collar-county vehicle rate after Aug 1, 2026 (about 1.0% local, 7.25% total) is inferred from the prior 0.75% plus the 0.25 increase.",
+   "Title $165 and registration $151 are from a third-party site and prior knowledge, not an ilsos.gov page.",
+   "Scope of the new $20 charge under Public Act 104-458 (effective June 1, 2026).",
+   "2027 doc fee maximum (normally announced in December) not found.",
+   "SB3566 (introduced 2026) would add a large EV surcharge from July 1, 2027; not known to have passed."
+  ]
+ }
+]

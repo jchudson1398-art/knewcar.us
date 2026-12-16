@@ -1,0 +1,732 @@
+[
+ {
+  "code": "AL",
+  "name": "Alabama",
+  "tax": {
+   "label": "Alabama automotive sales tax",
+   "stateRate": 2.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "The 2% applies to the net trade difference; the allowance cannot exceed the selling price.",
+   "docFeeTaxed": true,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": true,
+    "typicalPercent": null,
+    "minPercent": 0.1,
+    "maxPercent": 5.0,
+    "capNote": "",
+    "note": "Counties and cities add their own automotive rate, which is lower than their general rate (Huntsville city: 1.75% automotive vs 4.5% general). The 0.1%-5% range is the Department of Revenue's statement for local sales taxes in general, not automotive specifically."
+   },
+   "note": "State automotive rate is 2% (general rate is 4%). The Department of Revenue treats dealer documentation fees as part of the taxable gross proceeds."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 18.0,
+    "note": "$15 state title application fee + $1.50 designated agent commission + $1.50 county official commission. The $18 total is inferred from those parts; some dealers processing as designated agent may collect $16.50."
+   },
+   {
+    "label": "Registration fee (standard plate)",
+    "kind": "typical",
+    "amount": 24.25,
+    "low": 24.25,
+    "high": 106.25,
+    "period": "1 year",
+    "annual": true,
+    "note": "Standard passenger car/pickup plate $23 plus $1.25 issuance fee; state lists passenger cars and pickups at $23-$105 depending on class/weight. Some counties add a local issuance fee."
+   },
+   {
+    "label": "Ad valorem (property) tax",
+    "kind": "notIncluded",
+    "annual": true,
+    "note": "Must be paid before a plate is issued and every year after. Market value x 15% assessment ratio (Class IV) x local millage rate; varies by county and city."
+   },
+   {
+    "label": "Battery electric vehicle fee",
+    "kind": "flat",
+    "amount": 203,
+    "evOnly": true,
+    "annual": true,
+    "note": "$203 since July 1, 2023; rises $3 every four years, so a step to $206 on July 1, 2027 is expected."
+   },
+   {
+    "label": "Plug-in hybrid fee",
+    "kind": "flat",
+    "amount": 103,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Plug-in hybrids only; conventional hybrids pay nothing extra."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "No cap found in state sources; typical amount could not be confirmed in this research."
+  },
+  "notes": [
+   "Alabama charges a yearly ad valorem (property) tax on vehicles, collected with registration; it is not part of the purchase tax.",
+   "Your local automotive tax depends on the city and county; it is well below the general sales tax rate."
+  ],
+  "sources": [
+   {
+    "what": "2% automotive rate, net trade difference",
+    "url": "https://www.revenue.alabama.gov/tax-types/sales-use/sales-tax/"
+   },
+   {
+    "what": "dealer guide: gross proceeds, trade-in limits",
+    "url": "https://REVENUE.ALABAMA.GOV/wp-content/uploads/2022/06/Automotive_Sales_Use_Lease_Tax_Guide.pdf"
+   },
+   {
+    "what": "state rate table (sales tax auto 2.000%)",
+    "url": "https://www.revenue.alabama.gov/sales-use/tax-rates/"
+   },
+   {
+    "what": "Huntsville automotive rate 1.75%",
+    "url": "https://www.huntsvilleal.gov/government/finances-budget/city-taxes/tax-types-rates/sales-tax-rates/"
+   },
+   {
+    "what": "doc fee taxable (Tax Tribunal docket 94-236, Department position)",
+    "url": "https://taxtribunal.alabama.gov/wp-content/uploads/2023/05/1195_94-236-1.pdf"
+   },
+   {
+    "what": "title fee $15 + commissions",
+    "url": "https://www.revenue.alabama.gov/faqs/what-is-the-cost-to-make-application-for-alabama-certificate-of-title"
+   },
+   {
+    "what": "registration $23 + $1.25; range $23-$105",
+    "url": "https://www.revenue.alabama.gov/tax-types/motor-vehicle-registration-fees/"
+   },
+   {
+    "what": "ad valorem valuation, 15% Class IV",
+    "url": "https://www.revenue.alabama.gov/property-tax/vehicle-valuation/"
+   },
+   {
+    "what": "EV fee $203 / PHEV $103",
+    "url": "https://www.revenue.alabama.gov/memo-2023-002-registration-fee-increase-battery-electric-and-plug-in-hybrid-vehicles/"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Typical local automotive rate: no statewide figure found. From memory (not source-checked) city+county automotive rates commonly total about 1.5%-3%.",
+   "Whether the destination/freight charge is taxed (state FAQ 'are freight charges taxable' exists but its text was not retrievable; a manufacturer destination charge is normally part of gross proceeds).",
+   "Title fee total of $18 is inferred from $15 + two $1.50 commissions.",
+   "Dealer doc fee typical amount and absence of a cap.",
+   "Doc fee taxability rests on Tax Tribunal cases stating the Department's position, not a rule quoted directly."
+  ]
+ },
+ {
+  "code": "AK",
+  "name": "Alaska",
+  "tax": {
+   "label": "No state sales tax (local sales tax may apply)",
+   "stateRate": 0,
+   "evStateRate": null,
+   "tradeIn": null,
+   "tradeInCapDollars": null,
+   "tradeInNote": "No state tax; trade-in treatment under local sales taxes is set by each city or borough and was not confirmed.",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": true,
+    "typicalPercent": 0,
+    "minPercent": 0,
+    "maxPercent": null,
+    "capNote": "Juneau (from Oct 1, 2026): vehicles priced $50,000 or less are taxed only on the first $15,000 (max $750 at 5%); vehicles above $50,000 fall under the general $50,000 cap. Other municipalities have their own per-sale caps.",
+    "note": "Anchorage and Fairbanks have no sales tax, so most buyers pay 0. Juneau, Kenai Peninsula Borough, Wasilla and others do tax vehicle sales, usually with a cap on the taxable amount."
+   },
+   "note": "Alaska has no state sales tax. A city or borough sales tax may apply, usually capped."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 15,
+    "note": "Title issuance (DMV fee chart, 2024 edition)."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "flat",
+    "amount": 100,
+    "period": "2 years",
+    "note": "Passenger vehicles, pickups and vans; registration is biennial."
+   },
+   {
+    "label": "Motor vehicle registration tax (MVRT)",
+    "kind": "typical",
+    "amount": 150,
+    "low": 0,
+    "high": 150,
+    "period": "2 years",
+    "note": "Local tax collected by DMV for participating municipalities/boroughs, by vehicle age; many rural areas charge none. Third-party sources put it at about $19-$150 and Anchorage at $150 for a new passenger vehicle. Use the DMV MVRT lookup for the exact amount."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "No cap or typical amount could be confirmed."
+  },
+  "notes": [
+   "Alaska has no state sales tax and Anchorage and Fairbanks have no local one; some cities and boroughs (e.g. Juneau) do tax vehicle sales, with a cap.",
+   "Registration is for two years, and many boroughs add a motor vehicle registration tax by vehicle age."
+  ],
+  "sources": [
+   {
+    "what": "DMV fee chart: $100 biennial, $15 title",
+    "url": "https://dmv.alaska.gov/media/jauf4ars/2024.pdf"
+   },
+   {
+    "what": "two-year registration",
+    "url": "https://dmv.alaska.gov/vehicle-services/general-vehicle-registration/"
+   },
+   {
+    "what": "MVRT lookup",
+    "url": "https://online.dmv.alaska.gov/MVRTCost/"
+   },
+   {
+    "what": "no state sales tax",
+    "url": "https://www.commerce.alaska.gov/web/dcra/OfficeoftheStateAssessor/AlaskaSalesTaxInformation"
+   },
+   {
+    "what": "Juneau vehicle cap from Oct 1, 2026",
+    "url": "https://juneau.org/wp-content/uploads/2026/07/HOT-TOPIC-Sales-Tax-Cap-Changes.pdf"
+   },
+   {
+    "what": "third-party: MVRT range, no EV fee",
+    "url": "https://carregistrationfee.com/states/alaska.html"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "MVRT dollar amounts by borough (the $19-$150 range and Anchorage $150 are third-party only) and whether the quoted amounts are per year or per two-year registration.",
+   "DMV fee chart found is the 2024 edition; 2026 chart not seen.",
+   "No statewide EV fee: third-party sources only.",
+   "Local rates and caps outside Juneau (Wasilla and Kenai figures conflict between sources); Juneau 5% rate is implied by the $750 cap, not read directly.",
+   "Plate fee (a $5 figure appears only on third-party sites) and lien recording fee.",
+   "Dealer doc fee typical amount and rules; trade-in and doc-fee treatment under local taxes."
+  ]
+ },
+ {
+  "code": "AZ",
+  "name": "Arizona",
+  "tax": {
+   "label": "Arizona transaction privilege tax (TPT)",
+   "stateRate": 5.6,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in value comes off the taxed amount (ADOR ruling TPR 96-1 covers trade-ins; confirmed here via third-party summaries).",
+   "docFeeTaxed": false,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": true,
+    "typicalPercent": 2.9,
+    "minPercent": 0,
+    "maxPercent": null,
+    "capNote": "Some cities (e.g. Phoenix) apply a lower city rate to the part of a single item's price above a threshold (about $14,338 in 2026 per a third-party source).",
+    "note": "County excise tax (about 0%-1.67%) plus city privilege tax are added to the 5.6% state rate. Typical figure is derived from a third-party average combined rate of 8.52%. City rates change monthly; see ADOR rate tables."
+   },
+   "note": "Under ADOR ruling TPR 97-2 a dealer doc fee is not taxed if it is reasonable and shown separately on the invoice; some third-party sites say it is taxed."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 4,
+    "note": ""
+   },
+   {
+    "label": "Registration fee",
+    "kind": "flat",
+    "amount": 8,
+    "period": "1 year",
+    "annual": true,
+    "note": ""
+   },
+   {
+    "label": "Air quality research fee",
+    "kind": "flat",
+    "amount": 1.5,
+    "annual": true,
+    "note": ""
+   },
+   {
+    "label": "Vehicle license tax (VLT)",
+    "kind": "percentOfMsrp",
+    "percent": 1.68,
+    "amount": 0,
+    "period": "1 year",
+    "annual": true,
+    "note": "First year: assessed value = 60% of the manufacturer's base retail price, taxed at $2.80 per $100 of assessed value (0.60 x 2.80% = 1.68% of base MSRP). Assessed value drops 16.25% each later year, rate then $2.89 per $100. Two- and five-year registrations multiply this."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 550,
+   "capDollars": null,
+   "note": "No legal cap per most sources (one third-party page claims a $499 cap, contradicted elsewhere). CarEdge 2026 averages: $536-$576. A doc fee must be disclosed in advertising (A.R.S. 44-1371)."
+  },
+  "notes": [
+   "The vehicle license tax is paid every year with registration in place of a property tax; on a new car it is about 1.68% of base MSRP in year one.",
+   "Arizona has no separate electric-vehicle fee; EVs pay the same VLT as other vehicles (the reduced alternative-fuel VLT ended for vehicles bought after 2022)."
+  ],
+  "sources": [
+   {
+    "what": "state TPT 5.6% and rate tables",
+    "url": "https://azdor.gov/sites/default/files/document/TPT_RATETABLE_12012026.pdf"
+   },
+   {
+    "what": "motor vehicle sales (ADOR)",
+    "url": "https://azdor.gov/business/transaction-privilege-tax/motor-vehicle-sales"
+   },
+   {
+    "what": "doc fee ruling TPR 97-2",
+    "url": "https://azdor.gov/sites/default/files/2023-03/RULINGS_TPT_1997_tpr97-2.pdf"
+   },
+   {
+    "what": "trade-in ruling TPR 96-1",
+    "url": "https://azdor.gov/sites/default/files/2023-03/RULINGS_TPT_1996_tpr96-1.pdf"
+   },
+   {
+    "what": "VLT formula, $4 title, $8 registration, $1.50 air quality",
+    "url": "https://azdot.gov/faq/what-fees-are-paid-registration"
+   },
+   {
+    "what": "VLT statute",
+    "url": "https://www.azleg.gov/ars/28/05801.htm"
+   },
+   {
+    "what": "alternative fuel VLT; changes from Sept 12, 2026",
+    "url": "https://azdot.gov/motor-vehicles/vehicle-services/vehicle-registration/alternative-fuel-vehicle"
+   },
+   {
+    "what": "third-party: local rate ranges, average combined 8.52%, Phoenix tier",
+    "url": "https://stripe.com/resources/more/arizona-sales-tax-rate"
+   },
+   {
+    "what": "third-party: doc fee average",
+    "url": "https://caredge.com/fees/in/arizona"
+   },
+   {
+    "what": "third-party: trade-in, doc fee disclosure",
+    "url": "https://otdcheck.com/data/dealer-fees-and-car-sales-tax-by-state"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Whether the destination charge is taxed (normally part of the selling price, but no ADOR source found).",
+   "Doc fee taxability: 1997 ruling says not taxed if reasonable and separately stated; third-party sites disagree.",
+   "Local rates: typical 2.9% is derived from a third-party average; maximum city rate on vehicles and Phoenix's two-tier rates/threshold not confirmed from ADOR tables.",
+   "ADOT's alternative fuel page announces 'important changes starting Sept. 12, 2026' to VLT formulas for alternative vehicles; content not seen, so EV VLT could differ.",
+   "Doc fee cap: one third-party page claims $499 cap; others say none."
+  ]
+ },
+ {
+  "code": "AR",
+  "name": "Arkansas",
+  "tax": {
+   "label": "Arkansas sales and use tax",
+   "stateRate": 6.5,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Tax is on the net difference after trade-in; a credit also applies if you privately sell another vehicle within 60 days before or after the purchase.",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": true,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "City and county tax applies only to the first $2,500 of a motor vehicle's price.",
+    "note": "Because of the $2,500 cap, local tax on a car is small (e.g. a 3% combined local rate adds $75)."
+   },
+   "note": "The buyer pays the tax at the state revenue office (or online) when registering, within 60 days, not to the dealer. Rate is 7% for Texarkana residents. Vehicles under $4,000 are exempt."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 10,
+    "note": ""
+   },
+   {
+    "label": "Registration fee",
+    "kind": "typical",
+    "amount": 25,
+    "low": 17,
+    "high": 30,
+    "period": "1 year",
+    "annual": true,
+    "note": "By weight: $17 for 3,000 lb or less, $25 for 3,001-4,500 lb, $30 for 4,501 lb and over."
+   },
+   {
+    "label": "Electric vehicle fee",
+    "kind": "flat",
+    "amount": 200,
+    "evOnly": true,
+    "annual": true,
+    "note": "Ark. Code 27-14-614."
+   },
+   {
+    "label": "Hybrid vehicle fee",
+    "kind": "flat",
+    "amount": 50,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "$50 for a hybrid; $100 for a plug-in hybrid."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 129,
+   "capDollars": 129,
+   "note": "Arkansas Motor Vehicle Commission Rule 8 caps the dealer service and handling fee at $129."
+  },
+  "notes": [
+   "In Arkansas you pay the sales tax yourself when you register the car (within 60 days), not at the dealership.",
+   "Arkansas also charges a yearly county personal property tax on vehicles, separate from the purchase."
+  ],
+  "sources": [
+   {
+    "what": "6.5% rate (7% Texarkana), $4,000 threshold",
+    "url": "https://dfa.arkansas.gov/office/vehicle-tag-renewal"
+   },
+   {
+    "what": "rates, 60-day deadline, penalties",
+    "url": "https://www.dfa.arkansas.gov/office/motor-vehicle/faqs-for-dsmv/"
+   },
+   {
+    "what": "trade-in / sold-vehicle credit",
+    "url": "https://www.dfa.arkansas.gov/office/taxes/tax-credits-special-refunds/sales-tax-credit-for-sale-of-a-used-vehicle/"
+   },
+   {
+    "what": "local tax cap on first $2,500 for motor vehicles",
+    "url": "https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/sales-and-use-tax-faqs/"
+   },
+   {
+    "what": "Act 1013 of 2025 on local cap",
+    "url": "https://www.dfa.arkansas.gov/wp-content/uploads/Whatsnew2025.pdf"
+   },
+   {
+    "what": "title $10, registration fee schedule",
+    "url": "https://dfa.arkansas.gov/wp-content/uploads/mv-reg-fees.pdf"
+   },
+   {
+    "what": "EV/hybrid fees statute",
+    "url": "https://law.justia.com/codes/arkansas/2019/title-27/subtitle-2/chapter-14/subchapter-6/section-27-14-614/"
+   },
+   {
+    "what": "EV/hybrid fees summary",
+    "url": "https://afdc.energy.gov/laws/12182"
+   },
+   {
+    "what": "doc fee cap $129",
+    "url": "https://www.labor.arkansas.gov/wp-content/uploads/Rule_8_Dealers_Service_and_Handling_Fee.pdf"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Whether the dealer service and handling fee and the destination charge are in the taxed amount (not found; destination is normally part of the price).",
+   "Typical and range of local (city+county) rates.",
+   "The $30 registration tier for 4,501 lb and over was not seen in search results ($17 and $25 were).",
+   "One DFA fee schedule lists the EV fee as $100 while the statute, AFDC and NCSL say $200; $200 used.",
+   "Annual personal property tax note is from general knowledge, not checked in this research."
+  ]
+ },
+ {
+  "code": "CO",
+  "name": "Colorado",
+  "tax": {
+   "label": "Colorado state sales tax",
+   "stateRate": 2.9,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Fair market value of the trade-in is excluded from the taxed amount.",
+   "docFeeTaxed": true,
+   "destinationTaxed": true,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": true,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "County, city and special-district (e.g. RTD about 1.1%) sales taxes apply based on where the buyer lives and registers; local add-ons are often larger than the 2.9% state rate. Part may be collected at registration rather than by the dealer."
+   },
+   "note": "Mandatory dealer fees (documentation, processing, dealer prep) and destination charges are taxed. Local taxes follow the buyer's home address."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 7.2,
+    "note": ""
+   },
+   {
+    "label": "Specific ownership tax",
+    "kind": "percentOfMsrp",
+    "percent": 1.785,
+    "amount": 0,
+    "period": "1 year",
+    "annual": true,
+    "note": "Paid yearly with registration in place of property tax. Taxable value = 85% of MSRP (Class C passenger vehicle); first-year rate 2.10% of taxable value (0.85 x 2.10% = 1.785% of MSRP). Rate falls in later years."
+   },
+   {
+    "label": "Registration (license) fees and road/bridge safety surcharges",
+    "kind": "notIncluded",
+    "annual": true,
+    "note": "License fee by weight plus road safety and bridge safety surcharges by weight, plate/material fees and small county fees. Official 2026 amounts could not be confirmed; use the county clerk's estimator."
+   },
+   {
+    "label": "Clerk hire fee",
+    "kind": "flat",
+    "amount": 4,
+    "annual": true,
+    "note": "County clerk fee on each registration (Larimer County listing)."
+   },
+   {
+    "label": "Keep Colorado Wild pass",
+    "kind": "flat",
+    "amount": 29,
+    "annual": true,
+    "note": "State parks pass added to each registration by default; the owner may opt out."
+   },
+   {
+    "label": "Plug-in electric vehicle registration fee",
+    "kind": "flat",
+    "amount": 63.05,
+    "evOnly": true,
+    "annual": true,
+    "note": "Inflation-adjusted each July 1. $60.05 from July 1, 2025 (state DMV); Larimer County lists $63.05, taken as the July 2026 amount. Also applies to plug-in hybrids."
+   },
+   {
+    "label": "Road usage equalization fee",
+    "kind": "flat",
+    "amount": 26,
+    "evOnly": true,
+    "annual": true,
+    "note": "State FY 2026-27 (July 2026-June 2027): $26 battery electric, $13 plug-in hybrid. Rises on a set schedule each July."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 610,
+   "capDollars": null,
+   "note": "'Dealer handling' fee; no legal cap. CarEdge 2026 average about $610; $500-$800 common."
+  },
+  "notes": [
+   "Colorado's total sales tax depends heavily on your home address: city, county and district taxes are stacked on the 2.9% state rate.",
+   "A yearly specific ownership tax (about 1.8% of MSRP in year one, declining after) is paid with registration.",
+   "If you finance, a lien filing fee is charged with the title."
+  ],
+  "sources": [
+   {
+    "what": "sales tax on motor vehicles: trade-in, dealer fees, destination",
+    "url": "https://tax.colorado.gov/sites/tax/files/documents/SUTT_Motor_Vehicle_Sales_Jul_2026.pdf"
+   },
+   {
+    "what": "sales tax topics page",
+    "url": "https://tax.colorado.gov/sales-use-tax-topics-motor-vehicle-sales"
+   },
+   {
+    "what": "specific ownership tax issue brief (85% of MSRP, Class C)",
+    "url": "https://content.leg.colorado.gov/sites/default/files/R25-1020_Specific%20Ownership%20Tax%20Issue%20Brief%20Update_0.pdf"
+   },
+   {
+    "what": "SOT statute",
+    "url": "https://colorado.public.law/statutes/crs_42-3-107"
+   },
+   {
+    "what": "title $7.20, clerk fee, Keep Colorado Wild, EV fees",
+    "url": "https://www.larimer.gov/clerk/vehiclelicensing/fees"
+   },
+   {
+    "what": "title and lien fees",
+    "url": "https://www.jeffco.us/3402/Forms-Fees"
+   },
+   {
+    "what": "DMV fee schedule July 1, 2025 (EV fee $60.05)",
+    "url": "https://dmv.colorado.gov/press-release/colorado-dmv-announces-new-fee-schedules-for-june-30-2025-and-july-1-2025"
+   },
+   {
+    "what": "road usage equalization fee schedule",
+    "url": "https://dmv.colorado.gov/electric-vehicles"
+   },
+   {
+    "what": "state and RTD rates listing",
+    "url": "https://www.denvergov.org/Vehicles-Parking/Vehicles/Motor-Vehicle/Register-a-Vehicle/Fees-Sales-Tax"
+   },
+   {
+    "what": "third-party: doc fee average",
+    "url": "https://caredge.com/dealers/in/colorado?page=1"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Typical and range of local sales tax add-ons (from memory, not source-checked: combined totals of roughly 7%-9% are common along the Front Range, i.e. about 4%-6% local).",
+   "First-year specific ownership tax rate of 2.10% for Class C passenger vehicles: seen in statute excerpt but not explicitly tied to Class C in results.",
+   "Registration license fee and road/bridge safety surcharge dollar amounts for 2026 (third-party figures conflict).",
+   "Plug-in EV registration fee for FY 2026-27 ($63.05 from one county page; $60.05 confirmed for FY 2025-26).",
+   "Lien filing fee amount (Jeffco page mentions $40; not verified).",
+   "Road usage equalization fee scheduled to keep rising each July, including July 2027; exact 2027-28 amounts not seen."
+  ]
+ },
+ {
+  "code": "CT",
+  "name": "Connecticut",
+  "tax": {
+   "label": "Connecticut sales and use tax",
+   "stateRate": 6.35,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Full trade-in credit when buying from a licensed dealer.",
+   "docFeeTaxed": true,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [
+    {
+     "priceOverDollars": 50000,
+     "rate": 7.75,
+     "appliesTo": "whole"
+    }
+   ],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "No local sales taxes."
+   },
+   "note": "A passenger vehicle costing more than $50,000 (including options) is taxed at 7.75% on the whole price. Registration and title fees are not taxed; the dealer conveyance fee is."
+  },
+  "fees": [
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 25,
+    "note": ""
+   },
+   {
+    "label": "Registration fee",
+    "kind": "flat",
+    "amount": 120,
+    "period": "3 years",
+    "note": "New passenger registration is issued for three years. $120 appears on the DMV fee page and third-party sites but the passenger-car row itself was not read."
+   },
+   {
+    "label": "Plate fee",
+    "kind": "flat",
+    "amount": 7,
+    "note": "DMV pages show $7 (and $5 for some classes)."
+   },
+   {
+    "label": "Administrative fee",
+    "kind": "flat",
+    "amount": 10,
+    "note": ""
+   },
+   {
+    "label": "Clean Air Act fee",
+    "kind": "flat",
+    "amount": 15,
+    "period": "3 years",
+    "note": "$5 per year."
+   },
+   {
+    "label": "Greenhouse gas fee",
+    "kind": "flat",
+    "amount": 15,
+    "note": "Charged on registration of a new motor vehicle (one DMV page shows $5)."
+   },
+   {
+    "label": "Passport to the Parks fee",
+    "kind": "flat",
+    "amount": 24,
+    "period": "3 years",
+    "note": "$24 from July 1, 2025 (was $15)."
+   },
+   {
+    "label": "Emissions exemption fee",
+    "kind": "flat",
+    "amount": 40,
+    "note": "Listed by DMV for vehicles four model years old or newer, which are exempt from testing."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "'Dealer conveyance fee'; no legal cap, must be stated separately and disclosed as negotiable. Typical amount not confirmed. A 2026 bill (SB 412) would require it in the advertised price; status unknown."
+  },
+  "notes": [
+   "Cars over $50,000 pay 7.75% on the entire price, not just the amount above $50,000.",
+   "Connecticut towns charge a yearly property tax on vehicles, separate from the purchase.",
+   "If you finance, DMV adds a $10 lien fee."
+  ],
+  "sources": [
+   {
+    "what": "rates 6.35% / 7.75% over $50,000; what is taxed (conveyance fee yes, trade-in no)",
+    "url": "https://portal.ct.gov/dmv/vehicle-services/sales-tax-registrations/sales-tax-calculator"
+   },
+   {
+    "what": "full trade-in credit from licensed dealer",
+    "url": "https://portal.ct.gov/DMV/Tax-Questions/Tax-Questions/Auctions"
+   },
+   {
+    "what": "DMV fees: title $25, registration, plate, admin, Clean Air, Passport to Parks",
+    "url": "https://portal.ct.gov/dmv/resources/dmv-fees"
+   },
+   {
+    "what": "expected fees at registration",
+    "url": "https://portal.ct.gov/DMV/CIVLS---Modernization/Registration-CIVLS/Expected-Fees"
+   },
+   {
+    "what": "Passport to the Parks fee",
+    "url": "https://portal.ct.gov/DMV/Online-Services/Vehicle-Services/Passport-to-the-Parks-Fee"
+   },
+   {
+    "what": "greenhouse gas fee statute",
+    "url": "https://www.cga.ct.gov/2022/sup/chap_446c.htm"
+   },
+   {
+    "what": "dealer conveyance fee statute",
+    "url": "https://law.justia.com/codes/connecticut/title-14/chapter-246/section-14-62/"
+   },
+   {
+    "what": "2026 SB 412 (conveyance fee in advertised price)",
+    "url": "https://cga.ct.gov/2026/TOB/S/PDF/2026SB-00412-R00-SB.PDF"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Exact new-passenger registration line items: $120/3 years, $7 plate, $15 greenhouse gas ($5 on one DMV page) and $40 emissions exemption fee were read from fragments covering several vehicle classes.",
+   "Whether the destination charge is taxed (normally part of the price; not read from a state source).",
+   "Dealer conveyance fee typical amount; status of 2026 SB 412.",
+   "No EV-specific fee was found, but its absence was not confirmed by a state source.",
+   "Annual municipal property tax note is from general knowledge, not checked in this research."
+  ]
+ }
+]
