@@ -133,7 +133,8 @@ function estimateByRule(input: EstimateInput, fees: StateFees, r: StateRule): Es
   const tax: Line[] = [];
   const notIncluded: Line[] = [];
   const notes: string[] = [];
-  const tag: Tag = r.confidence === "low" ? "estimate" : "researched";
+  // Jacob, 2026-12-16: "go live with all states labelled as estimates". Every researched state carries the estimate tag.
+  const tag: Tag = "estimate";
   // What is taxed: the price; destination unless the state leaves it out; the dealer fee where the state taxes it.
   const before = price + (t.destinationTaxed === false ? 0 : destination) + (t.docFeeTaxed === true ? doc ?? 0 : 0);
   const off = t.tradeIn === "full" ? tradeValue : t.tradeIn === "cap" ? Math.min(tradeValue, (t.tradeInCapDollars ?? 0) * 100) : 0;
