@@ -18,31 +18,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
 ---
 
 <Base title="Explore all your options" description={`Browse and search every configuration of ${cars.length} new models from ${brands} brands in one place. Trucks, SUVs, sedans, hybrids and electric cars.`}>
-  <!-- The filter bar: brand, type and drivetrain as menus, right under the header, and it stays there while scrolling. -->
-  <div class="fbar" data-fbar>
-    <div class="wrap wide">
-      <label><span>Brand</span>
-        <select data-make-sel>
-          <option value="">All</option>
-          {makes.map((mk) => <option value={mk}>{mk}</option>)}
-        </select>
-      </label>
-      <label><span>Type</span>
-        <select data-type-sel>
-          {FILTERS.map((f) => <option value={f}>{f}</option>)}
-        </select>
-      </label>
-      <label><span>Drivetrain</span>
-        <select data-drive-sel>
-          <option value="">All</option>
-          {["AWD", "4WD", "FWD", "RWD"].map((d) => <option value={d}>{d}</option>)}
-        </select>
-      </label>
-      <button type="button" class="clear" data-filters-reset hidden>Clear</button>
-    </div>
-  </div>
-
-  <section class="page-head compact under-bar">
+  <section class="page-head compact">
     <div class="wrap wide">
       <p class="eyebrow">New cars</p>
       <h1>Explore <span class="mint">your options.</span></h1>
@@ -51,7 +27,9 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   </section>
 
   <section class="wrap wide results" data-explore>
-    <SearchBar />
+    <!-- The search box. Once scrolled past, it comes back under the header whenever the shopper scrolls up. -->
+    <div data-sst-mark></div>
+    <div class="sst" data-sst><SearchBar /></div>
 
     <div class="tools">
       <div class="seg" role="group" aria-label="Show"><button type="button" data-view="config" aria-pressed="true">Configurations</button><button type="button" data-view="model" aria-pressed="false">Models</button></div>
@@ -65,6 +43,29 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
           <option value="high">MSRP: high to low</option>
         </select>
       </label>
+    </div>
+
+    <!-- The filter bar: brand, type and drivetrain as menus. It sits here, below the search and sort, and once the
+         page scrolls past it, it stays under the header as the top of the list. -->
+    <div class="fbar" data-fbar>
+    <label><span>Brand</span>
+      <select data-make-sel>
+        <option value="">All</option>
+        {makes.map((mk) => <option value={mk}>{mk}</option>)}
+      </select>
+    </label>
+    <label><span>Type</span>
+      <select data-type-sel>
+        {FILTERS.map((f) => <option value={f}>{f}</option>)}
+      </select>
+    </label>
+    <label><span>Drivetrain</span>
+      <select data-drive-sel>
+        <option value="">All</option>
+        {["AWD", "4WD", "FWD", "RWD"].map((d) => <option value={d}>{d}</option>)}
+      </select>
+    </label>
+    <button type="button" class="clear" data-filters-reset hidden>Clear</button>
     </div>
 
     <div class="status">
@@ -111,9 +112,14 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   .results { display: flex; flex-direction: column; gap: var(--sp-16); }
   .pay-note { margin: 0; }
   .pay-note button { padding: 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
-  /* The filter bar sits under the fixed header and stays there. */
-  .fbar { position: sticky; top: var(--header-h); z-index: 40; margin-top: var(--header-h); background: var(--ground); border-bottom: 1px solid var(--rule); }
-  .fbar .wrap { display: flex; align-items: center; gap: var(--sp-12); padding-top: var(--sp-8); padding-bottom: var(--sp-8); }
+  /* The filter bar starts in the page, under the search and sort, and stays under the header once scrolled past.
+     Both it and the returning search box run edge to edge, so cards do not show beside them. */
+  .fbar, .sst { margin: 0 calc(var(--sp-32) * -1); padding: var(--sp-8) var(--sp-32); background: var(--ground); }
+  .fbar { position: sticky; top: calc(var(--header-h) + var(--sst-h, 0px)); z-index: 40; display: flex; align-items: center; gap: var(--sp-12); border-bottom: 1px solid var(--rule); transition: top .2s ease; }
+  .sst { position: sticky; top: var(--header-h); z-index: 41; transition: transform .2s ease; }
+  .sst.away { transform: translateY(-110%); pointer-events: none; }
+  [data-sst-mark] { height: 0; margin-bottom: calc(var(--sp-16) * -1); }
+  @media (prefers-reduced-motion: reduce) { .fbar, .sst { transition: none; } }
   .fbar label { display: flex; flex-direction: column; justify-content: center; flex: 0 1 220px; min-width: 0; min-height: 48px; padding: 0 var(--sp-16); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); cursor: pointer; }
   .fbar label:focus-within, .fbar label.on { border-color: var(--mint); }
   .fbar label.on { background: var(--mint-soft); }
@@ -122,7 +128,6 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   .fbar select:focus { outline: none; }
   .fbar select option { color: var(--text); background: var(--card); }
   .fbar .clear[hidden] { display: none; }
-  .page-head.under-bar { padding-top: var(--sp-24); }
   .tools { display: flex; flex-wrap: wrap; gap: var(--sp-12); align-items: center; justify-content: space-between; }
   /* "Sort by" is the same box as "Maximum MSRP" in the search bar. */
   .sortbox { display: flex; flex-direction: column; justify-content: center; min-width: 250px; min-height: 48px; padding: 0 var(--sp-16); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); cursor: pointer; }
@@ -141,7 +146,11 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     .seg { display: flex; }
     .seg button { flex: 1; padding: 0 var(--sp-8); }
     .sortbox { min-width: 0; }
-    .fbar .wrap { gap: var(--sp-8); }
+    .fbar, .sst { margin: 0 calc(var(--sp-16) * -1); padding: var(--sp-8) var(--sp-16); }
+    .fbar { gap: var(--sp-8); }
+    /* Back under the header on a phone, the search box drops its button: typing and the menus search as you go. */
+    .sst.back :global(.search) { padding: var(--sp-8); gap: var(--sp-8); }
+    .sst.back :global(.search .btn) { display: none; }
     .fbar label { flex: 1 1 0; padding: 0 var(--sp-8); }
     .fbar select { font-size: var(--fs-14); margin-left: 0; }
     .fbar .clear { flex: none; }
@@ -417,6 +426,24 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     minSel.addEventListener("change", () => { min = Number(minSel.value) || 0; if (min && max && min > max) { max = 0; maxSel.value = ""; } apply(); });
     sortSel.addEventListener("change", () => { sort = sortSel.value; apply(); });
     clears.forEach((b) => b.addEventListener("click", () => { query = ""; type = "All"; make = ""; drive = ""; max = 0; min = 0; maxSel.value = ""; minSel.value = ""; input.value = ""; apply(); }));
+    // The search box: in place at the top of the page; once scrolled past, hidden while scrolling down and back
+    // under the header while scrolling up. The filter bar moves down to make room for it.
+    const sst = root.querySelector<HTMLElement>("[data-sst]")!;
+    const sstMark = root.querySelector<HTMLElement>("[data-sst-mark]")!;
+    const headerH = () => document.querySelector("header")?.getBoundingClientRect().height ?? 72;
+    let lastY = scrollY;
+    const onScroll = () => {
+      const y = scrollY, moved = y - lastY;
+      const past = sstMark.getBoundingClientRect().top < headerH() - 4;                  // its own place has reached the header
+      if (!past) sst.classList.remove("away", "back");
+      else if (!sst.classList.contains("back") && !sst.classList.contains("away")) sst.classList.add("away");
+      else if (moved > 4 && !sst.contains(document.activeElement)) { sst.classList.add("away"); sst.classList.remove("back"); }
+      else if (moved < -4) { sst.classList.remove("away"); sst.classList.add("back"); }
+      if (Math.abs(moved) > 4) lastY = y;
+      root.style.setProperty("--sst-h", sst.classList.contains("back") ? `${sst.offsetHeight}px` : "0px");
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
     filterReset.addEventListener("click", () => { type = "All"; make = ""; drive = ""; apply(); });
 
     // More cards as the shopper nears the end of the ones drawn, or presses "Show more".
