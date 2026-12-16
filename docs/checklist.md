@@ -64,5 +64,5 @@ flagged along the way also goes in `docs/launch-flags.md`.
 | Item | Note |
 |---|---|
 | Vehicle weight | Jacob 2026-12-16: "Skip the weight, leave it out for now but do not forget." Correction: curb weight is already stored for 144 of the 294 models (698 trims, in `scripts/weights/`, used by the calculator page for Virginia, New York and Florida registration). The other 150 models, mostly the brands added later (Audi, BMW, Mercedes-Benz, GMC, Lexus, Cadillac, Genesis, Acura, Buick, Lincoln, Ram, Tesla, Chrysler, Dodge), have none, and the 45 new states do not use weight yet. Some states set registration by weight, and DC sets its tax rate by weight and MPG, so those use typical amounts today. Weight research by model is collected in `docs/state-taxes/weights.json` when it is done; it is not used by the calculator until Jacob says so. |
-| "Lifestyle" lists | Remind Jacob; do not build yet. |
+| Collections ("lifestyle" lists) | Jacob 2026-12-16: the first 12 are approved; he is choosing from 40. Worksheet: `docs/collections/COLLECTIONS.md` (made by `scripts/build-collections.mjs`). Not on the website yet; waiting on his picks for the "maybe" cars. |
 | Renaming the app plan "Premium+" | Remind Jacob; do not build yet. |
