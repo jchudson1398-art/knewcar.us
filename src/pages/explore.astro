@@ -5,6 +5,7 @@ import SearchBar from "../components/SearchBar.astro";
 import Icon from "../components/Icon.astro";
 import { CATALOG, CONFIGS, FILTERS, carImage } from "../lib/catalog";
 import { APP_STORE_URL } from "../site";
+import collections from "../data/collections.json";
 
 const cars = [...CATALOG].sort((a, b) => a.make.localeCompare(b.make) || a.model.localeCompare(b.model));
 const makes = [...new Set(cars.map((c) => c.make))].sort();
@@ -13,6 +14,8 @@ const brands = makes.length;
 // to add the logos not an example car"). A body style is pictured by one of our own catalog photos: the model with the most configurations.
 // The MSRP dial starts at the lowest price we list, rounded down to the thousand (Jacob, 2026-12-16).
 const msrpFloor = Math.floor(Math.min(...CONFIGS.map((c) => c.config.msrp ?? 0).filter((n) => n > 0)) / 1000) * 1000;
+// Collections, grouped the way the Collections page groups them (Jacob approved all of them, 2026-12-16).
+const colGroups = [...new Set(collections.map((c) => c.group))].map((g) => ({ name: g, list: collections.filter((c) => c.group === g) }));
 const most = (list: typeof cars) => [...list].sort((a, b) => b.configs - a.configs)[0];
 // The eight brands with the most configurations come first; "View all" shows the rest, A to Z.
 const sized = makes.map((mk) => { const list = cars.filter((c) => c.make === mk); return { name: mk, img: `/brands/${mk.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.svg`, models: list.length, size: list.reduce((n, c) => n + c.configs, 0) }; });
@@ -68,7 +71,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
          budget gauge (Jacob, 2026-12-16). -->
     <div class="fbar" data-fbar>
       <div class="fbtns">
-        {[["brand", "Brand"], ["body", "Body style"], ["fuel", "Fuel"], ["drive", "Drivetrain"], ["budget", "Budget"]].map(([id, label]) => (
+        {[["brand", "Brand"], ["body", "Body style"], ["fuel", "Fuel"], ["drive", "Drivetrain"], ["budget", "Budget"], ["life", "Lifestyle"]].map(([id, label]) => (
           <button type="button" class="fbtn" data-open={id} aria-expanded="false" aria-controls={`panel-${id}`}><span>{label}</span><b data-sum={id}>Any</b></button>
         ))}
         <button type="button" class="clear" data-filters-reset hidden>Clear</button>
@@ -85,6 +88,17 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
           ))}
         </div>
         <button type="button" class="more-brands" data-garage-more aria-expanded="false">View all {brandTiles.length} brands</button>
+      </div>
+
+      <div class="fpanel" id="panel-life" data-panel="life" hidden>
+        <div class="phead"><h2>Find your kind of car</h2><p><span data-life-n>None selected</span><button type="button" class="clear" data-clear-one="life" hidden>Clear</button></p></div>
+        <p class="fine life-about">Pick one or more. You will see every car that is in any of them. <a href="/collections">About the collections</a></p>
+        {colGroups.map((g) => (
+          <div class="life-group">
+            <h3>{g.name}</h3>
+            <div class="life-pills">{g.list.map((c) => <button type="button" class="lpill" data-life={c.slug} aria-pressed="false" title={c.line}>{c.name}</button>)}</div>
+          </div>
+        ))}
       </div>
 
       <div class="fpanel" id="panel-body" data-panel="body" hidden>
@@ -232,6 +246,14 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   .tile { text-align: center; justify-items: center; }
   .tile .logo { display: grid; place-items: center; width: 100%; height: 76px; }
   .tile .logo img { width: auto; height: auto; max-width: 96px; max-height: 56px; object-fit: contain; }
+  .life-about { text-align: left; margin: calc(var(--sp-8) * -1) 0 var(--sp-16); }
+  .life-about a { color: var(--mint); }
+  .life-group + .life-group { margin-top: var(--sp-16); }
+  .life-group h3 { margin: 0 0 var(--sp-8); font-size: var(--fs-12); font-weight: var(--fw-label); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+  .life-pills { display: flex; flex-wrap: wrap; gap: var(--sp-8); }
+  .lpill { padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--ground-2); color: var(--text); font: inherit; font-size: var(--fs-14); cursor: pointer; transition: border-color .15s, background .15s; }
+  .lpill:hover { border-color: var(--sub); }
+  .lpill[aria-pressed="true"] { border-color: var(--mint); background: var(--mint-soft); color: var(--mint); }
   .garage { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-12); }
   .garage:not(.all) .tile:nth-child(n + 9) { display: none; }
   .garage:not(.all) .tile[aria-pressed="true"] { display: grid; }
@@ -350,7 +372,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   import { payer } from "../lib/card-pay";
   import { mountGauge, type Gauge } from "../lib/gauge";
   type Row = (string | number)[];
-  interface Data { k?: string[]; makes: string[]; types: string[]; fuels: string[]; drives: string[]; bodies: string[]; s: string[]; m: Row[]; c: Row[]; r: Record<string, number[]>; n?: Record<string, string>; f?: Record<string, number> }
+  interface Data { k?: string[]; l?: unknown[]; makes: string[]; types: string[]; fuels: string[]; drives: string[]; bodies: string[]; s: string[]; m: Row[]; c: Row[]; r: Record<string, number[]>; n?: Record<string, string>; f?: Record<string, number> }
   /** One card's worth of facts, for a build or for a model. */
   interface Item {
     kind: "config" | "model"; key: string; make: string; model: string; year: number; type: string; fuel: string;
@@ -399,6 +421,12 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     // Opens shuffled, like the home page: a fresh order on every visit, which stays put while filtering.
     let sort = ["name", "za", "low", "high"].includes(params.get("sort") ?? "") ? params.get("sort")! : "shuffle";
     // Several of each can be chosen: ?make=Toyota,Honda&type=SUV,Truck&fuel=Hybrid. Older links said ?type=Electric.
+    const lifePills = all<HTMLButtonElement>("[data-life]");
+    const LIFE_NAMES: Record<string, string> = Object.fromEntries(lifePills.map((b) => [b.dataset.life!, b.textContent!]));
+    let cols = listParam("collection", Object.keys(LIFE_NAMES));
+    // Filled when the data loads: for each collection, its whole models and its "model|trim" entries.
+    const colWhole: Record<string, Set<string>> = {}, colTrims: Record<string, Set<string>> = {}, colTrimModels: Record<string, Set<string>> = {};
+    const inCols = (t: Item) => cols.some((c) => colWhole[c]?.has(t.key) || (t.kind === "config" ? colTrims[c]?.has(`${t.key}|${t.trim}`) : colTrimModels[c]?.has(t.key)));
     let makes = listParam("make", BRANDS);
     let types = listParam("type", BODIES);
     let fuels = [...listParam("fuel", FUEL_NAMES), ...["Electric", "Hybrid"].filter((f) => (params.get("type") ?? "").split(",").includes(f))];
@@ -421,6 +449,9 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       });
       const out: Item[] = [];
       const plugIns = new Set(d.k ?? []);
+      for (const [slug, , whole, trims] of (d.l ?? []) as [string, string, string[], string[]][]) {
+        colWhole[slug] = new Set(whole); colTrims[slug] = new Set(trims); colTrimModels[slug] = new Set(trims.map((x) => x.split("|")[0]));
+      }
       for (const r of d.c) {
         const car = models[Number(r[0])];
         const year = Number(r[1]), trim = String(r[2]), dr = pick(d.drives, r[3]), body = pick(d.bodies, r[4]);
@@ -558,7 +589,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       let unlisted = 0;                         // builds that match everything else but have no drivetrain on record
       const noun = kind === "model" ? "models" : "configurations";
       list = items.filter((t) => {
-        let rest = t.kind === kind && (!makes.length || makes.includes(t.make)) && (!types.length || types.includes(t.type)) && (!fuels.length || t.fuels.some((f) => fuels.includes(f)))
+        let rest = t.kind === kind && (!cols.length || inCols(t)) && (!makes.length || makes.includes(t.make)) && (!types.length || types.includes(t.type)) && (!fuels.length || t.fuels.some((f) => fuels.includes(f)))
           && words.every((w) => t.text.includes(w)) && (!max || (t.price > 0 && t.price <= max)) && (!min || t.price >= min);
         if (rest && byPay()) { const m = monthly(t); rest = m !== null && (!pmin || m >= pmin) && (!pmax || m <= pmax); }
         if (rest && drive && t.drives.length === 0) unlisted++;
@@ -578,8 +609,10 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       views.forEach((v) => v.setAttribute("aria-pressed", String(v.dataset.view === kind)));
       const few = (l: string[]) => (l.length > 2 ? `${l.length} ${l === makes ? "brands" : l === types ? "body styles" : "fuel types"}` : l.join(" and "));
       const what = [few(makes), few(fuels).toLowerCase(), few(types), drive ? DRIVE_WORDS[drive] : "", noun].filter(Boolean).join(" ");
-      const plain = !query && !types.length && !makes.length && !fuels.length && !max && !min && !drive && !byPay();
+      const lifeNames = cols.map((c) => LIFE_NAMES[c]);
+      const plain = !cols.length && !query && !types.length && !makes.length && !fuels.length && !max && !min && !drive && !byPay();
       count.textContent = query ? `${shown} ${shown === 1 ? "result" : "results"} for “${query}”${what === noun ? "" : ` in ${what}`}` : plain ? `All ${shown.toLocaleString("en-US")} ${noun}` : `${shown} ${what}`;
+      if (cols.length) count.textContent += ` in ${lifeNames.length > 2 ? `${lifeNames.length} collections` : lifeNames.join(" or ")}`;
       if (min && max) count.textContent += `, MSRP ${money(min)} to ${money(max)}`;
       else if (max) count.textContent += `, MSRP up to ${money(max)}`;
       else if (min) count.textContent += `, MSRP ${money(min)} and up`;
@@ -587,13 +620,14 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       if (unlisted) count.textContent += `. ${unlisted} more ${unlisted === 1 ? "has" : "have"} no drivetrain on record and ${unlisted === 1 ? "is" : "are"} not shown`;
       empty.hidden = shown !== 0;
       clears[0].hidden = plain;
-      filterReset.hidden = !types.length && !drive && !makes.length && !fuels.length && !min && !max && !pmin && !pmax;
+      filterReset.hidden = !cols.length && !types.length && !drive && !makes.length && !fuels.length && !min && !max && !pmin && !pmax;
       if (updateUrl) {
         const next = new URLSearchParams();
         if (query) next.set("q", query);
         if (types.length) next.set("type", types.join(","));
         if (makes.length) next.set("make", makes.join(","));
         if (fuels.length) next.set("fuel", fuels.join(","));
+        if (cols.length) next.set("collection", cols.join(","));
         if (pmin) next.set("pmin", String(pmin));
         if (pmax) next.set("pmax", String(pmax));
         if (kind === "model") next.set("view", "models");
@@ -617,15 +651,16 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     const chassis = bar.querySelector<SVGElement>("[data-chassis]")!;
     const GEAR_NOTES: Record<string, string> = { "": "Every car, whichever wheels are driven.", FWD: "The engine drives the front wheels. Common, and easy on fuel.", RWD: "The engine drives the rear wheels. Common on trucks and sports cars.", AWD: "All four wheels are driven, managed by the car. Good in rain and snow.", "4WD": "All four wheels, with a system the driver can lock in. Built for off-road and towing." };
     function paintFilters() {
-      const press = (els: HTMLButtonElement[], key: "brand" | "body" | "fuel", list: string[]) => els.forEach((c) => c.setAttribute("aria-pressed", String(list.includes(c.dataset[key]!))));
-      press(brandTiles, "brand", makes); press(bodyCards, "body", types); press(fuelCards, "fuel", fuels);
+      const press = (els: HTMLButtonElement[], key: "brand" | "body" | "fuel" | "life", list: string[]) => els.forEach((c) => c.setAttribute("aria-pressed", String(list.includes(c.dataset[key]!))));
+      press(brandTiles, "brand", makes); press(bodyCards, "body", types); press(fuelCards, "fuel", fuels); press(lifePills, "life", cols);
+      set(bar.querySelector("[data-life-n]"), cols.length ? `${cols.length} selected` : "None selected");
       gears.forEach((g) => g.setAttribute("aria-checked", String(g.dataset.gear === drive)));
       chassis.setAttribute("data-drive", drive);
       const g = gears.find((x) => x.dataset.gear === drive)!;
       set(bar.querySelector("[data-gear-name]"), g.dataset.long!); set(bar.querySelector("[data-gear-note]"), GEAR_NOTES[drive]);
       set(bar.querySelector("[data-brand-n]"), makes.length ? `${makes.length} selected` : "None selected");
       const money2 = byPay() ? `${pmin ? money(pmin) : "Up to"}${pmin && pmax ? "–" : pmin ? "+" : " "}${pmax ? money(pmax) : ""}/mo` : min || max ? `${min ? kMoney(min) : "Up to"}${min && max ? "–" : min ? "+" : " "}${max ? kMoney(max) : ""}` : "Any";
-      const sums: Record<string, [string, boolean]> = { brand: [short(makes), makes.length > 0], body: [short(types), types.length > 0], fuel: [short(fuels), fuels.length > 0], drive: [drive || "Any", !!drive], budget: [money2, money2 !== "Any"] };
+      const sums: Record<string, [string, boolean]> = { brand: [short(makes), makes.length > 0], body: [short(types), types.length > 0], fuel: [short(fuels), fuels.length > 0], life: [short(cols.map((c) => LIFE_NAMES[c])), cols.length > 0], drive: [drive || "Any", !!drive], budget: [money2, money2 !== "Any"] };
       for (const [id, [text, on]] of Object.entries(sums)) {
         sum(id).textContent = text;
         bar.querySelector<HTMLElement>(`[data-open="${id}"]`)!.classList.toggle("on", on);
@@ -636,6 +671,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     brandTiles.forEach((c) => c.addEventListener("click", () => { makes = flip(makes, c.dataset.brand!); apply(); }));
     bodyCards.forEach((c) => c.addEventListener("click", () => { types = flip(types, c.dataset.body!); apply(); }));
     fuelCards.forEach((c) => c.addEventListener("click", () => { fuels = flip(fuels, c.dataset.fuel!); apply(); }));
+    lifePills.forEach((c) => c.addEventListener("click", () => { cols = flip(cols, c.dataset.life!); apply(); }));
     gears.forEach((g, i) => {
       g.addEventListener("click", () => { drive = g.dataset.gear!; apply(); });
       g.addEventListener("keydown", (e) => { const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); const n = gears[(i + d + gears.length) % gears.length]; n.focus(); n.click(); } });
@@ -703,7 +739,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     }));
     all<HTMLButtonElement>("[data-clear-one]").forEach((b) => b.addEventListener("click", () => {
       const id = b.dataset.clearOne;
-      if (id === "brand") makes = []; if (id === "body") types = []; if (id === "fuel") fuels = [];
+      if (id === "brand") makes = []; if (id === "body") types = []; if (id === "fuel") fuels = []; if (id === "life") cols = [];
       if (id === "budget") { min = max = pmin = pmax = 0; boxes(); }
       apply();
     }));
@@ -734,7 +770,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     };
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll);
-    filterReset.addEventListener("click", () => { types = []; makes = []; fuels = []; drive = ""; max = min = pmin = pmax = 0; maxSel.value = ""; minSel.value = ""; boxes(); panel(null); apply(); });
+    filterReset.addEventListener("click", () => { cols = []; types = []; makes = []; fuels = []; drive = ""; max = min = pmin = pmax = 0; maxSel.value = ""; minSel.value = ""; boxes(); panel(null); apply(); });
 
     // More cards as the shopper nears the end of the ones drawn, or presses "Show more".
     root.querySelector<HTMLButtonElement>("[data-more]")!.addEventListener("click", () => draw());

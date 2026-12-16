@@ -4,6 +4,8 @@ import CarTile from "../components/CarTile.astro";
 import SearchBar from "../components/SearchBar.astro";
 import { CATALOG, CONFIGS, brandUrl } from "../lib/catalog";
 import { APP_STORE_URL, WEB_PLAN } from "../site";
+import CollectionCard from "../components/CollectionCard.astro";
+import { FEATURED, COLLECTIONS } from "../lib/collections";
 
 // The home grid shows every configuration by default: five rows, with "Show more" for five more rows at a time.
 // A toggle switches it to one card per model. The order is reshuffled in the browser on every visit.
@@ -107,6 +109,15 @@ const steps = [
   </section>
 
   <!-- The app: a slider that walks through the real screens -->
+  <!-- Collections (Jacob, 2026-12-16): four on the home page, the rest on /collections. -->
+  <section class="wrap wide kinds">
+    <p class="eyebrow">Collections</p>
+    <h2>Find your <span class="mint">kind of car.</span></h2>
+    <p class="lead">Explore collections built around the way you live.</p>
+    <div class="kinds-grid">{FEATURED.map((c) => <CollectionCard c={c} />)}</div>
+    <div class="more"><a class="btn btn-ghost" href="/collections">Explore all {COLLECTIONS.length} collections <span aria-hidden="true">→</span></a></div>
+  </section>
+
   <section class="section app" id="app">
     <div class="wrap app-grid" data-slider>
       <div class="app-copy">
@@ -222,6 +233,10 @@ const steps = [
 
   /* Listings */
   .listings { display: flex; flex-direction: column; gap: var(--sp-24); padding-top: var(--sp-24); scroll-margin-top: 90px; }
+  .kinds { margin-top: var(--sp-48, 48px); }
+  .kinds-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-16); margin-top: var(--sp-24); }
+  @media (max-width: 1000px) { .kinds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .kinds-grid { grid-template-columns: 1fr; } }
   .list-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-16); margin-top: var(--sp-24); }
   .list-head .lead { max-width: none; }
   .brands { display: flex; flex-wrap: wrap; gap: var(--sp-8); }

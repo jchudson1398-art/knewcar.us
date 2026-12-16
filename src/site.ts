@@ -46,6 +46,7 @@ export const SHOW_ACCOUNTS = ACCOUNTS_LIVE || PREVIEW_BUILD;
 
 export const NAV = [
   { href: "/explore", label: "Explore" },
+  { href: "/collections", label: "Collections" },
   { href: "/saved", label: "Saved" },
   { href: "/upgrade", label: "Premium" },
   { href: "/how-it-works", label: "The app" },

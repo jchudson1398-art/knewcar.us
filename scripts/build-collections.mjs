@@ -178,6 +178,9 @@ const label = (x) => { const [key, trim] = x.split(": "); const m = by[key]; con
 const show = (list) => { const g = new Map(); for (const x of list) { const [key, trim] = x.split(": "); if (!g.has(key)) g.set(key, []); if (trim) g.get(key).push(trim); }
   return [...g].map(([key, t]) => (t.length ? `${label(key)} (${t.join(", ")})` : label(key))).join(" · "); };
 fs.writeFileSync("docs/collections/collections.json", JSON.stringify(C, null, 1) + "\n");
+// What the website reads. "Big Value, Small Payment" is left out until Jacob picks how it should work.
+const slug = (n) => n.toLowerCase().replace(/\$/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+fs.writeFileSync("src/data/collections.json", JSON.stringify(C.filter((c) => c.how !== "your call").map((c) => ({ slug: slug(c.name), name: c.name, line: c.line, group: c.group, how: c.rule, models: c.in.filter((x) => !x.includes(": ")), trims: c.in.filter((x) => x.includes(": ")).map((x) => x.replace(": ", "|")) }))) + "\n");
 let md = `# KnewCar collections: 40 to choose from\n\nWorksheet for Jacob, ${new Date().toISOString().slice(0, 10)}. Nothing here is on the website yet.\n\n**Where it stands.** Jacob approved every collection and every "maybe" on 2026-12-16. A car can sit in more than one collection, and a shopper can pick more than one collection at a time. "By rule" means the data decides and the list updates itself when the catalog changes. "Picked" means the cars were chosen by hand, because our data does not hold that fact (seats, transmission, cargo room, horsepower, styling). "To check" is a short list of cars held back until a fact is confirmed.\n\n`;
 let n = 0;
 for (const c of C) { n++;

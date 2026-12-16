@@ -17,6 +17,7 @@
 // sticker for the build, 2 an estimate (lib/mpg.ts mpgLine).
 import { CATALOG, CONFIGS, id8 } from "../lib/catalog";
 import { epaFor, mpgLine } from "../lib/mpg";
+import collections from "../data/collections.json";
 
 export const GET = () => {
   const lists: Record<string, string[]> = { makes: [], types: [], fuels: [], drives: [], bodies: [], s: [] };
@@ -45,5 +46,7 @@ export const GET = () => {
   // k: the builds whose own EPA sticker says plug-in hybrid, by id8 (for the fuel filter).
   const k = CONFIGS.filter(({ car, config }) => epaFor(car.key, config)?.kind === "plugIn").map(({ config }) => id8(config));
   console.log(`plug-in hybrid builds: ${k.length}`);
-  return new Response(JSON.stringify({ ...lists, m, c, r, n, f, k }), { headers: { "Content-Type": "application/json" } });
+  // l: the collections, as [slug, name, whole models, "model|trim" entries] (scripts/build-collections.mjs).
+  const l = collections.map((x) => [x.slug, x.name, x.models, x.trims]);
+  return new Response(JSON.stringify({ ...lists, m, c, r, n, f, k, l }), { headers: { "Content-Type": "application/json" } });
 };
