@@ -47,7 +47,7 @@ test("state-specific rules", () => {
   const ct = (price: number) => run("CT", { price }).tax[0].label;
   assert.match(ct(4000000), /6\.35%/); assert.match(ct(6000000), /7\.75%/);
   const mi = rules.MI.tax;                                           // Michigan: the trade-in credit has a ceiling
-  assert.equal(run("MI", { tradeValue: 3000000 }).tax[0].amount, Math.round((4150000 - mi.tradeInCapDollars * 100) * mi.stateRate / 100));
+  assert.equal(run("MI", { tradeValue: 3000000 }).tax[0].amount, Math.round((4150000 + (mi.docFeeTaxed ? rules.MI.docFee.typicalDollars * 100 : 0) - mi.tradeInCapDollars * 100) * mi.stateRate / 100));
   const tn = run("TN", { localRate: 2.75 });                         // Tennessee: local tax on the first $1,600; $44 single article tax
   assert.equal(tn.tax.find((l) => /single article/.test(l.label))!.amount, 4400);
   assert.equal(tn.tax.find((l) => /^Local tax/.test(l.label))!.amount, 4400);
