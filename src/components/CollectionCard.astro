@@ -5,24 +5,27 @@ const { c, pick = false } = Astro.props;
 ---
 <article class="ccard" data-ccard={c.slug}>
   <a href={c.href} class="go">
-    <img src={c.cover} alt="" loading="lazy" decoding="async" width="640" height="400" />
+    <img src={c.cover} alt="" loading="lazy" decoding="async" width="1536" height="1024" />
     <span class="txt"><small>{c.group}</small><strong>{c.name}</strong><em>{c.line}</em><i>{c.count} {c.count === 1 ? "model" : "models"}</i></span>
   </a>
   {pick && <button type="button" class="add" data-cpick={c.slug} aria-pressed="false" aria-label={`Add ${c.name} to my picks`}><span aria-hidden="true">+</span></button>}
 </article>
 <style>
-  .ccard { position: relative; border-radius: var(--r-12); overflow: hidden; border: 1px solid var(--line); background: var(--ground-2); transition: border-color .15s, box-shadow .2s; }
+  .ccard { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--ground-2); transition: border-color .15s, box-shadow .2s; }
   .ccard:hover { border-color: var(--sub); }
   .ccard.on { border-color: var(--mint); box-shadow: 0 0 0 1px var(--mint); }
-  .go { display: block; position: relative; color: var(--text); text-decoration: none; aspect-ratio: 16 / 11; }
-  .go img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .go::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 16, 13, .05) 20%, rgba(4, 16, 13, .92) 78%); }
-  .txt { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: grid; gap: 2px; padding: var(--sp-16); }
+  .go { display: block; position: relative; color: var(--text); text-decoration: none; aspect-ratio: 3 / 2; }
+  .go img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .ccard:hover .go img { transform: scale(1.04); }
+  @media (prefers-reduced-motion: reduce) { .go img { transition: none; } .ccard:hover .go img { transform: none; } }
+  .go::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 16, 13, 0) 45%, rgba(4, 16, 13, .88) 92%); }
+  .txt { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: grid; gap: 2px; padding: var(--sp-24); text-shadow: 0 1px 12px rgba(0, 0, 0, .6); }
   .txt small { color: var(--mint); font-size: var(--fs-12); font-weight: var(--fw-label); letter-spacing: .08em; text-transform: uppercase; }
-  .txt strong { font-size: var(--fs-20); line-height: 1.2; }
-  .txt em { font-style: normal; color: var(--sub); font-size: var(--fs-14); }
-  .txt i { font-style: normal; color: var(--faint); font-size: var(--fs-12); }
-  .add { position: absolute; top: var(--sp-8); right: var(--sp-8); z-index: 2; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: rgba(4, 16, 13, .7); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
+  .txt strong { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; }
+  .txt em { font-style: normal; color: var(--text); font-size: var(--fs-16); }
+  @media (max-width: 700px) { .go { aspect-ratio: 4 / 5; } }
+  .txt i { font-style: normal; color: var(--sub); font-size: var(--fs-12); }
+  .add { position: absolute; top: var(--sp-16); right: var(--sp-16); z-index: 2; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: rgba(4, 16, 13, .7); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
   .add[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); color: #04100d; }
   .add[aria-pressed="true"] span { display: inline-block; transform: rotate(45deg); }
 </style>
