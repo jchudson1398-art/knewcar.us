@@ -11,6 +11,8 @@ export interface Numbers {
   owed: number;
   /** Monthly payment goal, in dollars. 0 when none was given. */
   goal: number;
+  /** The low end of a payment range, in dollars (Jacob, 2026-12-17: "a range like the app"). 0 for a single payment; then `goal` is the top of the range. */
+  goalMin: number;
   /** Down payment, in dollars. */
   down: number;
   /** A credit range id from rates.json. */
@@ -19,7 +21,7 @@ export interface Numbers {
   terms: number[];
 }
 
-export const DEFAULTS: Numbers = { trade: 0, owed: 0, goal: 0, down: 0, credit: "prime", terms: [60] };
+export const DEFAULTS: Numbers = { trade: 0, owed: 0, goal: 0, goalMin: 0, down: 0, credit: "prime", terms: [60] };
 export const TERMS = [36, 48, 60, 72, 84];
 
 export interface RateTable {
@@ -74,8 +76,10 @@ export const deals = (outTheDoor: number, n: Numbers, rates: RateTable): Deal[] 
 export function clean(raw: unknown): Numbers {
   const o = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   const num = (k: string) => (typeof o[k] === "number" && Number.isFinite(o[k]) && (o[k] as number) > 0 ? Math.round(o[k] as number) : 0);
+  // A range is kept low end first; a low end with no top, or one equal to the top, is a single payment.
+  const a = num("goalMin"), b = num("goal"), goal = Math.max(a, b), goalMin = a && b && a !== b ? Math.min(a, b) : 0;
   return {
-    trade: num("trade"), owed: num("owed"), goal: num("goal"), down: num("down"),
+    trade: num("trade"), owed: num("owed"), goal, goalMin, down: num("down"),
     credit: typeof o.credit === "string" ? o.credit : DEFAULTS.credit,
     terms: cleanTerms(Array.isArray(o.terms) ? o.terms : [o.term]),   // "term" is how one length was stored at first
   };
@@ -97,3 +101,5 @@ export const setNumbers = (n: Numbers) => {
 export const wasAsked = (): boolean => { try { return localStorage.getItem(ASKED) === "1"; } catch { return true; } };
 export const markAsked = () => { try { localStorage.setItem(ASKED, "1"); } catch { /* ignore */ } };
 export const hasAny = (n: Numbers): boolean => n.trade > 0 || n.owed > 0 || n.goal > 0 || n.down > 0 || n.credit !== DEFAULTS.credit || n.terms.join() !== DEFAULTS.terms.join();
+/** The payment goal in words: "$500" or "$400 to $500". */
+export const goalWords = (n: Numbers): string => { const m = (v: number) => `$${v.toLocaleString("en-US")}`; return n.goalMin ? `${m(n.goalMin)} to ${m(n.goal)}` : m(n.goal); };

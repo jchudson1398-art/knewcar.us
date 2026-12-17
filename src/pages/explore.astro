@@ -168,6 +168,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       <button type="button" class="clear" data-clear hidden>Clear search</button>
     </div>
 
+    <p class="goal-note" data-goal-note hidden><span aria-hidden="true">★</span> <span data-goal-note-text></span> <button type="button" data-goal-off>Show shuffled instead</button></p>
     <p class="fine pay-note" data-pay-note hidden><span data-pay-note-text></span> <button type="button" data-my-numbers>Change my numbers</button></p>
     <div class="car-grid" data-grid></div>
     <!-- Patterns for the script to copy. A hidden block, not a template element, so the card's own script still runs. -->
@@ -206,6 +207,8 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
 <style>
   .results { display: flex; flex-direction: column; gap: var(--sp-16); }
   .pay-note { margin: 0; }
+  .goal-note { margin: 0; padding: var(--sp-12) var(--sp-16); border-radius: var(--r-12); background: var(--mint-soft); color: var(--mint); font-size: var(--fs-14); font-weight: var(--fw-label); line-height: 1.4; }
+  .goal-note button { padding: 0; margin-left: var(--sp-4); border: 0; background: none; color: var(--sub); font: inherit; font-weight: var(--fw-body); text-decoration: underline; cursor: pointer; }
   .pay-note button { padding: 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
   /* The filter bar starts in the page, under the search and sort, and stays under the header once scrolled past.
      Both it and the returning search box run edge to edge, so cards do not show beside them. */
@@ -370,6 +373,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   // loaded once; only the cards on screen exist in the page, and more are added as the shopper scrolls.
   import { isPlus } from "../lib/plus";
   import { payer, paintRows } from "../lib/card-pay";
+  import { getNumbers, goalWords } from "../lib/numbers";
   import { mountGauge, type Gauge } from "../lib/gauge";
   type Row = (string | number)[];
   interface Data { k?: string[]; l?: unknown[]; makes: string[]; types: string[]; fuels: string[]; drives: string[]; bodies: string[]; s: string[]; m: Row[]; c: Row[]; r: Record<string, number[]>; n?: Record<string, string>; f?: Record<string, number> }
@@ -420,6 +424,15 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     let min = Number(params.get("min")) || 0;
     // Opens shuffled, like the home page: a fresh order on every visit, which stays put while filtering.
     let sort = ["name", "za", "low", "high"].includes(params.get("sort") ?? "") ? params.get("sort")! : "shuffle";
+    // A Premium member with a monthly payment sees the cars closest to it first (Jacob, 2026-12-17), unless they
+    // picked another order; a new payment switches it back on.
+    const GOAL_OFF = "kc_goal_sort_off";
+    const canGoal = () => isPlus() && getNumbers().goal > 0;
+    const goalKey = () => { const n = getNumbers(); return `${n.goalMin}-${n.goal}`; };
+    const goalOff = () => { try { return localStorage.getItem(GOAL_OFF) === "1"; } catch { return false; } };
+    const setGoalOff = (off: boolean) => { try { if (off) localStorage.setItem(GOAL_OFF, "1"); else localStorage.removeItem(GOAL_OFF); } catch { /* ignore */ } };
+    let lastGoal = goalKey();
+    if (sort === "shuffle" && !params.get("sort") && canGoal() && !goalOff()) sort = "goal";
     // Several of each can be chosen: ?make=Toyota,Honda&type=SUV,Truck&fuel=Hybrid. Older links said ?type=Electric.
     const lifePills = all<HTMLButtonElement>("[data-life]");
     const LIFE_NAMES: Record<string, string> = Object.fromEntries(lifePills.map((b) => [b.dataset.life!, b.textContent!]));
@@ -501,10 +514,29 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     };
     const payOf = new WeakMap<Item, number | null>();       // each card's estimated payment, worked out once per set of answers
     const monthly = (t: Item) => {
-      if (!payOf.has(t)) payOf.set(t, pay ? pay.monthly({ price: t.price, dest: t.dest ?? 0, type: t.type, electric: t.fuel === "Electric" }) : null);
+      if (!pay) return null;
+      if (!payOf.has(t)) payOf.set(t, pay.monthly({ price: t.price, dest: t.dest ?? 0, type: t.type, electric: t.fuel === "Electric" }));
       return payOf.get(t) ?? null;
     };
-    const again = async () => { await paintAllPay(); items.forEach((t) => payOf.delete(t)); budgetMode(mode); if (pmin || pmax) apply(false); };
+    const goalNote = root.querySelector<HTMLElement>("[data-goal-note]")!;
+    // The "closest to my payment" order is only a choice while there is a payment to be close to.
+    const goalOpt = new Option("Closest to my payment", "goal");
+    const paintSort = () => {
+      if (canGoal() && !goalOpt.isConnected) sortSel.prepend(goalOpt);
+      if (!canGoal()) { goalOpt.remove(); if (sort === "goal") sort = "shuffle"; }
+      sortSel.value = sort;
+      goalNote.hidden = sort !== "goal";
+      const n = getNumbers();
+      if (sort === "goal") set(goalNote.querySelector("[data-goal-note-text]"), n.goalMin ? `Cars from ${goalWords(n)} a month come first, then the ones nearest your range.` : `Closest to your ${goalWords(n)} a month comes first.`);
+    };
+    const again = async () => {
+      await paintAllPay(); items.forEach((t) => payOf.delete(t)); budgetMode(mode);
+      const was = sort;
+      if (canGoal() && goalKey() !== lastGoal) { setGoalOff(false); sort = "goal"; }
+      lastGoal = goalKey();
+      paintSort();
+      if (pmin || pmax || sort === "goal" || was === "goal") apply(false);
+    };
     document.addEventListener("kc:numbers", again);
     document.addEventListener("kc:plus", again);
     function card(it: Item, eager: boolean): HTMLElement {
@@ -598,7 +630,12 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
         return rest && (!drive || t.drives.includes(drive));
       });
       const priceOf = (t: Item) => t.price || (sort === "high" ? -1 : Infinity);
+      // Closest to the payment: cars inside the range first (dearest first), then the rest by how far outside it they are.
+      const g = getNumbers(), lo = g.goalMin || g.goal, hi = g.goal;
+      const near = new Map<Item, number>();
+      if (sort === "goal") for (const t of list) { const m = monthly(t); near.set(t, m === null ? Infinity : m >= lo && m <= hi ? (hi - m) / 1e6 : 1 + (m < lo ? lo - m : m - hi)); }
       list.sort((a, b) =>
+        sort === "goal" ? (near.get(a)! - near.get(b)!) || a.luck - b.luck :
         sort === "shuffle" ? a.luck - b.luck :
         sort === "name" ? a.nameSort.localeCompare(b.nameSort) :
         sort === "za" ? b.nameSort.localeCompare(a.nameSort) :
@@ -636,7 +673,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
         if (drive) next.set("drive", drive);
         if (min) next.set("min", String(min));
         if (max) next.set("max", String(max));
-        if (sort !== "shuffle") next.set("sort", sort);
+        if (sort !== "shuffle" && sort !== "goal") next.set("sort", sort);
         const qs = next.toString();
         history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
       }
@@ -748,11 +785,12 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     views.forEach((v) => v.addEventListener("click", () => { kind = v.dataset.view as "config" | "model"; apply(); }));
     maxSel.value = max ? String(max) : "";
     minSel.value = min ? String(min) : "";
-    sortSel.value = sort;
+    paintSort();
     // A range that runs backwards makes no sense: picking one end past the other clears the other.
     maxSel.addEventListener("change", () => { max = Number(maxSel.value) || 0; if (max && min > max) min = 0; if (mode === "msrp") boxes(); apply(); });
     minSel.addEventListener("change", () => { min = Number(minSel.value) || 0; if (min && max && min > max) max = 0; if (mode === "msrp") boxes(); apply(); });
-    sortSel.addEventListener("change", () => { sort = sortSel.value; apply(); });
+    sortSel.addEventListener("change", () => { sort = sortSel.value; if (canGoal()) setGoalOff(sort !== "goal"); paintSort(); apply(); });
+    root.querySelector("[data-goal-off]")!.addEventListener("click", () => { sort = "shuffle"; setGoalOff(true); paintSort(); apply(); });
     clears.forEach((b) => b.addEventListener("click", () => { query = ""; types = []; makes = []; fuels = []; drive = ""; max = min = pmin = pmax = 0; maxSel.value = ""; minSel.value = ""; input.value = ""; boxes(); apply(); }));
     // The search box: in place at the top of the page; once scrolled past, hidden while scrolling down and back
     // under the header while scrolling up. The filter bar moves down to make room for it.
@@ -778,7 +816,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     root.querySelector<HTMLButtonElement>("[data-more]")!.addEventListener("click", () => draw());
     new IntersectionObserver((seen) => { if (seen.some((e) => e.isIntersecting) && drawn < list.length) draw(); }, { rootMargin: "600px" }).observe(moreRow);
 
-    fetch("/explore-data.json").then((r) => r.json()).then((d: Data) => { load(d); apply(false); paintAllPay().then(() => { budgetMode(mode); if (pmin || pmax) apply(false); }); })
+    fetch("/explore-data.json").then((r) => r.json()).then((d: Data) => { load(d); apply(false); paintAllPay().then(() => { budgetMode(mode); paintSort(); if (pmin || pmax || sort === "goal") apply(false); }); })
       .catch(() => { count.textContent = "The cars could not be loaded. Reload the page, or use the list of models below."; });
   }
 </script>

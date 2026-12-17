@@ -38,12 +38,16 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
           <label><span class="mn-l">What you still owe on it</span> <span class="mn-money"><input class="input" name="owed" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
         </div>
       </section>
-      <section data-mn-q="3">
+      <section data-mn-q="3" class="wide">
         <h2>What's your ideal <span class="mint">monthly payment?</span></h2>
-        <p class="mn-lead">Every car's numbers will show whether it fits.</p>
-        <label><span class="mn-l">Monthly payment goal</span> <span class="mn-money"><input class="input" name="goal" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
+        <p class="mn-lead">Explore puts the cars closest to it first, and every car shows whether it fits.</p>
+        <div class="mn-seg" role="group" aria-label="Monthly payment as"><button type="button" data-mn-goal="one" aria-pressed="true">Single Payment</button><button type="button" data-mn-goal="range" aria-pressed="false">Payment Range</button></div>
+        <div class="mn-goal" data-mn-goal-row>
+          <label data-mn-goal-min hidden><span class="mn-l">Lowest monthly payment</span> <span class="mn-money"><input class="input" name="goalMin" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
+          <label><span class="mn-l" data-mn-goal-label>Monthly payment goal</span> <span class="mn-money"><input class="input" name="goal" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
+        </div>
       </section>
-      <section data-mn-q="4">
+      <section data-mn-q="4" class="wide">
         <h2>How much are you <span class="mint">putting down?</span></h2>
         <p class="mn-lead">The cash you pay up front. It lowers the amount you finance.</p>
         <label><span class="mn-l">Down payment</span> <span class="mn-money"><input class="input" name="down" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
@@ -80,6 +84,25 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   </form>
 </dialog>
 
+<!-- Shown once, after the questions: what the answers changed (Jacob, 2026-12-17). -->
+<dialog class="mn mn-tour" data-mn-tour aria-labelledby="mn-tour-title">
+  <form method="dialog">
+    <p class="mn-star" aria-hidden="true">★</p>
+    <h2 id="mn-tour-title">Your numbers are now <span class="mint">on every car.</span></h2>
+    <ul>
+      <li><b>A monthly payment on every card.</b> It is an estimate built from your answers. Green means it fits your payment, amber means it is over.</li>
+      <li data-mn-tour-goal><b>Explore puts your closest cars first.</b> <span data-mn-tour-goal-text></span> Use "Sort by" to go back to shuffled or any other order.</li>
+      <li data-mn-tour-nogoal><b>Add a monthly payment</b> in My Numbers and Explore will put the cars closest to it first.</li>
+      <li><b>Tap a card to flip it.</b> The back shows the estimated out-the-door price, line by line.</li>
+      <li><b>Change anything, any time.</b> The My Numbers button stays at the bottom of the screen.</li>
+    </ul>
+    <div class="mn-acts">
+      <a class="btn btn-ghost" href="/explore" data-mn-tour-explore>Go to Explore</a>
+      <button type="submit" class="btn btn-primary">Got it</button>
+    </div>
+  </form>
+</dialog>
+
 <style>
   [hidden] { display: none !important; }
   /* Above the page and the header, below the Explore filter sheet and its scrim. */
@@ -113,6 +136,18 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   .mn.all { width: min(560px, calc(100vw - var(--sp-32))); }
   @media (min-width: 520px) { .mn.all .mn-qs { grid-template-columns: 1fr 1fr; } .mn.all .wide { grid-column: 1 / -1; } .mn.all .mn-pair { grid-template-columns: 1fr 1fr; } }
   .mn-lead { margin: 0; color: var(--sub); }
+  .mn-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-12); background: var(--ground-2); }
+  .mn-seg button { height: 40px; border: 0; border-radius: var(--r-8); background: none; color: var(--sub); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; }
+  .mn-seg button[aria-pressed="true"] { background: var(--mint-soft); color: var(--mint); }
+  .mn-goal { display: grid; gap: var(--sp-12); }
+  .mn-goal.range { grid-template-columns: 1fr 1fr; align-items: end; }
+  .mn-tour form { gap: var(--sp-12); }
+  .mn-star { margin: 0; font-size: 32px; line-height: 1; color: var(--mint); }
+  .mn-tour ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-12); color: var(--sub); line-height: 1.45; }
+  .mn-tour li { padding-left: var(--sp-24); position: relative; }
+  .mn-tour li::before { content: "★"; position: absolute; left: 0; top: 0; color: var(--mint); font-size: var(--fs-14); }
+  .mn-tour b { color: var(--text); font-weight: var(--fw-label); }
+  .mn-tour .mn-acts a { text-decoration: none; display: inline-flex; align-items: center; }
   label { display: grid; gap: var(--sp-8); font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--sub); min-width: 0; }
   .mn-money { position: relative; display: block; }
   .mn-money::before { content: "$"; position: absolute; left: var(--sp-12); top: 50%; transform: translateY(-50%); color: var(--faint); font-size: var(--fs-16); font-weight: var(--fw-body); }
@@ -145,7 +180,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
 
 <script>
   import { isPlus } from "../lib/plus";
-  import { DEFAULTS, cleanTerms, dollars, getNumbers, hasAny, markAsked, setNumbers, wasAsked, type Numbers } from "../lib/numbers";
+  import { DEFAULTS, cleanTerms, dollars, getNumbers, goalWords, hasAny, markAsked, setNumbers, wasAsked, type Numbers } from "../lib/numbers";
 
   const fab = document.querySelector<HTMLButtonElement>("[data-mn-open]")!;
   const box = document.querySelector<HTMLDialogElement>("[data-mn]")!;
@@ -210,8 +245,21 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     if (mode === "steps") qs[step - 1].querySelector<HTMLElement>("input, select")?.focus();
     paintTerms();
   };
+  // The payment question: one figure, or a low and a high end (as in the app).
+  const goalRow = form.querySelector<HTMLElement>("[data-mn-goal-row]")!;
+  const goalBtns = [...form.querySelectorAll<HTMLButtonElement>("[data-mn-goal]")];
+  let ranged = false;
+  const goalKind = (range: boolean) => {
+    ranged = range;
+    goalBtns.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.mnGoal === "range") === range)));
+    goalRow.classList.toggle("range", range);
+    form.querySelector<HTMLElement>("[data-mn-goal-min]")!.hidden = !range;
+    form.querySelector("[data-mn-goal-label]")!.textContent = range ? "Highest monthly payment" : "Monthly payment goal";
+  };
+  goalBtns.forEach((b) => b.addEventListener("click", () => { goalKind(b.dataset.mnGoal === "range"); (ranged ? f("goalMin") : f("goal")).focus(); }));
   const load = (n: Numbers) => {
-    for (const k of ["trade", "owed", "goal", "down"] as const) f(k).value = n[k] ? n[k].toLocaleString("en-US") : "";
+    goalKind(n.goalMin > 0);
+    for (const k of ["trade", "owed", "goal", "goalMin", "down"] as const) f(k).value = n[k] ? n[k].toLocaleString("en-US") : "";
     try { f("state").value = localStorage.getItem("kc_state") || "TX"; } catch { /* ignore */ }
     if (!f("state").value) f("state").value = "TX";
     f("credit").value = n.credit; { const on = n.terms.length ? n.terms : DEFAULTS.terms; setTerms(Math.min(...on), Math.max(...on)); }
@@ -221,7 +269,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   const paint = () => {
     fab.hidden = !isPlus();
     const n = getNumbers();
-    const parts = [n.goal ? `${money(n.goal)}/mo goal` : "", n.trade ? `${money(n.trade)} trade-in` : ""].filter(Boolean);
+    const parts = [n.goal ? `${goalWords(n).replace(" to ", "–")}/mo` : "", n.trade ? `${money(n.trade)} trade-in` : ""].filter(Boolean);
     fab.querySelector("[data-mn-sum]")!.textContent = parts[0] ?? "";
     fab.setAttribute("aria-label", parts.length ? `My Numbers: ${parts.join(", ")}. Change them` : "My Numbers: add a trade-in and a payment goal");
     box.querySelector<HTMLElement>("[data-mn-clear]")!.hidden = !hasAny(n);
@@ -240,7 +288,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     const on = (q: number) => step === undefined || step === q;
     if (on(1)) { try { localStorage.setItem("kc_state", f("state").value); } catch { /* ignore */ } }
     if (on(2)) { n.trade = dollars(f("trade").value); n.owed = n.trade || dollars(f("owed").value) ? dollars(f("owed").value) : 0; }
-    if (on(3)) n.goal = dollars(f("goal").value);
+    if (on(3)) { n.goal = dollars(f("goal").value); n.goalMin = ranged ? dollars(f("goalMin").value) : 0; }
     if (on(4)) n.down = dollars(f("down").value);
     if (on(5)) n.credit = f("credit").value;
     if (on(6)) n.terms = cleanTerms(termBoxes.filter((b) => b.checked).map((b) => Number(b.value)));
@@ -269,6 +317,23 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   document.addEventListener("kc:plus", () => { paint(); if (isPlus() && !wasAsked()) open("steps"); });
   // Other parts of a page can open the questions (a "Change my numbers" link).
   document.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("[data-my-numbers]")) { e.preventDefault(); open("all"); } });
+  // What the answers changed, shown once: straight after the questions, or on the next page if they were closed early.
+  const tour = document.querySelector<HTMLDialogElement>("[data-mn-tour]")!;
+  const TOUR = "kc_numbers_tour";
+  const showTour = () => {
+    let seen = true;
+    try { seen = localStorage.getItem(TOUR) === "1"; } catch { /* ignore */ }
+    if (seen || !isPlus() || box.open || tour.open) return;
+    const n = getNumbers();
+    tour.querySelector<HTMLElement>("[data-mn-tour-goal]")!.hidden = !n.goal;
+    tour.querySelector<HTMLElement>("[data-mn-tour-nogoal]")!.hidden = !!n.goal;
+    tour.querySelector("[data-mn-tour-goal-text]")!.textContent = n.goalMin ? `Cars from ${goalWords(n)} a month come first, then the ones nearest that range.` : `Cars nearest ${goalWords(n)} a month come first.`;
+    tour.querySelector<HTMLElement>("[data-mn-tour-explore]")!.hidden = location.pathname.replace(/\/$/, "") === "/explore";
+    try { localStorage.setItem(TOUR, "1"); } catch { /* ignore */ }
+    tour.showModal();
+  };
+  tour.addEventListener("click", (e) => { if (e.target === tour) tour.close(); });
+  box.addEventListener("close", () => { if (mode === "steps") showTour(); });
   paint();
-  if (isPlus() && !wasAsked()) open("steps");
+  if (isPlus() && !wasAsked()) open("steps"); else showTour();
 </script>
