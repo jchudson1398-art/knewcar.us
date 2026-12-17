@@ -8,7 +8,20 @@ import type { StateCode } from "./estimate";
 
 export interface PayCar { price: number; dest: number; type: string; electric: boolean }
 /** `otd` is the estimated out-the-door price shown on the back of the card (Jacob, 2026-12-15). */
-export interface PayLine { text: string; fits: boolean | null; otd: string }
+/** `rows` is what the out-the-door price is made of, line by line (Jacob, 2026-12-17: "a breakdown of each of those fees"). */
+export interface PayLine { text: string; fits: boolean | null; otd: string; rows: PayRow[] }
+/** A breakdown row: label, shown amount, and for a state fee its cents (so the smallest can be folded on a short card). */
+export type PayRow = [string, string, number?];
+
+/** Writes the breakdown rows into the list on the back of a card. */
+export const paintRows = (dl: HTMLElement | null, rows: PayRow[] | undefined) => {
+  if (!dl) return;
+  dl.hidden = !rows?.length;
+  dl.replaceChildren(...(rows ?? []).map(([k, v, c]) => {
+    const d = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = k; dd.textContent = v; d.append(dt, dd); if (c != null) d.dataset.fee = String(c); return d;
+  }));
+};
 
 export const myState = (): StateCode => { try { return (localStorage.getItem("kc_state") || "TX") as StateCode; } catch { return "TX"; } };
 
@@ -47,7 +60,11 @@ export async function payer() {
       const all = deals(e.outTheDoor, mine, rates);
       // With a goal: the shortest chosen loan length that fits it. Otherwise, or when none fits, the shortest chosen.
       const d = all.find((x) => x.overGoal !== null && x.overGoal <= 0) ?? all[0];
-      return { text: `Est. ${from ? "from " : ""}${usd(d.payment)}/mo · ${d.term} months`, fits: d.overGoal === null ? null : d.overGoal <= 0, otd: `${from ? "From " : ""}${usd(e.outTheDoor)}` };
+      return { text: `Est. ${from ? "from " : ""}${usd(d.payment)}/mo · ${d.term} months`, fits: d.overGoal === null ? null : d.overGoal <= 0, otd: `${from ? "From " : ""}${usd(e.outTheDoor)}`,
+        rows: [["Destination", usd(car.dest * 100)],
+          ...e.tax.filter((l) => l.amount).map((l): PayRow => [l.label, usd(l.amount!)]),
+          ...e.fees.filter((l) => l.amount).map((l): PayRow => [l.label, usd(l.amount!), l.amount!]),
+          ...(e.notIncluded.length ? [[`Not included: ${e.notIncluded.map((l) => l.label.toLowerCase()).join(", ")}`, ""] as PayRow] : [])] };
     },
   };
 }

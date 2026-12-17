@@ -71,6 +71,7 @@ const facts: [string, string][] = config
         <p class="b-sub">{sub}</p>
       </div>
       <dl>{facts.map(([k, v]) => <div class={k.startsWith("All ") ? "all" : undefined}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <dl class="b-rows" data-otd-rows hidden></dl>
       <p class="b-otd" data-otd hidden><span>Out the door</span><b data-otd-amt></b><small data-otd-label></small></p>
       <p class="b-note">MSRP excludes destination.{config && (mpgKind(car.key, config) === 1 ? " EPA fuel economy for this build." : mpgKind(car.key, config) === 2 ? " Est. = estimated: the least efficient EPA version of this model, or owner figures where the EPA does not rate it." : "")}</p>
       <div class="b-actions">
@@ -93,12 +94,28 @@ const facts: [string, string][] = config
     // The bottom line of the back is never cut off: on a card too short for every fact, the lesser facts step
     // aside (the model's range first, then from the bottom up), never the MSRP, the fuel economy or the price out the door.
     if (on) {
-      const rows = [...back.querySelectorAll<HTMLElement>("dl > div")];
+      const rows = [...back.querySelectorAll<HTMLElement>("dl:not(.b-rows) > div")];
       rows.forEach((r) => (r.style.display = ""));
       const lesser = rows.slice(1, -1).reverse().sort((x, y) => Number(y.classList.contains("all")) - Number(x.classList.contains("all")));
       const fine = back.querySelector<HTMLElement>(".b-otd small");
       if (fine) fine.style.display = "";
       for (const r of [...lesser, fine]) { if (back.scrollHeight <= back.clientHeight + 1) break; if (r) r.style.display = "none"; }
+      // The breakdown (Jacob, 2026-12-17): every fee when it fits. On a card too short, the smallest state fees fold
+      // into one "Other state fees" row, so the total still adds up; the model page lists every one.
+      const bd = back.querySelector<HTMLElement>(".b-rows");
+      if (bd) {
+        bd.querySelector("[data-other]")?.remove();
+        const fees = [...bd.querySelectorAll<HTMLElement>("[data-fee]")];
+        fees.forEach((f) => (f.style.display = ""));
+        const small = [...fees].sort((x, y) => Number(x.dataset.fee) - Number(y.dataset.fee));
+        let sum = 0, n = 0, other: HTMLElement | null = null;
+        while (back.scrollHeight > back.clientHeight + 1 && small.length > 1) {
+          const f = small.shift()!; f.style.display = "none"; sum += Number(f.dataset.fee); n++;
+          if (!other) { other = document.createElement("div"); other.dataset.other = ""; other.append(document.createElement("dt"), document.createElement("dd")); (fees[fees.length - 1] ?? bd.lastElementChild!).after(other); }
+          other.firstElementChild!.textContent = `Other state fees (${n})`;
+          other.lastElementChild!.textContent = `$${Math.round(sum / 100).toLocaleString("en-US")}`;
+        }
+      }
     }
     (on ? back.querySelector<HTMLElement>(".b-this") : front.querySelector<HTMLElement>("[data-flip]"))?.focus({ preventScroll: true });
   };
@@ -139,6 +156,11 @@ const facts: [string, string][] = config
   /* A Premium member's estimated out-the-door price: the bottom line of the back, the largest figure on it. */
   .b-otd { margin: 0; padding-top: var(--sp-4); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-8); border-top: 1px solid var(--line); font-size: var(--fs-14); line-height: 1.4; color: var(--sub); }
   .b-otd[hidden] { display: none; }
+  .b-rows { margin: 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); display: grid; gap: 1px; font-size: var(--fs-12); color: var(--sub); }
+  .b-rows[hidden] { display: none; }
+  .b-rows :global(div) { display: flex; justify-content: space-between; gap: var(--sp-8); }
+  .b-rows :global(dt) { min-width: 0; }
+  .b-rows :global(dd) { margin: 0; white-space: nowrap; color: var(--text); }
   .b-otd span { white-space: nowrap; }
   .b-otd small { flex-basis: 100%; font-size: var(--fs-12); color: var(--faint); text-align: right; }
   .b-otd b { font-size: var(--fs-18); font-weight: var(--fw-head); color: var(--mint); white-space: nowrap; }

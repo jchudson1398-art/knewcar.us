@@ -47,6 +47,7 @@
       el.hidden = !line; el.textContent = line?.text ?? "";
       el.classList.toggle("fits", line?.fits === true); el.classList.toggle("over", line?.fits === false);
       const otd = t.querySelector<HTMLElement>("[data-otd]");
+      (await import("../lib/card-pay")).paintRows(t.querySelector<HTMLElement>("[data-otd-rows]"), line?.rows);
       if (otd) { otd.hidden = !line; otd.querySelector("[data-otd-amt]")!.textContent = line?.otd ?? ""; otd.querySelector("[data-otd-label]")!.textContent = `Estimate with ${pay?.stateName() ?? ""} tax and fees`; }
     }
     document.querySelectorAll<HTMLElement>("[data-pay-about]").forEach((p) => {

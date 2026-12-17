@@ -64,6 +64,7 @@ flagged along the way also goes in `docs/launch-flags.md`.
 | 48 | Jacob's own pictures on all 39 collections. | Done 2026-12-17 (Jacob: "This looks great", "mark them done") |
 | 49 | 40th collection: Truck Light (small and midsize pickups). With Jacob's picture. | Done 2026-12-17 (Jacob: "This looks great", "mark them done") |
 | 50 | "Collections" renamed to "Lifestyle" everywhere a visitor sees it (menu, page, home section, footer); page address is now /lifestyle. | Done 2026-12-17 (Jacob: "This looks great", "mark them done") |
+| 51 | Card backs (Premium): a line-by-line breakdown of the out-the-door price: destination, state tax, each state fee, dealer documentary fee, and what is not included. On a short card the smallest fees fold into "Other state fees". | Waiting on Jacob 2026-12-17, on the preview only |
 
 ## Soon to do (not built; reminders so they are not forgotten)
 
