@@ -23,7 +23,7 @@ const { c, pick = false } = Astro.props;
   .txt small { color: var(--mint); font-size: var(--fs-12); font-weight: var(--fw-label); letter-spacing: .08em; text-transform: uppercase; }
   .txt strong { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; }
   .txt em { font-style: normal; color: var(--text); font-size: var(--fs-16); }
-  @media (max-width: 700px) { .go { aspect-ratio: 4 / 5; } }
+  @media (max-width: 700px) { .go { aspect-ratio: auto; } .go img { position: static; display: block; height: auto; aspect-ratio: 16 / 9; } .go::after { display: none; } .txt { position: static; padding: var(--sp-16); text-shadow: none; } .txt strong { font-size: 22px; } }
   .txt i { font-style: normal; color: var(--sub); font-size: var(--fs-12); }
   .add { position: absolute; top: var(--sp-16); right: var(--sp-16); z-index: 2; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: rgba(4, 16, 13, .7); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
   .add[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); color: #04100d; }
