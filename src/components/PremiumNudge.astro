@@ -1,6 +1,6 @@
 ---
-// The call to Premium for a visitor who is not a member (Jacob, 2026-12-17): a small bar when the home page is
-// scrolled into its cars, and a full card after about five minutes of looking around. Both use one real car and its
+// The call to Premium for a visitor who is not a member (Jacob, 2026-12-17): a full card once the first three rows of
+// cars on the home page or Explore are scrolled past, and once more about five minutes later. Both use one real car and its
 // real sums (lib/card-pay.ts) as the example. Built only where Premium can be had (see Base.astro), so the live site
 // shows nothing until checkout is open. Nothing here is an offer: estimates at standard rates.
 import { CONFIGS, carName } from "../lib/catalog";
@@ -14,6 +14,7 @@ const perMonth = `$${(Number(WEB_PLAN.yearly.replace("$", "")) / 12).toFixed(2)}
 ---
 
 <div data-nudge data-price={config.msrp} data-dest={config.dest} data-type={car.type ?? ""}>
+  <!-- Desktop only, and there the whole time (Jacob, 2026-12-17). -->
   <aside class="nb" data-nudge-bar hidden aria-label="KnewCar Premium">
     <a class="nb-th" href="/upgrade" tabindex="-1" aria-hidden="true"><img src={img} alt="" loading="lazy" /><span data-nudge-pay></span></a>
     <div>
@@ -21,7 +22,6 @@ const perMonth = `$${(Number(WEB_PLAN.yearly.replace("$", "")) / 12).toFixed(2)}
       <small>Premium shows it on every car.</small>
       <a class="nb-go" href="/upgrade">Unlock my numbers →</a>
     </div>
-    <button type="button" class="nb-x" data-nudge-x aria-label="Close">×</button>
   </aside>
 
   <dialog class="nc" data-nudge-card aria-labelledby="nc-title">
@@ -72,7 +72,6 @@ const perMonth = `$${(Number(WEB_PLAN.yearly.replace("$", "")) / 12).toFixed(2)}
   const root = document.querySelector<HTMLElement>("[data-nudge]");
   const quiet = /^\/(upgrade|sign-in|privacy|terms)\/?$/.test(location.pathname);
   if (root && !quiet) {
-    const bar = root.querySelector<HTMLElement>("[data-nudge-bar]")!;
     const card = root.querySelector<HTMLDialogElement>("[data-nudge-card]")!;
     const get = (k: string) => { try { return sessionStorage.getItem(k); } catch { return "1"; } };
     const put = (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch { /* ignore */ } };
@@ -93,31 +92,37 @@ const perMonth = `$${(Number(WEB_PLAN.yearly.replace("$", "")) / 12).toFixed(2)}
       return true;
     }).catch(() => false));
 
-    // 1. The small bar: once a visit, when the home page's cars come into view.
-    const mark = document.querySelector("#cars [data-grid], #cars .list-head");
-    if (mark && !get("kc_nudge_bar")) {
-      const seen = new IntersectionObserver(async (e) => {
-        if (!e.some((x) => x.isIntersecting) || isPlus()) return;
-        seen.disconnect();
-        if (!(await fill()) || card.open) return;
-        put("kc_nudge_bar", "1");
-        bar.hidden = false;
-        requestAnimationFrame(() => bar.classList.add("in"));
-      }, { rootMargin: "0px 0px -45% 0px" });
-      seen.observe(mark);
-    }
+    // The small bar (desktop only, by its styles): there from the start for anyone who is not a member.
+    const bar = root.querySelector<HTMLElement>("[data-nudge-bar]")!;
+    const paintBar = async () => { bar.hidden = isPlus() || !(await fill()); };
+    paintBar();
+    document.addEventListener("kc:plus", paintBar);
 
-    // 2. The full card: once a visit, after about five minutes of the site being on screen (counted across pages).
+    const open = () => { if (card.open || isPlus() || document.querySelector("dialog[open]")) return false; card.showModal(); return true; };
+
+    // 1. Once a visit, when the first three rows of cars on the home page or Explore have been scrolled past
+    //    (Jacob, 2026-12-17). The five minutes below then start again from here.
+    const past3 = () => {
+      const tiles = [...document.querySelectorAll<HTMLElement>("[data-home-grid] [data-tile]:not([hidden]), [data-grid] [data-tile]:not([hidden])")];
+      const tops = [...new Set(tiles.map((t) => Math.round(t.getBoundingClientRect().top + scrollY)))].sort((a, b) => a - b);
+      return tops.length > 3 && scrollY + innerHeight * 0.2 >= tops[3];
+    };
+    const onScroll = async () => {
+      if (get("kc_nudge_first") || get("kc_nudge_card")) return removeEventListener("scroll", onScroll);
+      if (isPlus() || !past3() || !(await fill()) || get("kc_nudge_first")) return;
+      if (open()) { put("kc_nudge_first", "1"); put("kc_nudge_t", "0"); removeEventListener("scroll", onScroll); }
+    };
+    if (document.querySelector("[data-home-grid], [data-grid]")) addEventListener("scroll", onScroll, { passive: true });
+
+    // 2. Once more, about five minutes of the site being on screen later (counted across pages).
     const WAIT = 300, STEP = 5;
     const tick = setInterval(async () => {
       if (get("kc_nudge_card")) return clearInterval(tick);
-      if (document.hidden || isPlus()) return;
+      if (document.hidden || isPlus() || card.open) return;
       const t = Number(get("kc_nudge_t") ?? 0) + STEP;
       put("kc_nudge_t", String(t));
-      if (t < WAIT || document.querySelector("dialog[open]") || !(await fill())) return;
+      if (t < WAIT || !(await fill()) || !open()) return;
       put("kc_nudge_card", "1"); clearInterval(tick);
-      bar.hidden = true;
-      card.showModal();
     }, STEP * 1000);
 
     // For looking at it without the wait: /?popup opens the full card straight away.
@@ -125,29 +130,27 @@ const perMonth = `$${(Number(WEB_PLAN.yearly.replace("$", "")) / 12).toFixed(2)}
 
     root.addEventListener("click", (e) => {
       const el = e.target as HTMLElement;
-      if (el === card || el.closest("[data-nudge-x]")) { if (card.open) card.close(); else bar.hidden = true; }
+      if ((el === card || el.closest("[data-nudge-x]")) && card.open) card.close();
     });
-    document.addEventListener("kc:plus", () => { if (isPlus()) { bar.hidden = true; if (card.open) card.close(); } });
+    document.addEventListener("kc:plus", () => { if (isPlus() && card.open) card.close(); });
   }
 </script>
 
 <style>
   [hidden] { display: none !important; }
   .mint { color: var(--mint); }
-  /* ---- The small bar ---- */
-  .nb { position: fixed; z-index: 54; left: 50%; bottom: calc(var(--sp-16) + env(safe-area-inset-bottom, 0px)); width: min(440px, calc(100vw - 20px)); display: flex; gap: var(--sp-12); align-items: center; padding: var(--sp-12); border-radius: 22px;
-    background: linear-gradient(135deg, #0f3329, #082019); box-shadow: 0 0 0 1px rgba(92, 235, 196, 0.5), 0 0 40px rgba(92, 235, 196, 0.3), 0 20px 50px #000;
-    transform: translate(-50%, 140%); opacity: 0; transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1), opacity 0.3s; }
-  .nb.in { transform: translate(-50%, 0); opacity: 1; }
-  @media (min-width: 900px) { .nb { left: auto; right: var(--sp-24); bottom: var(--sp-24); transform: translate(0, 140%); } .nb.in { transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .nb { transition: none; } }
+  /* ---- The small bar: desktop only, always in the corner ---- */
+  .nb { display: none; }
+  @media (min-width: 900px) {
+    .nb { position: fixed; z-index: 54; right: var(--sp-24); bottom: var(--sp-24); width: 420px; display: flex; gap: var(--sp-12); align-items: center; padding: var(--sp-12); border-radius: 22px;
+      background: linear-gradient(135deg, #0f3329, #082019); box-shadow: 0 0 0 1px rgba(92, 235, 196, 0.5), 0 0 40px rgba(92, 235, 196, 0.3), 0 20px 50px #000; }
+  }
   .nb-th { position: relative; flex: none; width: 96px; height: 76px; }
   .nb-th img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; }
   .nb-th span { position: absolute; left: -6px; bottom: -6px; padding: 4px 8px; border-radius: 99px; background: var(--mint); color: var(--mint-ink); font-size: 12px; font-weight: 800; transform: rotate(-4deg); }
-  .nb p { margin: 0; padding-right: var(--sp-24); font-size: var(--fs-16); font-weight: 800; line-height: 1.2; }
+  .nb p { margin: 0; font-size: var(--fs-16); font-weight: 800; line-height: 1.2; }
   .nb small { display: block; margin: 2px 0 8px; color: var(--faint); font-size: var(--fs-12); }
   .nb-go { display: inline-block; padding: 8px 14px; border-radius: 99px; background: linear-gradient(135deg, #7bf5d4, #3fd6ac); color: var(--mint-ink); font-size: var(--fs-14); font-weight: 800; text-decoration: none; }
-  .nb-x { position: absolute; top: 2px; right: 4px; width: 40px; height: 40px; border: 0; background: none; color: var(--faint); font-size: 20px; cursor: pointer; }
   /* ---- The full card ---- */
   .nc { width: min(400px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 28px; overflow-y: auto; color: var(--text);
     background: radial-gradient(60% 40% at 70% 0%, rgba(92, 235, 196, 0.28), transparent 70%), linear-gradient(180deg, #0b241d, #061712);
