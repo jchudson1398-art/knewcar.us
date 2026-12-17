@@ -63,10 +63,30 @@ const perMonth = `$${(Number(WEB_PLAN.yearly.replace("$", "")) / 12).toFixed(2)}
       </div>
     </div>
   </dialog>
+
+  <!-- Joining without leaving the page (Jacob, 2026-12-17): the account, then the My Numbers questions straight after.
+       Until checkout and website accounts are connected this is the preview's stand-in: nothing is sent or kept. -->
+  <dialog class="nc na" data-nudge-acct aria-labelledby="na-title">
+    <form class="nc-body" data-nudge-form novalidate>
+      <span class="nc-badge">★ PREMIUM</span>
+      <button type="button" class="nc-x" data-nudge-x aria-label="Close">×</button>
+      <h2 id="na-title">Create your<br /><span>account.</span></h2>
+      <p class="na-lead">One account for the website and the KnewCar app. Your numbers come next.</p>
+      <label><span>Email</span><input class="input" name="email" type="email" autocomplete="email" required /></label>
+      <label><span>Password</span><input class="input" name="password" type="password" autocomplete="new-password" minlength="6" required /></label>
+      <div class="na-plans" role="radiogroup" aria-label="Plan">
+        <label><input type="radio" name="plan" value="yearly" checked /><span><small>Yearly</small><b>{WEB_PLAN.yearly}</b><small>About {perMonth} a month</small></span></label>
+        <label><input type="radio" name="plan" value="monthly" /><span><small>Monthly</small><b>{WEB_PLAN.monthly}</b><small>Month to month</small></span></label>
+      </div>
+      <p class="na-msg" data-nudge-msg role="status" aria-live="polite"></p>
+      <button type="submit" class="nc-btn">Continue</button>
+      <p class="nc-fine">Preview: checkout and accounts are not connected yet. No account is created, nothing is charged, and what you type here is not kept.</p>
+    </form>
+  </dialog>
 </div>
 
 <script>
-  import { isPlus } from "../lib/plus";
+  import { isPlus, setPlus, testAccessAllowed } from "../lib/plus";
   import { payer } from "../lib/card-pay";
 
   const root = document.querySelector<HTMLElement>("[data-nudge]");
@@ -125,12 +145,37 @@ const perMonth = `$${(Number(WEB_PLAN.yearly.replace("$", "")) / 12).toFixed(2)}
       put("kc_nudge_card", "1"); clearInterval(tick);
     }, STEP * 1000);
 
+    // The buttons: where test access is allowed (the preview), joining happens right here: the account, then Premium
+    // goes on and the My Numbers questions open by themselves (MyNumbers.astro listens for "kc:plus"). Anywhere else
+    // the buttons stay plain links to the Premium page.
+    const acct = root.querySelector<HTMLDialogElement>("[data-nudge-acct]")!;
+    const form = root.querySelector<HTMLFormElement>("[data-nudge-form]")!;
+    root.querySelectorAll<HTMLAnchorElement>('a[href="/upgrade"]').forEach((a) => a.addEventListener("click", (e) => {
+      if (!testAccessAllowed()) return;
+      e.preventDefault();
+      if (card.open) card.close();
+      put("kc_nudge_first", "1"); put("kc_nudge_card", "1");
+      acct.showModal();
+      form.querySelector<HTMLInputElement>("[name=email]")!.focus();
+    }));
+    form.addEventListener("input", () => set("[data-nudge-msg]", ""));
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = form.querySelector<HTMLInputElement>("[name=email]")!, pass = form.querySelector<HTMLInputElement>("[name=password]")!;
+      const bad = !email.validity.valid ? "Enter your email address." : !pass.validity.valid ? "Choose a password of at least 6 characters." : "";
+      set("[data-nudge-msg]", bad);
+      if (bad) return void (email.validity.valid ? pass : email).focus();
+      form.reset(); acct.close();
+      setPlus(true);
+      document.dispatchEvent(new CustomEvent("kc:plus"));
+    });
+
     // For looking at it without the wait: /?popup opens the full card straight away.
     if (new URLSearchParams(location.search).has("popup") && !isPlus()) fill().then((ok) => { if (ok && !card.open) card.showModal(); });
 
     root.addEventListener("click", (e) => {
       const el = e.target as HTMLElement;
-      if ((el === card || el.closest("[data-nudge-x]")) && card.open) card.close();
+      if (el === card || el === acct || el.closest("[data-nudge-x]")) { if (card.open) card.close(); if (acct.open) acct.close(); }
     });
     document.addEventListener("kc:plus", () => { if (isPlus() && card.open) card.close(); });
   }
@@ -187,15 +232,29 @@ const perMonth = `$${(Number(WEB_PLAN.yearly.replace("$", "")) / 12).toFixed(2)}
   .nc-or { margin: 0; text-align: center; color: var(--faint); font-size: var(--fs-14); }
   .nc-or button { padding: 8px 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
   .nc-fine { margin: 0; text-align: center; color: var(--faint); font-size: 12px; line-height: 1.4; }
+  .na { width: min(420px, calc(100vw - 24px)); }
+  .na .nc-body { position: relative; padding-top: 64px; }
+  .na-lead { margin: 0; color: var(--sub); }
+  .na label { display: grid; gap: 6px; font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--sub); }
+  .na-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .na-plans label { position: relative; display: block; }
+  .na-plans input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .na-plans label > span { display: grid; gap: 2px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(200, 221, 212, 0.25); background: var(--ground-2); }
+  .na-plans b { font-size: 22px; font-weight: 800; color: var(--text); }
+  .na-plans small { font-size: 12px; font-weight: var(--fw-body); color: var(--faint); }
+  .na-plans input:checked + span { border: 1.5px solid var(--mint); background: linear-gradient(160deg, rgba(92, 235, 196, 0.2), rgba(92, 235, 196, 0.04)); }
+  .na-plans input:focus-visible + span { box-shadow: 0 0 0 2px var(--mint); }
+  .na-msg { margin: 0; min-height: 1.2em; color: var(--warn); font-size: var(--fs-14); }
+  .na .nc-btn { width: 100%; border: 0; cursor: pointer; font-family: inherit; }
   /* Desktop: the two cars on the left, the words on the right. */
   @media (min-width: 900px) {
-    .nc { width: min(920px, calc(100vw - 48px)); border-radius: 32px; }
+    .nc:not(.na) { width: min(920px, calc(100vw - 48px)); border-radius: 32px; }
     .nc-in { grid-template-columns: 1.05fr 1fr; align-items: center; }
     .nc-cmp { padding: 72px 12px 40px 36px; gap: 14px; }
     .nc-rows { font-size: 14px; padding: 12px 14px 16px; gap: 6px; }
     .nc-rows b { font-size: 15px; } .nc-pay { font-size: 21px; } .nc-fit { font-size: 12px; }
-    .nc-body { padding: 48px 40px 36px 32px; gap: 18px; }
-    .nc h2 { font-size: 42px; }
+    .nc:not(.na) .nc-body { padding: 48px 40px 36px 32px; gap: 18px; }
+    .nc:not(.na) h2 { font-size: 42px; }
     .nc li { font-size: 14px; padding: 12px 14px; } .nc li b { font-size: 15px; }
   }
 </style>
