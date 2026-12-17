@@ -63,8 +63,7 @@ export async function payer() {
       return { text: `Est. ${from ? "from " : ""}${usd(d.payment)}/mo · ${d.term} months`, fits: d.overGoal === null ? null : d.overGoal <= 0, otd: `${from ? "From " : ""}${usd(e.outTheDoor)}`,
         rows: [["Destination", usd(car.dest * 100)],
           ...e.tax.filter((l) => l.amount).map((l): PayRow => [l.label, usd(l.amount!)]),
-          ...e.fees.filter((l) => l.amount).map((l): PayRow => [l.label, usd(l.amount!), l.amount!]),
-          ...(e.notIncluded.length ? [[`Not included: ${e.notIncluded.map((l) => l.label.toLowerCase()).join(", ")}`, ""] as PayRow] : [])] };
+          ...e.fees.filter((l) => l.amount).map((l): PayRow => [l.label, usd(l.amount!), l.amount!])] };
     },
   };
 }
