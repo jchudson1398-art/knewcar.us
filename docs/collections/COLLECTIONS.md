@@ -156,7 +156,15 @@ Everyday · By rule · 32 in
 
 **In:** Chevrolet Colorado · Chevrolet Silverado 1500 · Chevrolet Silverado 2500 HD · Chevrolet Silverado 3500 HD · Chevrolet Silverado EV · Ford F-150 · Ford Maverick · Ford Ranger · Ford Super Duty · GMC Canyon · GMC Hummer EV Pickup · GMC Sierra 1500 · GMC Sierra 2500 HD · GMC Sierra 3500 HD · GMC Sierra EV · Honda Ridgeline · Jeep Gladiator · Nissan Frontier · Ram 1500 · Ram 2500 · Ram 3500 · Tesla Cybertruck · Toyota Tacoma · Toyota Tacoma i-Force MAX · Toyota Tundra · Toyota Tundra i-FORCE MAX · Chevrolet Express Cargo · Ford Transit · GMC Savana Cargo · Hyundai SANTA CRUZ · Chevrolet Express Passenger · GMC Savana Passenger
 
-### 19. The Sleeper Club
+### 19. Truck Light
+*All the bed you need. None of the bulk.*  
+Everyday · Picked · 10 in
+
+**Decided by Jacob.** **How:** Small and midsize pickups: easier to park, easier to pay for, still a real truck.
+
+**In:** Ford Maverick · Hyundai SANTA CRUZ · Ford Ranger · Toyota Tacoma · Toyota Tacoma i-Force MAX · Chevrolet Colorado · GMC Canyon · Nissan Frontier · Honda Ridgeline · Jeep Gladiator
+
+### 20. The Sleeper Club
 *Looks like a commute. Isn't.*  
 Driving style · Picked · 25 in
 
@@ -164,7 +172,7 @@ Driving style · Picked · 25 in
 
 **In:** Kia K5 (GT) · Hyundai SONATA (N Line) · Toyota Crown (Platinum) · Ford Explorer (ST) · Acura Integra (Type S) · Cadillac CT5 V-SERIES (V-SERIES) · Volkswagen Golf R · Volkswagen Jetta GLI · Audi S3 · Hyundai ELANTRA N · Hyundai IONIQ 5 N · BMW M5 · Audi S6 Sportback e-tron · Genesis GV60 Magma · Subaru WRX · Toyota GR Corolla · Audi RS 3 · Audi SQ5 · Audi S8 · Tesla Model 3 · Tesla Model Y · Kia EV6 · Mazda CX-90 · Mercedes-Benz E-Class Wagon · Dodge Durango
 
-### 20. Off the Beaten Path
+### 21. Off the Beaten Path
 *Pavement optional.*  
 Driving style · By rule · 93 in
 
@@ -172,7 +180,7 @@ Driving style · By rule · 93 in
 
 **In:** Jeep Wrangler · Jeep Gladiator · Ford Bronco · Toyota 4Runner · Toyota Land Cruiser · Lexus GX (GX 550 OVERTRAIL, GX 550 OVERTRAIL+) · Mercedes-Benz G-Class SUV · Jeep Recon · GMC Hummer EV Pickup · GMC Hummer EV SUV · Chevrolet Colorado (Trail Boss, ZR2, Z71) · Chevrolet Silverado 1500 (Custom Trail Boss, LT Trail Boss, ZR2) · Chevrolet Silverado 2500 HD (ZR2) · Chevrolet Silverado EV (Trail Boss - Extended Range, Trail Boss - Max Range) · Ford Bronco Sport (Badlands) · Ford Expedition (Tremor) · Ford Explorer (Tremor) · Ford F-150 (Raptor, Tremor) · Ford Maverick (Tremor) · Ford Ranger (Raptor) · GMC Canyon (AT4X, AT4) · GMC Sierra 1500 (AT4X, AT4) · GMC Sierra 2500 HD (AT4X, AT4) · Honda CR-V (TrailSport Hybrid) · Honda Passport (TrailSport, TrailSport Blackout, TrailSport Elite, TrailSport Elite Blackout) · Honda Pilot (TrailSport) · Honda Ridgeline (TrailSport, TrailSport+HPD Wheels) · Jeep Cherokee (Trailhawk 4x4) · Jeep Compass (Trailhawk 4x4) · Jeep Grand Cherokee (Trailhawk 4x4) · Lexus LX (LX 700h OVERTRAIL) · Nissan Armada (PRO-4X Premium Intelligent 4WD) · Nissan Frontier (Crew Cab PRO-4X 4x4, Crew Cab PRO-4X Long Bed 4x4) · Nissan Kicks (Rock Creek Intelligent AWD) · Nissan Pathfinder (Rock Creek 4WD) · Nissan Rogue (Rock Creek Intelligent AWD) · Ram 1500 (Rebel, RHO) · Ram 2500 (Rebel) · Subaru Crosstrek (Wilderness) · Subaru Forester (Wilderness, Wilderness Hybrid) · Subaru Outback (Wilderness) · Toyota RAV4 (Woodland) · Toyota RAV4 Plug-in Hybrid (Woodland) · Toyota Sequoia (TRD Pro) · Toyota Tacoma (Trailhunter, TRD Off-Road, TRD Pro) · Toyota Tacoma i-Force MAX (TRD Off-Road i-FORCE MAX) · Toyota Tundra (TRD Pro) · Toyota bZ Woodland (bZ Woodland, bZ Woodland Premium) · Chevrolet Suburban (Z71) · Chevrolet Tahoe (Z71) · Chevrolet Traverse (Z71) · GMC Acadia (AT4) · GMC Sierra 3500 HD (AT4) · GMC Sierra EV (AT4 Extended Range, AT4 Max Range) · GMC Terrain (AT4) · GMC Yukon (AT4, AT4 Ultimate) · GMC Yukon XL (AT4, AT4 Ultimate) · Hyundai IONIQ 5 (XRT) · Hyundai PALISADE (XRT PRO) · Hyundai SANTA CRUZ (XRT) · Hyundai SANTA FE (XRT) · Hyundai TUCSON (XRT) · Kia Sorento (X-Pro SX Prestige AWD) · Kia Sportage (X-Pro Prestige) · Kia Telluride (X-Pro SX, X-Pro SX Prestige) · Mazda CX-50 (2.5 S Meridian Edition, 2.5 Turbo Meridian Edition) · Toyota Sienna (Woodland Edition)
 
-### 21. Old Soul, New Keys
+### 22. Old Soul, New Keys
 *New car smell, old car soul.*  
 Driving style · Picked · 17 in
 
@@ -180,7 +188,7 @@ Driving style · Picked · 17 in
 
 **In:** Ford Bronco (Heritage Edition) · Ford Mustang · Jeep Wrangler · Toyota Land Cruiser · Nissan Z · Mercedes-Benz G-Class SUV · Dodge Charger · Honda Prelude · Mazda MX-5 Miata · Toyota 4Runner · Hyundai IONIQ 5 · Chevrolet Corvette Stingray · GMC Hummer EV SUV · Acura Integra · Toyota GR Supra · Jeep Grand Wagoneer
 
-### 22. Heart Over Head
+### 23. Heart Over Head
 *You don't need it. That's the point.*  
 Driving style · Picked · 25 in
 
@@ -188,7 +196,7 @@ Driving style · Picked · 25 in
 
 **In:** Chevrolet Corvette Stingray · Chevrolet Corvette Grand Sport · Ford Mustang · Dodge Charger · BMW M2 · BMW M3 · BMW M4 · BMW M5 · Toyota GR Supra · Nissan Z · Mercedes-Benz Mercedes-AMG GT · Mercedes-Benz Mercedes-AMG SL Roadster · Audi RS 3 · Audi RS e-tron GT · Cadillac CT5 V-SERIES · Jeep Wrangler · Ford Bronco · Mazda MX-5 Miata · BMW 8 Series · BMW XM · Audi RS Q8 performance · Mercedes-Benz G-Class SUV · Tesla Cybertruck · Toyota GR Corolla · Mercedes-Benz CLE Cabriolet
 
-### 23. Head Over Heart
+### 24. Head Over Heart
 *The right answer, every time.*  
 Driving style · Picked · 27 in
 
@@ -196,7 +204,7 @@ Driving style · Picked · 27 in
 
 **In:** Toyota Camry · Toyota Corolla · Toyota RAV4 · Toyota Prius · Toyota Corolla Cross · Honda Civic · Honda Accord · Honda CR-V · Honda HR-V · Subaru Forester · Subaru Crosstrek · Hyundai ELANTRA · Hyundai TUCSON · Kia Sportage · Mazda CX-5 · Nissan Rogue · Toyota Sienna · Toyota Highlander · Hyundai SONATA · Kia K4 · Nissan Sentra · Kia Niro · Subaru Outback · Toyota Grand Highlander · Honda Pilot · Chevrolet Equinox · Volkswagen Jetta
 
-### 24. Big Value, Small Payment
+### 25. Big Value, Small Payment
 *The lowest monthly numbers on the site.*  
 Budget · Needs your call · 25 in
 
@@ -204,7 +212,7 @@ Budget · Needs your call · 25 in
 
 **In:** Hyundai VENUE · Chevrolet Trax · Kia K4 · Nissan Sentra · Nissan Kicks · Hyundai ELANTRA · Toyota Corolla · Chevrolet Trailblazer · Volkswagen Jetta · Toyota Corolla Hatchback · Mazda Mazda3 · Honda Civic · Buick Envista · Kia K4 Hatchback · Kia Seltos · Toyota Corolla Cross · Hyundai KONA · Hyundai ELANTRA Hybrid · Mazda CX-30 · Buick Encore GX · Honda HR-V · Volkswagen Taos · Subaru Impreza · Buick Encore GX Limited · Subaru Crosstrek
 
-### 25. More Car for Your Money
+### 26. More Car for Your Money
 *Size up without paying up.*  
 Budget · By rule · 28 in
 
@@ -212,7 +220,7 @@ Budget · By rule · 28 in
 
 **In:** Dodge Durango · Ford Explorer · Hyundai PALISADE · Hyundai SANTA FE · Hyundai SANTA FE Hybrid · Kia Carnival MPV · Kia Sorento · Kia Sorento Hybrid · Kia Telluride · Mazda CX-90 · Nissan Pathfinder · Volkswagen Atlas · Chevrolet Colorado · Chevrolet Silverado 1500 · Ford F-150 · Ford Maverick · Ford Ranger · GMC Canyon · Jeep Gladiator · Nissan Frontier · Toyota Tacoma · Kia K5 · Hyundai SONATA · Nissan Altima · Toyota Camry · Honda Accord · Chevrolet Equinox · Volkswagen Tiguan
 
-### 26. Looks More Expensive
+### 27. Looks More Expensive
 *Nobody will guess the price.*  
 Budget · Picked · 23 in
 
@@ -220,7 +228,7 @@ Budget · Picked · 23 in
 
 **In:** Mazda Mazda3 · Mazda CX-30 · Mazda CX-5 · Mazda CX-50 · Kia K4 · Kia K5 · Buick Envista · Chevrolet Trax · Hyundai SONATA · Toyota Prius · Hyundai KONA · Kia Seltos · Hyundai ELANTRA · Kia Sportage · Hyundai SANTA FE · Toyota Crown · Honda Accord · Toyota Camry · Buick Encore GX · Volkswagen Jetta · Nissan Kicks · Kia EV3 · Hyundai TUCSON
 
-### 27. The Sweet Spot
+### 28. The Sweet Spot
 *Not the cheapest one. Not the loaded one. The right one.*  
 Budget · By rule · 20 in
 
@@ -228,7 +236,7 @@ Budget · By rule · 20 in
 
 **In:** Toyota Camry (Nightshade) · Toyota RAV4 (XLE Premium) · Toyota Corolla (SE) · Honda Civic (Sport Hybrid) · Honda CR-V (Sport Hybrid) · Honda Accord (Sport Hybrid) · Hyundai TUCSON (SEL Plus) · Hyundai ELANTRA (SEL Sport Plus) · Kia Sportage (SX) · Kia Telluride (SX) · Subaru Outback (Touring) · Subaru Forester (Sport Hybrid) · Mazda CX-5 (2.5 S Preferred) · Nissan Rogue (SV Intelligent AWD) · Ford F-150 (Lariat) · Ford Explorer (Tremor) · Chevrolet Equinox (ACTIV) · Toyota Tacoma (TRD Off-Road) · Toyota Highlander (Limited) · Hyundai PALISADE (SEL Premium)
 
-### 28. Less Time at the Pump
+### 29. Less Time at the Pump
 *The highest MPG numbers we list.*  
 Budget · By rule · 19 in
 
@@ -236,7 +244,7 @@ Budget · By rule · 19 in
 
 **In:** Honda Accord · Honda CR-V · Honda Civic · Honda Prelude · Hyundai ELANTRA Hybrid · Hyundai SONATA · Kia Niro · Kia Seltos · Kia Sportage Hybrid · Lexus ES · Lexus NX · Lexus UX · Toyota Camry · Toyota Corolla · Toyota Corolla Cross · Toyota Corolla Cross Hybrid · Toyota Prius · Toyota RAV4 · Toyota Crown
 
-### 29. Entry-Level Luxury
+### 30. Entry-Level Luxury
 *The way in.*  
 Budget · By rule · 16 in
 
@@ -244,7 +252,7 @@ Budget · By rule · 16 in
 
 **In:** Acura ADX · Acura Integra · Audi A3 · Audi Q3 · BMW 2 Series · BMW X1 · BMW X2 · Cadillac XT5 · Genesis G70 · Lexus UX · Mercedes-Benz CLA Coupe · Mercedes-Benz CLA Sedan · Mercedes-Benz GLA SUV · Mercedes-Benz GLB SUV · Tesla Model 3 · Tesla Model Y
 
-### 30. Small Budget, Big Adventures
+### 31. Small Budget, Big Adventures
 *Trailhead money, not trail-rig money.*  
 Budget · By rule · 38 in
 
@@ -252,7 +260,7 @@ Budget · By rule · 38 in
 
 **In:** Buick Encore GX · Buick Encore GX Limited · Chevrolet Blazer · Chevrolet Colorado · Chevrolet Equinox · Chevrolet Trailblazer · Ford Maverick · GMC Terrain · Honda CR-V · Honda HR-V · Hyundai KONA · Hyundai SANTA CRUZ · Hyundai TUCSON · Hyundai TUCSON Hybrid · Kia Seltos · Kia Sorento · Kia Sportage · Kia Sportage Hybrid · Nissan Kicks · Nissan Rogue · Subaru Crosstrek · Subaru Forester · Toyota Corolla Cross · Toyota Corolla Cross Hybrid · Toyota RAV4 · Toyota Tacoma · Volkswagen Taos · Volkswagen Tiguan · Subaru Outback · Ford Bronco Sport · Ford Ranger · Jeep Compass · Mazda CX-50 · Nissan Frontier · Mazda CX-30 · Mazda CX-5 · Jeep Cherokee · Subaru Impreza
 
-### 31. Hidden in Plain Sight
+### 32. Hidden in Plain Sight
 *Good cars nobody talks about.*  
 Budget · Picked · 25 in
 
@@ -260,7 +268,7 @@ Budget · Picked · 25 in
 
 **In:** Mazda CX-70 · Toyota Crown Signia · Toyota Crown · Buick Envision · Nissan Murano · Genesis G70 · Genesis GV60 · Kia Niro · Kia K5 · Volkswagen Taos · Acura ADX · Lexus UX · Subaru Impreza · Hyundai SANTA CRUZ · Honda Ridgeline · Chevrolet Blazer · Lincoln Corsair · Nissan Altima · Volkswagen Atlas Cross Sport · Cadillac CT5 · Buick Envista · Honda Prologue · Subaru Uncharted · Cadillac OPTIQ · Hyundai SONATA
 
-### 32. Vitamin D
+### 33. Vitamin D
 *Roof optional.*  
 Unconventional · By rule · 14 in
 
@@ -268,7 +276,7 @@ Unconventional · By rule · 14 in
 
 **In:** BMW 4 Series (430i Convertible, 430i xDrive Convertible, M440i Convertible, M440i xDrive Convertible) · Chevrolet Corvette Grand Sport (Convertible) · Chevrolet Corvette Stingray (Convertible) · Mazda MX-5 Miata · Mercedes-Benz CLE Cabriolet · Mercedes-Benz Mercedes-AMG SL Roadster · Mercedes-Benz Mercedes-Maybach SL Roadster · BMW M4 (M4 Competition xDrive Convertible) · Jeep Wrangler · Ford Bronco · Jeep Gladiator
 
-### 33. The Second Car
+### 34. The Second Car
 *Sunday morning, no passengers.*  
 Unconventional · Picked · 17 in
 
@@ -276,7 +284,7 @@ Unconventional · Picked · 17 in
 
 **In:** Mazda MX-5 Miata · Toyota GR86 · Subaru BRZ · Chevrolet Corvette Stingray · Chevrolet Corvette Grand Sport · Nissan Z · Toyota GR Supra · Jeep Wrangler · Ford Bronco · Mercedes-Benz Mercedes-AMG SL Roadster · Mercedes-Benz CLE Cabriolet · Ford Mustang · BMW M2 · Toyota GR Corolla · Mercedes-Benz Mercedes-AMG GT · Tesla Cybertruck · GMC Hummer EV Pickup
 
-### 34. Not Cool, Just Brilliant
+### 35. Not Cool, Just Brilliant
 *Uncool. Unbeatable.*  
 Unconventional · Picked · 21 in
 
@@ -284,7 +292,7 @@ Unconventional · Picked · 21 in
 
 **In:** Toyota Sienna · Honda Odyssey · Kia Carnival MPV · Kia Carnival MPV Hybrid · Chrysler Pacifica · Chrysler Voyager · Ford Maverick · Toyota Prius · Subaru Outback · Toyota Crown Signia · Mercedes-Benz E-Class Wagon · Toyota Corolla Hatchback · Subaru Impreza · Kia Niro · Honda Ridgeline · Toyota Camry · Toyota Corolla · Ford Transit · Kia K4 Hatchback · Hyundai SANTA CRUZ · Chevrolet Bolt
 
-### 35. Anything but an SUV
+### 36. Anything but an SUV
 *There are other shapes.*  
 Unconventional · By rule · 96 in
 
@@ -292,7 +300,7 @@ Unconventional · By rule · 96 in
 
 **In:** Acura Integra · Audi A3 · Audi A5 · Audi A6 Sedan · Audi A6 Sportback e-tron · Audi A8 · Audi RS 3 · Audi RS e-tron GT · Audi S e-tron GT · Audi S3 · Audi S5 · Audi S6 Sportback e-tron · Audi S8 · BMW 2 Series · BMW 3 Series · BMW 4 Series · BMW 5 Series · BMW 7 Series · BMW 8 Series · BMW M2 · BMW M3 · BMW M4 · BMW M5 · BMW i3 · BMW i4 · BMW i5 · BMW i7 · Cadillac CT5 · Cadillac CT5 V-SERIES · Chevrolet Corvette Grand Sport · Chevrolet Corvette Stingray · Dodge Charger · Ford Mustang · Genesis G70 · Genesis G80 · Genesis G90 · Genesis GV80 Coupe · Honda Accord · Honda Civic · Honda Prelude · Hyundai ELANTRA · Hyundai ELANTRA Hybrid · Hyundai ELANTRA N · Hyundai SONATA · Kia K4 · Kia K4 Hatchback · Kia K5 · Lexus ES · Lexus IS · Mazda MX-5 Miata · Mazda Mazda3 · Mercedes-Benz C-Class Sedan · Mercedes-Benz CLA Coupe · Mercedes-Benz CLA Sedan · Mercedes-Benz CLE Cabriolet · Mercedes-Benz CLE Coupe · Mercedes-Benz E-Class Sedan · Mercedes-Benz E-Class Wagon · Mercedes-Benz EQE Sedan · Mercedes-Benz EQS Sedan · Mercedes-Benz GLC Coupe · Mercedes-Benz GLE Coupe · Mercedes-Benz Mercedes-AMG GT · Mercedes-Benz Mercedes-AMG GT 4-door Coupe · Mercedes-Benz Mercedes-AMG GT Electric 4-door Coupe · Mercedes-Benz Mercedes-AMG SL Roadster · Mercedes-Benz Mercedes-Maybach S-Class Sedan · Mercedes-Benz Mercedes-Maybach SL Roadster · Mercedes-Benz S-Class Sedan · Nissan Altima · Nissan Z · Nissan Sentra · Subaru BRZ · Subaru Impreza · Subaru WRX · Tesla Model 3 · Toyota Camry · Toyota Corolla · Toyota Corolla Hatchback · Toyota GR Corolla · Toyota GR Supra · Toyota GR86 · Toyota Mirai · Toyota Prius · Toyota Prius Plug-in Hybrid · Toyota Crown · Volkswagen Golf GTI · Volkswagen Golf R · Volkswagen Jetta · Volkswagen Jetta GLI · Chrysler Pacifica · Chrysler Voyager · Honda Odyssey · Kia Carnival MPV · Kia Carnival MPV Hybrid · Toyota Sienna
 
-### 36. The Dream Garage
+### 37. The Dream Garage
 *Looking is free.*  
 Unconventional · By rule · 41 in
 
@@ -300,7 +308,7 @@ Unconventional · By rule · 41 in
 
 **In:** Audi Q9 · Audi RS Q8 performance · Audi RS e-tron GT · Audi S e-tron GT · Audi S8 · Audi SQ8 · Audi SQ9 · BMW 7 Series · BMW 8 Series · BMW M5 · BMW X6 M · BMW X7 · BMW XM · BMW i7 · Cadillac ESCALADE · Cadillac ESCALADE ESV · Cadillac ESCALADE IQ · Cadillac ESCALADE IQL · Chevrolet Silverado EV · Ford Mustang · GMC Hummer EV Pickup · GMC Hummer EV SUV · Genesis G90 · Jeep Grand Wagoneer · Lexus LX · Lincoln Navigator · Mercedes-Benz EQS SUV · Mercedes-Benz EQS Sedan · Mercedes-Benz G-Class SUV · Mercedes-Benz GLE Coupe · Mercedes-Benz GLE SUV · Mercedes-Benz GLS SUV · Mercedes-Benz Mercedes-AMG GT · Mercedes-Benz Mercedes-AMG GT 4-door Coupe · Mercedes-Benz Mercedes-AMG GT Electric 4-door Coupe · Mercedes-Benz Mercedes-AMG SL Roadster · Mercedes-Benz Mercedes-Maybach EQS SUV · Mercedes-Benz Mercedes-Maybach GLS SUV · Mercedes-Benz Mercedes-Maybach S-Class Sedan · Mercedes-Benz Mercedes-Maybach SL Roadster · Mercedes-Benz S-Class Sedan
 
-### 37. Best of Both
+### 38. Best of Both
 *Electric for the errands, gas for the road trip.*  
 Everyday · By rule · 11 in, 7 to check
 
@@ -312,7 +320,7 @@ Everyday · By rule · 11 in, 7 to check
 
 **Note:** These stay out until I have checked each one. We do not publish a fact we have not confirmed.
 
-### 38. Plugged In, Not Priced Out
+### 39. Plugged In, Not Priced Out
 *Electric without the luxury bill.*  
 Budget · By rule · 17 in
 
@@ -320,7 +328,7 @@ Budget · By rule · 17 in
 
 **In:** Chevrolet Bolt · Chevrolet Equinox EV · Ford Mustang Mach-E · Honda Prologue · Hyundai IONIQ 5 · Kia EV3 · Kia EV6 · Kia Niro EV · Nissan LEAF · Subaru Solterra · Subaru Trailseeker · Subaru Uncharted · Tesla Model 3 · Tesla Model Y · Toyota C-HR · Toyota bZ · Chevrolet Blazer EV
 
-### 39. Snow Day
+### 40. Snow Day
 *All-wheel drive, no SUV required.*  
 Everyday · By rule · 21 in
 
@@ -328,7 +336,7 @@ Everyday · By rule · 21 in
 
 **In:** BMW 2 Series · Cadillac CT5 · Cadillac CT5 V-SERIES · Dodge Charger · Genesis G70 · Genesis G80 · Hyundai SONATA · Kia K5 · Lexus ES · Lexus IS · Nissan Altima · Subaru Impreza · Tesla Model 3 · Toyota Camry · Toyota Corolla · Toyota GR Corolla · Toyota Prius · Toyota Crown · Volkswagen Golf R · Subaru WRX · Mazda Mazda3
 
-### 40. Big, Not Thirsty
+### 41. Big, Not Thirsty
 *Room for everyone, without the fuel bill.*  
 Everyday · By rule · 18 in, 1 to check
 

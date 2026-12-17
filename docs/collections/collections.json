@@ -1030,6 +1030,29 @@
   "decided": true
  },
  {
+  "group": "Everyday",
+  "name": "Truck Light",
+  "line": "All the bed you need. None of the bulk.",
+  "how": "picked",
+  "rule": "Small and midsize pickups: easier to park, easier to pay for, still a real truck.",
+  "in": [
+   "ford-maverick",
+   "hyundai-santa-cruz",
+   "ford-ranger",
+   "toyota-tacoma",
+   "toyota-tacoma-i-force-max",
+   "chevrolet-colorado",
+   "gmc-canyon",
+   "nissan-frontier",
+   "honda-ridgeline",
+   "jeep-gladiator"
+  ],
+  "maybe": [],
+  "ask": "",
+  "approved": false,
+  "decided": true
+ },
+ {
   "group": "Driving style",
   "name": "The Sleeper Club",
   "line": "Looks like a commute. Isn't.",

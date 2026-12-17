@@ -96,6 +96,8 @@ add("Everyday", "The Weekend Shuttle", "Practice, carpool, snacks, repeat.", "ru
   THREE_ROW.filter((x) => by[x].type !== "Minivan" && !(from[x] && from[x] < 45000)), "This overlaps Growing Together. Make this one minivans only, so the two are different?");
 add("Everyday", "Built for Getting Things Done", "For the people who get the call when someone is moving.", "rule", "Every truck and every cargo van.",
   [...pick((m) => m.type === "Truck"), ...pick((m) => m.type === "Van" && /cargo|transit/i.test(m.key))], k("hyundai-santa-cruz chevrolet-express-passenger gmc-savana-passenger"), "");
+add("Everyday", "Truck Light", "All the bed you need. None of the bulk.", "picked", "Small and midsize pickups: easier to park, easier to pay for, still a real truck.",
+  k("ford-maverick hyundai-santa-cruz ford-ranger toyota-tacoma toyota-tacoma-i-force-max chevrolet-colorado gmc-canyon nissan-frontier honda-ridgeline jeep-gladiator"), [], "");
 add("Driving style", "The Sleeper Club", "Looks like a commute. Isn't.", "picked", "Ordinary looking, quick underneath. Horsepower is not in our data, so picked by trim.",
   ["kia-k5: GT", "hyundai-sonata: N Line", "toyota-toyota-crown: Platinum", "ford-explorer: ST", "acura-integra: Type S", "cadillac-ct5-v-series: V-SERIES", ...k("volkswagen-golf-r volkswagen-jetta-gli audi-s3 hyundai-elantra-n hyundai-ioniq-5-n bmw-m5 audi-s6-sportback-e-tron genesis-gv60-magma")],
   k("subaru-wrx toyota-gr-corolla audi-rs-3 audi-sq5 audi-s8 tesla-model-3 tesla-model-y kia-ev6 mazda-cx-90 mercedes-benz-e-class-wagon dodge-durango"), "Your call on the maybes: quick, but are they unassuming?");
