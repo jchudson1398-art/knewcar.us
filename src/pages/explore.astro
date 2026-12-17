@@ -92,7 +92,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
 
       <div class="fpanel" id="panel-life" data-panel="life" hidden>
         <div class="phead"><h2>Find your kind of car</h2><p><span data-life-n>None selected</span><button type="button" class="clear" data-clear-one="life" hidden>Clear</button></p></div>
-        <p class="fine life-about">Pick one or more. You will see every car that is in any of them. <a href="/collections">About the collections</a></p>
+        <p class="fine life-about">Pick one or more. You will see every car that is in any of them. <a href="/lifestyle">See them all</a></p>
         {colGroups.map((g) => (
           <div class="life-group">
             <h3>{g.name}</h3>
@@ -613,7 +613,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       const lifeNames = cols.map((c) => LIFE_NAMES[c]);
       const plain = !cols.length && !query && !types.length && !makes.length && !fuels.length && !max && !min && !drive && !byPay();
       count.textContent = query ? `${shown} ${shown === 1 ? "result" : "results"} for “${query}”${what === noun ? "" : ` in ${what}`}` : plain ? `All ${shown.toLocaleString("en-US")} ${noun}` : `${shown} ${what}`;
-      if (cols.length) count.textContent += ` in ${lifeNames.length > 2 ? `${lifeNames.length} collections` : lifeNames.join(" or ")}`;
+      if (cols.length) count.textContent += ` in ${lifeNames.length > 2 ? `${lifeNames.length} lifestyles` : lifeNames.join(" or ")}`;
       if (min && max) count.textContent += `, MSRP ${money(min)} to ${money(max)}`;
       else if (max) count.textContent += `, MSRP up to ${money(max)}`;
       else if (min) count.textContent += `, MSRP ${money(min)} and up`;

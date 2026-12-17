@@ -63,6 +63,7 @@ flagged along the way also goes in `docs/launch-flags.md`.
 | 47 | Collections check each configuration, not the model: price and fuel-economy limits, all-wheel drive, plug-in, hybrid, convertible. | Waiting on Jacob 2026-12-17, on the preview only (Jacob: "you saw the car but ignored the trims... only cars w an msrp of 25k or less are allowed in that one"). Under $25K Club is now 40 configurations, the dearest $25,000. "Big Value, Small Payment" is dropped; Jacob will name a different collection in its place. |
 | 48 | Jacob's own pictures on all 39 collections. | Waiting on Jacob |
 | 49 | 40th collection: Truck Light (small and midsize pickups). With Jacob's picture. | Waiting on Jacob |
+| 50 | "Collections" renamed to "Lifestyle" everywhere a visitor sees it (menu, page, home section, footer); page address is now /lifestyle. | Waiting on Jacob |
 
 ## Soon to do (not built; reminders so they are not forgotten)
 
