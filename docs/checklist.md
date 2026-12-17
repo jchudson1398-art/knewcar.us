@@ -61,6 +61,7 @@ flagged along the way also goes in `docs/launch-flags.md`.
 | 45 | Collections: a Collections page with 39 collections, four on the home page, a "Lifestyle" filter on Explore, and links in the header and footer. | Waiting on Jacob 2026-12-16, on the preview only (Jacob: "Build collections"). Pick several and you see every car in any of them. Not built: "Big Value, Small Payment" (needs Jacob's pick of how it works). Before this goes live: the hand-picked lists that state a fact (three rows, manual gearbox) need each car checked. |
 | 46 | Collections: a background picture for each of the 39 collections. | Waiting on Jacob 2026-12-17, on the preview only (Jacob: "those look good now generate the rest please w figma"). Made with the image tool in Jacob's Figma account; originals in his Figma file "KnewCar collection backgrounds"; site copies in `public/img/collections`. Scenes only, no cars. |
 | 47 | Collections check each configuration, not the model: price and fuel-economy limits, all-wheel drive, plug-in, hybrid, convertible. | Waiting on Jacob 2026-12-17, on the preview only (Jacob: "you saw the car but ignored the trims... only cars w an msrp of 25k or less are allowed in that one"). Under $25K Club is now 40 configurations, the dearest $25,000. "Big Value, Small Payment" is dropped; Jacob will name a different collection in its place. |
+| 48 | Jacob's own pictures on 29 collections (10 still on the earlier pictures until he sends them). | Waiting on Jacob |
 
 ## Soon to do (not built; reminders so they are not forgotten)
 

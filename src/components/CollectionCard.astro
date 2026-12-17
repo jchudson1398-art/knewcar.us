@@ -5,7 +5,7 @@ const { c, pick = false } = Astro.props;
 ---
 <article class="ccard" data-ccard={c.slug}>
   <a href={c.href} class="go">
-    <img src={c.cover} alt="" loading="lazy" decoding="async" width="1536" height="1024" />
+    <img src={c.cover} alt="" loading="lazy" decoding="async" width="1672" height="941" />
     <span class="txt"><small>{c.group}</small><strong>{c.name}</strong><em>{c.line}</em><i>{c.count} {c.count === 1 ? "model" : "models"}</i></span>
   </a>
   {pick && <button type="button" class="add" data-cpick={c.slug} aria-pressed="false" aria-label={`Add ${c.name} to my picks`}><span aria-hidden="true">+</span></button>}
