@@ -1,0 +1,198 @@
+---
+// The call to Premium for a visitor who is not a member (Jacob, 2026-12-17): a small bar when the home page is
+// scrolled into its cars, and a full card after about five minutes of looking around. Both use one real car and its
+// real sums (lib/card-pay.ts) as the example. Built only where Premium can be had (see Base.astro), so the live site
+// shows nothing until checkout is open. Nothing here is an offer: estimates at standard rates.
+import { CONFIGS, carName } from "../lib/catalog";
+import { WEB_PLAN } from "../site";
+const pick = CONFIGS.filter(({ config }) => config.key === "toyota-rav4" && config.msrp && config.dest).sort((a, b) => a.config.msrp! - b.config.msrp!)[0];
+const { car, config } = pick;
+const img = `/img/cfg/${config.img}.webp`;
+const name = carName(car);
+const msrp = `$${config.msrp!.toLocaleString("en-US")}`;
+const perMonth = `$${(Number(WEB_PLAN.yearly.replace("$", "")) / 12).toFixed(2)}`;
+---
+
+<div data-nudge data-price={config.msrp} data-dest={config.dest} data-type={car.type ?? ""}>
+  <aside class="nb" data-nudge-bar hidden aria-label="KnewCar Premium">
+    <a class="nb-th" href="/upgrade" tabindex="-1" aria-hidden="true"><img src={img} alt="" loading="lazy" /><span data-nudge-pay></span></a>
+    <div>
+      <p>What's <span class="mint">your payment</span> on this one?</p>
+      <small>Premium shows it on every car.</small>
+      <a class="nb-go" href="/upgrade">Unlock my numbers →</a>
+    </div>
+    <button type="button" class="nb-x" data-nudge-x aria-label="Close">×</button>
+  </aside>
+
+  <dialog class="nc" data-nudge-card aria-labelledby="nc-title">
+    <div class="nc-in" tabindex="-1" autofocus>
+      <span class="nc-badge">★ PREMIUM</span>
+      <button type="button" class="nc-x" data-nudge-x aria-label="Close">×</button>
+      <div class="nc-cmp">
+        <div class="nc-car free">
+          <p class="nc-lbl">FREE</p>
+          <img src={img} alt="" loading="lazy" />
+          <div class="nc-rows"><b>{name}</b>
+            <div><span>MSRP</span><span>{msrp}</span></div>
+            <div><span>Payment</span><span class="nc-lock" aria-hidden="true">$000</span></div>
+            <div><span>Out the door</span><span class="nc-lock" aria-hidden="true">$00,000</span></div>
+          </div>
+        </div>
+        <div class="nc-car pro">
+          <p class="nc-lbl">★ PREMIUM</p>
+          <img src={img} alt={name} loading="lazy" />
+          <div class="nc-rows"><b>{name}</b>
+            <span class="nc-pay" data-nudge-pay-long></span>
+            <div><span>Out the door</span><span data-nudge-otd></span></div>
+            <div><span>Tax and fees</span><span data-nudge-tax></span></div>
+            <span class="nc-fit">✓ Budget check</span>
+          </div>
+        </div>
+      </div>
+      <div class="nc-body">
+        <h2 id="nc-title">The sticker isn't<br /><span>what you'll pay.</span></h2>
+        <ul>
+          <li><b>Your payment</b>on every car</li>
+          <li><b>Out-the-door price</b>tax and fees in</li>
+          <li><b>Sorted to fit</b>closest to your budget</li>
+          <li><b>Save and compare</b>up to four cars</li>
+        </ul>
+        <a class="nc-btn" href="/upgrade">Get Premium · {WEB_PLAN.yearly} a year</a>
+        <p class="nc-or">About {perMonth} a month, or {WEB_PLAN.monthly} monthly<br /><button type="button" data-nudge-x>Not now</button></p>
+        <p class="nc-fine" data-nudge-fine></p>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  import { isPlus } from "../lib/plus";
+  import { payer } from "../lib/card-pay";
+
+  const root = document.querySelector<HTMLElement>("[data-nudge]");
+  const quiet = /^\/(upgrade|sign-in|privacy|terms)\/?$/.test(location.pathname);
+  if (root && !quiet) {
+    const bar = root.querySelector<HTMLElement>("[data-nudge-bar]")!;
+    const card = root.querySelector<HTMLDialogElement>("[data-nudge-card]")!;
+    const get = (k: string) => { try { return sessionStorage.getItem(k); } catch { return "1"; } };
+    const put = (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch { /* ignore */ } };
+    const set = (sel: string, text: string) => { const el = root.querySelector(sel); if (el) el.textContent = text; };
+
+    // The example car's own sums, with whatever state this browser has (Texas when none) and no other answers.
+    let ready: Promise<boolean> | undefined;
+    const fill = () => (ready ??= payer().then((pay) => {
+      const price = Number(root.dataset.price), dest = Number(root.dataset.dest);
+      const line = pay.line({ price, dest, type: root.dataset.type ?? "", electric: false }, false);
+      if (!line) return false;
+      const otd = Number(line.otd.replace(/\D/g, ""));
+      set("[data-nudge-pay]", line.text.match(/\$[\d,]+\/mo/)?.[0] ?? "");
+      set("[data-nudge-pay-long]", line.text.split(" · ")[0]);
+      set("[data-nudge-otd]", line.otd);
+      set("[data-nudge-tax]", `$${(otd - price - dest).toLocaleString("en-US")}`);
+      set("[data-nudge-fine]", `Example: nothing down, ${line.text.split(" · ")[1]}, ${pay.stateName()} state tax and fees, the average rate for good credit. An estimate, not a quote from a lender.`);
+      return true;
+    }).catch(() => false));
+
+    // 1. The small bar: once a visit, when the home page's cars come into view.
+    const mark = document.querySelector("#cars [data-grid], #cars .list-head");
+    if (mark && !get("kc_nudge_bar")) {
+      const seen = new IntersectionObserver(async (e) => {
+        if (!e.some((x) => x.isIntersecting) || isPlus()) return;
+        seen.disconnect();
+        if (!(await fill()) || card.open) return;
+        put("kc_nudge_bar", "1");
+        bar.hidden = false;
+        requestAnimationFrame(() => bar.classList.add("in"));
+      }, { rootMargin: "0px 0px -45% 0px" });
+      seen.observe(mark);
+    }
+
+    // 2. The full card: once a visit, after about five minutes of the site being on screen (counted across pages).
+    const WAIT = 300, STEP = 5;
+    const tick = setInterval(async () => {
+      if (get("kc_nudge_card")) return clearInterval(tick);
+      if (document.hidden || isPlus()) return;
+      const t = Number(get("kc_nudge_t") ?? 0) + STEP;
+      put("kc_nudge_t", String(t));
+      if (t < WAIT || document.querySelector("dialog[open]") || !(await fill())) return;
+      put("kc_nudge_card", "1"); clearInterval(tick);
+      bar.hidden = true;
+      card.showModal();
+    }, STEP * 1000);
+
+    // For looking at it without the wait: /?popup opens the full card straight away.
+    if (new URLSearchParams(location.search).has("popup") && !isPlus()) fill().then((ok) => { if (ok && !card.open) card.showModal(); });
+
+    root.addEventListener("click", (e) => {
+      const el = e.target as HTMLElement;
+      if (el === card || el.closest("[data-nudge-x]")) { if (card.open) card.close(); else bar.hidden = true; }
+    });
+    document.addEventListener("kc:plus", () => { if (isPlus()) { bar.hidden = true; if (card.open) card.close(); } });
+  }
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .mint { color: var(--mint); }
+  /* ---- The small bar ---- */
+  .nb { position: fixed; z-index: 54; left: 50%; bottom: calc(var(--sp-16) + env(safe-area-inset-bottom, 0px)); width: min(440px, calc(100vw - 20px)); display: flex; gap: var(--sp-12); align-items: center; padding: var(--sp-12); border-radius: 22px;
+    background: linear-gradient(135deg, #0f3329, #082019); box-shadow: 0 0 0 1px rgba(92, 235, 196, 0.5), 0 0 40px rgba(92, 235, 196, 0.3), 0 20px 50px #000;
+    transform: translate(-50%, 140%); opacity: 0; transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1), opacity 0.3s; }
+  .nb.in { transform: translate(-50%, 0); opacity: 1; }
+  @media (min-width: 900px) { .nb { left: auto; right: var(--sp-24); bottom: var(--sp-24); transform: translate(0, 140%); } .nb.in { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .nb { transition: none; } }
+  .nb-th { position: relative; flex: none; width: 96px; height: 76px; }
+  .nb-th img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; }
+  .nb-th span { position: absolute; left: -6px; bottom: -6px; padding: 4px 8px; border-radius: 99px; background: var(--mint); color: var(--mint-ink); font-size: 12px; font-weight: 800; transform: rotate(-4deg); }
+  .nb p { margin: 0; padding-right: var(--sp-24); font-size: var(--fs-16); font-weight: 800; line-height: 1.2; }
+  .nb small { display: block; margin: 2px 0 8px; color: var(--faint); font-size: var(--fs-12); }
+  .nb-go { display: inline-block; padding: 8px 14px; border-radius: 99px; background: linear-gradient(135deg, #7bf5d4, #3fd6ac); color: var(--mint-ink); font-size: var(--fs-14); font-weight: 800; text-decoration: none; }
+  .nb-x { position: absolute; top: 2px; right: 4px; width: 40px; height: 40px; border: 0; background: none; color: var(--faint); font-size: 20px; cursor: pointer; }
+  /* ---- The full card ---- */
+  .nc { width: min(400px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 28px; overflow-y: auto; color: var(--text);
+    background: radial-gradient(60% 40% at 70% 0%, rgba(92, 235, 196, 0.28), transparent 70%), linear-gradient(180deg, #0b241d, #061712);
+    box-shadow: 0 0 0 1px rgba(92, 235, 196, 0.35), 0 0 60px rgba(92, 235, 196, 0.25), 0 30px 80px #000; }
+  .nc::backdrop { background: rgba(1, 6, 5, 0.78); backdrop-filter: blur(3px); }
+  .nc[open] { animation: nc-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
+  @keyframes nc-in { from { opacity: 0; transform: translateY(24px) scale(0.96); } }
+  @media (prefers-reduced-motion: reduce) { .nc[open] { animation: none; } }
+  .nc-in { position: relative; display: grid; outline: none; }
+  .nc-badge { position: absolute; top: 16px; left: 16px; padding: 7px 12px; border-radius: 99px; background: linear-gradient(135deg, #5cebc4, #2bb894); color: var(--mint-ink); font-size: 12px; font-weight: 800; letter-spacing: 0.12em; }
+  .nc-x { position: absolute; z-index: 2; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.45); color: #fff; font-size: 20px; cursor: pointer; }
+  .nc-cmp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; padding: 58px 18px 0; }
+  .nc-car { border-radius: 18px; overflow: hidden; background: #0a1f19; border: 1px solid rgba(200, 221, 212, 0.18); }
+  .nc-car img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .nc-car.free img { filter: grayscale(0.7) brightness(0.7); }
+  .nc-rows div span:first-child { white-space: nowrap; }
+  .nc-car.pro { border: 1.5px solid var(--mint); background: linear-gradient(180deg, #0e2e25, #0a211b); box-shadow: 0 0 34px rgba(92, 235, 196, 0.35); transform: scale(1.04) rotate(1.5deg); }
+  .nc-lbl { margin: 0; padding: 8px 12px 6px; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: var(--faint); }
+  .pro .nc-lbl { color: var(--mint); }
+  .nc-rows { display: grid; gap: 4px; padding: 10px 12px 12px; font-size: 12px; color: var(--faint); }
+  .nc-rows b { color: var(--text); font-size: 13px; }
+  .nc-rows div { display: flex; justify-content: space-between; gap: 6px; }
+  .nc-rows div span:last-child { color: var(--text); }
+  .nc-rows .nc-lock { filter: blur(5px); font-weight: 800; }
+  .nc-pay { color: var(--mint); font-size: 17px; font-weight: 800; }
+  .nc-fit { width: max-content; max-width: 100%; margin-top: 2px; padding: 3px 8px; border-radius: 99px; background: var(--mint-soft); color: var(--mint); font-size: 11px; font-weight: 700; }
+  .nc-body { display: grid; gap: 12px; padding: 22px 22px 16px; }
+  .nc h2 { margin: 0; font-size: 29px; line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; }
+  .nc h2 span { background: linear-gradient(90deg, #5cebc4, #a8ffe6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nc ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .nc li { padding: 9px 10px; border-radius: 12px; background: var(--ground-2); border: 1px solid rgba(200, 221, 212, 0.14); color: var(--sub); font-size: 12.5px; line-height: 1.3; }
+  .nc li b { display: block; color: var(--text); font-size: 13px; }
+  .nc-btn { display: grid; place-items: center; height: 56px; border-radius: 99px; background: linear-gradient(135deg, #7bf5d4, #3fd6ac); color: var(--mint-ink); font-size: 17px; font-weight: 800; text-decoration: none; box-shadow: 0 10px 30px rgba(92, 235, 196, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+  .nc-or { margin: 0; text-align: center; color: var(--faint); font-size: var(--fs-14); }
+  .nc-or button { padding: 8px 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
+  .nc-fine { margin: 0; text-align: center; color: var(--faint); font-size: 12px; line-height: 1.4; }
+  /* Desktop: the two cars on the left, the words on the right. */
+  @media (min-width: 900px) {
+    .nc { width: min(920px, calc(100vw - 48px)); border-radius: 32px; }
+    .nc-in { grid-template-columns: 1.05fr 1fr; align-items: center; }
+    .nc-cmp { padding: 72px 12px 40px 36px; gap: 14px; }
+    .nc-rows { font-size: 14px; padding: 12px 14px 16px; gap: 6px; }
+    .nc-rows b { font-size: 15px; } .nc-pay { font-size: 21px; } .nc-fit { font-size: 12px; }
+    .nc-body { padding: 48px 40px 36px 32px; gap: 18px; }
+    .nc h2 { font-size: 42px; }
+    .nc li { font-size: 14px; padding: 12px 14px; } .nc li b { font-size: 15px; }
+  }
+</style>

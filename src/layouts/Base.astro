@@ -4,7 +4,8 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import PlusScript from "../components/PlusScript.astro";
 import MyNumbers from "../components/MyNumbers.astro";
-import { PREVIEW_BUILD } from "../site";
+import PremiumNudge from "../components/PremiumNudge.astro";
+import { PAYMENTS_LIVE, PREVIEW_BUILD } from "../site";
 
 interface Props {
   title: string;
@@ -44,5 +45,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <Footer />
     <PlusScript />
     <MyNumbers />
+    {(PAYMENTS_LIVE || PREVIEW_BUILD) && <PremiumNudge />}
   </body>
 </html>
