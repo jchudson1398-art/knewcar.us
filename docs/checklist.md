@@ -65,6 +65,7 @@ flagged along the way also goes in `docs/launch-flags.md`.
 | 49 | 40th collection: Truck Light (small and midsize pickups). With Jacob's picture. | Done 2026-12-17 (Jacob: "This looks great", "mark them done") |
 | 50 | "Collections" renamed to "Lifestyle" everywhere a visitor sees it (menu, page, home section, footer); page address is now /lifestyle. | Done 2026-12-17 (Jacob: "This looks great", "mark them done") |
 | 51 | Card backs (Premium): a line-by-line breakdown of the out-the-door price: destination, state tax, each state fee and dealer documentary fee (no "not included" line, Jacob 2026-12-17). On a short card the smallest fees fold into "Other state fees". | Waiting on Jacob 2026-12-17, on the preview only |
+| 52 | My Numbers (Premium): the first visit asks one question at a time (6 questions with a progress bar, Back / Skip / Continue, in the style of the app): state, trade-in, payment goal, down payment, credit, loan length. The My Numbers button now opens one page with every answer on it to change in place (Cancel / Save). | Waiting on Jacob 2026-12-17, on the preview only |
 
 ## Soon to do (not built; reminders so they are not forgotten)
 
