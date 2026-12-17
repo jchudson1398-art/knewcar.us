@@ -1,20 +1,45 @@
 // The lifestyle collections (Jacob approved the names and the cars, 2026-12-16). The lists are made by
-// scripts/build-collections.mjs from the catalog; this adds what a card needs: a cover photo and a count.
+// scripts/build-collections.mjs from the catalog. Membership is decided here for each configuration, never for a whole
+// model: a collection with a price or fuel-economy limit only takes the configurations that meet it (Jacob,
+// 2026-12-17: "only cars w an msrp of 25k or less are allowed in that one").
 import fs from "node:fs";
 import data from "../data/collections.json";
-import { CATALOG, carImage } from "./catalog";
+import { CATALOG, CONFIGS, id8 } from "./catalog";
+import { mpgLine, epaFor } from "./mpg";
 
-export interface Collection { slug: string; name: string; line: string; group: string; how: string; models: string[]; trims: string[]; count: number; cover: string; href: string }
+type Raw = { slug: string; name: string; line: string; group: string; how: string; models: string[]; trims: string[]; cap?: number; floor?: number; mpg?: number; evCap?: number; awd?: boolean; plug?: boolean; hybrid?: boolean };
+export interface Collection extends Raw { count: number; cover: string; href: string; ids: string[]; keys: string[] }
 const byKey = new Map(CATALOG.map((c) => [c.key, c]));
-const used = new Set<string>();
-export const COLLECTIONS: Collection[] = data.map((c) => {
-  const keys = [...new Set([...c.models, ...c.trims.map((t) => t.split("|")[0])])].filter((k) => byKey.has(k));
-  // Each card gets a different car where it can.
-  const cover = keys.find((k) => !used.has(k)) ?? keys[0];
-  // A collection with its own background picture (public/img/collections) shows that; the rest show a car for now.
+/** EPA combined MPG of a configuration, from the same line its card shows; null for electric cars and where there is none. */
+const combined = (key: string, config: (typeof CONFIGS)[number]["config"]): number | null => {
+  const m = mpgLine(key, config)?.text.match(/(\d+) combined/);
+  return m ? Number(m[1]) : null;
+};
+export const COLLECTIONS: Collection[] = (data as Raw[]).map((c) => {
+  const whole = new Set(c.models), trims = new Set(c.trims);
+  const limited = c.cap != null || c.floor != null || c.mpg != null;
+  const list = CONFIGS.filter(({ car, config }) => {
+    if (!whole.has(car.key) && !trims.has(`${car.key}|${config.trim}`)) return false;
+    // All-wheel drive only, where the drivetrain is on record (some brands do not list it; those stay in).
+    if (c.awd && config.drive && !["AWD", "4WD"].includes(config.drive)) return false;
+    const kind = epaFor(car.key, config)?.kind;
+    if (c.plug && !(kind === "plugIn" || /plug-in|phev|4xe/i.test(`${car.key} ${config.trim}`))) return false;
+    if (c.hybrid && !(car.fuel === "Hybrid" || kind === "hybrid" || kind === "plugIn" || /hybrid|i-force max|phev|plug-in/i.test(`${car.key} ${config.trim}`))) return false;
+    if (!limited) return true;
+    const price = config.msrp ?? 0;
+    if ((c.cap != null || c.floor != null) && !price) return false;          // no MSRP on record: cannot say it fits
+    if (c.floor != null && price < c.floor) return false;
+    if (c.mpg != null) {
+      const n = combined(car.key, config);
+      const ev = c.evCap != null && car.fuel === "Electric" && price > 0 && price <= c.evCap;
+      if (!ev && !(n !== null && n >= c.mpg)) return false;
+    }
+    return c.cap == null || price <= c.cap;
+  });
+  const keys = [...new Set(list.map(({ car }) => car.key))];
+  // A collection shows its own background picture (public/img/collections) when it has one.
   const own = fs.existsSync(`public/img/collections/${c.slug}.webp`);
-  if (!own) used.add(cover);
-  return { ...c, count: keys.length, cover: own ? `/img/collections/${c.slug}.webp` : carImage(byKey.get(cover)!), href: `/explore?collection=${c.slug}` };
+  return { ...c, ids: list.map(({ config }) => id8(config)), keys, count: keys.length, cover: own ? `/img/collections/${c.slug}.webp` : `/img/cars/${keys[0]}.webp`, href: `/explore?collection=${c.slug}` };
 });
 export const GROUPS = [...new Set(COLLECTIONS.map((c) => c.group))].map((g) => ({ name: g, list: COLLECTIONS.filter((c) => c.group === g) }));
 /** The four on the home page. */

@@ -1,6 +1,6 @@
 # KnewCar collections: 40 to choose from
 
-Worksheet for Jacob, 2026-12-16. Nothing here is on the website yet.
+Worksheet for Jacob, 2026-12-17. Nothing here is on the website yet.
 
 **Where it stands.** Jacob approved every collection and every "maybe" on 2026-12-16. A car can sit in more than one collection, and a shopper can pick more than one collection at a time. "By rule" means the data decides and the list updates itself when the catalog changes. "Picked" means the cars were chosen by hand, because our data does not hold that fact (seats, transmission, cargo room, horsepower, styling). "To check" is a short list of cars held back until a fact is confirmed.
 
@@ -262,11 +262,11 @@ Budget · Picked · 25 in
 
 ### 32. Vitamin D
 *Roof optional.*  
-Unconventional · By rule · 11 in
+Unconventional · By rule · 14 in
 
 **Decided by Jacob.** **How:** Every convertible, including the convertible versions of other models.
 
-**In:** BMW 4 Series · Chevrolet Corvette Grand Sport · Chevrolet Corvette Stingray · Mazda MX-5 Miata · Mercedes-Benz CLE Cabriolet · Mercedes-Benz Mercedes-AMG SL Roadster · Mercedes-Benz Mercedes-Maybach SL Roadster · BMW M4 (M4 Competition xDrive Convertible) · Jeep Wrangler · Ford Bronco · Jeep Gladiator
+**In:** BMW 4 Series (430i Convertible, 430i xDrive Convertible, M440i Convertible, M440i xDrive Convertible) · Chevrolet Corvette Grand Sport (Convertible) · Chevrolet Corvette Stingray (Convertible) · Mazda MX-5 Miata · Mercedes-Benz CLE Cabriolet · Mercedes-Benz Mercedes-AMG SL Roadster · Mercedes-Benz Mercedes-Maybach SL Roadster · BMW M4 (M4 Competition xDrive Convertible) · Jeep Wrangler · Ford Bronco · Jeep Gladiator
 
 ### 33. The Second Car
 *Sunday morning, no passengers.*  

@@ -424,9 +424,9 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     const lifePills = all<HTMLButtonElement>("[data-life]");
     const LIFE_NAMES: Record<string, string> = Object.fromEntries(lifePills.map((b) => [b.dataset.life!, b.textContent!]));
     let cols = listParam("collection", Object.keys(LIFE_NAMES));
-    // Filled when the data loads: for each collection, its whole models and its "model|trim" entries.
-    const colWhole: Record<string, Set<string>> = {}, colTrims: Record<string, Set<string>> = {}, colTrimModels: Record<string, Set<string>> = {};
-    const inCols = (t: Item) => cols.some((c) => colWhole[c]?.has(t.key) || (t.kind === "config" ? colTrims[c]?.has(`${t.key}|${t.trim}`) : colTrimModels[c]?.has(t.key)));
+    // Filled when the data loads: for each collection, the builds in it (by id8) and the models those builds belong to.
+    const colIds: Record<string, Set<string>> = {}, colModels: Record<string, Set<string>> = {};
+    const inCols = (t: Item) => cols.some((c) => (t.kind === "config" ? colIds[c]?.has(t.id8!) : colModels[c]?.has(t.key)));
     let makes = listParam("make", BRANDS);
     let types = listParam("type", BODIES);
     let fuels = [...listParam("fuel", FUEL_NAMES), ...["Electric", "Hybrid"].filter((f) => (params.get("type") ?? "").split(",").includes(f))];
@@ -449,8 +449,8 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       });
       const out: Item[] = [];
       const plugIns = new Set(d.k ?? []);
-      for (const [slug, , whole, trims] of (d.l ?? []) as [string, string, string[], string[]][]) {
-        colWhole[slug] = new Set(whole); colTrims[slug] = new Set(trims); colTrimModels[slug] = new Set(trims.map((x) => x.split("|")[0]));
+      for (const [slug, , ids] of (d.l ?? []) as [string, string, string[]][]) {
+        colIds[slug] = new Set(ids); colModels[slug] = new Set();
       }
       for (const r of d.c) {
         const car = models[Number(r[0])];
@@ -461,6 +461,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
         const fuel = car.fuel === "Hybrid available" ? (/hybrid|phev|plug-in|i-force max/i.test(trim) ? "Hybrid" : "") : car.fuel;
         const fuelName = fuel === "Electric" ? "Electric" : plugIns.has(String(r[10])) ? "Plug-in hybrid" : fuel.startsWith("Hybrid") ? "Hybrid" : "Gasoline";
         car.fuelSet.add(fuelName);
+        for (const slug in colIds) if (colIds[slug].has(String(r[10]))) colModels[slug].add(car.key);
         out.push({ kind: "config", key: car.key, make: car.make, model: car.model, year, type: car.type, fuel, fuels: [fuelName], drives: dr ? [dr] : [], price: Number(r[5]), sub,
           text: `${car.search} ${year} ${trim} ${dr} ${body}`.toLowerCase(), nameSort: `${car.make} ${car.model} ${9999 - year} ${sub}`, luck: Math.random(),
           trim, drive: dr, body, img: String(r[6]), mpgLabel: pick(d.s, r[7]), mpgText: pick(d.s, r[8]), mpgKind: Number(r[9]), id8: String(r[10]), dest: Number(r[11]) || 0, top: d.f?.["i" + r[10]], from: car.from, to: car.to, configs: car.configs,

@@ -168,6 +168,11 @@ for (const c of C) { const test = FACT[c.name];
   c.decided = true; if (!test) c.ask = ""; else c.ask = c.maybe.length ? "These stay out until I have checked each one. We do not publish a fact we have not confirmed." : ""; }
 console.log("models with no rating of any kind:", cat.filter((m) => !rated(m)).map((m) => m.key).join(" ") || "none");
 
+// A model that comes as a coupe and a convertible is in Vitamin D by its convertible trims only.
+{ const c = C.find((x) => x.name === "Vitamin D"); const open = /Convertible|Cabriolet|Roadster/i;
+  c.in = c.in.flatMap((x) => { if (x.includes(": ")) return [x]; const t = by[x].trims; const o = t.filter((y) => open.test(y.name));
+    return o.length && o.length < t.length ? o.map((y) => `${x}: ${y.name}`) : [x]; }); }
+
 // ---- Check every key, then write ----
 const bad = [];
 for (const c of C) for (const x of [...c.in, ...c.maybe]) { const key = x.split(": ")[0]; if (!by[key]) bad.push(`${c.name}: ${x}`); }
@@ -180,7 +185,14 @@ const show = (list) => { const g = new Map(); for (const x of list) { const [key
 fs.writeFileSync("docs/collections/collections.json", JSON.stringify(C, null, 1) + "\n");
 // What the website reads. "Big Value, Small Payment" is left out until Jacob picks how it should work.
 const slug = (n) => n.toLowerCase().replace(/\$/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-fs.writeFileSync("src/data/collections.json", JSON.stringify(C.filter((c) => c.how !== "your call").map((c) => ({ slug: slug(c.name), name: c.name, line: c.line, group: c.group, how: c.rule, models: c.in.filter((x) => !x.includes(": ")), trims: c.in.filter((x) => x.includes(": ")).map((x) => x.replace(": ", "|")) }))) + "\n");
+// Limits the website checks on each configuration, not on the model (Jacob 2026-12-17: "you saw the car but ignored
+// the trims... only cars w an msrp of 25k or less are allowed in that one"). cap: MSRP at or under; floor: MSRP at or
+// over; mpg: EPA combined at or over; evCap: an electric configuration also gets in at or under this MSRP.
+const LIMITS = { "Under $25K Club": { cap: 25000 }, "Campus Ready": { cap: 28000, mpg: 30 }, "The First Set of Keys": { cap: 30000 },
+  "The Daily Grind": { mpg: 35, evCap: 45000 }, "Less Time at the Pump": { mpg: 40 }, "Entry-Level Luxury": { cap: 45000 },
+  "The Career Upgrade": { cap: 50000 }, "Plugged In, Not Priced Out": { cap: 40000 }, "Small Budget, Big Adventures": { cap: 35000, awd: true },
+  "More Car for Your Money": { cap: 40000 }, "Snow Day": { cap: 60000, awd: true }, "Best of Both": { plug: true }, "Big, Not Thirsty": { hybrid: true }, "The Dream Garage": { floor: 100000 } };
+fs.writeFileSync("src/data/collections.json", JSON.stringify(C.filter((c) => c.how !== "your call").map((c) => ({ ...(LIMITS[c.name] ?? {}), slug: slug(c.name), name: c.name, line: c.line, group: c.group, how: c.rule, models: c.in.filter((x) => !x.includes(": ")), trims: c.in.filter((x) => x.includes(": ")).map((x) => x.replace(": ", "|")) }))) + "\n");
 let md = `# KnewCar collections: 40 to choose from\n\nWorksheet for Jacob, ${new Date().toISOString().slice(0, 10)}. Nothing here is on the website yet.\n\n**Where it stands.** Jacob approved every collection and every "maybe" on 2026-12-16. A car can sit in more than one collection, and a shopper can pick more than one collection at a time. "By rule" means the data decides and the list updates itself when the catalog changes. "Picked" means the cars were chosen by hand, because our data does not hold that fact (seats, transmission, cargo room, horsepower, styling). "To check" is a short list of cars held back until a fact is confirmed.\n\n`;
 let n = 0;
 for (const c of C) { n++;
