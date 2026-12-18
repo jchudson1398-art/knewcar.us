@@ -441,9 +441,12 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
       {
         const nums = await import("../../lib/numbers");
         const mine0 = getNumbers(), mpg = li.closest<HTMLElement>("ul")!.dataset.fuel === "Electric" ? null : nums.combinedMpg(li.querySelector(".rowmpg")?.textContent);
-        const g = nums.gasMonthly(mine0, mpg);
+        const table = (await import("../../data/gas-prices.json")).default as { regular: Record<string, number> };
+        const est = await import("../../lib/estimate");
+        const st = select.value in est.STATE_NAMES ? select.value : "TX", avg = table.regular[st] ?? 0;
+        const g = nums.gasMonthly(mine0, mpg, avg);
         line("gas").hidden = g === null;
-        if (g !== null) { line("gas").querySelector("dt")!.textContent = `Gas, estimated: ${mine0.miles.toLocaleString("en-US")}${mine0.miles >= 20000 ? "+" : ""} miles a year at ${mpg} MPG, $${mine0.gasPrice.toFixed(2)} a gallon`; put("gas", `$${g.toLocaleString("en-US")}/mo`); }
+        if (g !== null) { line("gas").querySelector("dt")!.textContent = `Gas, estimated, ${mine0.gasPrice > 0 ? `based off your fuel price of $${mine0.gasPrice.toFixed(2)}` : `based off the average fuel price in ${(est.STATE_NAMES as Record<string, string>)[st]} of $${avg.toFixed(2)}`} (${mine0.miles.toLocaleString("en-US")}${mine0.miles >= 20000 ? "+" : ""} miles a year at ${mpg} MPG)`; put("gas", `$${g.toLocaleString("en-US")}/mo`); }
       }
       leases ??= await (await import("../../lib/lease")).leaser();
       const lib = await import("../../lib/lease");

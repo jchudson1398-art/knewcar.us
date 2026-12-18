@@ -55,8 +55,8 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
         <p class="mn-lead">We'll add an estimate of each car's gas to its monthly payment, from your miles and its MPG.</p>
         <p class="mn-l mn-l-solo">Add gas to the monthly payment</p>
         <div class="mn-seg" role="group" aria-label="Add gas to the monthly payment"><button type="button" data-mn-gas="no" aria-pressed="true">No</button><button type="button" data-mn-gas="yes" aria-pressed="false">Yes</button></div>
-        <label data-mn-gas-price hidden><span class="mn-l">What you pay for a gallon of gas</span> <span class="mn-money"><input class="input" name="gasPrice" inputmode="decimal" autocomplete="off" placeholder="0.00" /></span></label>
-        <p class="mn-lease-say" data-mn-gas-say hidden>Type your own price: we don't guess it. Gas is left off electric and plug-in cars.</p>
+        <p class="mn-gas-basis" data-mn-gas-say hidden></p>
+        <label data-mn-gas-price hidden><span class="mn-l">Or type what you pay for a gallon (optional)</span> <span class="mn-money"><input class="input" name="gasPrice" inputmode="decimal" autocomplete="off" placeholder="" /></span></label>
       </section>
       <section data-mn-q data-mn-key="trade" class="wide">
         <h2>Have a <span class="mint">trade-in?</span></h2>
@@ -170,6 +170,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   .mn-seg button[aria-pressed="true"] { background: var(--mint-soft); color: var(--mint); }
   .mn-goal { display: grid; gap: var(--sp-12); }
   .mn-lease { display: grid; gap: var(--sp-12); }
+  .mn-gas-basis { margin: 0; font-size: var(--fs-14); line-height: 1.5; color: var(--sub); }
   .mn-lease-say { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
   .mn-goal.range { grid-template-columns: 1fr 1fr; align-items: end; }
   .mn-tour form { gap: var(--sp-12); }
@@ -211,6 +212,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
 
 <script>
   import { isPlus } from "../lib/plus";
+  import gasTable from "../data/gas-prices.json";
   import { DEFAULTS, cleanTerms, dollars, getNumbers, goalWords, hasAny, markAsked, setNumbers, wasAsked, type Numbers } from "../lib/numbers";
 
   const fab = document.querySelector<HTMLButtonElement>("[data-mn-open]")!;
@@ -305,7 +307,16 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     gasBtns.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.mnGas === "yes") === yes)));
     form.querySelector<HTMLElement>("[data-mn-gas-price]")!.hidden = !yes;
     form.querySelector<HTMLElement>("[data-mn-gas-say]")!.hidden = !yes;
+    gasSay();
   };
+  // "Based off the average fuel price in Texas of $2.94" (Jacob, 2026-12-18): the state chosen in the first question.
+  const gasSay = () => {
+    const st = f("state").value || "TX", avg = (gasTable.regular as Record<string, number>)[st] ?? 0;
+    const name = f("state").selectedOptions[0]?.textContent ?? st;
+    form.querySelector("[data-mn-gas-say]")!.textContent = `Based off the average fuel price in ${name} of $${avg.toFixed(2)} (AAA, regular). Gas is left off electric and plug-in cars.`;
+    f("gasPrice").placeholder = avg.toFixed(2);
+  };
+  f("state").addEventListener("change", () => gasSay());
   gasBtns.forEach((b) => b.addEventListener("click", () => { gasKind(b.dataset.mnGas === "yes"); if (gasOn) f("gasPrice").focus(); }));
   const price = (v: string) => { const n = Number(v.replace(/[$,\s]/g, "")); return Number.isFinite(n) && n > 0 && n < 20 ? Math.round(n * 100) / 100 : 0; };
   const load = (n: Numbers) => {
@@ -343,7 +354,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     if (on("state")) { try { localStorage.setItem("kc_state", f("state").value); } catch { /* ignore */ } }
     if (on("pay")) { n.pay = leasing ? "lease" : "finance"; n.leaseTerm = Number(f("leaseTerm").value); }
     if (on("miles")) n.miles = Number(f("miles").value);
-    if (on("gas")) { n.gasPrice = price(f("gasPrice").value); n.gas = gasOn && n.gasPrice > 0; }
+    if (on("gas")) { n.gasPrice = price(f("gasPrice").value); n.gas = gasOn; }
     if (on("trade")) { n.trade = dollars(f("trade").value); n.owed = n.trade || dollars(f("owed").value) ? dollars(f("owed").value) : 0; }
     if (on("goal")) { n.goal = dollars(f("goal").value); n.goalMin = ranged ? dollars(f("goalMin").value) : 0; }
     if (on("down")) n.down = dollars(f("down").value);

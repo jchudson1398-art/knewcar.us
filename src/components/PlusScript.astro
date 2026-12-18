@@ -5,7 +5,6 @@
   import { compared, isPlus, requirePlus, saved, toggleCompared, toggleSaved } from "../lib/plus";
   import { LEASE_ABOUT } from "../lib/lease";
   import { combinedMpg } from "../lib/numbers";
-  const GAS_ABOUT = " Gas is an estimate: your miles a year, this car's combined MPG and the price a gallon you gave. It is left off electric and plug-in cars.";
 
   const paint = () => {
     const s = isPlus() ? saved() : [];
@@ -59,7 +58,7 @@
     document.dispatchEvent(new Event("kc:lease"));
     document.querySelectorAll<HTMLElement>("[data-pay-about]").forEach((p) => {
       p.hidden = !on;
-      if (on) p.querySelector("span")!.textContent = pay!.leasing() ? `${LEASE_ABOUT} While you are leasing, cars with no lease estimate are left out; switch to Finance in My Numbers to see every car.${pay!.gasOn() ? GAS_ABOUT : ""}` : `Monthly payments are estimates: MSRP and destination, ${pay!.stateName()} state tax and fees, and your My Numbers answers, at the average rate for your credit range. "From" uses a trim's lowest-priced build.${pay!.gasOn() ? GAS_ABOUT : ""}`;
+      if (on) p.querySelector("span")!.textContent = pay!.leasing() ? `${LEASE_ABOUT} While you are leasing, cars with no lease estimate are left out; switch to Finance in My Numbers to see every car.${pay!.gasOn() ? pay!.gasAbout() : ""}` : `Monthly payments are estimates: MSRP and destination, ${pay!.stateName()} state tax and fees, and your My Numbers answers, at the average rate for your credit range. "From" uses a trim's lowest-priced build.${pay!.gasOn() ? pay!.gasAbout() : ""}`;
     });
   };
   document.addEventListener("kc:numbers", paintPay);

@@ -43,10 +43,19 @@ test("gas for a month: miles over MPG times the member's own price; nothing with
   assert.equal(gasMonthly(n, 40), 75);                       // 1,000 miles a month / 40 MPG = 25 gallons at $3
   assert.equal(gasMonthly({ ...n, miles: 15000 }, 25), 150);
   assert.equal(gasMonthly({ ...n, gas: false }, 40), null);
-  assert.equal(gasMonthly({ ...n, gasPrice: 0 }, 40), null);
+  assert.equal(gasMonthly({ ...n, gasPrice: 0 }, 40), null);                  // no price typed and no state average given
+  assert.equal(gasMonthly({ ...n, gasPrice: 0 }, 40, 2.94), 74);              // the state's average stands in: 25 gallons at $2.94
+  assert.equal(gasMonthly(n, 40, 2.94), 75);                                  // a typed price wins over the state's average
   assert.equal(gasMonthly(n, null), null);                   // electric, plug-in, or no fuel economy on file
   assert.deepEqual([clean({ gas: true, gasPrice: 3.456 }).gas, clean({ gas: true, gasPrice: 3.456 }).gasPrice], [true, 3.46]);
   assert.deepEqual([clean({ gas: "yes", gasPrice: 99 }).gas, clean({ gas: "yes", gasPrice: 99 }).gasPrice], [false, 0]);
+});
+
+test("the state gas prices: all 50 states and DC, in dollars and cents, with the day AAA gave them", () => {
+  const g = JSON.parse(readFileSync(new URL("../src/data/gas-prices.json", import.meta.url), "utf8"));
+  assert.equal(Object.keys(g.regular).length, 51);
+  assert.match(g.asOf, /^20\d\d-\d\d-\d\d$/);
+  for (const [st, price] of Object.entries(g.regular)) { assert.match(st, /^[A-Z]{2}$/); assert.ok((price as number) > 1.5 && (price as number) < 9, st); assert.equal(Math.round((price as number) * 100) / 100, price); }
 });
 
 test("the combined MPG is read from a card's fuel-economy text; MPGe and missing figures give none", () => {

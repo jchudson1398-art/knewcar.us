@@ -56,17 +56,27 @@ export async function payer() {
   const rules = (await import("../data/state-rules.json")).default;
   const data = { ...(stateRates as any), rules };
   const leases = await leaser();
+  const gasTable = (await import("../data/gas-prices.json")).default as { asOf: string; regular: Record<string, number> };
+  /** The price a gallon the gas estimate uses, and where it came from, in the words Jacob asked for. */
+  const gasBasis = () => {
+    const n = getNumbers(), st = myState() in lib.STATE_NAMES ? myState() : "TX";
+    const avg = gasTable.regular[st] ?? 0;
+    return n.gasPrice > 0 ? { price: n.gasPrice, words: `based off your fuel price of $${n.gasPrice.toFixed(2)}` }
+      : { price: avg, words: `based off the average fuel price in ${lib.STATE_NAMES[st]} of $${avg.toFixed(2)}` };
+  };
   const usd = (cents: number) => `$${Math.round(cents / 100).toLocaleString("en-US")}`;
   return {
     stateName: () => lib.STATE_NAMES[myState()] ?? lib.STATE_NAMES.TX,
     /** The estimated monthly payment in dollars for a car, for the payment search on Explore. null without an MSRP. */
     leasing: () => getNumbers().pay === "lease",
     /** True when the member asked for gas in the budget and gave a price. */
-    gasOn: () => { const n = getNumbers(); return n.gas && n.gasPrice > 0; },
+    gasOn: () => getNumbers().gas && gasBasis().price > 0,
+    /** The gas small print for a page: what the estimate is based off, and what it is left off. */
+    gasAbout: () => ` Gas is an estimate ${gasBasis().words}${getNumbers().gasPrice > 0 ? "" : ` (AAA, regular, ${new Date(gasTable.asOf + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })})`}, your miles a year and each car's combined MPG. It is left off electric and plug-in cars.`,
     /** `id8` names the card, so a member who is leasing gets the lease estimate (null when the car has none). */
     monthly(car: PayCar, id8?: string | null): number | null {
       const mine = getNumbers();
-      const gas = gasMonthly(mine, car.electric ? null : car.mpg) ?? 0;
+      const gas = gasMonthly(mine, car.electric ? null : car.mpg, gasBasis().price) ?? 0;
       if (mine.pay === "lease") { const l = leases.of(id8, mine); return l ? l.monthly + gas : null; }
       if (!car.price) return null;
       const state = myState() in lib.STATE_NAMES ? myState() : "TX";
@@ -85,8 +95,9 @@ export async function payer() {
       const lp = leases.of(id8, mine);
       // Gas (Jacob, 2026-12-18), when the member asked for it and this car has a combined MPG: added to the monthly
       // figure on the front, counted in "fits my payment", and spelled out on the back.
-      const gasAmt = gasMonthly(mine, car.electric ? null : car.mpg);
-      const gas = gasAmt === null ? "" : `Gas est. $${gasAmt.toLocaleString("en-US")}/mo: ${mine.miles.toLocaleString("en-US")}${mine.miles >= 20000 ? "+" : ""} mi/yr at ${car.mpg} MPG, $${mine.gasPrice.toFixed(2)} a gallon`;
+      const basis = gasBasis();
+      const gasAmt = gasMonthly(mine, car.electric ? null : car.mpg, basis.price);
+      const gas = gasAmt === null ? "" : `Gas est. $${gasAmt.toLocaleString("en-US")}/mo, ${basis.words} (${mine.miles.toLocaleString("en-US")}${mine.miles >= 20000 ? "+" : ""} mi/yr at ${car.mpg} MPG)`;
       const g = gasAmt ?? 0, withGas = gasAmt === null ? "" : " with gas";
       const lease = lp ? `Lease est. ${leaseLong(lp)}${lp.dealer ? " (a dealer's in-stock car)" : ""}` : NO_LEASE;
       const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;

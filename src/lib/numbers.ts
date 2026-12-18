@@ -27,7 +27,7 @@ export interface Numbers {
   miles: number;
   /** Add an estimate of gas to the monthly figure (Jacob, 2026-12-18: "gas mileage computed with their monthly budget"). */
   gas: boolean;
-  /** What the member pays for a gallon of gas, in dollars. 0 when not given: then no gas is figured, whatever `gas` says. */
+  /** The member's own price for a gallon of gas, in dollars. 0 when not given: then their state's average is used (src/data/gas-prices.json). */
   gasPrice: number;
 }
 
@@ -36,11 +36,14 @@ export const MILES = [7500, 10000, 12000, 15000, 20000];
 
 /**
  * Gas for a month, in whole dollars: the miles driven in a month, over the car's combined MPG, times the price a
- * gallon the member gave. null when gas was not asked for, no price was given, or the car has no MPG figure to use
+ * gallon: the member's own when they typed one, otherwise the average for their state (Jacob, 2026-12-18:
+ * "based off the average fuel price in Texas of $x.XX"). null when gas was not asked for, or the car has no MPG figure to use
  * (an electric or plug-in car, or one with no fuel economy on file).
  */
-export const gasMonthly = (n: Numbers, mpg: number | null | undefined): number | null =>
-  n.gas && n.gasPrice > 0 && mpg && mpg > 0 ? Math.round((n.miles / 12 / mpg) * n.gasPrice) : null;
+export const gasMonthly = (n: Numbers, mpg: number | null | undefined, statePrice = 0): number | null => {
+  const price = n.gasPrice > 0 ? n.gasPrice : statePrice;
+  return n.gas && price > 0 && mpg && mpg > 0 ? Math.round((n.miles / 12 / mpg) * price) : null;
+};
 /** The combined MPG in a card's fuel-economy text ("47 city / 45 hwy / 46 combined MPG"). null for an electric or plug-in car, a figure given as a range ("11–13 MPG"), or no figure. */
 export const combinedMpg = (text: string | null | undefined): number | null => {
   // A plug-in hybrid's text ("34 mi electric, then ... 25 combined MPG") is left out: how much gas it burns depends on charging.
