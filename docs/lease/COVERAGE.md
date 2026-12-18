@@ -19,7 +19,7 @@ Made by `scripts/build-lease.py` from a read-only export of the catalog. 2,384 c
 | Hyundai | 168 | 103 | 65 | 0 |
 | Jeep | 159 | 147 | 12 | 0 |
 | Kia | 162 | 99 | 15 | 48 |
-| Lexus | 139 | 0 | 0 | 139 |
+| Lexus | 139 | 66 | 0 | 73 |
 | Lincoln | 17 | 16 | 1 | 0 |
 | Mazda | 75 | 53 | 22 | 0 |
 | Mercedes-Benz | 123 | 0 | 0 | 123 |
@@ -29,7 +29,7 @@ Made by `scripts/build-lease.py` from a read-only export of the catalog. 2,384 c
 | Tesla | 22 | 8 | 14 | 0 |
 | Toyota | 314 | 313 | 1 | 0 |
 | Volkswagen | 57 | 37 | 20 | 0 |
-| **All** | **2,384** | **1,614** | **458** | **312** |
+| **All** | **2,384** | **1,680** | **458** | **246** |
 
 "Tried, no quote" is what the catalog recorded when the manufacturer's calculator gave nothing for that exact car (or the car could not be matched to it). The reason for each is in `lease-list.csv`.
 
