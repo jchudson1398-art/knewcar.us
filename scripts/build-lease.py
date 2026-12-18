@@ -24,6 +24,7 @@ quotes = collections.defaultdict(dict)     # id -> {(term, miles): quote}
 no_quote = collections.defaultdict(set)
 deal = set()
 RANK = {"B": 2, "C": 1}
+shown_msrp = {}   # config id -> the MSRP the quote's own page showed (for a dealer's in-stock car, that car's price)
 
 def put(cid, term, miles, monthly, src, date, status, due=None, down=None):
     if not monthly or not term: return
@@ -36,7 +37,9 @@ def put(cid, term, miles, monthly, src, date, status, due=None, down=None):
 
 for line in (ROOT / "scripts/lease-export.txt").read_text().splitlines():
     f = line.split("|")
-    if f[0] == "B": put(f[1], f[2], f[3], f[4], "B", f[10], f[11], f[5], f[7])
+    if f[0] == "B":
+        put(f[1], f[2], f[3], f[4], "B", f[10], f[11], f[5], f[7])
+        if f[8]: shown_msrp[f[1]] = round(float(f[8]))
     elif f[0] == "C":
         put(f[1], f[2], f[3], f[4], "C", f[7], f[8])
         put(f[1], f[2], f[5], f[6], "C", f[7], f[8])
@@ -89,7 +92,10 @@ for k, v in out.items():
     if v["best"] not in qs: qs.append(v["best"])
     lite[k] = [[q["term"], q["miles"] or 0, round(q["monthly"]), round(q.get("due") or 0)] for q in sorted(qs, key=lambda q: (q["term"], q["miles"] or 0))]
 (ROOT / "src/data/lease-lite.json").write_text(json.dumps({"asOf": max(v["best"]["date"] for v in out.values())[:7],
-    "dealer": sorted(k for k in lite if makes.get(k) == "Lexus"), "q": lite}, separators=(",", ":")))
+    "dealer": sorted(k for k in lite if makes.get(k) == "Lexus"),
+    # For a dealer-read figure, the price of the car it was read from (MSRP + delivery), so the share-of-price bar is honest.
+    "m": {k: shown_msrp[c] for k, c in ((c["id"][:8], c["id"]) for c in cards) if k in lite and makes.get(k) == "Lexus" and c in shown_msrp},
+    "q": lite}, separators=(",", ":")))
 d = ROOT / "docs/lease"; d.mkdir(parents=True, exist_ok=True)
 with open(d / "lease-list.csv", "w", newline="") as fh:
     w = csv.writer(fh)

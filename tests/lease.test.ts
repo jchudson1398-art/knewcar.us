@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { leaseLong, leaseText, pick, type Quote } from "../src/lib/lease.ts";
+import { leaseLong, leaseText, pick, share, type Quote } from "../src/lib/lease.ts";
 import { DEFAULTS, clean } from "../src/lib/numbers.ts";
 
 const q: Quote[] = [[24, 10000, 724, 3929], [24, 12000, 741, 0], [36, 10000, 581, 3786], [36, 12000, 592, 0], [36, 15000, 614, 0], [39, 10000, 676, 0]];
@@ -25,7 +25,7 @@ test("a car with no quotes has no lease figure at all", () => {
 });
 
 test("the words show the quote's own length and mileage", () => {
-  const p = { term: 36, miles: 10000, monthly: 1581, due: 3786, dealer: false, exact: true };
+  const p = { term: 36, miles: 10000, monthly: 1581, due: 3786, dealer: false, exact: true, carPrice: null };
   assert.equal(leaseText(p), "Lease est. $1,581/mo · 36 mo · 10,000 mi/yr");
   assert.equal(leaseLong(p), "$1,581/mo for 36 months, 10,000 miles a year, $3,786 due at signing");
   assert.equal(leaseLong({ ...p, due: null }), "$1,581/mo for 36 months, 10,000 miles a year");
@@ -44,4 +44,15 @@ test("the data the pages load: every card has at least one quote, each a whole-d
   assert.ok(ids.length > 1500);
   for (const id of ids) { assert.ok(d.q[id].length >= 1); for (const x of d.q[id]) { assert.equal(x.length, 4); assert.ok(Number.isInteger(x[2]) && x[2] > 50 && x[2] < 10000, id); } }
   for (const id of d.dealer) assert.ok(d.q[id], id);
+});
+
+test("the share of the car's price a lease costs: every payment plus what is due at signing, over the price", () => {
+  const p = { term: 36, miles: 10000, monthly: 500, due: 2000, dealer: false, exact: true, carPrice: null };
+  assert.deepEqual(share(p, 40000), { paid: 20000, price: 40000, pct: 50, withDue: true });
+  assert.deepEqual(share({ ...p, due: null }, 40000), { paid: 18000, price: 40000, pct: 45, withDue: false });
+  // A dealer-read figure is compared with that car's own price, never the base version's.
+  assert.equal(share({ ...p, dealer: true, carPrice: 50000 }, 40000)!.pct, 40);
+  // No price to compare with, or a sum over the whole price: no bar at all.
+  assert.equal(share(p, 0), null);
+  assert.equal(share({ ...p, monthly: 2000 }, 40000), null);
 });

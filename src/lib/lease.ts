@@ -9,7 +9,24 @@ import type { Numbers } from "./numbers";
 
 /** One quote: [months, miles a year, monthly payment in dollars, due at signing in dollars or 0 when not recorded]. */
 export type Quote = [number, number, number, number];
-export interface LeasePick { term: number; miles: number; monthly: number; due: number | null; dealer: boolean; exact: boolean }
+export interface LeasePick { term: number; miles: number; monthly: number; due: number | null; dealer: boolean; exact: boolean; /** For a dealer-read figure: the price of the car it was read from, in dollars. */ carPrice: number | null }
+/** What the lease costs against the car's price (Jacob, 2026-12-18: a filled bar on the back of the card, as in the app). */
+export interface LeaseShare { paid: number; price: number; pct: number; withDue: boolean }
+
+/**
+ * The share of the car's price a member pays over the lease: every monthly payment, plus the amount due at signing
+ * when the quote states one, over the price (MSRP + destination; for a dealer-read figure, that car's own price).
+ * Plain arithmetic on the quote's own figures. It is NOT the residual value: the payments also carry the lender's
+ * charges, so the part not paid for is somewhat less than what the car is expected to be worth at the end.
+ * null when there is no price to compare with or the sum is not believable (over 100%).
+ */
+export function share(p: LeasePick, price: number): LeaseShare | null {
+  const base = p.carPrice ?? price;
+  if (!base) return null;
+  const paid = p.monthly * p.term + (p.due ?? 0);
+  const pct = Math.round((paid / base) * 100);
+  return pct > 0 && pct < 100 ? { paid, price: base, pct, withDue: !!p.due } : null;
+}
 
 export const LEASE_TERMS = [24, 36, 48];
 export const LEASE_MILES = [10000, 12000, 15000];
@@ -36,13 +53,13 @@ export const LEASE_ABOUT = "Lease payments are estimates read from each manufact
 
 /** Loads the quotes once, then answers for any card by the first 8 characters of its catalog id. */
 export async function leaser() {
-  const data = (await import("../data/lease-lite.json")).default as unknown as { asOf: string; dealer: string[]; q: Record<string, Quote[]> };
+  const data = (await import("../data/lease-lite.json")).default as unknown as { asOf: string; dealer: string[]; m: Record<string, number>; q: Record<string, Quote[]> };
   const dealers = new Set(data.dealer);
   return {
     asOf: data.asOf,
     of(id8: string | null | undefined, n: Pick<Numbers, "leaseTerm" | "miles">): LeasePick | null {
       const q = id8 ? pick(data.q[id8], n.leaseTerm, n.miles) : null;
-      return q ? { term: q[0], miles: q[1], monthly: q[2], due: q[3] || null, dealer: dealers.has(id8!), exact: q[0] === n.leaseTerm && q[1] === n.miles } : null;
+      return q ? { term: q[0], miles: q[1], monthly: q[2], due: q[3] || null, dealer: dealers.has(id8!), exact: q[0] === n.leaseTerm && q[1] === n.miles, carPrice: data.m?.[id8!] ?? null } : null;
     },
   };
 }

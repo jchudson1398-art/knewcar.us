@@ -72,7 +72,12 @@ const facts: [string, string][] = config
       </div>
       <dl>{facts.map(([k, v]) => <div class={k.startsWith("All ") ? "all" : undefined}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <dl class="b-rows" data-otd-rows hidden></dl>
-      <p class="b-lease" data-lease hidden></p>
+      <div class="b-lease" data-lease hidden>
+        <p class="b-lease-top"><span>Lease est.</span><b data-lease-amt></b><small data-lease-label></small></p>
+        <div class="b-bar" data-lease-bar role="img" hidden><i></i></div>
+        <p class="b-bar-say" data-lease-say hidden></p>
+      </div>
+      <p class="b-lease-none" data-lease-none hidden>Lease info not available</p>
       <p class="b-otd" data-otd hidden><span>Out the door</span><b data-otd-amt></b><small data-otd-label></small></p>
       <p class="b-note">MSRP excludes destination.{config && (mpgKind(car.key, config) === 1 ? " EPA fuel economy for this build." : mpgKind(car.key, config) === 2 ? " Est. = estimated: the least efficient EPA version of this model, or owner figures where the EPA does not rate it." : "")}</p>
       <div class="b-actions">
@@ -117,6 +122,12 @@ const facts: [string, string][] = config
           other.lastElementChild!.textContent = `$${Math.round(sum / 100).toLocaleString("en-US")}`;
         }
       }
+      // With the lease block on the card (Jacob, 2026-12-18: the lease payment and its bar are what a member looks
+      // for), whatever still does not fit steps aside in this order: the fine print, the fee breakdown (the model
+      // page lists every fee), the bar's sentence. The lease payment, the bar and the out-the-door price stay.
+      const aside = [".b-note", ".b-rows", ".b-bar-say"].map((q) => back.querySelector<HTMLElement>(q));
+      aside.forEach((el) => { if (el) el.style.display = ""; });
+      for (const el of aside) { if (back.scrollHeight <= back.clientHeight + 1) break; if (el) el.style.display = "none"; }
     }
     (on ? back.querySelector<HTMLElement>(".b-this") : front.querySelector<HTMLElement>("[data-flip]"))?.focus({ preventScroll: true });
   };
@@ -194,9 +205,18 @@ const facts: [string, string][] = config
   .pay.over { color: var(--warn); }
   /* "Lease info not available" (Jacob, 2026-12-18): small and quiet. */
   .pay.none { font-size: var(--fs-12); font-weight: var(--fw-body); color: var(--faint); }
-  .b-lease { margin: 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-12); line-height: 1.4; color: var(--sub); }
-  .b-lease[hidden] { display: none; }
-  .b-lease.none { color: var(--faint); }
+  /* The lease on the back (Jacob, 2026-12-18): as large as the out-the-door price and straight above it, with a bar
+     showing how much of the car's price the lease costs. */
+  .b-lease { display: grid; gap: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .b-lease[hidden], .b-lease-none[hidden], .b-bar[hidden], .b-bar-say[hidden] { display: none; }
+  .b-lease-top { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--sp-8); font-size: var(--fs-14); line-height: 1.25; }
+  .b-lease-top span { white-space: nowrap; }
+  .b-lease-top b { font-size: var(--fs-18); font-weight: var(--fw-head); color: var(--mint); white-space: nowrap; }
+  .b-lease-top small { flex-basis: 100%; font-size: var(--fs-12); color: var(--faint); text-align: right; }
+  .b-bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .b-bar i { display: block; height: 100%; width: var(--pct, 0%); border-radius: 99px; background: var(--mint); }
+  .b-bar-say { margin: 0; font-size: var(--fs-12); line-height: 1.35; color: var(--sub); }
+  .b-lease-none { margin: 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-12); color: var(--faint); }
   .price { margin: 0; min-width: 0; font-size: var(--fs-18); line-height: 1.25; font-weight: var(--fw-head); letter-spacing: -0.01em; }
   .price .amt { white-space: nowrap; }
   .price .unit { font-size: var(--fs-12); font-weight: var(--fw-body); letter-spacing: 0; color: var(--faint); white-space: nowrap; }

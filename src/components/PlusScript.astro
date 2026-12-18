@@ -47,8 +47,7 @@
       const line = on ? pay!.line({ price: Number(t.dataset.price), dest: Number(t.dataset.dest), type: t.dataset.type ?? "", electric: t.dataset.fuel === "Electric" }, t.dataset.from === "1", t.querySelector<HTMLElement>("[data-save]")?.dataset.save) : null;
       el.hidden = !line; el.textContent = line?.text ?? "";
       el.classList.toggle("fits", line?.fits === true); el.classList.toggle("over", line?.fits === false); el.classList.toggle("none", !!line?.none);
-      const ls = t.querySelector<HTMLElement>("[data-lease]");
-      if (ls) { ls.hidden = !line; ls.textContent = line?.lease ?? ""; ls.classList.toggle("none", !!line && !line.lease.startsWith("Lease est.")); }
+      (await import("../lib/card-pay")).paintLease(t, line);
       const otd = t.querySelector<HTMLElement>("[data-otd]");
       (await import("../lib/card-pay")).paintRows(t.querySelector<HTMLElement>("[data-otd-rows]"), line?.rows);
       if (otd) { otd.hidden = !line?.otd; otd.querySelector("[data-otd-amt]")!.textContent = line?.otd ?? ""; otd.querySelector("[data-otd-label]")!.textContent = `Estimate with ${pay?.stateName() ?? ""} tax and fees`; }

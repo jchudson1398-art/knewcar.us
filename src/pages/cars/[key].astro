@@ -143,11 +143,13 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
                 <div class="total" data-line="financed" hidden><dt>Left to finance</dt><dd></dd></div>
                 <div data-line="pay"><dt>Est. monthly payment</dt><dd></dd></div>
                 {[1, 2, 3, 4].map(() => <div data-line-more hidden><dt></dt><dd></dd></div>)}
-                <div data-line="lease" hidden><dt>Est. lease payment</dt><dd></dd></div>
+                <div class="total" data-line="lease" hidden><dt>Est. lease payment</dt><dd></dd></div>
                 <div data-line="leasedue" hidden><dt>Lease: due at signing</dt><dd></dd></div>
               </dl>
               <p class="cb-goal" data-goal hidden></p>
               <p class="cb-note" data-note></p>
+              <div class="cb-bar" data-lease-bar role="img" hidden><i></i></div>
+              <p class="cb-bar-say" data-lease-say hidden></p>
               <p class="cb-note" data-lease-note hidden></p>
               {buildsOf(c).length > 1 && (
                 <details class="cb-builds">
@@ -299,6 +301,10 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
   .cback dl div[hidden], .cb-goal[hidden] { display: none; }
   .cb-goal { margin: 0; padding: var(--sp-8) var(--sp-12); border-radius: var(--r-8); font-size: var(--fs-14); line-height: 1.4; font-weight: var(--fw-label); background: var(--mint-soft); color: var(--mint); }
   .cb-goal.over { background: var(--warn-soft); color: var(--warn); }
+  .cb-bar { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .cb-bar i { display: block; height: 100%; width: var(--pct, 0%); border-radius: 99px; background: var(--mint); }
+  .cb-bar[hidden], .cb-bar-say[hidden] { display: none; }
+  .cb-bar-say { margin: 0; font-size: var(--fs-14); color: var(--sub); }
   .cb-note :global(button) { padding: 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
   .cb-builds summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--mint); }
   .cb-builds dt small { color: var(--faint); font-size: var(--fs-12); }
@@ -415,7 +421,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     const line = (name: string) => li.querySelector<HTMLElement>(`[data-line="${name}"]`)!;
     const goal = li.querySelector<HTMLElement>("[data-goal]")!;
     for (const name of ["trade", "down", "financed", "lease", "leasedue"]) line(name).hidden = true;
-    li.querySelector<HTMLElement>("[data-lease-note]")!.hidden = true;
+    for (const q of ["[data-lease-note]", "[data-lease-bar]", "[data-lease-say]"]) li.querySelector<HTMLElement>(q)!.hidden = true;
     const moreRows = [...li.querySelectorAll<HTMLElement>("[data-line-more]")];
     moreRows.forEach((r) => { r.hidden = true; });
     line("pay").querySelector("dt")!.textContent = "Est. monthly payment";
@@ -440,6 +446,10 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
       put("lease", lp ? `$${lp.monthly.toLocaleString("en-US")}/mo` : lib.NO_LEASE, !lp);
       due.hidden = !lp?.due;
       if (lp?.due) put("leasedue", `$${lp.due.toLocaleString("en-US")}`);
+      const sh = lp ? lib.share(lp, msrp + dest) : null;
+      const bar = li.querySelector<HTMLElement>("[data-lease-bar]")!, say = li.querySelector<HTMLElement>("[data-lease-say]")!;
+      bar.hidden = say.hidden = !sh;
+      if (sh) { say.textContent = `You pay about $${sh.paid.toLocaleString("en-US")} over the lease: ${sh.pct}% of ${lp!.dealer ? "that car's" : "the car's"} $${sh.price.toLocaleString("en-US")} price.`; bar.style.setProperty("--pct", `${sh.pct}%`); bar.setAttribute("aria-label", say.textContent); }
       ln.hidden = !lp;
       ln.textContent = lp ? `${lp.dealer ? "The lease figure is an estimate read from one in-stock car at a Texas Lexus dealer, at the dealer's advertised price with that car's options." : "The lease figure is an estimate read from the manufacturer's lease calculator for Austin, Texas."} Tax is not included, and your down payment, trade-in and credit are not applied to it.${lp.exact ? "" : ` The nearest quote to the ${mineL.leaseTerm} months and ${mineL.miles.toLocaleString("en-US")} miles a year you chose is shown.`}` : "";
     }
