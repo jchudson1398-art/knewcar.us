@@ -451,6 +451,8 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
       leases ??= await (await import("../../lib/lease")).leaser();
       const lib = await import("../../lib/lease");
       const mineL = getNumbers();
+      // Shown only to a member who chose Lease (Jacob, 2026-12-18), as on the back of a card.
+      if (mineL.pay !== "lease") { /* the lease rows stay hidden */ } else {
       const lp = leases.of(li.querySelector<HTMLElement>("[data-save]")?.dataset.save, mineL);
       const row = line("lease"), due = line("leasedue"), ln = li.querySelector<HTMLElement>("[data-lease-note]")!;
       row.hidden = false;
@@ -464,6 +466,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
       if (sh) { say.textContent = `You pay about $${sh.paid.toLocaleString("en-US")} over the lease: ${sh.pct}% of ${lp!.dealer ? "that car's" : "the car's"} $${sh.price.toLocaleString("en-US")} price.`; bar.style.setProperty("--pct", `${sh.pct}%`); bar.setAttribute("aria-label", say.textContent); }
       ln.hidden = !lp;
       ln.textContent = lp ? `${lp.dealer ? "The lease figure is an estimate read from one in-stock car at a Texas Lexus dealer, at the dealer's advertised price with that car's options." : "The lease figure is an estimate read from the manufacturer's lease calculator for Austin, Texas."} Tax is not included, and your down payment, trade-in and credit are not applied to it.${lp.exact ? "" : ` The nearest quote to the ${mineL.leaseTerm} months and ${mineL.miles.toLocaleString("en-US")} miles a year you chose is shown.`}` : "";
+      }
     }
     if (!msrp) {
       for (const name of ["tax", "fees", "total", "pay"]) put(name, "No estimate", true);
