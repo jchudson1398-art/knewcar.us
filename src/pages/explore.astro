@@ -512,7 +512,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     const paintAllPay = async () => {
       if (isPlus()) pay ??= await payer();
       payNote.hidden = !(pay && isPlus());
-      if (pay) set(payNote.querySelector("[data-pay-note-text]"), pay.leasing() ? LEASE_ABOUT : `Monthly payments are estimates: MSRP and destination, ${pay.stateName()} state tax and fees, and your My Numbers answers, at the average rate for your credit range. "From" uses a trim's lowest-priced build.`);
+      if (pay) set(payNote.querySelector("[data-pay-note-text]"), pay.leasing() ? `${LEASE_ABOUT} While you are leasing, cars with no lease estimate are left out; switch to Finance in My Numbers to see every car.` : `Monthly payments are estimates: MSRP and destination, ${pay.stateName()} state tax and fees, and your My Numbers answers, at the average rate for your credit range. "From" uses a trim's lowest-priced build.`);
       grid.querySelectorAll<HTMLElement>("[data-tile]").forEach(paintPay);
     };
     const payOf = new WeakMap<Item, number | null>();       // each card's estimated payment, worked out once per set of answers
@@ -538,7 +538,8 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       if (canGoal() && goalKey() !== lastGoal) { setGoalOff(false); sort = "goal"; }
       lastGoal = goalKey();
       paintSort();
-      if (pmin || pmax || sort === "goal" || was === "goal") apply(false);
+      // Switching between finance and lease changes which cars are listed, so the list is always worked out again.
+      void was; apply(false);
     };
     document.addEventListener("kc:numbers", again);
     document.addEventListener("kc:plus", again);
@@ -620,6 +621,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     }
 
     const byPay = () => (pmin || pmax) && !!pay && isPlus();
+    const leasing = () => !!pay && isPlus() && pay.leasing();
     function apply(updateUrl = true) {
       // "trucks" should find "truck": drop a trailing s from each word before matching.
       const words = query.toLowerCase().split(/\s+/).filter(Boolean).map((w) => (w.length > 3 ? w.replace(/s$/, "") : w));
@@ -628,6 +630,9 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       list = items.filter((t) => {
         let rest = t.kind === kind && (!cols.length || inCols(t)) && (!makes.length || makes.includes(t.make)) && (!types.length || types.includes(t.type)) && (!fuels.length || t.fuels.some((f) => fuels.includes(f)))
           && words.every((w) => t.text.includes(w)) && (!max || (t.price > 0 && t.price <= max)) && (!min || t.price >= min);
+        // A member who is leasing sees only the cars that have a lease estimate (Jacob, 2026-12-18: "not show them
+        // when someone clicks leases"). Model cards are left alone: the model's page says which versions have one.
+        if (rest && leasing() && t.kind === "config") rest = monthly(t) !== null;
         if (rest && byPay()) { const m = monthly(t); rest = m !== null && (!pmin || m >= pmin) && (!pmax || m <= pmax); }
         if (rest && drive && t.drives.length === 0) unlisted++;
         return rest && (!drive || t.drives.includes(drive));
@@ -819,7 +824,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     root.querySelector<HTMLButtonElement>("[data-more]")!.addEventListener("click", () => draw());
     new IntersectionObserver((seen) => { if (seen.some((e) => e.isIntersecting) && drawn < list.length) draw(); }, { rootMargin: "600px" }).observe(moreRow);
 
-    fetch("/explore-data.json").then((r) => r.json()).then((d: Data) => { load(d); apply(false); paintAllPay().then(() => { budgetMode(mode); paintSort(); if (pmin || pmax || sort === "goal") apply(false); }); })
+    fetch("/explore-data.json").then((r) => r.json()).then((d: Data) => { load(d); apply(false); paintAllPay().then(() => { budgetMode(mode); paintSort(); if (pmin || pmax || sort === "goal" || leasing()) apply(false); }); })
       .catch(() => { count.textContent = "The cars could not be loaded. Reload the page, or use the list of models below."; });
   }
 </script>

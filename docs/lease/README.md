@@ -53,3 +53,10 @@ of a lease figure. It never shows a made-up or borrowed number. In `src/data/lea
   figure out. `src/lib/card-pay.ts` puts it on the cards; the model page fills its own rows.
 - Wording rule: the website says "offer" nowhere, so a figure that includes one says "a manufacturer discount the
   calculator applied" in the fine print (`LEASE_ABOUT`).
+
+## Leasing leaves out cars with no lease estimate (Jacob, 2026-12-18)
+
+"lets leave those out and either not show them when someone clicks leases for those specific onces". So while a
+member's My Numbers says Lease, Explore and Home list only the configuration cards that have a lease estimate. The
+"Lease info not available" note is what a member who is financing sees on the back of such a card, and what the model
+page shows. No more Lexus dealers are to be read (the four whose sites need a separate reader are left out).

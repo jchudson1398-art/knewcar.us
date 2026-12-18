@@ -49,7 +49,7 @@ export const leaseText = (p: LeasePick) => `Lease est. ${usd(p.monthly)}/mo · $
 /** The longer wording for the back of a card and the model page. */
 export const leaseLong = (p: LeasePick) => `${usd(p.monthly)}/mo for ${p.term} months, ${p.miles.toLocaleString("en-US")} miles a year${p.due ? `, ${usd(p.due)} due at signing` : ""}`;
 /** Where the figures come from and what they leave out, for a page's fine print. */
-export const LEASE_ABOUT = "Lease payments are estimates read from each manufacturer's lease calculator for Austin, Texas (Lexus: one in-stock car at a Texas dealer, so its options are in the price). Tax is not included, and your down payment, trade-in and credit are not applied. Some include a manufacturer discount the calculator applied. A car with no figure says so.";
+export const LEASE_ABOUT = "Lease payments are estimates read from each manufacturer's lease calculator for Austin, Texas (Lexus: one in-stock car at a Texas dealer, so its options are in the price). Tax is not included, and your down payment, trade-in and credit are not applied. Some include a manufacturer discount the calculator applied.";
 
 /** Loads the quotes once, then answers for any card by the first 8 characters of its catalog id. */
 export async function leaser() {

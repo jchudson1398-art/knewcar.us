@@ -48,13 +48,16 @@
       el.hidden = !line; el.textContent = line?.text ?? "";
       el.classList.toggle("fits", line?.fits === true); el.classList.toggle("over", line?.fits === false); el.classList.toggle("none", !!line?.none);
       (await import("../lib/card-pay")).paintLease(t, line);
+      // Leasing, and this car has no lease estimate: the page leaves it out (Jacob, 2026-12-18).
+      if (on && pay!.leasing() && line?.none) t.dataset.nolease = "1"; else delete t.dataset.nolease;
       const otd = t.querySelector<HTMLElement>("[data-otd]");
       (await import("../lib/card-pay")).paintRows(t.querySelector<HTMLElement>("[data-otd-rows]"), line?.rows);
       if (otd) { otd.hidden = !line?.otd; otd.querySelector("[data-otd-amt]")!.textContent = line?.otd ?? ""; otd.querySelector("[data-otd-label]")!.textContent = `Estimate with ${pay?.stateName() ?? ""} tax and fees`; }
     }
+    document.dispatchEvent(new Event("kc:lease"));
     document.querySelectorAll<HTMLElement>("[data-pay-about]").forEach((p) => {
       p.hidden = !on;
-      if (on) p.querySelector("span")!.textContent = pay!.leasing() ? LEASE_ABOUT : `Monthly payments are estimates: MSRP and destination, ${pay!.stateName()} state tax and fees, and your My Numbers answers, at the average rate for your credit range. "From" uses a trim's lowest-priced build.`;
+      if (on) p.querySelector("span")!.textContent = pay!.leasing() ? `${LEASE_ABOUT} While you are leasing, cars with no lease estimate are left out; switch to Finance in My Numbers to see every car.` : `Monthly payments are estimates: MSRP and destination, ${pay!.stateName()} state tax and fees, and your My Numbers answers, at the average rate for your credit range. "From" uses a trim's lowest-priced build.`;
     });
   };
   document.addEventListener("kc:numbers", paintPay);

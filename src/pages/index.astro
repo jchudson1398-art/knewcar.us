@@ -393,11 +393,13 @@ const steps = [
     }
     const draw = () => {
       const shown = perPage() * rows;
-      for (const [k, list] of Object.entries(pools)) list.forEach((t, i) => (t.hidden = k !== kind || i >= shown));
-      more.hidden = shown >= pools[kind].length;
+      // A card marked data-nolease (a member who is leasing, a car with no lease estimate) is left out and not counted.
+      for (const [k, list] of Object.entries(pools)) { let n = 0; list.forEach((t) => { const out = t.dataset.nolease === "1"; t.hidden = k !== kind || out || n >= shown; if (!out) n++; }); }
+      more.hidden = shown >= pools[kind].filter((t) => t.dataset.nolease !== "1").length;
     };
     more.addEventListener("click", () => { rows++; draw(); });
     window.addEventListener("resize", draw);
+    document.addEventListener("kc:lease", draw);
     views.forEach((v) => v.addEventListener("click", () => { kind = v.dataset.view!; views.forEach((o) => o.setAttribute("aria-pressed", String(o === v))); rows = 1; draw(); }));
     draw();
   }
