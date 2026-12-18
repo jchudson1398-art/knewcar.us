@@ -34,3 +34,12 @@ lines as (
 )
 select string_agg(line, E'\n' order by line) as export from lines;
 ```
+
+## Rule for cars with no lease number (Jacob, 2026-12-18)
+
+"For any vehicles that it absolutely cannot find any lease information on, you should just mark in small writing or
+whatever somewhere, lease info not available."
+
+So when the website shows leases: a card with no lease number shows a small "Lease info not available" line instead
+of a lease figure. It never shows a made-up or borrowed number. In `src/data/lease.json` those are the cards with no
+`best` quote.
