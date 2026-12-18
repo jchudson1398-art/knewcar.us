@@ -48,6 +48,7 @@
       const line = on ? pay!.line({ price: Number(t.dataset.price), dest: Number(t.dataset.dest), type: t.dataset.type ?? "", electric: t.dataset.fuel === "Electric", mpg: combinedMpg(t.querySelector(".mpg")?.textContent) }, t.dataset.from === "1", t.querySelector<HTMLElement>("[data-save]")?.dataset.save) : null;
       el.hidden = !line; el.textContent = line?.text ?? "";
       el.classList.toggle("fits", line?.fits === true); el.classList.toggle("over", line?.fits === false); el.classList.toggle("none", !!line?.none);
+      el.classList.toggle("stretch", !!line?.stretch); t.classList.toggle("stretch", !!line?.stretch);
       (await import("../lib/card-pay")).paintLease(t, line);
       // Leasing, and this car has no lease estimate: the page leaves it out (Jacob, 2026-12-18).
       if (on && pay!.leasing() && line?.none) t.dataset.nolease = "1"; else delete t.dataset.nolease;

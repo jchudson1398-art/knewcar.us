@@ -372,7 +372,9 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   // Search, filters, sort and the cards themselves. The cars come from /explore-data.json (see explore-data.json.ts),
   // loaded once; only the cards on screen exist in the page, and more are added as the shopper scrolls.
   import { isPlus } from "../lib/plus";
-  import { payer, paintLease, paintRows } from "../lib/card-pay";
+  import { payer, paintLease, paintRows, STRETCH } from "../lib/card-pay";
+  /** In the payment order, one a-little-over car follows every this many cars that fit. */
+  const EVERY = 4;
   import { LEASE_ABOUT } from "../lib/lease";
   import { combinedMpg } from "../lib/numbers";
   import { getNumbers, goalWords } from "../lib/numbers";
@@ -504,6 +506,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       el.classList.toggle("fits", line?.fits === true);
       el.classList.toggle("over", line?.fits === false);
       el.classList.toggle("none", !!line?.none);
+      el.classList.toggle("stretch", !!line?.stretch); t.classList.toggle("stretch", !!line?.stretch);
       paintLease(t, line);
       const otd = t.querySelector<HTMLElement>("[data-otd]");
       paintRows(t.querySelector<HTMLElement>("[data-otd-rows]"), line?.rows);
@@ -531,7 +534,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       sortSel.value = sort;
       goalNote.hidden = sort !== "goal";
       const n = getNumbers();
-      if (sort === "goal") set(goalNote.querySelector("[data-goal-note-text]"), n.goalMin ? `Cars from ${goalWords(n)} a month come first, then the ones nearest your range.` : `Closest to your ${goalWords(n)} a month comes first.`);
+      if (sort === "goal") set(goalNote.querySelector("[data-goal-note-text]"), n.goalMin ? `Cars from ${goalWords(n)} a month come first, with a few up to $50 over mixed in, in yellow.` : `Cars at or under your ${goalWords(n)} a month come first, closest first, with a few up to $50 over mixed in, in yellow.`);
     };
     const again = async () => {
       await paintAllPay(); items.forEach((t) => payOf.delete(t)); budgetMode(mode);
@@ -641,10 +644,21 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       const priceOf = (t: Item) => t.price || (sort === "high" ? -1 : Infinity);
       // Closest to the payment: cars inside the range first (dearest first), then the rest by how far outside it they are.
       const g = getNumbers(), lo = g.goalMin || g.goal, hi = g.goal;
-      const near = new Map<Item, number>();
-      if (sort === "goal") for (const t of list) { const m = monthly(t); near.set(t, m === null ? Infinity : m >= lo && m <= hi ? (hi - m) / 1e6 : 1 + (m < lo ? lo - m : m - hi)); }
-      list.sort((a, b) =>
-        sort === "goal" ? (near.get(a)! - near.get(b)!) || a.luck - b.luck :
+      // Jacob, 2026-12-18: the cars at or under the payment come first, closest first, and every few cars one that is
+      // a little over (up to $50 a month) is mixed in, shown in yellow. Then the rest, cheapest of them first.
+      if (sort === "goal") {
+        const fit: Item[] = [], bit: Item[] = [], rest: Item[] = [], none: Item[] = [], m = new Map<Item, number>();
+        for (const t of list) { const v = monthly(t); if (v === null) none.push(t); else { m.set(t, v); (v <= hi ? fit : v <= hi + STRETCH ? bit : rest).push(t); } }
+        const rank = (t: Item) => { const v = m.get(t)!; return v >= lo ? hi - v : 1e6 + (lo - v); };   // inside a range first, then below it
+        fit.sort((a, b) => rank(a) - rank(b) || a.luck - b.luck);
+        rest.sort((a, b) => m.get(a)! - m.get(b)! || a.luck - b.luck);
+        // The ones mixed in are drawn from anywhere in the $50 band (so they are not all $1 over); whatever of the
+        // band is left once the cars that fit run out follows in order, nearest the payment first.
+        bit.sort((a, b) => a.luck - b.luck);
+        const out: Item[] = []; let k = 0;
+        fit.forEach((t, i) => { out.push(t); if ((i + 1) % EVERY === 0 && k < bit.length) out.push(bit[k++]); });
+        list = [...out, ...bit.slice(k).sort((a, b) => m.get(a)! - m.get(b)! || a.luck - b.luck), ...rest, ...none];
+      } else list.sort((a, b) =>
         sort === "shuffle" ? a.luck - b.luck :
         sort === "name" ? a.nameSort.localeCompare(b.nameSort) :
         sort === "za" ? b.nameSort.localeCompare(a.nameSort) :

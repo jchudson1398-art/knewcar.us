@@ -12,7 +12,11 @@ export interface PayCar { price: number; dest: number; type: string; electric: b
 /** `otd` is the estimated out-the-door price shown on the back of the card (Jacob, 2026-12-15). */
 /** `rows` is what the out-the-door price is made of, line by line (Jacob, 2026-12-17: "a breakdown of each of those fees"). */
 /** `lease` is the line for the back of the card: the lease estimate in words, or "Lease info not available". `none` marks a front line that is only that note. */
-export interface PayLine { text: string; fits: boolean | null; otd: string; rows: PayRow[]; lease: string; none?: boolean; big: LeaseBig | null; /** The gas line for the back of the card, or "" when gas is not figured for this car. */ gas: string }
+export interface PayLine { text: string; fits: boolean | null; otd: string; rows: PayRow[]; lease: string; none?: boolean; big: LeaseBig | null; /** The gas line for the back of the card, or "" when gas is not figured for this car. */ gas: string; /** A little over the payment goal: $1 to $50 a month over (Jacob, 2026-12-18: sprinkled in, in yellow). */ stretch?: boolean }
+/** How far over the monthly goal still counts as "a little over", in dollars. */
+export const STRETCH = 50;
+/** " · $23 over" for a payment a little over the goal; "" otherwise. `total` and `goal` in dollars. */
+const overWords = (total: number, goal: number) => (goal > 0 && total > goal && total - goal <= STRETCH ? ` · $${Math.round(total - goal)} over` : "");
 /** The lease on the back of the card, as large as the out-the-door price: the payment, its terms, and the share-of-price bar. */
 export interface LeaseBig { amt: string; label: string; pct: number | null; say: string }
 
@@ -109,7 +113,7 @@ export async function payer() {
         say: sh ? `You pay about ${money(sh.paid)} over the lease: ${sh.pct}% of ${lp.dealer ? "that car's" : "the car's"} ${money(sh.price)} price` : "",
       } : null;
       // Leasing with no MSRP on file: there is still a lease line to show, but no out-the-door sums.
-      if (!car.price) return mine.pay === "lease" ? { text: lp ? leaseFront(lp, g, withGas) : NO_LEASE, fits: lp && mine.goal ? lp.monthly + g <= mine.goal : null, otd: "", rows: [], lease, none: !lp, big, gas: lp ? gas : "" } : null;
+      if (!car.price) return mine.pay === "lease" ? { text: lp ? leaseFront(lp, g, withGas) + overWords(lp.monthly + g, mine.goal) : NO_LEASE, fits: lp && mine.goal ? lp.monthly + g <= mine.goal : null, stretch: !!lp && !!overWords(lp.monthly + g, mine.goal), otd: "", rows: [], lease, none: !lp, big, gas: lp ? gas : "" } : null;
       const state = myState() in lib.STATE_NAMES ? myState() : "TX";
       const input = {
         state, price: car.price * 100, destination: car.dest * 100, tradeValue: mine.trade * 100, tradePayoff: mine.owed * 100, localCombinedRate: null, flSurtaxRate: null,
@@ -121,8 +125,8 @@ export async function payer() {
       // With a goal: the shortest chosen loan length that fits it. Otherwise, or when none fits, the shortest chosen.
       const d = all.find((x) => x.overGoal !== null && x.overGoal + g * 100 <= 0) ?? all[0];
       const front = mine.pay === "lease"
-        ? { text: lp ? leaseFront(lp, g, withGas) : NO_LEASE, fits: lp && mine.goal ? lp.monthly + g <= mine.goal : null, none: !lp }
-        : { text: `Est. ${from ? "from " : ""}${usd(d.payment + g * 100)}/mo${withGas} · ${d.term} months`, fits: d.overGoal === null ? null : d.overGoal + g * 100 <= 0 };
+        ? { text: lp ? leaseFront(lp, g, withGas) + overWords(lp.monthly + g, mine.goal) : NO_LEASE, fits: lp && mine.goal ? lp.monthly + g <= mine.goal : null, none: !lp, stretch: !!lp && !!overWords(lp.monthly + g, mine.goal) }
+        : { text: `Est. ${from ? "from " : ""}${usd(d.payment + g * 100)}/mo${withGas} · ${d.term} months${overWords(Math.round(d.payment / 100) + g, mine.goal)}`, fits: d.overGoal === null ? null : d.overGoal + g * 100 <= 0, stretch: !!overWords(Math.round(d.payment / 100) + g, mine.goal) };
       return { ...front, lease, big, gas: mine.pay === "lease" && !lp ? "" : gas, otd: `${from ? "From " : ""}${usd(e.outTheDoor)}`,
         rows: [["Destination", usd(car.dest * 100)],
           ...e.tax.filter((l) => l.amount).map((l): PayRow => [l.label, usd(l.amount!)]),
