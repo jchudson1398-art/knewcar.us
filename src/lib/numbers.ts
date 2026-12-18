@@ -19,9 +19,15 @@ export interface Numbers {
   credit: string;
   /** The loan lengths to show, in months, shortest first. At least one (Jacob, 2026-12-15: more than one can be chosen). */
   terms: number[];
+  /** How the member means to pay (Jacob, 2026-12-17: "a lease or finance question"). */
+  pay: "finance" | "lease";
+  /** Lease length asked for, in months. The card shows the nearest length the manufacturer quoted. */
+  leaseTerm: number;
+  /** Miles a year asked for on a lease. The card shows the nearest mileage the manufacturer quoted. */
+  miles: number;
 }
 
-export const DEFAULTS: Numbers = { trade: 0, owed: 0, goal: 0, goalMin: 0, down: 0, credit: "prime", terms: [60] };
+export const DEFAULTS: Numbers = { trade: 0, owed: 0, goal: 0, goalMin: 0, down: 0, credit: "prime", terms: [60], pay: "finance", leaseTerm: 36, miles: 10000 };
 export const TERMS = [36, 48, 60, 72, 84];
 
 export interface RateTable {
@@ -82,6 +88,9 @@ export function clean(raw: unknown): Numbers {
     trade: num("trade"), owed: num("owed"), goal, goalMin, down: num("down"),
     credit: typeof o.credit === "string" ? o.credit : DEFAULTS.credit,
     terms: cleanTerms(Array.isArray(o.terms) ? o.terms : [o.term]),   // "term" is how one length was stored at first
+    pay: o.pay === "lease" ? "lease" : "finance",
+    leaseTerm: [24, 36, 48].includes(o.leaseTerm as number) ? (o.leaseTerm as number) : DEFAULTS.leaseTerm,
+    miles: [10000, 12000, 15000].includes(o.miles as number) ? (o.miles as number) : DEFAULTS.miles,
   };
 }
 
@@ -100,6 +109,6 @@ export const setNumbers = (n: Numbers) => {
 /** True once the two questions have been shown (answered or skipped), so they do not pop up again by themselves. */
 export const wasAsked = (): boolean => { try { return localStorage.getItem(ASKED) === "1"; } catch { return true; } };
 export const markAsked = () => { try { localStorage.setItem(ASKED, "1"); } catch { /* ignore */ } };
-export const hasAny = (n: Numbers): boolean => n.trade > 0 || n.owed > 0 || n.goal > 0 || n.down > 0 || n.credit !== DEFAULTS.credit || n.terms.join() !== DEFAULTS.terms.join();
+export const hasAny = (n: Numbers): boolean => n.trade > 0 || n.owed > 0 || n.goal > 0 || n.down > 0 || n.credit !== DEFAULTS.credit || n.terms.join() !== DEFAULTS.terms.join() || n.pay !== DEFAULTS.pay || n.leaseTerm !== DEFAULTS.leaseTerm || n.miles !== DEFAULTS.miles;
 /** The payment goal in words: "$500" or "$400 to $500". */
 export const goalWords = (n: Numbers): string => { const m = (v: number) => `$${v.toLocaleString("en-US")}`; return n.goalMin ? `${m(n.goalMin)} to ${m(n.goal)}` : m(n.goal); };

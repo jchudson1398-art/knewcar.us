@@ -1,0 +1,47 @@
+// Run with: node --test tests/lease.test.ts
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { leaseLong, leaseText, pick, type Quote } from "../src/lib/lease.ts";
+import { DEFAULTS, clean } from "../src/lib/numbers.ts";
+
+const q: Quote[] = [[24, 10000, 724, 3929], [24, 12000, 741, 0], [36, 10000, 581, 3786], [36, 12000, 592, 0], [36, 15000, 614, 0], [39, 10000, 676, 0]];
+
+test("the exact lease length and mileage, when the manufacturer quoted it", () => {
+  assert.deepEqual(pick(q, 36, 12000), [36, 12000, 592, 0]);
+  assert.deepEqual(pick(q, 24, 10000), [24, 10000, 724, 3929]);
+});
+
+test("the nearest length first, then the nearest mileage; ties go to the shorter length and the lower mileage", () => {
+  assert.deepEqual(pick(q, 48, 12000), [39, 10000, 676, 0]);      // 39 is the nearest length; it was only quoted at 10,000
+  assert.deepEqual(pick(q, 24, 15000), [24, 12000, 741, 0]);      // 24 months has no 15,000: the nearest mileage it has
+  assert.deepEqual(pick([[24, 10000, 1, 0], [48, 10000, 2, 0]], 36, 10000), [24, 10000, 1, 0]);
+  assert.deepEqual(pick([[36, 10000, 1, 0], [36, 15000, 2, 0]], 36, 12500), [36, 10000, 1, 0]);
+});
+
+test("a car with no quotes has no lease figure at all", () => {
+  assert.equal(pick(undefined, 36, 10000), null);
+  assert.equal(pick([], 36, 10000), null);
+});
+
+test("the words show the quote's own length and mileage", () => {
+  const p = { term: 36, miles: 10000, monthly: 1581, due: 3786, dealer: false, exact: true };
+  assert.equal(leaseText(p), "Lease est. $1,581/mo · 36 mo · 10,000 mi/yr");
+  assert.equal(leaseLong(p), "$1,581/mo for 36 months, 10,000 miles a year, $3,786 due at signing");
+  assert.equal(leaseLong({ ...p, due: null }), "$1,581/mo for 36 months, 10,000 miles a year");
+});
+
+test("My Numbers: finance unless lease was chosen; a damaged lease length or mileage falls back", () => {
+  assert.equal(DEFAULTS.pay, "finance");
+  assert.deepEqual([clean({}).pay, clean({}).leaseTerm, clean({}).miles], ["finance", 36, 10000]);
+  assert.deepEqual([clean({ pay: "lease", leaseTerm: 24, miles: 15000 }).pay, clean({ pay: "lease", leaseTerm: 24, miles: 15000 }).leaseTerm, clean({ pay: "lease", leaseTerm: 24, miles: 15000 }).miles], ["lease", 24, 15000]);
+  assert.deepEqual([clean({ pay: "cash", leaseTerm: 30, miles: 1 }).pay, clean({ pay: "cash", leaseTerm: 30, miles: 1 }).leaseTerm, clean({ pay: "cash", leaseTerm: 30, miles: 1 }).miles], ["finance", 36, 10000]);
+});
+
+test("the data the pages load: every card has at least one quote, each a whole-dollar payment", () => {
+  const d = JSON.parse(readFileSync(new URL("../src/data/lease-lite.json", import.meta.url), "utf8"));
+  const ids = Object.keys(d.q);
+  assert.ok(ids.length > 1500);
+  for (const id of ids) { assert.ok(d.q[id].length >= 1); for (const x of d.q[id]) { assert.equal(x.length, 4); assert.ok(Number.isInteger(x[2]) && x[2] > 50 && x[2] < 10000, id); } }
+  for (const id of d.dealer) assert.ok(d.q[id], id);
+});

@@ -72,6 +72,7 @@ const facts: [string, string][] = config
       </div>
       <dl>{facts.map(([k, v]) => <div class={k.startsWith("All ") ? "all" : undefined}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <dl class="b-rows" data-otd-rows hidden></dl>
+      <p class="b-lease" data-lease hidden></p>
       <p class="b-otd" data-otd hidden><span>Out the door</span><b data-otd-amt></b><small data-otd-label></small></p>
       <p class="b-note">MSRP excludes destination.{config && (mpgKind(car.key, config) === 1 ? " EPA fuel economy for this build." : mpgKind(car.key, config) === 2 ? " Est. = estimated: the least efficient EPA version of this model, or owner figures where the EPA does not rate it." : "")}</p>
       <div class="b-actions">
@@ -191,6 +192,11 @@ const facts: [string, string][] = config
   .pay[hidden] { display: none; }
   .pay.fits { color: var(--mint); }
   .pay.over { color: var(--warn); }
+  /* "Lease info not available" (Jacob, 2026-12-18): small and quiet. */
+  .pay.none { font-size: var(--fs-12); font-weight: var(--fw-body); color: var(--faint); }
+  .b-lease { margin: 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-12); line-height: 1.4; color: var(--sub); }
+  .b-lease[hidden] { display: none; }
+  .b-lease.none { color: var(--faint); }
   .price { margin: 0; min-width: 0; font-size: var(--fs-18); line-height: 1.25; font-weight: var(--fw-head); letter-spacing: -0.01em; }
   .price .amt { white-space: nowrap; }
   .price .unit { font-size: var(--fs-12); font-weight: var(--fw-body); letter-spacing: 0; color: var(--faint); white-space: nowrap; }

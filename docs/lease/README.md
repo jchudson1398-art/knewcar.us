@@ -43,3 +43,13 @@ whatever somewhere, lease info not available."
 So when the website shows leases: a card with no lease number shows a small "Lease info not available" line instead
 of a lease figure. It never shows a made-up or borrowed number. In `src/data/lease.json` those are the cards with no
 `best` quote.
+
+## Shown on the website since 2026-12-18 (checklist row 57)
+
+- `scripts/build-lease.py` also writes `src/data/lease-lite.json`: what the pages load. Per card, the quotes at 24, 36,
+  39 and 48 months and 7,500 to 15,000 miles as `[months, miles, monthly, due at signing or 0]`, plus the list of
+  cards whose figure came from one in-stock car on a dealer's page (Lexus).
+- `src/lib/lease.ts` picks the quote nearest the member's lease length and mileage and words it. It never works a
+  figure out. `src/lib/card-pay.ts` puts it on the cards; the model page fills its own rows.
+- Wording rule: the website says "offer" nowhere, so a figure that includes one says "a manufacturer discount the
+  calculator applied" in the fine print (`LEASE_ABOUT`).

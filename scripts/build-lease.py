@@ -78,6 +78,18 @@ for c in cards:
                  len(qs), "" if qs else "; ".join(why), "yes" if c["id"] in deal else "", use[:8] if via else ""])
 
 (ROOT / "src/data/lease.json").write_text(json.dumps(out, separators=(",", ":")))
+# What the pages load (Jacob, 2026-12-18: show the lease estimates). Small on purpose: per card, the quotes at the
+# lease lengths and mileages a member can choose, as [months, miles a year, monthly payment, due at signing or 0].
+# "dealer" lists the cards whose quote was read from one in-stock car on a dealer's page (Lexus), not a calculator.
+KEEP_T, KEEP_M = (24, 36, 39, 48), (7500, 10000, 12000, 15000)
+makes = {c["id"][:8]: catalog[c["key"]]["make"] for c in cards}
+lite = {}
+for k, v in out.items():
+    qs = [q for q in v["quotes"] if q["term"] in KEEP_T and q["miles"] in KEEP_M]
+    if v["best"] not in qs: qs.append(v["best"])
+    lite[k] = [[q["term"], q["miles"] or 0, round(q["monthly"]), round(q.get("due") or 0)] for q in sorted(qs, key=lambda q: (q["term"], q["miles"] or 0))]
+(ROOT / "src/data/lease-lite.json").write_text(json.dumps({"asOf": max(v["best"]["date"] for v in out.values())[:7],
+    "dealer": sorted(k for k in lite if makes.get(k) == "Lexus"), "q": lite}, separators=(",", ":")))
 d = ROOT / "docs/lease"; d.mkdir(parents=True, exist_ok=True)
 with open(d / "lease-list.csv", "w", newline="") as fh:
     w = csv.writer(fh)

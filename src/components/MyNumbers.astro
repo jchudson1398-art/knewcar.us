@@ -5,6 +5,7 @@
 // not shown. Standard rates only; nothing here is an offer.
 import rates from "../data/rates.json";
 import { TERMS, DEFAULTS } from "../lib/numbers";
+import { LEASE_MILES, LEASE_TERMS } from "../lib/lease";
 import { STATE_NAMES } from "../lib/estimate";
 const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1]));
 ---
@@ -20,7 +21,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
       <p class="eyebrow" id="mn-title">My Numbers <span data-mn-count></span></p>
       <button type="button" class="mn-x" data-mn-close aria-label="Close My Numbers">×</button>
     </div>
-    <div class="mn-bar" data-mn-bar aria-hidden="true">{[1, 2, 3, 4, 5, 6].map(() => <i></i>)}</div>
+    <div class="mn-bar" data-mn-bar aria-hidden="true">{[1, 2, 3, 4, 5, 6, 7].map(() => <i></i>)}</div>
 
     <div class="mn-qs">
       <section data-mn-q="1" class="wide">
@@ -31,6 +32,21 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
         </label>
       </section>
       <section data-mn-q="2" class="wide">
+        <h2>Financing or <span class="mint">leasing?</span></h2>
+        <p class="mn-lead">Every card shows the payment for the one you pick. You can switch any time.</p>
+        <p class="mn-l mn-l-solo">Paying by</p>
+        <div class="mn-seg" role="group" aria-label="Paying by"><button type="button" data-mn-pay="finance" aria-pressed="true">Finance</button><button type="button" data-mn-pay="lease" aria-pressed="false">Lease</button></div>
+        <div class="mn-pair mn-lease" data-mn-lease hidden>
+          <label><span class="mn-l">Lease length</span>
+            <select class="input" name="leaseTerm">{LEASE_TERMS.map((t) => <option value={t} selected={t === DEFAULTS.leaseTerm}>{t} months</option>)}</select>
+          </label>
+          <label><span class="mn-l">Miles a year</span>
+            <select class="input" name="miles">{LEASE_MILES.map((m) => <option value={m} selected={m === DEFAULTS.miles}>{m.toLocaleString("en-US")}</option>)}</select>
+          </label>
+          <p class="mn-lease-say">Lease payments come from each manufacturer's lease calculator. Your down payment, trade-in and credit don't change them. A car with no lease figure says so.</p>
+        </div>
+      </section>
+      <section data-mn-q="3" class="wide">
         <h2>Have a <span class="mint">trade-in?</span></h2>
         <p class="mn-lead">In most states it lowers your sales tax too. Tell us what it's worth and we'll do the math.</p>
         <div class="mn-pair">
@@ -38,7 +54,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
           <label><span class="mn-l">What you still owe on it</span> <span class="mn-money"><input class="input" name="owed" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
         </div>
       </section>
-      <section data-mn-q="3" class="wide">
+      <section data-mn-q="4" class="wide">
         <h2>What's your ideal <span class="mint">monthly payment?</span></h2>
         <p class="mn-lead">Explore puts the cars closest to it first, and every car shows whether it fits.</p>
         <div class="mn-seg" role="group" aria-label="Monthly payment as"><button type="button" data-mn-goal="one" aria-pressed="true">Single Payment</button><button type="button" data-mn-goal="range" aria-pressed="false">Payment Range</button></div>
@@ -47,19 +63,19 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
           <label><span class="mn-l" data-mn-goal-label>Monthly payment goal</span> <span class="mn-money"><input class="input" name="goal" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
         </div>
       </section>
-      <section data-mn-q="4" class="wide">
+      <section data-mn-q="5" class="wide">
         <h2>How much are you <span class="mint">putting down?</span></h2>
         <p class="mn-lead">The cash you pay up front. It lowers the amount you finance.</p>
         <label><span class="mn-l">Down payment</span> <span class="mn-money"><input class="input" name="down" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
       </section>
-      <section data-mn-q="5" class="wide">
+      <section data-mn-q="6" class="wide">
         <h2>About where is <span class="mint">your credit?</span></h2>
         <p class="mn-lead">No credit check. We use the average rate for your range.</p>
         <label><span class="mn-l">Credit range</span>
           <select class="input" name="credit">{rates.bands.map((b) => <option value={b.id} selected={b.id === DEFAULTS.credit}>{b.label}</option>)}</select>
         </label>
       </section>
-      <section data-mn-q="6" class="wide">
+      <section data-mn-q="7" class="wide">
         <h2>How long a <span class="mint">loan?</span></h2>
         <p class="mn-l mn-l-solo">Loan length, in months</p>
       <div class="mn-terms" role="group" aria-labelledby="mn-terms-label">
@@ -93,6 +109,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
       <li><b>A monthly payment on every card.</b> It is an estimate built from your answers. Green means it fits your payment, amber means it is over.</li>
       <li data-mn-tour-goal><b>Explore puts your closest cars first.</b> <span data-mn-tour-goal-text></span> Use "Sort by" to go back to shuffled or any other order.</li>
       <li data-mn-tour-nogoal><b>Add a monthly payment</b> in My Numbers and Explore will put the cars closest to it first.</li>
+      <li data-mn-tour-lease hidden><b>Lease payments come from the manufacturer.</b> Your down payment, trade-in and credit don't change them. A car with no lease figure says "Lease info not available".</li>
       <li><b>Tap a card to flip it.</b> The back shows the estimated out-the-door price, line by line.</li>
       <li><b>Change anything, any time.</b> The My Numbers button stays at the bottom of the screen.</li>
     </ul>
@@ -119,7 +136,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   .mn-top .eyebrow { margin: 0; }
   .mn-top .eyebrow span { color: var(--faint); margin-left: var(--sp-8); }
   .mn-x { width: 44px; height: 44px; margin: calc(var(--sp-12) * -1); border: 0; border-radius: 50%; background: none; color: var(--sub); font-size: var(--fs-24); line-height: 1; cursor: pointer; }
-  .mn-bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .mn-bar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
   .mn-bar i { height: 6px; border-radius: 99px; background: var(--line); transition: background-color .2s; }
   .mn-bar i.on { background: var(--mint); }
   .mn-qs { display: grid; gap: var(--sp-16); }
@@ -140,6 +157,8 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   .mn-seg button { height: 40px; border: 0; border-radius: var(--r-8); background: none; color: var(--sub); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; }
   .mn-seg button[aria-pressed="true"] { background: var(--mint-soft); color: var(--mint); }
   .mn-goal { display: grid; gap: var(--sp-12); }
+  .mn-lease { grid-template-columns: 1fr 1fr; }
+  .mn-lease-say { grid-column: 1 / -1; margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
   .mn-goal.range { grid-template-columns: 1fr 1fr; align-items: end; }
   .mn-tour form { gap: var(--sp-12); }
   .mn-star { margin: 0; font-size: 32px; line-height: 1; color: var(--mint); }
@@ -257,8 +276,18 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     form.querySelector("[data-mn-goal-label]")!.textContent = range ? "Highest monthly payment" : "Monthly payment goal";
   };
   goalBtns.forEach((b) => b.addEventListener("click", () => { goalKind(b.dataset.mnGoal === "range"); (ranged ? f("goalMin") : f("goal")).focus(); }));
+  // Finance or lease (Jacob, 2026-12-17). Leasing shows the lease length and the miles a year.
+  const payBtns = [...form.querySelectorAll<HTMLButtonElement>("[data-mn-pay]")];
+  let leasing = false;
+  const payKind = (lease: boolean) => {
+    leasing = lease;
+    payBtns.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.mnPay === "lease") === lease)));
+    form.querySelector<HTMLElement>("[data-mn-lease]")!.hidden = !lease;
+  };
+  payBtns.forEach((b) => b.addEventListener("click", () => payKind(b.dataset.mnPay === "lease")));
   const load = (n: Numbers) => {
     goalKind(n.goalMin > 0);
+    payKind(n.pay === "lease"); f("leaseTerm").value = String(n.leaseTerm); f("miles").value = String(n.miles);
     for (const k of ["trade", "owed", "goal", "goalMin", "down"] as const) f(k).value = n[k] ? n[k].toLocaleString("en-US") : "";
     try { f("state").value = localStorage.getItem("kc_state") || "TX"; } catch { /* ignore */ }
     if (!f("state").value) f("state").value = "TX";
@@ -269,7 +298,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   const paint = () => {
     fab.hidden = !isPlus();
     const n = getNumbers();
-    const parts = [n.goal ? `${goalWords(n).replace(" to ", "–")}/mo` : "", n.trade ? `${money(n.trade)} trade-in` : ""].filter(Boolean);
+    const parts = [n.goal ? `${goalWords(n).replace(" to ", "–")}/mo` : n.pay === "lease" ? "Lease" : "", n.trade ? `${money(n.trade)} trade-in` : ""].filter(Boolean);
     fab.querySelector("[data-mn-sum]")!.textContent = parts[0] ?? "";
     fab.setAttribute("aria-label", parts.length ? `My Numbers: ${parts.join(", ")}. Change them` : "My Numbers: add a trade-in and a payment goal");
     box.querySelector<HTMLElement>("[data-mn-clear]")!.hidden = !hasAny(n);
@@ -287,11 +316,12 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     const n = getNumbers();
     const on = (q: number) => step === undefined || step === q;
     if (on(1)) { try { localStorage.setItem("kc_state", f("state").value); } catch { /* ignore */ } }
-    if (on(2)) { n.trade = dollars(f("trade").value); n.owed = n.trade || dollars(f("owed").value) ? dollars(f("owed").value) : 0; }
-    if (on(3)) { n.goal = dollars(f("goal").value); n.goalMin = ranged ? dollars(f("goalMin").value) : 0; }
-    if (on(4)) n.down = dollars(f("down").value);
-    if (on(5)) n.credit = f("credit").value;
-    if (on(6)) n.terms = cleanTerms(termBoxes.filter((b) => b.checked).map((b) => Number(b.value)));
+    if (on(2)) { n.pay = leasing ? "lease" : "finance"; n.leaseTerm = Number(f("leaseTerm").value); n.miles = Number(f("miles").value); }
+    if (on(3)) { n.trade = dollars(f("trade").value); n.owed = n.trade || dollars(f("owed").value) ? dollars(f("owed").value) : 0; }
+    if (on(4)) { n.goal = dollars(f("goal").value); n.goalMin = ranged ? dollars(f("goalMin").value) : 0; }
+    if (on(5)) n.down = dollars(f("down").value);
+    if (on(6)) n.credit = f("credit").value;
+    if (on(7)) n.terms = cleanTerms(termBoxes.filter((b) => b.checked).map((b) => Number(b.value)));
     setNumbers(n);
   };
   const onward = () => { if (at === qs.length) box.close(); else show(at + 1); };
@@ -327,6 +357,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     const n = getNumbers();
     tour.querySelector<HTMLElement>("[data-mn-tour-goal]")!.hidden = !n.goal;
     tour.querySelector<HTMLElement>("[data-mn-tour-nogoal]")!.hidden = !!n.goal;
+    tour.querySelector<HTMLElement>("[data-mn-tour-lease]")!.hidden = n.pay !== "lease";
     tour.querySelector("[data-mn-tour-goal-text]")!.textContent = n.goalMin ? `Cars from ${goalWords(n)} a month come first, then the ones nearest that range.` : `Cars nearest ${goalWords(n)} a month come first.`;
     tour.querySelector<HTMLElement>("[data-mn-tour-explore]")!.hidden = location.pathname.replace(/\/$/, "") === "/explore";
     try { localStorage.setItem(TOUR, "1"); } catch { /* ignore */ }

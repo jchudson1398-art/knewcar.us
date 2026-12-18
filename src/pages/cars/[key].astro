@@ -143,9 +143,12 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
                 <div class="total" data-line="financed" hidden><dt>Left to finance</dt><dd></dd></div>
                 <div data-line="pay"><dt>Est. monthly payment</dt><dd></dd></div>
                 {[1, 2, 3, 4].map(() => <div data-line-more hidden><dt></dt><dd></dd></div>)}
+                <div data-line="lease" hidden><dt>Est. lease payment</dt><dd></dd></div>
+                <div data-line="leasedue" hidden><dt>Lease: due at signing</dt><dd></dd></div>
               </dl>
               <p class="cb-goal" data-goal hidden></p>
               <p class="cb-note" data-note></p>
+              <p class="cb-note" data-lease-note hidden></p>
               {buildsOf(c).length > 1 && (
                 <details class="cb-builds">
                   <summary>{c.builds} builds of this trim, {money(c.msrp!)} to {money(c.to ?? c.msrp!)} MSRP</summary>
@@ -411,7 +414,8 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     const msrp = Number(li.dataset.msrp), dest = Number(li.dataset.dest);
     const line = (name: string) => li.querySelector<HTMLElement>(`[data-line="${name}"]`)!;
     const goal = li.querySelector<HTMLElement>("[data-goal]")!;
-    for (const name of ["trade", "down", "financed"]) line(name).hidden = true;
+    for (const name of ["trade", "down", "financed", "lease", "leasedue"]) line(name).hidden = true;
+    li.querySelector<HTMLElement>("[data-lease-note]")!.hidden = true;
     const moreRows = [...li.querySelectorAll<HTMLElement>("[data-line-more]")];
     moreRows.forEach((r) => { r.hidden = true; });
     line("pay").querySelector("dt")!.textContent = "Est. monthly payment";
@@ -422,6 +426,22 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
       more.firstChild!.textContent = "See what Premium adds ";
       more.href = `/upgrade?for=estimate&back=${encodeURIComponent(location.pathname + location.hash)}`;
       return;
+    }
+    // The lease estimate (Jacob, 2026-12-18): the manufacturer's own figure for this configuration, or a note that
+    // there is none. It does not depend on the MSRP sums below, or on the state chosen.
+    {
+      leases ??= await (await import("../../lib/lease")).leaser();
+      const lib = await import("../../lib/lease");
+      const mineL = getNumbers();
+      const lp = leases.of(li.querySelector<HTMLElement>("[data-save]")?.dataset.save, mineL);
+      const row = line("lease"), due = line("leasedue"), ln = li.querySelector<HTMLElement>("[data-lease-note]")!;
+      row.hidden = false;
+      row.querySelector("dt")!.textContent = lp ? `Est. lease payment, ${lp.term} months, ${lp.miles.toLocaleString("en-US")} miles a year` : "Lease";
+      put("lease", lp ? `$${lp.monthly.toLocaleString("en-US")}/mo` : lib.NO_LEASE, !lp);
+      due.hidden = !lp?.due;
+      if (lp?.due) put("leasedue", `$${lp.due.toLocaleString("en-US")}`);
+      ln.hidden = !lp;
+      ln.textContent = lp ? `${lp.dealer ? "The lease figure is an estimate read from one in-stock car at a Texas Lexus dealer, at the dealer's advertised price with that car's options." : "The lease figure is an estimate read from the manufacturer's lease calculator for Austin, Texas."} Tax is not included, and your down payment, trade-in and credit are not applied to it.${lp.exact ? "" : ` The nearest quote to the ${mineL.leaseTerm} months and ${mineL.miles.toLocaleString("en-US")} miles a year you chose is shown.`}` : "";
     }
     if (!msrp) {
       for (const name of ["tax", "fees", "total", "pay"]) put(name, "No estimate", true);
@@ -481,6 +501,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     change.type = "button"; change.dataset.myNumbers = ""; change.textContent = "Change my numbers";
     note.append(change);
   }
+  let leases: Awaited<ReturnType<typeof import("../../lib/lease").leaser>> | undefined;
   const LIST_SIZES = "(max-width: 420px) 100vw, (max-width: 720px) 50vw, 390px";
   const turn = (li: HTMLElement, on: boolean) => {
     // One card is open at a time.
