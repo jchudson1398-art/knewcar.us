@@ -21,7 +21,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
       <p class="eyebrow" id="mn-title">My Numbers <span data-mn-count></span></p>
       <button type="button" class="mn-x" data-mn-close aria-label="Close My Numbers">×</button>
     </div>
-    <div class="mn-bar" data-mn-bar aria-hidden="true">{[1, 2, 3, 4, 5, 6, 7, 8].map(() => <i></i>)}</div>
+    <div class="mn-bar" data-mn-bar aria-hidden="true">{[1, 2, 3, 4, 5, 6, 7].map(() => <i></i>)}</div>
 
     <div class="mn-qs">
       <section data-mn-q data-mn-key="state" class="wide">
@@ -53,16 +53,11 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
       </section>
       <section data-mn-q data-mn-key="miles" class="wide">
         <h2>About how many <span class="mint">miles a year</span> do you drive?</h2>
-        <p class="mn-lead">A rough number is fine. A lease is priced by it, and it's how we figure gas.</p>
+        <p class="mn-lead">A rough number is fine. A lease is priced by it. Switch gas on and we'll add each car's gas to its monthly payment.</p>
         <label><span class="mn-l">Miles a year, roughly</span>
           <select class="input" name="miles">{MILES.map((m) => <option value={m} selected={m === DEFAULTS.miles}>{m.toLocaleString("en-US")}{m === 20000 ? " or more" : ""}</option>)}</select>
         </label>
-      </section>
-      <section data-mn-q data-mn-key="gas" class="wide">
-        <h2>Want gas in your <span class="mint">monthly budget?</span></h2>
-        <p class="mn-lead">We'll add an estimate of each car's gas to its monthly payment, from your miles and its MPG.</p>
-        <p class="mn-l mn-l-solo">Add gas to the monthly payment</p>
-        <div class="mn-seg" role="group" aria-label="Add gas to the monthly payment"><button type="button" data-mn-gas="no" aria-pressed="true">No</button><button type="button" data-mn-gas="yes" aria-pressed="false">Yes</button></div>
+        <label class="mn-switch"><input type="checkbox" name="gasOn" /><i aria-hidden="true"></i><span>Include gas in my monthly payment</span></label>
         <p class="mn-gas-basis" data-mn-gas-say hidden></p>
         <label data-mn-gas-price hidden><span class="mn-l">Or type what you pay for a gallon (optional)</span> <span class="mn-money"><input class="input" name="gasPrice" inputmode="decimal" autocomplete="off" placeholder="" /></span></label>
       </section>
@@ -147,7 +142,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   .mn-top .eyebrow { margin: 0; }
   .mn-top .eyebrow span { color: var(--faint); margin-left: var(--sp-8); }
   .mn-x { width: 44px; height: 44px; margin: calc(var(--sp-12) * -1); border: 0; border-radius: 50%; background: none; color: var(--sub); font-size: var(--fs-24); line-height: 1; cursor: pointer; }
-  .mn-bar { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+  .mn-bar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
   .mn-bar i { height: 6px; border-radius: 99px; background: var(--line); transition: background-color .2s; }
   .mn-bar i.on { background: var(--mint); }
   .mn-qs { display: grid; gap: var(--sp-16); }
@@ -172,6 +167,15 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   .mn-finance { display: grid; gap: var(--sp-8); }
   .mn-l-show { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--sub); }
   .mn-finance[hidden] { display: none; }
+  /* The gas switch (Jacob, 2026-12-18: "a little toggle" in the mileage question). */
+  .mn-switch { display: flex; grid-template-columns: none; align-items: center; gap: var(--sp-12); min-height: 44px; cursor: pointer; color: var(--text); font-size: var(--fs-16); }
+  .mn-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .mn-switch i { flex: none; width: 46px; height: 28px; border-radius: 99px; background: var(--line); position: relative; transition: background-color .15s; }
+  .mn-switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--text); transition: transform .15s; }
+  .mn-switch input:checked + i { background: var(--mint); }
+  .mn-switch input:checked + i::after { transform: translateX(18px); background: var(--ground); }
+  .mn-switch input:focus-visible + i { box-shadow: 0 0 0 2px var(--mint); }
+  @media (prefers-reduced-motion: reduce) { .mn-switch i, .mn-switch i::after { transition: none; } }
   .mn-gas-basis { margin: 0; font-size: var(--fs-14); line-height: 1.5; color: var(--sub); }
   .mn-lease-say { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
   .mn-goal.range { grid-template-columns: 1fr 1fr; align-items: end; }
@@ -305,11 +309,10 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   };
   payBtns.forEach((b) => b.addEventListener("click", () => payKind(b.dataset.mnPay === "lease")));
   // Gas in the monthly budget (Jacob, 2026-12-18). Yes asks for the member's own price a gallon.
-  const gasBtns = [...form.querySelectorAll<HTMLButtonElement>("[data-mn-gas]")];
   let gasOn = false;
   const gasKind = (yes: boolean) => {
     gasOn = yes;
-    gasBtns.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.mnGas === "yes") === yes)));
+    f("gasOn").checked = yes;
     form.querySelector<HTMLElement>("[data-mn-gas-price]")!.hidden = !yes;
     form.querySelector<HTMLElement>("[data-mn-gas-say]")!.hidden = !yes;
     gasSay();
@@ -322,7 +325,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     f("gasPrice").placeholder = avg.toFixed(2);
   };
   f("state").addEventListener("change", () => gasSay());
-  gasBtns.forEach((b) => b.addEventListener("click", () => { gasKind(b.dataset.mnGas === "yes"); if (gasOn) f("gasPrice").focus(); }));
+  f("gasOn").addEventListener("change", () => gasKind(f("gasOn").checked));
   const price = (v: string) => { const n = Number(v.replace(/[$,\s]/g, "")); return Number.isFinite(n) && n > 0 && n < 20 ? Math.round(n * 100) / 100 : 0; };
   const load = (n: Numbers) => {
     goalKind(n.goalMin > 0);
@@ -358,8 +361,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     const on = (k: string) => key === null || key === k;
     if (on("state")) { try { localStorage.setItem("kc_state", f("state").value); } catch { /* ignore */ } }
     if (on("pay")) { n.pay = leasing ? "lease" : "finance"; n.leaseTerm = Number(f("leaseTerm").value); n.terms = cleanTerms(termBoxes.filter((b) => b.checked).map((b) => Number(b.value))); }
-    if (on("miles")) n.miles = Number(f("miles").value);
-    if (on("gas")) { n.gasPrice = price(f("gasPrice").value); n.gas = gasOn; }
+    if (on("miles")) { n.miles = Number(f("miles").value); n.gasPrice = price(f("gasPrice").value); n.gas = gasOn; }
     if (on("trade")) { n.trade = dollars(f("trade").value); n.owed = n.trade || dollars(f("owed").value) ? dollars(f("owed").value) : 0; }
     if (on("goal")) { n.goal = dollars(f("goal").value); n.goalMin = ranged ? dollars(f("goalMin").value) : 0; }
     if (on("down")) n.down = dollars(f("down").value);
