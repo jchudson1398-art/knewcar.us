@@ -32,10 +32,11 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
         </label>
       </section>
       <section data-mn-q data-mn-key="pay" class="wide">
-        <h2>Financing or <span class="mint">leasing?</span></h2>
-        <p class="mn-lead">Every card shows the payment for the one you pick. You can switch any time.</p>
+        <h2>Cash, finance or <span class="mint">lease?</span></h2>
+        <p class="mn-lead">Every card shows the numbers for the one you pick. You can switch any time.</p>
         <p class="mn-l mn-l-solo">Paying by</p>
-        <div class="mn-seg" role="group" aria-label="Paying by"><button type="button" data-mn-pay="finance" aria-pressed="true">Finance</button><button type="button" data-mn-pay="lease" aria-pressed="false">Lease</button></div>
+        <div class="mn-seg three" role="group" aria-label="Paying by"><button type="button" data-mn-pay="cash" aria-pressed="false">Cash</button><button type="button" data-mn-pay="finance" aria-pressed="true">Finance</button><button type="button" data-mn-pay="lease" aria-pressed="false">Lease</button></div>
+        <p class="mn-lease-say" data-mn-cash hidden>Paying cash: we'll continue with MSRP showing on every card, and the back of each card has the estimated out-the-door price. No monthly payment questions.</p>
         <div class="mn-finance" data-mn-finance>
         <p class="mn-l-show">Loan length: how many months?</p>
         <div class="mn-terms" role="group" aria-labelledby="mn-terms-label">
@@ -112,7 +113,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     <p class="mn-star" aria-hidden="true">★</p>
     <h2 id="mn-tour-title">Your numbers are now <span class="mint">on every car.</span></h2>
     <ul>
-      <li><b>A monthly payment on every card.</b> It is an estimate built from your answers. Green means it fits your payment, amber means it is over.</li>
+      <li data-mn-tour-pay><b>A monthly payment on every card.</b> It is an estimate built from your answers. Green means it fits your payment, amber means it is over.</li>
       <li data-mn-tour-goal><b>Explore puts your closest cars first.</b> <span data-mn-tour-goal-text></span> Use "Sort by" to go back to shuffled or any other order.</li>
       <li data-mn-tour-nogoal><b>Add a monthly payment</b> in My Numbers and Explore will put the cars closest to it first.</li>
       <li data-mn-tour-lease hidden><b>Lease payments come from the manufacturer.</b> Your down payment, trade-in and credit don't change them. A car with no lease figure says "Lease info not available".</li>
@@ -142,7 +143,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   .mn-top .eyebrow { margin: 0; }
   .mn-top .eyebrow span { color: var(--faint); margin-left: var(--sp-8); }
   .mn-x { width: 44px; height: 44px; margin: calc(var(--sp-12) * -1); border: 0; border-radius: 50%; background: none; color: var(--sub); font-size: var(--fs-24); line-height: 1; cursor: pointer; }
-  .mn-bar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .mn-bar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
   .mn-bar i { height: 6px; border-radius: 99px; background: var(--line); transition: background-color .2s; }
   .mn-bar i.on { background: var(--mint); }
   .mn-qs { display: grid; gap: var(--sp-16); }
@@ -160,6 +161,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   @media (min-width: 520px) { .mn.all .mn-qs { grid-template-columns: 1fr 1fr; } .mn.all .wide { grid-column: 1 / -1; } .mn.all .mn-pair { grid-template-columns: 1fr 1fr; } }
   .mn-lead { margin: 0; color: var(--sub); }
   .mn-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-12); background: var(--ground-2); }
+  .mn-seg.three { grid-template-columns: repeat(3, 1fr); }
   .mn-seg button { height: 40px; border: 0; border-radius: var(--r-8); background: none; color: var(--sub); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; }
   .mn-seg button[aria-pressed="true"] { background: var(--mint-soft); color: var(--mint); }
   .mn-goal { display: grid; gap: var(--sp-12); }
@@ -274,13 +276,17 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   let mode: "steps" | "all" = "steps";
   let at = 1;
 
+  // Paying cash, the monthly-payment questions are not asked (Jacob, 2026-12-18: cash continues with MSRP showing).
+  const CASH_SKIPS = ["miles", "goal", "down", "credit"];
+  const asked = (q: HTMLElement) => !(payIs === "cash" && CASH_SKIPS.includes(q.dataset.mnKey ?? ""));
   const show = (step: number) => {
     at = step;
-    qs.forEach((q, i) => { q.hidden = mode === "steps" && i !== step - 1; });
-    bar.forEach((b, i) => b.classList.toggle("on", i < step));
-    box.querySelector("[data-mn-count]")!.textContent = mode === "steps" ? `${step} of ${qs.length}` : "";
-    box.querySelector<HTMLElement>("[data-mn-back]")!.hidden = step === 1;
-    box.querySelector("[data-mn-next]")!.textContent = step === qs.length ? "Finish" : "Continue";
+    const list = qs.filter(asked), pos = list.indexOf(qs[step - 1]) + 1;
+    qs.forEach((q, i) => { q.hidden = !asked(q) || (mode === "steps" && i !== step - 1); });
+    bar.forEach((b, i) => { b.hidden = i >= list.length; b.classList.toggle("on", i < pos); });
+    box.querySelector("[data-mn-count]")!.textContent = mode === "steps" ? `${pos} of ${list.length}` : "";
+    box.querySelector<HTMLElement>("[data-mn-back]")!.hidden = pos === 1;
+    box.querySelector("[data-mn-next]")!.textContent = pos === list.length ? "Finish" : "Continue";
     if (mode === "steps") qs[step - 1].querySelector<HTMLElement>("input, select")?.focus();
     paintTerms();
   };
@@ -298,16 +304,19 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   goalBtns.forEach((b) => b.addEventListener("click", () => { goalKind(b.dataset.mnGoal === "range"); (ranged ? f("goalMin") : f("goal")).focus(); }));
   // Finance or lease (Jacob, 2026-12-17). Leasing shows the lease length and the miles a year.
   const payBtns = [...form.querySelectorAll<HTMLButtonElement>("[data-mn-pay]")];
-  let leasing = false;
-  const payKind = (lease: boolean) => {
-    leasing = lease;
-    payBtns.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.mnPay === "lease") === lease)));
+  let payIs: Numbers["pay"] = "finance";
+  const payKind = (kind: Numbers["pay"]) => {
+    payIs = kind;
+    const lease = kind === "lease";
+    payBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mnPay === kind)));
     form.querySelector<HTMLElement>("[data-mn-lease]")!.hidden = !lease;
     // Financing shows the loan lengths under the buttons, as leasing shows its months (Jacob, 2026-12-18).
-    form.querySelector<HTMLElement>("[data-mn-finance]")!.hidden = lease;
+    form.querySelector<HTMLElement>("[data-mn-finance]")!.hidden = kind !== "finance";
+    form.querySelector<HTMLElement>("[data-mn-cash]")!.hidden = kind !== "cash";
+    if (box.open) show(at);         // cash leaves out the payment questions, so the count and the page change
     paintTerms();
   };
-  payBtns.forEach((b) => b.addEventListener("click", () => payKind(b.dataset.mnPay === "lease")));
+  payBtns.forEach((b) => b.addEventListener("click", () => payKind(b.dataset.mnPay as Numbers["pay"])));
   // Gas in the monthly budget (Jacob, 2026-12-18). Yes asks for the member's own price a gallon.
   let gasOn = false;
   const gasKind = (yes: boolean) => {
@@ -329,7 +338,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   const price = (v: string) => { const n = Number(v.replace(/[$,\s]/g, "")); return Number.isFinite(n) && n > 0 && n < 20 ? Math.round(n * 100) / 100 : 0; };
   const load = (n: Numbers) => {
     goalKind(n.goalMin > 0);
-    payKind(n.pay === "lease"); f("leaseTerm").value = String(n.leaseTerm); f("miles").value = String(n.miles);
+    payKind(n.pay); f("leaseTerm").value = String(n.leaseTerm); f("miles").value = String(n.miles);
     gasKind(n.gas); f("gasPrice").value = n.gasPrice ? n.gasPrice.toFixed(2) : "";
     for (const k of ["trade", "owed", "goal", "goalMin", "down"] as const) f(k).value = n[k] ? n[k].toLocaleString("en-US") : "";
     try { f("state").value = localStorage.getItem("kc_state") || "TX"; } catch { /* ignore */ }
@@ -341,7 +350,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   const paint = () => {
     fab.hidden = !isPlus();
     const n = getNumbers();
-    const parts = [n.goal ? `${goalWords(n).replace(" to ", "–")}/mo` : n.pay === "lease" ? "Lease" : "", n.trade ? `${money(n.trade)} trade-in` : ""].filter(Boolean);
+    const parts = [n.goal ? `${goalWords(n).replace(" to ", "–")}/mo` : n.pay === "lease" ? "Lease" : n.pay === "cash" ? "Cash" : "", n.trade ? `${money(n.trade)} trade-in` : ""].filter(Boolean);
     fab.querySelector("[data-mn-sum]")!.textContent = parts[0] ?? "";
     fab.setAttribute("aria-label", parts.length ? `My Numbers: ${parts.join(", ")}. Change them` : "My Numbers: add a trade-in and a payment goal");
     box.querySelector<HTMLElement>("[data-mn-clear]")!.hidden = !hasAny(n);
@@ -360,7 +369,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     const key = step === undefined ? null : qs[step - 1].dataset.mnKey;
     const on = (k: string) => key === null || key === k;
     if (on("state")) { try { localStorage.setItem("kc_state", f("state").value); } catch { /* ignore */ } }
-    if (on("pay")) { n.pay = leasing ? "lease" : "finance"; n.leaseTerm = Number(f("leaseTerm").value); n.terms = cleanTerms(termBoxes.filter((b) => b.checked).map((b) => Number(b.value))); }
+    if (on("pay")) { n.pay = payIs; n.leaseTerm = Number(f("leaseTerm").value); n.terms = cleanTerms(termBoxes.filter((b) => b.checked).map((b) => Number(b.value))); }
     if (on("miles")) { n.miles = Number(f("miles").value); n.gasPrice = price(f("gasPrice").value); n.gas = gasOn; }
     if (on("trade")) { n.trade = dollars(f("trade").value); n.owed = n.trade || dollars(f("owed").value) ? dollars(f("owed").value) : 0; }
     if (on("goal")) { n.goal = dollars(f("goal").value); n.goalMin = ranged ? dollars(f("goalMin").value) : 0; }
@@ -368,7 +377,8 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     if (on("credit")) n.credit = f("credit").value;
     setNumbers(n);
   };
-  const onward = () => { if (at === qs.length) box.close(); else show(at + 1); };
+  const onward = () => { const next = qs.findIndex((q, i) => i > at - 1 && asked(q)); if (next < 0) box.close(); else show(next + 1); };
+  const goBack = () => { let i = at - 2; while (i > 0 && !asked(qs[i])) i--; show(i + 1); };
 
   fab.addEventListener("click", () => open("all"));
   box.addEventListener("click", (e) => {
@@ -376,7 +386,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     if (el === box || el.closest("[data-mn-close]")) box.close();           // the backdrop, the × or Cancel
     else if (el.closest("[data-mn-next]")) { keep(at); onward(); }
     else if (el.closest("[data-mn-skip]")) onward();
-    else if (el.closest("[data-mn-back]")) show(at - 1);
+    else if (el.closest("[data-mn-back]")) goBack();
     else if (el.closest("[data-mn-save]")) { keep(); box.close(); }
     else if (el.closest("[data-mn-clear]")) { setNumbers({ ...DEFAULTS }); load(DEFAULTS); show(1); }
   });
@@ -399,8 +409,10 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     try { seen = localStorage.getItem(TOUR) === "1"; } catch { /* ignore */ }
     if (seen || !isPlus() || box.open || tour.open) return;
     const n = getNumbers();
-    tour.querySelector<HTMLElement>("[data-mn-tour-goal]")!.hidden = !n.goal;
-    tour.querySelector<HTMLElement>("[data-mn-tour-nogoal]")!.hidden = !!n.goal;
+    const cash = n.pay === "cash";
+    tour.querySelector<HTMLElement>("[data-mn-tour-pay]")!.hidden = cash;
+    tour.querySelector<HTMLElement>("[data-mn-tour-goal]")!.hidden = !n.goal || cash;
+    tour.querySelector<HTMLElement>("[data-mn-tour-nogoal]")!.hidden = !!n.goal || cash;
     tour.querySelector<HTMLElement>("[data-mn-tour-lease]")!.hidden = n.pay !== "lease";
     tour.querySelector("[data-mn-tour-goal-text]")!.textContent = n.goalMin ? `Cars from ${goalWords(n)} a month come first, then the ones nearest that range.` : `Cars nearest ${goalWords(n)} a month come first.`;
     tour.querySelector<HTMLElement>("[data-mn-tour-explore]")!.hidden = location.pathname.replace(/\/$/, "") === "/explore";

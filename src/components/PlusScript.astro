@@ -46,7 +46,7 @@
       const el = t.querySelector<HTMLElement>("[data-pay]");
       if (!el) continue;
       const line = on ? pay!.line({ price: Number(t.dataset.price), dest: Number(t.dataset.dest), type: t.dataset.type ?? "", electric: t.dataset.fuel === "Electric", mpg: combinedMpg(t.querySelector(".mpg")?.textContent) }, t.dataset.from === "1", t.querySelector<HTMLElement>("[data-save]")?.dataset.save) : null;
-      el.hidden = !line; el.textContent = line?.text ?? "";
+      el.hidden = !line?.text; el.textContent = line?.text ?? "";
       el.classList.toggle("fits", line?.fits === true); el.classList.toggle("over", line?.fits === false); el.classList.toggle("none", !!line?.none);
       el.classList.toggle("stretch", !!line?.stretch); t.classList.toggle("stretch", !!line?.stretch);
       (await import("../lib/card-pay")).paintLease(t, line);
@@ -59,7 +59,7 @@
     document.dispatchEvent(new Event("kc:lease"));
     document.querySelectorAll<HTMLElement>("[data-pay-about]").forEach((p) => {
       p.hidden = !on;
-      if (on) p.querySelector("span")!.textContent = pay!.leasing() ? `${LEASE_ABOUT} While you are leasing, cars with no lease estimate are left out; switch to Finance in My Numbers to see every car.${pay!.gasOn() ? pay!.gasAbout() : ""}` : `Monthly payments are estimates: MSRP and destination, ${pay!.stateName()} state tax and fees, and your My Numbers answers, at the average rate for your credit range. "From" uses a trim's lowest-priced build.${pay!.gasOn() ? pay!.gasAbout() : ""}`;
+      if (on) p.querySelector("span")!.textContent = pay!.cash() ? `You're paying cash, so cards show MSRP. The back of each card has the estimated out-the-door price: MSRP and destination plus ${pay!.stateName()} state tax and fees.` : pay!.leasing() ? `${LEASE_ABOUT} While you are leasing, cars with no lease estimate are left out; switch to Finance in My Numbers to see every car.${pay!.gasOn() ? pay!.gasAbout() : ""}` : `Monthly payments are estimates: MSRP and destination, ${pay!.stateName()} state tax and fees, and your My Numbers answers, at the average rate for your credit range. "From" uses a trim's lowest-priced build.${pay!.gasOn() ? pay!.gasAbout() : ""}`;
     });
   };
   document.addEventListener("kc:numbers", paintPay);

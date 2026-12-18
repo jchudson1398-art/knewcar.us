@@ -33,9 +33,10 @@ test("the words show the quote's own length and mileage", () => {
 
 test("My Numbers: finance unless lease was chosen; a damaged lease length or mileage falls back", () => {
   assert.equal(DEFAULTS.pay, "finance");
+  assert.equal(clean({ pay: "cash" }).pay, "cash");          // paying cash is a choice too: MSRP keeps showing
   assert.deepEqual([clean({}).pay, clean({}).leaseTerm, clean({}).miles], ["finance", 36, 12000]);
   assert.deepEqual([clean({ pay: "lease", leaseTerm: 24, miles: 15000 }).pay, clean({ pay: "lease", leaseTerm: 24, miles: 15000 }).leaseTerm, clean({ pay: "lease", leaseTerm: 24, miles: 15000 }).miles], ["lease", 24, 15000]);
-  assert.deepEqual([clean({ pay: "cash", leaseTerm: 30, miles: 1 }).pay, clean({ pay: "cash", leaseTerm: 30, miles: 1 }).leaseTerm, clean({ pay: "cash", leaseTerm: 30, miles: 1 }).miles], ["finance", 36, 12000]);
+  assert.deepEqual([clean({ pay: "barter", leaseTerm: 30, miles: 1 }).pay, clean({ pay: "barter", leaseTerm: 30, miles: 1 }).leaseTerm, clean({ pay: "barter", leaseTerm: 30, miles: 1 }).miles], ["finance", 36, 12000]);
 });
 
 test("gas for a month: miles over MPG times the member's own price; nothing without a price, an MPG, or a yes", () => {

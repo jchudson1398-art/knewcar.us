@@ -75,6 +75,8 @@ export async function payer() {
     stateName: () => lib.STATE_NAMES[myState()] ?? lib.STATE_NAMES.TX,
     /** The estimated monthly payment in dollars for a car, for the payment search on Explore. null without an MSRP. */
     leasing: () => getNumbers().pay === "lease",
+    /** Paying cash: cards keep showing MSRP and no monthly payment (Jacob, 2026-12-18). */
+    cash: () => getNumbers().pay === "cash",
     /** True when the member asked for gas in the budget and gave a price. */
     gasOn: () => getNumbers().gas && gasBasis().price > 0,
     /** The gas small print for a page: what the estimate is based off, and what it is left off. */
@@ -82,6 +84,7 @@ export async function payer() {
     /** `id8` names the card, so a member who is leasing gets the lease estimate (null when the car has none). */
     monthly(car: PayCar, id8?: string | null): number | null {
       const mine = getNumbers();
+      if (mine.pay === "cash") return null;
       const gas = gasMonthly(mine, car.electric ? null : car.mpg, gasBasis().price) ?? 0;
       if (mine.pay === "lease") { const l = leases.of(id8, mine); return l ? l.monthly + gas : null; }
       if (!car.price) return null;
@@ -123,6 +126,11 @@ export async function payer() {
         truck: car.type === "Truck" || car.type === "Van", passengerCar: ["Sedan", "Hatchback", "Coupe", "Convertible"].includes(car.type),
       };
       const e = lib.estimate(input, lib.feesFor(input, data, null));
+      // Paying cash: no monthly payment on the front; the back still has the out-the-door price, line by line.
+      if (mine.pay === "cash") return { text: "", fits: null, lease, big: null, gas: "", leasing: false, otd: `${from ? "From " : ""}${usd(e.outTheDoor)}`,
+        rows: [["Destination", usd(car.dest * 100)],
+          ...e.tax.filter((l) => l.amount).map((l): PayRow => [l.label, usd(l.amount!)]),
+          ...e.fees.filter((l) => l.amount).map((l): PayRow => [l.label, usd(l.amount!), l.amount!])] };
       const all = deals(e.outTheDoor, mine, rates);
       // With a goal: the shortest chosen loan length that fits it. Otherwise, or when none fits, the shortest chosen.
       const d = all.find((x) => x.overGoal !== null && x.overGoal + g * 100 <= 0) ?? all[0];

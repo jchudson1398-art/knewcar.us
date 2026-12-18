@@ -375,6 +375,8 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   import { payer, paintLease, paintRows, STRETCH } from "../lib/card-pay";
   /** In the payment order, one a-little-over car follows every this many cars that fit. */
   const EVERY = 4;
+  /** How far under the payment still counts as in the window shown first, in dollars a month (Jacob, 2026-12-18). */
+  const UNDER = 300;
   import { LEASE_ABOUT } from "../lib/lease";
   import { combinedMpg } from "../lib/numbers";
   import { getNumbers, goalWords } from "../lib/numbers";
@@ -431,7 +433,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     // A Premium member with a monthly payment sees the cars closest to it first (Jacob, 2026-12-17), unless they
     // picked another order; a new payment switches it back on.
     const GOAL_OFF = "kc_goal_sort_off";
-    const canGoal = () => isPlus() && getNumbers().goal > 0;
+    const canGoal = () => isPlus() && getNumbers().goal > 0 && getNumbers().pay !== "cash";
     const goalKey = () => { const n = getNumbers(); return `${n.goalMin}-${n.goal}`; };
     const goalOff = () => { try { return localStorage.getItem(GOAL_OFF) === "1"; } catch { return false; } };
     const setGoalOff = (off: boolean) => { try { if (off) localStorage.setItem(GOAL_OFF, "1"); else localStorage.removeItem(GOAL_OFF); } catch { /* ignore */ } };
@@ -501,7 +503,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       const el = t.querySelector<HTMLElement>("[data-pay]"), it = shown.get(t);
       if (!el || !it) return;
       const line = pay && isPlus() ? pay.line({ price: it.price, dest: it.dest ?? 0, type: it.type, electric: it.fuel === "Electric", mpg: combinedMpg(it.mpgText) }, !!it.top, it.id8) : null;
-      el.hidden = !line;
+      el.hidden = !line?.text;
       el.textContent = line?.text ?? "";
       el.classList.toggle("fits", line?.fits === true);
       el.classList.toggle("over", line?.fits === false);
@@ -516,7 +518,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     const paintAllPay = async () => {
       if (isPlus()) pay ??= await payer();
       payNote.hidden = !(pay && isPlus());
-      if (pay) set(payNote.querySelector("[data-pay-note-text]"), pay.leasing() ? `${LEASE_ABOUT} While you are leasing, cars with no lease estimate are left out; switch to Finance in My Numbers to see every car.${pay.gasOn() ? pay.gasAbout() : ""}` : `Monthly payments are estimates: MSRP and destination, ${pay.stateName()} state tax and fees, and your My Numbers answers, at the average rate for your credit range. "From" uses a trim's lowest-priced build.${pay.gasOn() ? pay.gasAbout() : ""}`);
+      if (pay) set(payNote.querySelector("[data-pay-note-text]"), pay.cash() ? `You're paying cash, so cards show MSRP. The back of each card has the estimated out-the-door price: MSRP and destination plus ${pay.stateName()} state tax and fees.` : pay.leasing() ? `${LEASE_ABOUT} While you are leasing, cars with no lease estimate are left out; switch to Finance in My Numbers to see every car.${pay.gasOn() ? pay.gasAbout() : ""}` : `Monthly payments are estimates: MSRP and destination, ${pay.stateName()} state tax and fees, and your My Numbers answers, at the average rate for your credit range. "From" uses a trim's lowest-priced build.${pay.gasOn() ? pay.gasAbout() : ""}`);
       grid.querySelectorAll<HTMLElement>("[data-tile]").forEach(paintPay);
     };
     const payOf = new WeakMap<Item, number | null>();       // each card's estimated payment, worked out once per set of answers
@@ -534,7 +536,8 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       sortSel.value = sort;
       goalNote.hidden = sort !== "goal";
       const n = getNumbers();
-      if (sort === "goal") set(goalNote.querySelector("[data-goal-note-text]"), n.goalMin ? `Cars from ${goalWords(n)} a month come first, with a few up to $50 over mixed in, in yellow.` : `Cars at or under your ${goalWords(n)} a month come first, closest first, with a few up to $50 over mixed in, in yellow.`);
+      if (sort === "goal") set(goalNote.querySelector("[data-goal-note-text]"), n.goalMin ? `Cars from ${goalWords(n)} a month come first, then those up to $300 under, with a few up to $50 over mixed in, in yellow. Everything else comes after, nearest first.`
+        : `Cars from $300 under your ${goalWords(n)} a month come first, closest first, with a few up to $50 over mixed in, in yellow. Everything else comes after, nearest first.`);
     };
     const again = async () => {
       await paintAllPay(); items.forEach((t) => payOf.delete(t)); budgetMode(mode);
@@ -624,7 +627,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       document.dispatchEvent(new Event("kc:cards"));    // PlusScript paints the hearts and Compare on the new cards
     }
 
-    const byPay = () => (pmin || pmax) && !!pay && isPlus();
+    const byPay = () => (pmin || pmax) && !!pay && isPlus() && !pay.cash();
     const leasing = () => !!pay && isPlus() && pay.leasing();
     function apply(updateUrl = true) {
       // "trucks" should find "truck": drop a trailing s from each word before matching.
@@ -644,14 +647,18 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       const priceOf = (t: Item) => t.price || (sort === "high" ? -1 : Infinity);
       // Closest to the payment: cars inside the range first (dearest first), then the rest by how far outside it they are.
       const g = getNumbers(), lo = g.goalMin || g.goal, hi = g.goal;
-      // Jacob, 2026-12-18: the cars at or under the payment come first, closest first, and every few cars one that is
-      // a little over (up to $50 a month) is mixed in, shown in yellow. Then the rest, cheapest of them first.
+      // Jacob, 2026-12-18. First the window: cars from $300 a month under the payment to $50 over it. In the window,
+      // the cars at or under the payment come closest first, and every few cars one that is a little over (up to
+      // $50) is mixed in, in yellow. Cars outside the window are shown only once the window has run out, and then by
+      // how far outside it they are, nearest first, whether they are under it or over it.
       if (sort === "goal") {
         const fit: Item[] = [], bit: Item[] = [], rest: Item[] = [], none: Item[] = [], m = new Map<Item, number>();
-        for (const t of list) { const v = monthly(t); if (v === null) none.push(t); else { m.set(t, v); (v <= hi ? fit : v <= hi + STRETCH ? bit : rest).push(t); } }
+        const floor = lo - UNDER, top = hi + STRETCH;
+        for (const t of list) { const v = monthly(t); if (v === null) none.push(t); else { m.set(t, v); (v > top || v < floor ? rest : v <= hi ? fit : bit).push(t); } }
         const rank = (t: Item) => { const v = m.get(t)!; return v >= lo ? hi - v : 1e6 + (lo - v); };   // inside a range first, then below it
         fit.sort((a, b) => rank(a) - rank(b) || a.luck - b.luck);
-        rest.sort((a, b) => m.get(a)! - m.get(b)! || a.luck - b.luck);
+        const away = (t: Item) => { const v = m.get(t)!; return v > top ? v - top : floor - v; };
+        rest.sort((a, b) => away(a) - away(b) || a.luck - b.luck);
         // The ones mixed in are drawn from anywhere in the $50 band (so they are not all $1 over); whatever of the
         // band is left once the cars that fit run out follows in order, nearest the payment first.
         bit.sort((a, b) => a.luck - b.luck);
@@ -761,7 +768,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     function budgetMode(next: "msrp" | "pay") {
       mode = next;
       budgetBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.budget === mode)));
-      const locked = mode === "pay" && !(pay && isPlus());
+      const locked = mode === "pay" && !(pay && isPlus() && !pay.cash());
       gaugeEl.hidden = gaugeIn.hidden = locked; gaugeLock.hidden = !locked;
       const R = mode === "msrp" ? MSRP : PAY;
       const lo = (mode === "msrp" ? min : pmin) || R.min, hi = (mode === "msrp" ? max : pmax) || R.max;

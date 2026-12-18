@@ -19,8 +19,8 @@ export interface Numbers {
   credit: string;
   /** The loan lengths to show, in months, shortest first. At least one (Jacob, 2026-12-15: more than one can be chosen). */
   terms: number[];
-  /** How the member means to pay (Jacob, 2026-12-17: "a lease or finance question"). */
-  pay: "finance" | "lease";
+  /** How the member means to pay (Jacob, 2026-12-17: "a lease or finance question"; 2026-12-18: cash too, which keeps MSRP showing and no monthly payment). */
+  pay: "cash" | "finance" | "lease";
   /** Lease length asked for, in months. The card shows the nearest length the manufacturer quoted. */
   leaseTerm: number;
   /** Roughly how many miles a year the member drives. A lease card shows the nearest mileage the manufacturer quoted; gas is figured on this. */
@@ -111,7 +111,7 @@ export function clean(raw: unknown): Numbers {
     trade: num("trade"), owed: num("owed"), goal, goalMin, down: num("down"),
     credit: typeof o.credit === "string" ? o.credit : DEFAULTS.credit,
     terms: cleanTerms(Array.isArray(o.terms) ? o.terms : [o.term]),   // "term" is how one length was stored at first
-    pay: o.pay === "lease" ? "lease" : "finance",
+    pay: o.pay === "lease" ? "lease" : o.pay === "cash" ? "cash" : "finance",
     leaseTerm: [24, 36, 48].includes(o.leaseTerm as number) ? (o.leaseTerm as number) : DEFAULTS.leaseTerm,
     miles: MILES.includes(o.miles as number) ? (o.miles as number) : DEFAULTS.miles,
     gas: o.gas === true,

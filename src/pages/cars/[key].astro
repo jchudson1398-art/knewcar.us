@@ -426,6 +426,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     const moreRows = [...li.querySelectorAll<HTMLElement>("[data-line-more]")];
     moreRows.forEach((r) => { r.hidden = true; });
     line("pay").querySelector("dt")!.textContent = "Est. monthly payment";
+    line("pay").hidden = false;
     goal.hidden = true;
     if (!isPlus()) {
       for (const name of ["tax", "fees", "total", "pay"]) put(name, "Premium", true);
@@ -522,6 +523,13 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     // How this state treats a trade-in, in the estimator's own words.
     const tradeRule = mine.trade ? e.notes.filter((t: string) => /trade-in/.test(t)).join(" ") : "";
     note.textContent = `Estimates. ${li.dataset.from ? "These numbers use this trim's lowest-priced build; other cabs, beds, engines and drives cost more. " : ""}${tradeRule ? `${tradeRule} ` : ""}${e.notIncluded.some((l: { label: string }) => l.label === "Local tax") || lib.isCore(state) ? "State tax only: county or city tax is not included" : "This state has no county or city tax on a vehicle"}${dest ? "" : ", and neither is a destination charge, because none is recorded for this car"}. ${many ? "Payments are" : "Payment is"} ${all.map((x) => `${x.term} months at ${x.apr.toFixed(2)}%`).join(", ")} (average for ${d.creditLabel.replace(/ \(.*/, "").toLowerCase()} credit)${d.down ? "" : ", nothing down"}. The dealer, the state and the lender set the final numbers. `;
+    // Paying cash (Jacob, 2026-12-18): the price out the door, and no monthly payment.
+    if (mine.pay === "cash") {
+      for (const name of ["pay", "down", "financed"]) line(name).hidden = true;
+      moreRows.forEach((r) => { r.hidden = true; });
+      goal.hidden = true;
+      note.textContent = `Estimates. You're paying cash, so no monthly payment is shown. ${li.dataset.from ? "These numbers use this trim's lowest-priced build. " : ""}The dealer and the state set the final numbers. `;
+    }
     const change = document.createElement("button");
     change.type = "button"; change.dataset.myNumbers = ""; change.textContent = "Change my numbers";
     note.append(change);
