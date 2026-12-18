@@ -21,7 +21,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
       <p class="eyebrow" id="mn-title">My Numbers <span data-mn-count></span></p>
       <button type="button" class="mn-x" data-mn-close aria-label="Close My Numbers">×</button>
     </div>
-    <div class="mn-bar" data-mn-bar aria-hidden="true">{[1, 2, 3, 4, 5, 6, 7, 8, 9].map(() => <i></i>)}</div>
+    <div class="mn-bar" data-mn-bar aria-hidden="true">{[1, 2, 3, 4, 5, 6, 7, 8].map(() => <i></i>)}</div>
 
     <div class="mn-qs">
       <section data-mn-q data-mn-key="state" class="wide">
@@ -36,6 +36,14 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
         <p class="mn-lead">Every card shows the payment for the one you pick. You can switch any time.</p>
         <p class="mn-l mn-l-solo">Paying by</p>
         <div class="mn-seg" role="group" aria-label="Paying by"><button type="button" data-mn-pay="finance" aria-pressed="true">Finance</button><button type="button" data-mn-pay="lease" aria-pressed="false">Lease</button></div>
+        <div class="mn-finance" data-mn-finance>
+        <p class="mn-l-show">Loan length: how many months?</p>
+        <div class="mn-terms" role="group" aria-labelledby="mn-terms-label">
+        <p id="mn-terms-label"><span>Tap one length, or tap a second to cover every length in between</span></p>
+        <div data-mn-terms>{TERMS.map((t) => <label><input type="checkbox" name="terms" value={t} checked={DEFAULTS.terms.includes(t)} /><span>{t}</span></label>)}<i class="mn-range" data-mn-range aria-hidden="true"></i></div>
+        <p class="mn-terms-say"><span data-mn-terms-say aria-live="polite"></span><button type="button" data-mn-terms-reset>Reset</button></p>
+      </div>
+        </div>
         <div class="mn-lease" data-mn-lease hidden>
           <label><span class="mn-l">How many months?</span>
             <select class="input" name="leaseTerm">{LEASE_TERMS.map((t) => <option value={t} selected={t === DEFAULTS.leaseTerm}>{t} months</option>)}</select>
@@ -86,15 +94,6 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
         <label><span class="mn-l">Credit range</span>
           <select class="input" name="credit">{rates.bands.map((b) => <option value={b.id} selected={b.id === DEFAULTS.credit}>{b.label}</option>)}</select>
         </label>
-      </section>
-      <section data-mn-q data-mn-key="terms" class="wide">
-        <h2>How long a <span class="mint">loan?</span></h2>
-        <p class="mn-l mn-l-solo">Loan length, in months</p>
-      <div class="mn-terms" role="group" aria-labelledby="mn-terms-label">
-        <p id="mn-terms-label"><span>Tap one length, or tap a second to cover every length in between</span></p>
-        <div data-mn-terms>{TERMS.map((t) => <label><input type="checkbox" name="terms" value={t} checked={DEFAULTS.terms.includes(t)} /><span>{t}</span></label>)}<i class="mn-range" data-mn-range aria-hidden="true"></i></div>
-        <p class="mn-terms-say"><span data-mn-terms-say aria-live="polite"></span><button type="button" data-mn-terms-reset>Reset</button></p>
-      </div>
       </section>
     </div>
 
@@ -148,7 +147,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   .mn-top .eyebrow { margin: 0; }
   .mn-top .eyebrow span { color: var(--faint); margin-left: var(--sp-8); }
   .mn-x { width: 44px; height: 44px; margin: calc(var(--sp-12) * -1); border: 0; border-radius: 50%; background: none; color: var(--sub); font-size: var(--fs-24); line-height: 1; cursor: pointer; }
-  .mn-bar { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+  .mn-bar { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
   .mn-bar i { height: 6px; border-radius: 99px; background: var(--line); transition: background-color .2s; }
   .mn-bar i.on { background: var(--mint); }
   .mn-qs { display: grid; gap: var(--sp-16); }
@@ -170,6 +169,9 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   .mn-seg button[aria-pressed="true"] { background: var(--mint-soft); color: var(--mint); }
   .mn-goal { display: grid; gap: var(--sp-12); }
   .mn-lease { display: grid; gap: var(--sp-12); }
+  .mn-finance { display: grid; gap: var(--sp-8); }
+  .mn-l-show { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--sub); }
+  .mn-finance[hidden] { display: none; }
   .mn-gas-basis { margin: 0; font-size: var(--fs-14); line-height: 1.5; color: var(--sub); }
   .mn-lease-say { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
   .mn-goal.range { grid-template-columns: 1fr 1fr; align-items: end; }
@@ -297,6 +299,9 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     leasing = lease;
     payBtns.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.mnPay === "lease") === lease)));
     form.querySelector<HTMLElement>("[data-mn-lease]")!.hidden = !lease;
+    // Financing shows the loan lengths under the buttons, as leasing shows its months (Jacob, 2026-12-18).
+    form.querySelector<HTMLElement>("[data-mn-finance]")!.hidden = lease;
+    paintTerms();
   };
   payBtns.forEach((b) => b.addEventListener("click", () => payKind(b.dataset.mnPay === "lease")));
   // Gas in the monthly budget (Jacob, 2026-12-18). Yes asks for the member's own price a gallon.
@@ -352,14 +357,13 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     const key = step === undefined ? null : qs[step - 1].dataset.mnKey;
     const on = (k: string) => key === null || key === k;
     if (on("state")) { try { localStorage.setItem("kc_state", f("state").value); } catch { /* ignore */ } }
-    if (on("pay")) { n.pay = leasing ? "lease" : "finance"; n.leaseTerm = Number(f("leaseTerm").value); }
+    if (on("pay")) { n.pay = leasing ? "lease" : "finance"; n.leaseTerm = Number(f("leaseTerm").value); n.terms = cleanTerms(termBoxes.filter((b) => b.checked).map((b) => Number(b.value))); }
     if (on("miles")) n.miles = Number(f("miles").value);
     if (on("gas")) { n.gasPrice = price(f("gasPrice").value); n.gas = gasOn; }
     if (on("trade")) { n.trade = dollars(f("trade").value); n.owed = n.trade || dollars(f("owed").value) ? dollars(f("owed").value) : 0; }
     if (on("goal")) { n.goal = dollars(f("goal").value); n.goalMin = ranged ? dollars(f("goalMin").value) : 0; }
     if (on("down")) n.down = dollars(f("down").value);
     if (on("credit")) n.credit = f("credit").value;
-    if (on("terms")) n.terms = cleanTerms(termBoxes.filter((b) => b.checked).map((b) => Number(b.value)));
     setNumbers(n);
   };
   const onward = () => { if (at === qs.length) box.close(); else show(at + 1); };
