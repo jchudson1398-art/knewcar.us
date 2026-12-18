@@ -374,6 +374,8 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   import { isPlus } from "../lib/plus";
   import { payer, paintLease, paintRows } from "../lib/card-pay";
   import { LEASE_ABOUT } from "../lib/lease";
+  import { combinedMpg } from "../lib/numbers";
+  const GAS_ABOUT = " Gas is an estimate: your miles a year, this car's combined MPG and the price a gallon you gave. It is left off electric and plug-in cars.";
   import { getNumbers, goalWords } from "../lib/numbers";
   import { mountGauge, type Gauge } from "../lib/gauge";
   type Row = (string | number)[];
@@ -497,7 +499,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     const paintPay = (t: HTMLElement) => {
       const el = t.querySelector<HTMLElement>("[data-pay]"), it = shown.get(t);
       if (!el || !it) return;
-      const line = pay && isPlus() ? pay.line({ price: it.price, dest: it.dest ?? 0, type: it.type, electric: it.fuel === "Electric" }, !!it.top, it.id8) : null;
+      const line = pay && isPlus() ? pay.line({ price: it.price, dest: it.dest ?? 0, type: it.type, electric: it.fuel === "Electric", mpg: combinedMpg(it.mpgText) }, !!it.top, it.id8) : null;
       el.hidden = !line;
       el.textContent = line?.text ?? "";
       el.classList.toggle("fits", line?.fits === true);
@@ -512,13 +514,13 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     const paintAllPay = async () => {
       if (isPlus()) pay ??= await payer();
       payNote.hidden = !(pay && isPlus());
-      if (pay) set(payNote.querySelector("[data-pay-note-text]"), pay.leasing() ? `${LEASE_ABOUT} While you are leasing, cars with no lease estimate are left out; switch to Finance in My Numbers to see every car.` : `Monthly payments are estimates: MSRP and destination, ${pay.stateName()} state tax and fees, and your My Numbers answers, at the average rate for your credit range. "From" uses a trim's lowest-priced build.`);
+      if (pay) set(payNote.querySelector("[data-pay-note-text]"), pay.leasing() ? `${LEASE_ABOUT} While you are leasing, cars with no lease estimate are left out; switch to Finance in My Numbers to see every car.${pay.gasOn() ? GAS_ABOUT : ""}` : `Monthly payments are estimates: MSRP and destination, ${pay.stateName()} state tax and fees, and your My Numbers answers, at the average rate for your credit range. "From" uses a trim's lowest-priced build.${pay.gasOn() ? GAS_ABOUT : ""}`);
       grid.querySelectorAll<HTMLElement>("[data-tile]").forEach(paintPay);
     };
     const payOf = new WeakMap<Item, number | null>();       // each card's estimated payment, worked out once per set of answers
     const monthly = (t: Item) => {
       if (!pay) return null;
-      if (!payOf.has(t)) payOf.set(t, pay.monthly({ price: t.price, dest: t.dest ?? 0, type: t.type, electric: t.fuel === "Electric" }, t.id8));
+      if (!payOf.has(t)) payOf.set(t, pay.monthly({ price: t.price, dest: t.dest ?? 0, type: t.type, electric: t.fuel === "Electric", mpg: combinedMpg(t.mpgText) }, t.id8));
       return payOf.get(t) ?? null;
     };
     const goalNote = root.querySelector<HTMLElement>("[data-goal-note]")!;

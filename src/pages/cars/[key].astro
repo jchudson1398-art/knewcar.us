@@ -143,6 +143,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
                 <div class="total" data-line="financed" hidden><dt>Left to finance</dt><dd></dd></div>
                 <div data-line="pay"><dt>Est. monthly payment</dt><dd></dd></div>
                 {[1, 2, 3, 4].map(() => <div data-line-more hidden><dt></dt><dd></dd></div>)}
+                <div data-line="gas" hidden><dt>Gas, estimated</dt><dd></dd></div>
                 <div class="total" data-line="lease" hidden><dt>Est. lease payment</dt><dd></dd></div>
                 <div data-line="leasedue" hidden><dt>Lease: due at signing</dt><dd></dd></div>
               </dl>
@@ -420,7 +421,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     const msrp = Number(li.dataset.msrp), dest = Number(li.dataset.dest);
     const line = (name: string) => li.querySelector<HTMLElement>(`[data-line="${name}"]`)!;
     const goal = li.querySelector<HTMLElement>("[data-goal]")!;
-    for (const name of ["trade", "down", "financed", "lease", "leasedue"]) line(name).hidden = true;
+    for (const name of ["trade", "down", "financed", "lease", "leasedue", "gas"]) line(name).hidden = true;
     for (const q of ["[data-lease-note]", "[data-lease-bar]", "[data-lease-say]"]) li.querySelector<HTMLElement>(q)!.hidden = true;
     const moreRows = [...li.querySelectorAll<HTMLElement>("[data-line-more]")];
     moreRows.forEach((r) => { r.hidden = true; });
@@ -436,6 +437,14 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     // The lease estimate (Jacob, 2026-12-18): the manufacturer's own figure for this configuration, or a note that
     // there is none. It does not depend on the MSRP sums below, or on the state chosen.
     {
+      // Gas in the budget (Jacob, 2026-12-18): shown as its own row, from this configuration's combined MPG.
+      {
+        const nums = await import("../../lib/numbers");
+        const mine0 = getNumbers(), mpg = li.closest<HTMLElement>("ul")!.dataset.fuel === "Electric" ? null : nums.combinedMpg(li.querySelector(".rowmpg")?.textContent);
+        const g = nums.gasMonthly(mine0, mpg);
+        line("gas").hidden = g === null;
+        if (g !== null) { line("gas").querySelector("dt")!.textContent = `Gas, estimated: ${mine0.miles.toLocaleString("en-US")}${mine0.miles >= 20000 ? "+" : ""} miles a year at ${mpg} MPG, $${mine0.gasPrice.toFixed(2)} a gallon`; put("gas", `$${g.toLocaleString("en-US")}/mo`); }
+      }
       leases ??= await (await import("../../lib/lease")).leaser();
       const lib = await import("../../lib/lease");
       const mineL = getNumbers();

@@ -4,8 +4,8 @@
 // The questions pop up by themselves once, the first time a member lands on a page. Without Premium the button is
 // not shown. Standard rates only; nothing here is an offer.
 import rates from "../data/rates.json";
-import { TERMS, DEFAULTS } from "../lib/numbers";
-import { LEASE_MILES, LEASE_TERMS } from "../lib/lease";
+import { TERMS, DEFAULTS, MILES } from "../lib/numbers";
+import { LEASE_TERMS } from "../lib/lease";
 import { STATE_NAMES } from "../lib/estimate";
 const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1]));
 ---
@@ -21,32 +21,44 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
       <p class="eyebrow" id="mn-title">My Numbers <span data-mn-count></span></p>
       <button type="button" class="mn-x" data-mn-close aria-label="Close My Numbers">×</button>
     </div>
-    <div class="mn-bar" data-mn-bar aria-hidden="true">{[1, 2, 3, 4, 5, 6, 7].map(() => <i></i>)}</div>
+    <div class="mn-bar" data-mn-bar aria-hidden="true">{[1, 2, 3, 4, 5, 6, 7, 8, 9].map(() => <i></i>)}</div>
 
     <div class="mn-qs">
-      <section data-mn-q="1" class="wide">
+      <section data-mn-q data-mn-key="state" class="wide">
         <h2>Where will you <span class="mint">register</span> the car?</h2>
         <p class="mn-lead">Sales tax and fees depend on your state.</p>
         <label><span class="mn-l">Your state</span>
           <select class="input" name="state">{STATES.map(([code, name]) => <option value={code} selected={code === "TX"}>{name}</option>)}</select>
         </label>
       </section>
-      <section data-mn-q="2" class="wide">
+      <section data-mn-q data-mn-key="pay" class="wide">
         <h2>Financing or <span class="mint">leasing?</span></h2>
         <p class="mn-lead">Every card shows the payment for the one you pick. You can switch any time.</p>
         <p class="mn-l mn-l-solo">Paying by</p>
         <div class="mn-seg" role="group" aria-label="Paying by"><button type="button" data-mn-pay="finance" aria-pressed="true">Finance</button><button type="button" data-mn-pay="lease" aria-pressed="false">Lease</button></div>
-        <div class="mn-pair mn-lease" data-mn-lease hidden>
-          <label><span class="mn-l">Lease length</span>
+        <div class="mn-lease" data-mn-lease hidden>
+          <label><span class="mn-l">How many months?</span>
             <select class="input" name="leaseTerm">{LEASE_TERMS.map((t) => <option value={t} selected={t === DEFAULTS.leaseTerm}>{t} months</option>)}</select>
           </label>
-          <label><span class="mn-l">Miles a year</span>
-            <select class="input" name="miles">{LEASE_MILES.map((m) => <option value={m} selected={m === DEFAULTS.miles}>{m.toLocaleString("en-US")}</option>)}</select>
-          </label>
-          <p class="mn-lease-say">Lease payments come from each manufacturer's lease calculator. Your down payment, trade-in and credit don't change them. A car with no lease figure says so.</p>
+          <p class="mn-lease-say">Lease payments come from each manufacturer's lease calculator. Your down payment, trade-in and credit don't change them.</p>
         </div>
       </section>
-      <section data-mn-q="3" class="wide">
+      <section data-mn-q data-mn-key="miles" class="wide">
+        <h2>About how many <span class="mint">miles a year</span> do you drive?</h2>
+        <p class="mn-lead">A rough number is fine. A lease is priced by it, and it's how we figure gas.</p>
+        <label><span class="mn-l">Miles a year, roughly</span>
+          <select class="input" name="miles">{MILES.map((m) => <option value={m} selected={m === DEFAULTS.miles}>{m.toLocaleString("en-US")}{m === 20000 ? " or more" : ""}</option>)}</select>
+        </label>
+      </section>
+      <section data-mn-q data-mn-key="gas" class="wide">
+        <h2>Want gas in your <span class="mint">monthly budget?</span></h2>
+        <p class="mn-lead">We'll add an estimate of each car's gas to its monthly payment, from your miles and its MPG.</p>
+        <p class="mn-l mn-l-solo">Add gas to the monthly payment</p>
+        <div class="mn-seg" role="group" aria-label="Add gas to the monthly payment"><button type="button" data-mn-gas="no" aria-pressed="true">No</button><button type="button" data-mn-gas="yes" aria-pressed="false">Yes</button></div>
+        <label data-mn-gas-price hidden><span class="mn-l">What you pay for a gallon of gas</span> <span class="mn-money"><input class="input" name="gasPrice" inputmode="decimal" autocomplete="off" placeholder="0.00" /></span></label>
+        <p class="mn-lease-say" data-mn-gas-say hidden>Type your own price: we don't guess it. Gas is left off electric and plug-in cars.</p>
+      </section>
+      <section data-mn-q data-mn-key="trade" class="wide">
         <h2>Have a <span class="mint">trade-in?</span></h2>
         <p class="mn-lead">In most states it lowers your sales tax too. Tell us what it's worth and we'll do the math.</p>
         <div class="mn-pair">
@@ -54,7 +66,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
           <label><span class="mn-l">What you still owe on it</span> <span class="mn-money"><input class="input" name="owed" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
         </div>
       </section>
-      <section data-mn-q="4" class="wide">
+      <section data-mn-q data-mn-key="goal" class="wide">
         <h2>What's your ideal <span class="mint">monthly payment?</span></h2>
         <p class="mn-lead">Explore puts the cars closest to it first, and every car shows whether it fits.</p>
         <div class="mn-seg" role="group" aria-label="Monthly payment as"><button type="button" data-mn-goal="one" aria-pressed="true">Single Payment</button><button type="button" data-mn-goal="range" aria-pressed="false">Payment Range</button></div>
@@ -63,19 +75,19 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
           <label><span class="mn-l" data-mn-goal-label>Monthly payment goal</span> <span class="mn-money"><input class="input" name="goal" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
         </div>
       </section>
-      <section data-mn-q="5" class="wide">
+      <section data-mn-q data-mn-key="down" class="wide">
         <h2>How much are you <span class="mint">putting down?</span></h2>
         <p class="mn-lead">The cash you pay up front. It lowers the amount you finance.</p>
         <label><span class="mn-l">Down payment</span> <span class="mn-money"><input class="input" name="down" inputmode="numeric" autocomplete="off" placeholder="0" /></span></label>
       </section>
-      <section data-mn-q="6" class="wide">
+      <section data-mn-q data-mn-key="credit" class="wide">
         <h2>About where is <span class="mint">your credit?</span></h2>
         <p class="mn-lead">No credit check. We use the average rate for your range.</p>
         <label><span class="mn-l">Credit range</span>
           <select class="input" name="credit">{rates.bands.map((b) => <option value={b.id} selected={b.id === DEFAULTS.credit}>{b.label}</option>)}</select>
         </label>
       </section>
-      <section data-mn-q="7" class="wide">
+      <section data-mn-q data-mn-key="terms" class="wide">
         <h2>How long a <span class="mint">loan?</span></h2>
         <p class="mn-l mn-l-solo">Loan length, in months</p>
       <div class="mn-terms" role="group" aria-labelledby="mn-terms-label">
@@ -136,7 +148,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   .mn-top .eyebrow { margin: 0; }
   .mn-top .eyebrow span { color: var(--faint); margin-left: var(--sp-8); }
   .mn-x { width: 44px; height: 44px; margin: calc(var(--sp-12) * -1); border: 0; border-radius: 50%; background: none; color: var(--sub); font-size: var(--fs-24); line-height: 1; cursor: pointer; }
-  .mn-bar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .mn-bar { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
   .mn-bar i { height: 6px; border-radius: 99px; background: var(--line); transition: background-color .2s; }
   .mn-bar i.on { background: var(--mint); }
   .mn-qs { display: grid; gap: var(--sp-16); }
@@ -157,8 +169,8 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   .mn-seg button { height: 40px; border: 0; border-radius: var(--r-8); background: none; color: var(--sub); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; }
   .mn-seg button[aria-pressed="true"] { background: var(--mint-soft); color: var(--mint); }
   .mn-goal { display: grid; gap: var(--sp-12); }
-  .mn-lease { grid-template-columns: 1fr 1fr; }
-  .mn-lease-say { grid-column: 1 / -1; margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
+  .mn-lease { display: grid; gap: var(--sp-12); }
+  .mn-lease-say { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
   .mn-goal.range { grid-template-columns: 1fr 1fr; align-items: end; }
   .mn-tour form { gap: var(--sp-12); }
   .mn-star { margin: 0; font-size: 32px; line-height: 1; color: var(--mint); }
@@ -285,9 +297,21 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     form.querySelector<HTMLElement>("[data-mn-lease]")!.hidden = !lease;
   };
   payBtns.forEach((b) => b.addEventListener("click", () => payKind(b.dataset.mnPay === "lease")));
+  // Gas in the monthly budget (Jacob, 2026-12-18). Yes asks for the member's own price a gallon.
+  const gasBtns = [...form.querySelectorAll<HTMLButtonElement>("[data-mn-gas]")];
+  let gasOn = false;
+  const gasKind = (yes: boolean) => {
+    gasOn = yes;
+    gasBtns.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.mnGas === "yes") === yes)));
+    form.querySelector<HTMLElement>("[data-mn-gas-price]")!.hidden = !yes;
+    form.querySelector<HTMLElement>("[data-mn-gas-say]")!.hidden = !yes;
+  };
+  gasBtns.forEach((b) => b.addEventListener("click", () => { gasKind(b.dataset.mnGas === "yes"); if (gasOn) f("gasPrice").focus(); }));
+  const price = (v: string) => { const n = Number(v.replace(/[$,\s]/g, "")); return Number.isFinite(n) && n > 0 && n < 20 ? Math.round(n * 100) / 100 : 0; };
   const load = (n: Numbers) => {
     goalKind(n.goalMin > 0);
     payKind(n.pay === "lease"); f("leaseTerm").value = String(n.leaseTerm); f("miles").value = String(n.miles);
+    gasKind(n.gas); f("gasPrice").value = n.gasPrice ? n.gasPrice.toFixed(2) : "";
     for (const k of ["trade", "owed", "goal", "goalMin", "down"] as const) f(k).value = n[k] ? n[k].toLocaleString("en-US") : "";
     try { f("state").value = localStorage.getItem("kc_state") || "TX"; } catch { /* ignore */ }
     if (!f("state").value) f("state").value = "TX";
@@ -314,14 +338,17 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   // Each question keeps what was typed on it; skipping a question leaves its saved answer as it was.
   const keep = (step?: number) => {
     const n = getNumbers();
-    const on = (q: number) => step === undefined || step === q;
-    if (on(1)) { try { localStorage.setItem("kc_state", f("state").value); } catch { /* ignore */ } }
-    if (on(2)) { n.pay = leasing ? "lease" : "finance"; n.leaseTerm = Number(f("leaseTerm").value); n.miles = Number(f("miles").value); }
-    if (on(3)) { n.trade = dollars(f("trade").value); n.owed = n.trade || dollars(f("owed").value) ? dollars(f("owed").value) : 0; }
-    if (on(4)) { n.goal = dollars(f("goal").value); n.goalMin = ranged ? dollars(f("goalMin").value) : 0; }
-    if (on(5)) n.down = dollars(f("down").value);
-    if (on(6)) n.credit = f("credit").value;
-    if (on(7)) n.terms = cleanTerms(termBoxes.filter((b) => b.checked).map((b) => Number(b.value)));
+    const key = step === undefined ? null : qs[step - 1].dataset.mnKey;
+    const on = (k: string) => key === null || key === k;
+    if (on("state")) { try { localStorage.setItem("kc_state", f("state").value); } catch { /* ignore */ } }
+    if (on("pay")) { n.pay = leasing ? "lease" : "finance"; n.leaseTerm = Number(f("leaseTerm").value); }
+    if (on("miles")) n.miles = Number(f("miles").value);
+    if (on("gas")) { n.gasPrice = price(f("gasPrice").value); n.gas = gasOn && n.gasPrice > 0; }
+    if (on("trade")) { n.trade = dollars(f("trade").value); n.owed = n.trade || dollars(f("owed").value) ? dollars(f("owed").value) : 0; }
+    if (on("goal")) { n.goal = dollars(f("goal").value); n.goalMin = ranged ? dollars(f("goalMin").value) : 0; }
+    if (on("down")) n.down = dollars(f("down").value);
+    if (on("credit")) n.credit = f("credit").value;
+    if (on("terms")) n.terms = cleanTerms(termBoxes.filter((b) => b.checked).map((b) => Number(b.value)));
     setNumbers(n);
   };
   const onward = () => { if (at === qs.length) box.close(); else show(at + 1); };

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { leaseLong, leaseText, pick, share, type Quote } from "../src/lib/lease.ts";
-import { DEFAULTS, clean } from "../src/lib/numbers.ts";
+import { DEFAULTS, clean, combinedMpg, gasMonthly } from "../src/lib/numbers.ts";
 
 const q: Quote[] = [[24, 10000, 724, 3929], [24, 12000, 741, 0], [36, 10000, 581, 3786], [36, 12000, 592, 0], [36, 15000, 614, 0], [39, 10000, 676, 0]];
 
@@ -33,9 +33,31 @@ test("the words show the quote's own length and mileage", () => {
 
 test("My Numbers: finance unless lease was chosen; a damaged lease length or mileage falls back", () => {
   assert.equal(DEFAULTS.pay, "finance");
-  assert.deepEqual([clean({}).pay, clean({}).leaseTerm, clean({}).miles], ["finance", 36, 10000]);
+  assert.deepEqual([clean({}).pay, clean({}).leaseTerm, clean({}).miles], ["finance", 36, 12000]);
   assert.deepEqual([clean({ pay: "lease", leaseTerm: 24, miles: 15000 }).pay, clean({ pay: "lease", leaseTerm: 24, miles: 15000 }).leaseTerm, clean({ pay: "lease", leaseTerm: 24, miles: 15000 }).miles], ["lease", 24, 15000]);
-  assert.deepEqual([clean({ pay: "cash", leaseTerm: 30, miles: 1 }).pay, clean({ pay: "cash", leaseTerm: 30, miles: 1 }).leaseTerm, clean({ pay: "cash", leaseTerm: 30, miles: 1 }).miles], ["finance", 36, 10000]);
+  assert.deepEqual([clean({ pay: "cash", leaseTerm: 30, miles: 1 }).pay, clean({ pay: "cash", leaseTerm: 30, miles: 1 }).leaseTerm, clean({ pay: "cash", leaseTerm: 30, miles: 1 }).miles], ["finance", 36, 12000]);
+});
+
+test("gas for a month: miles over MPG times the member's own price; nothing without a price, an MPG, or a yes", () => {
+  const n = { ...DEFAULTS, gas: true, gasPrice: 3, miles: 12000 };
+  assert.equal(gasMonthly(n, 40), 75);                       // 1,000 miles a month / 40 MPG = 25 gallons at $3
+  assert.equal(gasMonthly({ ...n, miles: 15000 }, 25), 150);
+  assert.equal(gasMonthly({ ...n, gas: false }, 40), null);
+  assert.equal(gasMonthly({ ...n, gasPrice: 0 }, 40), null);
+  assert.equal(gasMonthly(n, null), null);                   // electric, plug-in, or no fuel economy on file
+  assert.deepEqual([clean({ gas: true, gasPrice: 3.456 }).gas, clean({ gas: true, gasPrice: 3.456 }).gasPrice], [true, 3.46]);
+  assert.deepEqual([clean({ gas: "yes", gasPrice: 99 }).gas, clean({ gas: "yes", gasPrice: 99 }).gasPrice], [false, 0]);
+});
+
+test("the combined MPG is read from a card's fuel-economy text; MPGe and missing figures give none", () => {
+  assert.equal(combinedMpg("EPA 47 city / 45 hwy / 46 combined MPG"), 46);
+  assert.equal(combinedMpg("Est. 21 city / 28 hwy / 24 combined MPG"), 24);
+  assert.equal(combinedMpg("EPA 120 combined MPGe · 300 mi range"), null);
+  assert.equal(combinedMpg("34 mi electric, then 22 city / 28 hwy / 25 combined MPG"), null);   // a plug-in hybrid
+  assert.equal(combinedMpg("Est. 11–13 MPG combined (6.4L HEMI gas V8, unloaded)"), null);       // a range, not a figure
+  assert.equal(combinedMpg("47 combined MPG"), 47);
+  assert.equal(combinedMpg(""), null);
+  assert.equal(combinedMpg(undefined), null);
 });
 
 test("the data the pages load: every card has at least one quote, each a whole-dollar payment", () => {

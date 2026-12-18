@@ -78,6 +78,7 @@ const facts: [string, string][] = config
         <p class="b-bar-say" data-lease-say hidden></p>
       </div>
       <p class="b-lease-none" data-lease-none hidden>Lease info not available</p>
+      <p class="b-gas" data-gas hidden></p>
       <p class="b-otd" data-otd hidden><span>Out the door</span><b data-otd-amt></b><small data-otd-label></small></p>
       <p class="b-note">MSRP excludes destination.{config && (mpgKind(car.key, config) === 1 ? " EPA fuel economy for this build." : mpgKind(car.key, config) === 2 ? " Est. = estimated: the least efficient EPA version of this model, or owner figures where the EPA does not rate it." : "")}</p>
       <div class="b-actions">
@@ -216,6 +217,8 @@ const facts: [string, string][] = config
   .b-bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
   .b-bar i { display: block; height: 100%; width: var(--pct, 0%); border-radius: 99px; background: var(--mint); }
   .b-bar-say { margin: 0; font-size: var(--fs-12); line-height: 1.35; color: var(--sub); }
+  .b-gas { margin: 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-12); line-height: 1.35; color: var(--sub); }
+  .b-gas[hidden] { display: none; }
   .b-lease-none { margin: 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-12); color: var(--faint); }
   .price { margin: 0; min-width: 0; font-size: var(--fs-18); line-height: 1.25; font-weight: var(--fw-head); letter-spacing: -0.01em; }
   .price .amt { white-space: nowrap; }

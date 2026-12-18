@@ -3,15 +3,16 @@
 // monthly payment on the front"). The same sums as the numbers on the model page: MSRP and destination, the state's
 // tax and fees (src/lib/estimate.ts), the member's My Numbers answers (src/lib/numbers.ts), standard rates only
 // (src/data/rates.json). Nothing here is an offer.
-import { deals, getNumbers } from "./numbers";
+import { deals, gasMonthly, getNumbers } from "./numbers";
 import { NO_LEASE, leaseLong, leaseText, leaser, share } from "./lease";
 import type { StateCode } from "./estimate";
 
-export interface PayCar { price: number; dest: number; type: string; electric: boolean }
+/** `mpg` is the car's combined MPG when it has one (lib/numbers.ts combinedMpg), for the gas estimate. */
+export interface PayCar { price: number; dest: number; type: string; electric: boolean; mpg?: number | null }
 /** `otd` is the estimated out-the-door price shown on the back of the card (Jacob, 2026-12-15). */
 /** `rows` is what the out-the-door price is made of, line by line (Jacob, 2026-12-17: "a breakdown of each of those fees"). */
 /** `lease` is the line for the back of the card: the lease estimate in words, or "Lease info not available". `none` marks a front line that is only that note. */
-export interface PayLine { text: string; fits: boolean | null; otd: string; rows: PayRow[]; lease: string; none?: boolean; big: LeaseBig | null }
+export interface PayLine { text: string; fits: boolean | null; otd: string; rows: PayRow[]; lease: string; none?: boolean; big: LeaseBig | null; /** The gas line for the back of the card, or "" when gas is not figured for this car. */ gas: string }
 /** The lease on the back of the card, as large as the out-the-door price: the payment, its terms, and the share-of-price bar. */
 export interface LeaseBig { amt: string; label: string; pct: number | null; say: string }
 
@@ -21,6 +22,8 @@ export const paintLease = (tile: HTMLElement, line: PayLine | null | undefined) 
   if (!box || !none) return;
   const big = line?.big ?? null;
   box.hidden = !big; none.hidden = !line || !!big;
+  const gasEl = tile.querySelector<HTMLElement>("[data-gas]");
+  if (gasEl) { gasEl.hidden = !line?.gas; gasEl.textContent = line?.gas ?? ""; }
   if (!big) return;
   box.querySelector("[data-lease-amt]")!.textContent = big.amt;
   box.querySelector("[data-lease-label]")!.textContent = big.label;
@@ -44,6 +47,10 @@ export const paintRows = (dl: HTMLElement | null, rows: PayRow[] | undefined) =>
 export const myState = (): StateCode => { try { return (localStorage.getItem("kc_state") || "TX") as StateCode; } catch { return "TX"; } };
 
 /** Loads the sums once, then answers for any car. `from` marks a card whose MSRP is the lowest of several builds. */
+/** The lease line on the front of a card; with gas in the budget the two are added and the line says so. */
+const leaseFront = (lp: { term: number; miles: number; monthly: number }, gas: number, withGas: string) =>
+  gas ? `Lease est. $${(lp.monthly + gas).toLocaleString("en-US")}/mo${withGas} · ${lp.term} mo · ${lp.miles.toLocaleString("en-US")} mi/yr` : leaseText(lp as any);
+
 export async function payer() {
   const [lib, stateRates, rates] = await Promise.all([import("./estimate"), import("../data/state-rates.json").then((m) => m.default), import("../data/rates.json").then((m) => m.default)]);
   const rules = (await import("../data/state-rules.json")).default;
@@ -54,10 +61,13 @@ export async function payer() {
     stateName: () => lib.STATE_NAMES[myState()] ?? lib.STATE_NAMES.TX,
     /** The estimated monthly payment in dollars for a car, for the payment search on Explore. null without an MSRP. */
     leasing: () => getNumbers().pay === "lease",
+    /** True when the member asked for gas in the budget and gave a price. */
+    gasOn: () => { const n = getNumbers(); return n.gas && n.gasPrice > 0; },
     /** `id8` names the card, so a member who is leasing gets the lease estimate (null when the car has none). */
     monthly(car: PayCar, id8?: string | null): number | null {
       const mine = getNumbers();
-      if (mine.pay === "lease") return leases.of(id8, mine)?.monthly ?? null;
+      const gas = gasMonthly(mine, car.electric ? null : car.mpg) ?? 0;
+      if (mine.pay === "lease") { const l = leases.of(id8, mine); return l ? l.monthly + gas : null; }
       if (!car.price) return null;
       const state = myState() in lib.STATE_NAMES ? myState() : "TX";
       const input = {
@@ -66,12 +76,18 @@ export async function payer() {
         truck: car.type === "Truck" || car.type === "Van", passengerCar: ["Sedan", "Hatchback", "Coupe", "Convertible"].includes(car.type),
       };
       const all = deals(lib.estimate(input, lib.feesFor(input, data, null)).outTheDoor, mine, rates);
-      const d = all.find((x) => x.overGoal !== null && x.overGoal <= 0) ?? all[0];
-      return Math.round(d.payment / 100);
+      // With gas in the budget, a loan length fits when its payment and the gas together are within the goal.
+      const d = all.find((x) => x.overGoal !== null && x.overGoal + gas * 100 <= 0) ?? all[0];
+      return Math.round(d.payment / 100) + gas;
     },
     line(car: PayCar, from: boolean, id8?: string | null): PayLine | null {
       const mine = getNumbers();
       const lp = leases.of(id8, mine);
+      // Gas (Jacob, 2026-12-18), when the member asked for it and this car has a combined MPG: added to the monthly
+      // figure on the front, counted in "fits my payment", and spelled out on the back.
+      const gasAmt = gasMonthly(mine, car.electric ? null : car.mpg);
+      const gas = gasAmt === null ? "" : `Gas est. $${gasAmt.toLocaleString("en-US")}/mo: ${mine.miles.toLocaleString("en-US")}${mine.miles >= 20000 ? "+" : ""} mi/yr at ${car.mpg} MPG, $${mine.gasPrice.toFixed(2)} a gallon`;
+      const g = gasAmt ?? 0, withGas = gasAmt === null ? "" : " with gas";
       const lease = lp ? `Lease est. ${leaseLong(lp)}${lp.dealer ? " (a dealer's in-stock car)" : ""}` : NO_LEASE;
       const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
       const sh = lp ? share(lp, car.price + car.dest) : null;
@@ -82,7 +98,7 @@ export async function payer() {
         say: sh ? `You pay about ${money(sh.paid)} over the lease: ${sh.pct}% of ${lp.dealer ? "that car's" : "the car's"} ${money(sh.price)} price` : "",
       } : null;
       // Leasing with no MSRP on file: there is still a lease line to show, but no out-the-door sums.
-      if (!car.price) return mine.pay === "lease" ? { text: lp ? leaseText(lp) : NO_LEASE, fits: lp && mine.goal ? lp.monthly <= mine.goal : null, otd: "", rows: [], lease, none: !lp, big } : null;
+      if (!car.price) return mine.pay === "lease" ? { text: lp ? leaseFront(lp, g, withGas) : NO_LEASE, fits: lp && mine.goal ? lp.monthly + g <= mine.goal : null, otd: "", rows: [], lease, none: !lp, big, gas: lp ? gas : "" } : null;
       const state = myState() in lib.STATE_NAMES ? myState() : "TX";
       const input = {
         state, price: car.price * 100, destination: car.dest * 100, tradeValue: mine.trade * 100, tradePayoff: mine.owed * 100, localCombinedRate: null, flSurtaxRate: null,
@@ -92,11 +108,11 @@ export async function payer() {
       const e = lib.estimate(input, lib.feesFor(input, data, null));
       const all = deals(e.outTheDoor, mine, rates);
       // With a goal: the shortest chosen loan length that fits it. Otherwise, or when none fits, the shortest chosen.
-      const d = all.find((x) => x.overGoal !== null && x.overGoal <= 0) ?? all[0];
+      const d = all.find((x) => x.overGoal !== null && x.overGoal + g * 100 <= 0) ?? all[0];
       const front = mine.pay === "lease"
-        ? { text: lp ? leaseText(lp) : NO_LEASE, fits: lp && mine.goal ? lp.monthly <= mine.goal : null, none: !lp }
-        : { text: `Est. ${from ? "from " : ""}${usd(d.payment)}/mo · ${d.term} months`, fits: d.overGoal === null ? null : d.overGoal <= 0 };
-      return { ...front, lease, big, otd: `${from ? "From " : ""}${usd(e.outTheDoor)}`,
+        ? { text: lp ? leaseFront(lp, g, withGas) : NO_LEASE, fits: lp && mine.goal ? lp.monthly + g <= mine.goal : null, none: !lp }
+        : { text: `Est. ${from ? "from " : ""}${usd(d.payment + g * 100)}/mo${withGas} · ${d.term} months`, fits: d.overGoal === null ? null : d.overGoal + g * 100 <= 0 };
+      return { ...front, lease, big, gas: mine.pay === "lease" && !lp ? "" : gas, otd: `${from ? "From " : ""}${usd(e.outTheDoor)}`,
         rows: [["Destination", usd(car.dest * 100)],
           ...e.tax.filter((l) => l.amount).map((l): PayRow => [l.label, usd(l.amount!)]),
           ...e.fees.filter((l) => l.amount).map((l): PayRow => [l.label, usd(l.amount!), l.amount!])] };

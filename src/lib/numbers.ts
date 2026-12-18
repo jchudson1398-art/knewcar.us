@@ -23,11 +23,31 @@ export interface Numbers {
   pay: "finance" | "lease";
   /** Lease length asked for, in months. The card shows the nearest length the manufacturer quoted. */
   leaseTerm: number;
-  /** Miles a year asked for on a lease. The card shows the nearest mileage the manufacturer quoted. */
+  /** Roughly how many miles a year the member drives. A lease card shows the nearest mileage the manufacturer quoted; gas is figured on this. */
   miles: number;
+  /** Add an estimate of gas to the monthly figure (Jacob, 2026-12-18: "gas mileage computed with their monthly budget"). */
+  gas: boolean;
+  /** What the member pays for a gallon of gas, in dollars. 0 when not given: then no gas is figured, whatever `gas` says. */
+  gasPrice: number;
 }
 
-export const DEFAULTS: Numbers = { trade: 0, owed: 0, goal: 0, goalMin: 0, down: 0, credit: "prime", terms: [60], pay: "finance", leaseTerm: 36, miles: 10000 };
+export const DEFAULTS: Numbers = { trade: 0, owed: 0, goal: 0, goalMin: 0, down: 0, credit: "prime", terms: [60], pay: "finance", leaseTerm: 36, miles: 12000, gas: false, gasPrice: 0 };
+export const MILES = [7500, 10000, 12000, 15000, 20000];
+
+/**
+ * Gas for a month, in whole dollars: the miles driven in a month, over the car's combined MPG, times the price a
+ * gallon the member gave. null when gas was not asked for, no price was given, or the car has no MPG figure to use
+ * (an electric or plug-in car, or one with no fuel economy on file).
+ */
+export const gasMonthly = (n: Numbers, mpg: number | null | undefined): number | null =>
+  n.gas && n.gasPrice > 0 && mpg && mpg > 0 ? Math.round((n.miles / 12 / mpg) * n.gasPrice) : null;
+/** The combined MPG in a card's fuel-economy text ("47 city / 45 hwy / 46 combined MPG"). null for an electric or plug-in car, a figure given as a range ("11–13 MPG"), or no figure. */
+export const combinedMpg = (text: string | null | undefined): number | null => {
+  // A plug-in hybrid's text ("34 mi electric, then ... 25 combined MPG") is left out: how much gas it burns depends on charging.
+  if (/electric|MPGe/i.test(text ?? "")) return null;
+  const m = /(\d+(?:\.\d+)?)\s*combined\s*MPG/i.exec(text ?? "");
+  return m ? Number(m[1]) : null;
+};
 export const TERMS = [36, 48, 60, 72, 84];
 
 export interface RateTable {
@@ -90,7 +110,9 @@ export function clean(raw: unknown): Numbers {
     terms: cleanTerms(Array.isArray(o.terms) ? o.terms : [o.term]),   // "term" is how one length was stored at first
     pay: o.pay === "lease" ? "lease" : "finance",
     leaseTerm: [24, 36, 48].includes(o.leaseTerm as number) ? (o.leaseTerm as number) : DEFAULTS.leaseTerm,
-    miles: [10000, 12000, 15000].includes(o.miles as number) ? (o.miles as number) : DEFAULTS.miles,
+    miles: MILES.includes(o.miles as number) ? (o.miles as number) : DEFAULTS.miles,
+    gas: o.gas === true,
+    gasPrice: typeof o.gasPrice === "number" && Number.isFinite(o.gasPrice) && o.gasPrice > 0 && o.gasPrice < 20 ? Math.round(o.gasPrice * 100) / 100 : 0,
   };
 }
 
@@ -109,6 +131,6 @@ export const setNumbers = (n: Numbers) => {
 /** True once the two questions have been shown (answered or skipped), so they do not pop up again by themselves. */
 export const wasAsked = (): boolean => { try { return localStorage.getItem(ASKED) === "1"; } catch { return true; } };
 export const markAsked = () => { try { localStorage.setItem(ASKED, "1"); } catch { /* ignore */ } };
-export const hasAny = (n: Numbers): boolean => n.trade > 0 || n.owed > 0 || n.goal > 0 || n.down > 0 || n.credit !== DEFAULTS.credit || n.terms.join() !== DEFAULTS.terms.join() || n.pay !== DEFAULTS.pay || n.leaseTerm !== DEFAULTS.leaseTerm || n.miles !== DEFAULTS.miles;
+export const hasAny = (n: Numbers): boolean => n.trade > 0 || n.owed > 0 || n.goal > 0 || n.down > 0 || n.credit !== DEFAULTS.credit || n.terms.join() !== DEFAULTS.terms.join() || n.pay !== DEFAULTS.pay || n.leaseTerm !== DEFAULTS.leaseTerm || n.miles !== DEFAULTS.miles || n.gas || n.gasPrice > 0;
 /** The payment goal in words: "$500" or "$400 to $500". */
 export const goalWords = (n: Numbers): string => { const m = (v: number) => `$${v.toLocaleString("en-US")}`; return n.goalMin ? `${m(n.goalMin)} to ${m(n.goal)}` : m(n.goal); };
