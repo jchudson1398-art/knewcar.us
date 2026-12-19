@@ -1,31 +1,63 @@
 ---
+// One lifestyle card (Jacob, 2026-12-19: "they look a little stale... a little plain"). The picture fills the card
+// and carries the name and the line over a dark fade; under it, the brands inside, how many models, the lowest MSRP,
+// and an arrow. Everything on it is a fact the site already holds; no payment and no offer.
 import type { Collection } from "../lib/collections";
 interface Props { c: Collection; pick?: boolean }
 const { c, pick = false } = Astro.props;
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 ---
 <article class="ccard" data-ccard={c.slug}>
-  <a href={c.href} class="go">
-    <span class="pic"><img src={c.cover} alt="" loading="lazy" decoding="async" width="1672" height="941" /></span>
-    <span class="txt"><small>{c.group}</small><strong>{c.name}</strong><em>{c.line}</em><i>{c.count} {c.count === 1 ? "model" : "models"}</i></span>
+  <a href={c.href} class="go" aria-label={`${c.name}: ${c.line} ${c.count} ${c.count === 1 ? "model" : "models"}${c.from ? `, from ${usd(c.from)} MSRP` : ""}`}>
+    <span class="pic">
+      <img src={c.cover} alt="" loading="lazy" decoding="async" width="1672" height="941" />
+      <span class="chip">{c.group}</span>
+      <span class="over"><strong>{c.name}</strong><em>{c.line}</em></span>
+    </span>
+    <span class="foot">
+      <span class="marks" aria-hidden="true">
+        {c.makes.map((m) => <span class="mark"><img src={`/brands/${m.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.svg`} alt="" loading="lazy" decoding="async" width="28" height="28" /></span>)}
+        {c.moreMakes > 0 && <span class="mark more">+{c.moreMakes}</span>}
+      </span>
+      <span class="meta"><b>{c.count} {c.count === 1 ? "model" : "models"}</b>{c.from && <i>from {usd(c.from)} MSRP</i>}</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </span>
   </a>
   {pick && <button type="button" class="add" data-cpick={c.slug} aria-pressed="false" aria-label={`Add ${c.name} to my picks`}><span aria-hidden="true">+</span></button>}
 </article>
 <style>
-  .ccard { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--ground-2); transition: border-color .15s, box-shadow .2s; }
-  .ccard:hover { border-color: var(--sub); }
-  .ccard.on { border-color: var(--mint); box-shadow: 0 0 0 1px var(--mint); }
-  .go { display: block; position: relative; color: var(--text); text-decoration: none; }
-  .go .pic { display: block; overflow: hidden; aspect-ratio: 16 / 9; }
-  .go img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-  .ccard:hover .go img { transform: scale(1.04); }
-  @media (prefers-reduced-motion: reduce) { .go img { transition: none; } .ccard:hover .go img { transform: none; } }
-  .txt { display: grid; gap: 0; padding: 12px var(--sp-16) 14px; }
-  .txt small { color: var(--mint); font-size: var(--fs-12); font-weight: var(--fw-label); letter-spacing: .08em; text-transform: uppercase; line-height: 1.5; }
-  .txt strong { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; }
-  .txt em { font-style: normal; color: var(--text); font-size: var(--fs-16); line-height: 1.35; }
-  @media (max-width: 700px) { .txt strong { font-size: 22px; } }
-  .txt i { font-style: normal; color: var(--sub); font-size: var(--fs-12); line-height: 1.5; }
-  .add { position: absolute; top: var(--sp-16); right: var(--sp-16); z-index: 2; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: rgba(4, 16, 13, .7); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
+  .ccard { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(180deg, #0c241d, var(--ground-2)); transition: transform .25s ease, border-color .2s, box-shadow .25s; }
+  .ccard:hover { transform: translateY(-4px); border-color: rgba(92, 235, 196, 0.6); box-shadow: 0 0 0 1px rgba(92, 235, 196, 0.25), 0 18px 44px rgba(0, 0, 0, 0.55), 0 0 36px rgba(92, 235, 196, 0.12); }
+  .ccard.on { border-color: var(--mint); box-shadow: 0 0 0 2px var(--mint), 0 0 30px rgba(92, 235, 196, 0.25); }
+  .go { display: block; color: var(--text); text-decoration: none; }
+  .go:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; border-radius: 22px; }
+  /* The picture, with the name over its lower part. */
+  .pic { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10; }
+  .pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+  .ccard:hover .pic img { transform: scale(1.07); }
+  .pic::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(4, 20, 15, 0.35) 0%, rgba(4, 20, 15, 0) 26%, rgba(4, 20, 15, 0) 44%, rgba(4, 20, 15, 0.78) 78%, rgba(4, 20, 15, 0.96) 100%); }
+  .chip { position: absolute; z-index: 1; top: var(--sp-16); left: var(--sp-16); padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(4, 16, 13, 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--mint); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; line-height: 1; }
+  .over { position: absolute; z-index: 1; left: var(--sp-16); right: var(--sp-16); bottom: 14px; display: grid; gap: 4px; }
+  .over strong { font-size: clamp(22px, 2.1vw, 30px); line-height: 1.1; font-weight: 800; letter-spacing: -0.01em; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7); }
+  .over em { font-style: normal; color: rgba(255, 255, 255, 0.88); font-size: var(--fs-14); line-height: 1.35; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8); }
+  /* The strip under it: whose cars, how many, from how much, and the way in. */
+  .foot { display: flex; align-items: center; gap: var(--sp-12); padding: 12px var(--sp-16); border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .marks { display: flex; flex: none; }
+  .mark { display: grid; place-items: center; width: 34px; height: 34px; margin-left: -8px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.14); background: #10302a; box-shadow: 0 0 0 2px #0a1f19; }
+  .mark:first-child { margin-left: 0; }
+  .mark img { width: 22px; height: 22px; object-fit: contain; }
+  .mark.more { color: var(--sub); font-size: 11px; font-weight: 800; }
+  .meta { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+  .meta b { font-size: var(--fs-14); font-weight: var(--fw-label); }
+  .meta i { font-style: normal; color: var(--sub); font-size: var(--fs-12); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .arrow { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(92, 235, 196, 0.45); color: var(--mint); font-size: 18px; transition: background-color .2s, color .2s, transform .25s; }
+  .ccard:hover .arrow { background: var(--mint); color: #04100d; transform: translateX(3px); }
+  .add { position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(4, 16, 13, .6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; transition: background-color .15s, transform .15s; }
+  .add:hover { transform: scale(1.08); }
   .add[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); color: #04100d; }
   .add[aria-pressed="true"] span { display: inline-block; transform: rotate(45deg); }
+  @media (max-width: 700px) { .over strong { font-size: 22px; } .mark { width: 30px; height: 30px; } .mark img { width: 19px; height: 19px; } }
+  @media (prefers-reduced-motion: reduce) { .ccard, .pic img, .arrow, .add { transition: none; } .ccard:hover { transform: none; } .ccard:hover .pic img { transform: none; } .ccard:hover .arrow { transform: none; } }
 </style>

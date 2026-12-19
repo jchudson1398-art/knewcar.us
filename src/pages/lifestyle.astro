@@ -12,7 +12,7 @@ import { COLLECTIONS, GROUPS } from "../lib/collections";
     <p class="lead">Cars grouped around the way you live. Tap one to see its cars, or tap + on a few to see them together.</p>
     {GROUPS.map((g) => (
       <div class="group">
-        <h2>{g.name}</h2>
+        <h2>{g.name} <small>{g.list.length}</small></h2>
         <div class="cgrid">{g.list.map((c) => <CollectionCard c={c} pick />)}</div>
       </div>
     ))}
@@ -26,9 +26,12 @@ import { COLLECTIONS, GROUPS } from "../lib/collections";
 <style>
   .page { padding-top: var(--sp-32); padding-bottom: 120px; }
   .group { margin-top: var(--sp-32); }
-  .group h2 { font-size: var(--fs-24, 24px); margin: 0 0 var(--sp-16); }
+  .group h2 { display: flex; align-items: center; gap: var(--sp-12); font-size: var(--fs-24, 24px); margin: 0 0 var(--sp-16); }
+  .group h2 small { font-size: var(--fs-12); font-weight: var(--fw-label); color: var(--sub); padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; }
+  .group h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+  .cgrid { gap: var(--sp-24) !important; }
   .cgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-16); }
-  .cgrid :global(.txt strong) { font-size: clamp(20px, 1.8vw, 26px); }
+  .cgrid :global(.over strong) { font-size: clamp(20px, 1.8vw, 26px); }
   .fine { margin-top: var(--sp-32); color: var(--faint); font-size: var(--fs-12); }
   .tray { position: fixed; left: 50%; bottom: var(--sp-16); transform: translateX(-50%); z-index: 30; width: min(560px, calc(100vw - 24px)); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); padding: var(--sp-12) var(--sp-16); border-radius: var(--r-12); border: 1px solid var(--mint); background: var(--card); box-shadow: 0 12px 40px rgba(0, 0, 0, .5); }
   .tray[hidden] { display: none; }
