@@ -52,7 +52,10 @@ for page in sorted(glob.glob("dist/**/*.html", recursive=True)):
     left = full
     for phrase in sorted(APPROVED + trims, key=len, reverse=True): left = re.sub(re.escape(squash(phrase)), " ", left, flags=re.I)
     for m in WORDS.finditer(left): bad.append((page, left[max(0, m.start() - 70):m.end() + 50].strip()))
-for js in sorted(glob.glob("dist/_astro/*.js")) + ["dist/explore-data.json", "dist/catalog.json"]:
+# RevenueCat's checkout library (2026-12-19) carries its own error messages for iPhone "subscription offers"; they are
+# never shown on the site. Only that library's file is left out; every other script is still read.
+VENDOR = re.compile(r"/Purchases\.es\.[^/]+\.js$")
+for js in [f for f in sorted(glob.glob("dist/_astro/*.js")) if not VENDOR.search(f)] + ["dist/explore-data.json", "dist/catalog.json"]:
     left = open(js, encoding="utf-8").read()
     never += [(js, n) for n in NEVER if n.lower() in left.lower()]
     for phrase in sorted(APPROVED + trims, key=len, reverse=True): left = left.replace(phrase, " ")
