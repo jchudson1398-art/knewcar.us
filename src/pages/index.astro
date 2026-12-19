@@ -291,6 +291,12 @@ const steps = [
     .app-grid { grid-template-columns: 1fr; gap: var(--sp-32); }
   }
   @media (max-width: 640px) {
+    /* On a phone the eight steps are one small bar that shows only the step on screen and rolls to the next like a
+       wheel (Jacob, 2026-12-19), instead of the whole list. Tapping it moves on a step. */
+    .steps { height: 48px; overflow: hidden; gap: 0; margin: var(--sp-16) 0; border: 1px solid var(--mint); border-radius: var(--r-12); background: var(--mint-soft); }
+    .steps li { height: 48px; transform: translateY(calc(var(--at, 0) * -48px)); transition: transform .6s cubic-bezier(.65, 0, .35, 1); }
+    .steps button, .steps button[aria-current="true"] { height: 48px; min-height: 0; border: 0; border-radius: 0; background: none; color: var(--text); font-weight: var(--fw-label); }
+    .steps button .step-n { border-color: var(--mint); color: var(--mint); }
     /* On a phone the first screen is the slideshow, filling everything under the top bar. */
     .hero { height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); min-height: 480px; }
     .shade { background: linear-gradient(0deg, rgba(4, 20, 15, 0.95) 0%, rgba(4, 20, 15, 0.82) 46%, rgba(4, 20, 15, 0.1) 78%); }
@@ -414,6 +420,7 @@ const steps = [
     const copyA = slider.querySelector<HTMLElement>('[data-copy="a"]')!;
     const copyB = slider.querySelector<HTMLElement>('[data-copy="b"]')!;
     const n = shots.length;
+    const list = slider.querySelector<HTMLElement>(".steps")!;
     let at = 0;
     let paused = false;
     const show = (i: number) => {
@@ -421,11 +428,14 @@ const steps = [
       track.style.transform = `translateX(-${at * (250 + 32)}px)`;   // a screen is 250px wide with a 32px gap
       shots.forEach((s, k) => s.setAttribute("aria-hidden", String(k !== at)));
       steps.forEach((s, k) => s.setAttribute("aria-current", String(k === at)));
+      list.style.setProperty("--at", String(at));      // the phone's one-line wheel rolls to this step
       label.textContent = `KnewCar app · ${steps[at].lastChild?.textContent ?? ""}`;
       copyA.hidden = at >= n / 2;
       copyB.hidden = at < n / 2;
     };
-    steps.forEach((s, k) => s.addEventListener("click", () => { paused = true; show(k); }));
+    // On a phone only the current step shows, so a tap on it moves on to the next one.
+    const oneLine = matchMedia("(max-width: 640px)");
+    steps.forEach((s, k) => s.addEventListener("click", () => { paused = true; show(oneLine.matches ? at + 1 : k); }));
     slider.querySelector("[data-prev]")!.addEventListener("click", () => { paused = true; show(at - 1); });
     slider.querySelector("[data-next]")!.addEventListener("click", () => { paused = true; show(at + 1); });
     slider.addEventListener("pointerenter", () => (paused = true));
