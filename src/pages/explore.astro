@@ -50,21 +50,25 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   <section class="wrap wide results" data-explore>
     <!-- The search box. Once scrolled past, it comes back under the header whenever the shopper scrolls up. -->
     <div data-sst-mark></div>
-    <div class="sst" data-sst><SearchBar /></div>
-
-    <div class="tools">
-      <div class="seg" role="group" aria-label="Show"><button type="button" data-view="config" aria-pressed="true">Configurations</button><button type="button" data-view="model" aria-pressed="false">Models</button></div>
-      <label class="sortbox">
-        <span>Sort by</span>
-        <select data-sort>
-          <option value="shuffle">Shuffled</option>
-          <option value="name">Make and model, A to Z</option>
-          <option value="za">Make and model, Z to A</option>
-          <option value="low">MSRP: low to high</option>
-          <option value="high">MSRP: high to low</option>
-        </select>
-      </label>
+    <!-- The Configurations / Models switch and "Sort by" ride with the search box, so they also come back at the top
+         when the shopper scrolls up (Jacob, 2026-12-19). -->
+    <div class="sst" data-sst>
+      <SearchBar />
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Show"><button type="button" data-view="config" aria-pressed="true">Configurations</button><button type="button" data-view="model" aria-pressed="false">Models</button></div>
+        <label class="sortbox">
+          <span>Sort by</span>
+          <select data-sort>
+            <option value="shuffle">Shuffled</option>
+            <option value="name">Make and model, A to Z</option>
+            <option value="za">Make and model, Z to A</option>
+            <option value="low">MSRP: low to high</option>
+            <option value="high">MSRP: high to low</option>
+          </select>
+        </label>
+      </div>
     </div>
+
 
     <!-- The filter bar. It sits here, below the search and sort, and once the page scrolls past it, it stays under
          the header. Each button opens its own panel: a brand garage, body styles, fuel cards, a gear selector and a
@@ -208,13 +212,14 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   .results { display: flex; flex-direction: column; gap: var(--sp-16); }
   .pay-note { margin: 0; }
   .goal-note { margin: 0; font-size: var(--fs-14); line-height: 1.4; }
-  .goal-note button { padding: 8px 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
+  .goal-note button { padding: 6px 0; border: 0; background: none; color: var(--faint, var(--sub)); font: inherit; font-size: var(--fs-12); text-decoration: none; cursor: pointer; }
+  .goal-note button:hover { text-decoration: underline; }
   .pay-note button { padding: 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
   /* The filter bar starts in the page, under the search and sort, and stays under the header once scrolled past.
      Both it and the returning search box run edge to edge, so cards do not show beside them. */
   .fbar, .sst { margin: 0 calc(var(--sp-32) * -1); padding: var(--sp-8) var(--sp-32); background: var(--ground); }
   .fbar { position: sticky; top: calc(var(--header-h) + var(--sst-h, 0px)); z-index: 40; display: flex; align-items: center; gap: var(--sp-12); border-bottom: 1px solid var(--rule); transition: top .2s ease; }
-  .sst { position: sticky; top: var(--header-h); z-index: 41; transition: transform .2s ease; }
+  .sst { position: sticky; top: var(--header-h); z-index: 41; transition: transform .2s ease; display: flex; flex-direction: column; gap: var(--sp-12); }
   .sst.away { transform: translateY(-110%); pointer-events: none; }
   [data-sst-mark] { height: 0; margin-bottom: calc(var(--sp-16) * -1); }
   @media (prefers-reduced-motion: reduce) { .fbar, .sst { transition: none; } }
@@ -355,6 +360,12 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     /* Back under the header on a phone, the search box drops its button: typing and the menus search as you go. */
     .sst.back :global(.search) { padding: var(--sp-8); gap: var(--sp-8); }
     .sst.back :global(.search .btn) { display: none; }
+    /* Back at the top on a phone: the switch and "Sort by" share one slim row. */
+    .sst.back { gap: var(--sp-8); }
+    .sst.back .tools { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-8); }
+    .sst.back .seg button { min-height: 36px; padding: 0 var(--sp-4); font-size: var(--fs-12); }
+    .sst.back .sortbox { min-height: 46px; padding: 0 var(--sp-12); }
+    .sst.back .sortbox select { font-size: var(--fs-14); }
     .fbar .clear { flex: none; }
   }
   .more { display: flex; justify-content: center; }
