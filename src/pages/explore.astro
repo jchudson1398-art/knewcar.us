@@ -168,7 +168,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       <button type="button" class="clear" data-clear hidden>Clear search</button>
     </div>
 
-    <p class="goal-note" data-goal-note hidden><span aria-hidden="true">★</span> <span data-goal-note-text></span> <button type="button" data-goal-off>Show shuffled instead</button></p>
+    <p class="goal-note" data-goal-note hidden><button type="button" data-goal-off>Show shuffled instead</button></p>
     <p class="fine pay-note" data-pay-note hidden><span data-pay-note-text></span> <button type="button" data-my-numbers>Change my numbers</button></p>
     <div class="car-grid" data-grid></div>
     <!-- Patterns for the script to copy. A hidden block, not a template element, so the card's own script still runs. -->
@@ -207,8 +207,8 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
 <style>
   .results { display: flex; flex-direction: column; gap: var(--sp-16); }
   .pay-note { margin: 0; }
-  .goal-note { margin: 0; padding: var(--sp-12) var(--sp-16); border-radius: var(--r-12); background: var(--mint-soft); color: var(--mint); font-size: var(--fs-14); font-weight: var(--fw-label); line-height: 1.4; }
-  .goal-note button { padding: 0; margin-left: var(--sp-4); border: 0; background: none; color: var(--sub); font: inherit; font-weight: var(--fw-body); text-decoration: underline; cursor: pointer; }
+  .goal-note { margin: 0; font-size: var(--fs-14); line-height: 1.4; }
+  .goal-note button { padding: 8px 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
   .pay-note button { padding: 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
   /* The filter bar starts in the page, under the search and sort, and stays under the header once scrolled past.
      Both it and the returning search box run edge to edge, so cards do not show beside them. */
@@ -535,8 +535,9 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       if (canGoal() && !goalOpt.isConnected) sortSel.prepend(goalOpt);
       if (!canGoal()) { goalOpt.remove(); if (sort === "goal") sort = "shuffle"; }
       sortSel.value = sort;
-      // The bar that explained the order is gone (Jacob, 2026-12-19: "take out that little bar"). "Sort by" still changes the order.
-      goalNote.hidden = true;
+      // The bar that explained the order is gone (Jacob, 2026-12-19: "take out that little bar"); its link stays
+      // ("you should have kept the show shuffled instead").
+      goalNote.hidden = sort !== "goal";
     };
     const again = async () => {
       await paintAllPay(); items.forEach((t) => payOf.delete(t)); budgetMode(mode);
