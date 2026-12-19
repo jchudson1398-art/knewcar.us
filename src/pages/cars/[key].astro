@@ -10,6 +10,7 @@ import { STATE_NAMES } from "../../lib/estimate";
 import { APP_STORE_URL } from "../../site";
 import { EPA_CREDIT, KIND_LABEL, epaVersions, extraFor, mpgFront, stickerColumns } from "../../lib/mpg";
 import { aboutModel } from "../../lib/about";
+import crLinks from "../../data/cr-links.json";
 import cardBuilds from "../../data/card-builds.json";
 // For a card that folds several builds (a truck trim): each build's own words and verified MSRP, cheapest first.
 const buildsOf = (c: Config) => (cardBuilds as Record<string, [string, number, number, number][]>)[c.id] ?? [];
@@ -42,6 +43,10 @@ const first = slides[0];
 const price = modelPrice(car);
 // The states the estimator covers, for the back of each configuration card.
 const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1]));
+// A neutral link to this model's page on Consumer Reports (Jacob, 2026-12-19: "yes add the consumer reports links").
+// Their policy allows a plain link in neutral words; no rating, score, mark or logo of theirs is shown. Only models
+// whose address was confirmed are in the file (docs/consumer-reports/README.md); the rest show no line.
+const crLink = (crLinks as { links: Record<string, string> }).links[car.key] ?? null;
 const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join(" · ");
 ---
 
@@ -105,6 +110,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
         <button type="button" class="btn btn-ghost" data-compare={car.key} aria-pressed="false">Add to compare</button>
       </div>
       <p class="links"><a href={`/estimate?car=${car.key}`}>Estimate tax, fees and payment</a> · <a href={APP_STORE_URL}>In Texas? Offers are in the app</a></p>
+      {crLink && <p class="cr"><a href={crLink} target="_blank" rel="noopener nofollow">See what Consumer Reports says about the {car.make} {car.model} <span aria-hidden="true">↗</span></a><small>Opens consumerreports.org. KnewCar is not affiliated with Consumer Reports.</small></p>}
       <p class="fine">MSRP excludes destination, taxes and fees. Saving, comparing and payment estimates are part of Premium. Offers in the app are for Texas shoppers.</p>
     </div>
   </section>
@@ -301,6 +307,8 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
   .cback dd.locked { color: var(--faint); font-weight: var(--fw-body); }
   .cback dl div[hidden], .cb-goal[hidden] { display: none; }
   .cb-goal { margin: 0; padding: var(--sp-8) var(--sp-12); border-radius: var(--r-8); font-size: var(--fs-14); line-height: 1.4; font-weight: var(--fw-label); background: var(--mint-soft); color: var(--mint); }
+  .cr { margin: var(--sp-16) 0 0; display: grid; gap: 4px; }
+  .cr small { color: var(--faint, var(--sub)); font-size: var(--fs-12); }
   .cb-goal.over { background: var(--warn-soft); color: var(--warn); }
   .cb-bar { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
   .cb-bar i { display: block; height: 100%; width: var(--pct, 0%); border-radius: 99px; background: var(--mint); }
