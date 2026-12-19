@@ -1,13 +1,59 @@
 {
-  "life-in-the-slow-lane": { "add": ["hyundai-kona", "chevrolet-trax", "chevrolet-trailblazer", "mazda-cx-5", "mazda-cx-50", "volkswagen-taos", "volkswagen-tiguan", "gmc-terrain", "honda-accord", "hyundai-sonata", "toyota-corolla-cross-hybrid", "kia-sportage-hybrid", "hyundai-tucson-hybrid", "nissan-rogue-hybrid", "toyota-toyota-crown-signia", "hyundai-santa-fe", "nissan-murano", "lexus-es", "lexus-rx", "buick-encore-gx-limited", "kia-niro", "jeep-compass"] },
-  "campus-ready": { "rule": "Only 17 show because every version must be under $28,000 and rated 30 MPG or better. Moving the rule to under $30,000 and 28 MPG or better would show 34.", "add": ["honda-hr-v", "subaru-impreza", "toyota-prius", "toyota-corolla-cross-hybrid", "honda-accord", "toyota-camry"] },
-  "the-second-car": { "add": ["honda-prelude", "hyundai-elantra-n", "subaru-wrx", "volkswagen-golf-gti", "volkswagen-golf-r", "volkswagen-jetta-gli", "dodge-charger", "bmw-m4", "bmw-4-series"] },
-  "old-soul-new-keys": { "add": ["jeep-cherokee", "toyota-toyota-crown", "chevrolet-corvette-grand-sport", "chevrolet-blazer", "jeep-gladiator", "volkswagen-golf-gti"] },
-  "less-time-at-the-pump": { "rule": "The rule is 40 MPG or better. At 35 MPG or better it would show 29 in place of 17.", "add": [] },
-  "entry-level-luxury": { "rule": "The rule is a luxury brand under $45,000. Under $50,000 it would show 29 in place of 16.", "add": [] },
-  "plugged-in-not-priced-out": { "rule": "The rule is electric under $40,000. Under $50,000 it would show 22 in place of 16.", "add": [] },
-  "under-25k-club": { "rule": "This is every model with a version at $25,000 or less. Nothing is missing; only a higher price would add more.", "add": [] },
-  "truck-light": { "rule": "This is every small and midsize pickup we list. Nothing is missing.", "add": [] },
-  "vitamin-d": { "rule": "This is every convertible we list. Nothing is missing.", "add": [] },
-  "best-of-both": { "rule": "This is every plug-in hybrid our data can confirm. Four BMW models and two Mazda models have plug-in versions we could not tie to a rating yet.", "add": [] }
+  "life-in-the-slow-lane": {
+    "add": [
+      "hyundai-kona",
+      "chevrolet-trax",
+      "chevrolet-trailblazer",
+      "mazda-cx-5",
+      "mazda-cx-50",
+      "volkswagen-taos",
+      "volkswagen-tiguan",
+      "gmc-terrain",
+      "honda-accord",
+      "hyundai-sonata",
+      "toyota-corolla-cross-hybrid",
+      "kia-sportage-hybrid",
+      "hyundai-tucson-hybrid",
+      "nissan-rogue-hybrid",
+      "toyota-toyota-crown-signia",
+      "hyundai-santa-fe",
+      "nissan-murano",
+      "lexus-es",
+      "lexus-rx",
+      "buick-encore-gx-limited",
+      "kia-niro",
+      "jeep-compass"
+    ]
+  },
+  "campus-ready": {
+    "rule": "Only 17 show because every version must be under $28,000 and rated 30 MPG or better. Moving the rule to under $30,000 and 28 MPG or better would show 34.",
+    "add": [
+      "honda-hr-v",
+      "subaru-impreza",
+      "toyota-prius",
+      "toyota-corolla-cross-hybrid",
+      "honda-accord",
+      "toyota-camry"
+    ]
+  },
+  "entry-level-luxury": {
+    "rule": "The rule is a luxury brand under $45,000. Under $50,000 it would show 29 in place of 16.",
+    "add": []
+  },
+  "under-25k-club": {
+    "rule": "This is every model with a version at $25,000 or less. Nothing is missing; only a higher price would add more.",
+    "add": []
+  },
+  "truck-light": {
+    "rule": "This is every small and midsize pickup we list. Nothing is missing.",
+    "add": []
+  },
+  "vitamin-d": {
+    "rule": "This is every convertible we list. Nothing is missing.",
+    "add": []
+  },
+  "best-of-both": {
+    "rule": "This is every plug-in hybrid our data can confirm. Four BMW models and two Mazda models have plug-in versions we could not tie to a rating yet.",
+    "add": []
+  }
 }

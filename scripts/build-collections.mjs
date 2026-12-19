@@ -126,8 +126,9 @@ add("Budget", "The Sweet Spot", "Not the cheapest one. Not the loaded one. The r
   k("toyota-camry toyota-rav4 toyota-corolla honda-civic honda-cr-v honda-accord hyundai-tucson hyundai-elantra kia-sportage kia-telluride subaru-outback subaru-forester mazda-cx-5 nissan-rogue ford-f-150 ford-explorer chevrolet-equinox toyota-tacoma toyota-highlander hyundai-palisade").map((key) => {
     const t = by[key].trims.filter((x) => x.msrp > 0).sort((a, b) => a.msrp - b.msrp); return t.length ? `${key}: ${t[Math.floor((t.length - 1) / 2)].name}` : key; }),
   [], "Middle trim by price is a blunt rule. Good enough, or should I hand-pick the trim for each?");
-add("Budget", "Less Time at the Pump", "The highest MPG numbers we list.", "rule", "EPA rating of 40 MPG combined or better. Not electric, not plug-in.",
-  pick((m) => (best[m.key] ?? 0) >= 40), [], "This is the top end of The Daily Grind (35+). Keep both, or one list?");
+add("Budget", "Less Time at the Pump", "The highest MPG numbers we list.", "rule", "EPA rating of 35 MPG combined or better. Not electric, not plug-in.",
+  // Jacob 2026-12-19: "let's do the 35. 35 miles per gallon."
+  pick((m) => (best[m.key] ?? 0) >= 35), [], "This is the top end of The Daily Grind (35+). Keep both, or one list?");
 add("Budget", "Entry-Level Luxury", "The way in.", "rule", "A luxury brand with at least one version under $45,000.",
   pick((m) => LUX.has(m.make) && priced(m) && from[m.key] < 45000), pick((m) => m.make === "Tesla" && priced(m) && from[m.key] < 45000), "Does Tesla count as a luxury brand for this?");
 add("Budget", "Small Budget, Big Adventures", "Trailhead money, not trail-rig money.", "rule", "SUV or truck, all-wheel or four-wheel drive available, starting under $35,000. Where our data does not list the drivetrain (Ford, Jeep, Subaru, Mazda) I added the model by hand.",
@@ -141,7 +142,7 @@ add("Unconventional", "Vitamin D", "Roof optional.", "rule", "Every convertible,
   [...pick((m) => m.type === "Convertible"), ...trims(/Convertible|Cabriolet|Roadster/i, (m) => m.type !== "Convertible")],
   k("jeep-wrangler ford-bronco jeep-gladiator"), "Do the Wrangler, Bronco and Gladiator count? Their roofs come off.");
 add("Unconventional", "The Second Car", "Sunday morning, no passengers.", "picked", "Weekend toys for people who already own something sensible.",
-  k("mazda-mx-5-miata toyota-gr86 subaru-brz chevrolet-corvette-stingray chevrolet-corvette-grand-sport nissan-nissan-z toyota-gr-supra jeep-wrangler ford-bronco mercedes-benz-mercedes-amg-sl-roadster mercedes-benz-cle-cabriolet ford-mustang"),
+  k("mazda-mx-5-miata toyota-gr86 subaru-brz chevrolet-corvette-stingray chevrolet-corvette-grand-sport nissan-nissan-z toyota-gr-supra jeep-wrangler ford-bronco mercedes-benz-mercedes-amg-sl-roadster mercedes-benz-cle-cabriolet ford-mustang honda-prelude hyundai-elantra-n subaru-wrx volkswagen-golf-gti volkswagen-golf-r volkswagen-jetta-gli dodge-charger bmw-m4 bmw-4-series"),   // the last nine: Jacob 2026-12-19, "For the second car, I say yes."
   k("bmw-m2 toyota-gr-corolla mercedes-benz-mercedes-amg-gt tesla-cybertruck gmc-hummer-ev-pickup"), "See the note on Heart Over Head: three lists, or fewer?");
 add("Unconventional", "Not Cool, Just Brilliant", "Uncool. Unbeatable.", "picked", "Unfashionable shapes that do the job better than anything else.",
   k("toyota-sienna honda-odyssey kia-carnival-mpv kia-carnival-mpv-hybrid chrysler-pacifica chrysler-voyager ford-maverick toyota-prius subaru-outback toyota-toyota-crown-signia mercedes-benz-e-class-wagon toyota-corolla-hatchback subaru-impreza kia-niro honda-ridgeline"),
@@ -191,7 +192,7 @@ const slug = (n) => n.toLowerCase().replace(/\$/g, "").replace(/[^a-z0-9]+/g, "-
 // the trims... only cars w an msrp of 25k or less are allowed in that one"). cap: MSRP at or under; floor: MSRP at or
 // over; mpg: EPA combined at or over; evCap: an electric configuration also gets in at or under this MSRP.
 const LIMITS = { "Under $25K Club": { cap: 25000 }, "Campus Ready": { cap: 28000, mpg: 30 }, "The First Set of Keys": { cap: 30000 },
-  "The Daily Grind": { mpg: 35, evCap: 45000 }, "Less Time at the Pump": { mpg: 40 }, "Entry-Level Luxury": { cap: 45000 },
+  "The Daily Grind": { mpg: 35, evCap: 45000 }, "Less Time at the Pump": { mpg: 35 }, "Entry-Level Luxury": { cap: 45000 },
   "The Career Upgrade": { cap: 50000 }, "Plugged In, Not Priced Out": { cap: 40000 }, "Small Budget, Big Adventures": { cap: 35000, awd: true },
   "More Car for Your Money": { cap: 40000 }, "Snow Day": { cap: 60000, awd: true }, "Best of Both": { plug: true }, "Big, Not Thirsty": { hybrid: true }, "The Dream Garage": { floor: 100000 } };
 fs.writeFileSync("src/data/collections.json", JSON.stringify(C.filter((c) => c.how !== "your call").map((c) => ({ ...(LIMITS[c.name] ?? {}), slug: slug(c.name), name: c.name, line: c.line, group: c.group, how: c.rule, models: c.in.filter((x) => !x.includes(": ")), trims: c.in.filter((x) => x.includes(": ")).map((x) => x.replace(": ", "|")) }))) + "\n");

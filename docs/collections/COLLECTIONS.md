@@ -1,6 +1,6 @@
 # KnewCar collections: 40 to choose from
 
-Worksheet for Jacob, 2026-12-17. Nothing here is on the website yet.
+Worksheet for Jacob, 2026-12-19. Nothing here is on the website yet.
 
 **Where it stands.** Jacob approved every collection and every "maybe" on 2026-12-16. A car can sit in more than one collection, and a shopper can pick more than one collection at a time. "By rule" means the data decides and the list updates itself when the catalog changes. "Picked" means the cars were chosen by hand, because our data does not hold that fact (seats, transmission, cargo room, horsepower, styling). "To check" is a short list of cars held back until a fact is confirmed.
 
@@ -238,11 +238,11 @@ Budget · By rule · 20 in
 
 ### 29. Less Time at the Pump
 *The highest MPG numbers we list.*  
-Budget · By rule · 19 in
+Budget · By rule · 35 in
 
-**Decided by Jacob.** **How:** EPA rating of 40 MPG combined or better. Not electric, not plug-in.
+**Decided by Jacob.** **How:** EPA rating of 35 MPG combined or better. Not electric, not plug-in.
 
-**In:** Honda Accord · Honda CR-V · Honda Civic · Honda Prelude · Hyundai ELANTRA Hybrid · Hyundai SONATA · Kia Niro · Kia Seltos · Kia Sportage Hybrid · Lexus ES · Lexus NX · Lexus UX · Toyota Camry · Toyota Corolla · Toyota Corolla Cross · Toyota Corolla Cross Hybrid · Toyota Prius · Toyota RAV4 · Toyota Crown
+**In:** Ford Maverick · Honda Accord · Honda CR-V · Honda Civic · Honda Prelude · Hyundai ELANTRA · Hyundai ELANTRA Hybrid · Hyundai SANTA FE Hybrid · Hyundai SONATA · Hyundai TUCSON Hybrid · Jeep Cherokee · Kia Niro · Kia Seltos · Kia Sorento Hybrid · Kia Sportage Hybrid · Kia Telluride Hybrid · Lexus ES · Lexus NX · Lexus RX · Lexus UX · Mazda CX-50 · Subaru Crosstrek · Subaru Forester · Toyota Camry · Toyota Corolla · Toyota Corolla Cross · Toyota Corolla Cross Hybrid · Toyota Corolla Hatchback · Toyota Grand Highlander · Toyota Highlander · Toyota Prius · Toyota RAV4 · Toyota Sienna · Toyota Crown · Toyota Crown Signia
 
 ### 30. Entry-Level Luxury
 *The way in.*  
@@ -278,11 +278,11 @@ Unconventional · By rule · 14 in
 
 ### 34. The Second Car
 *Sunday morning, no passengers.*  
-Unconventional · Picked · 17 in
+Unconventional · Picked · 26 in
 
 **Decided by Jacob.** **How:** Weekend toys for people who already own something sensible.
 
-**In:** Mazda MX-5 Miata · Toyota GR86 · Subaru BRZ · Chevrolet Corvette Stingray · Chevrolet Corvette Grand Sport · Nissan Z · Toyota GR Supra · Jeep Wrangler · Ford Bronco · Mercedes-Benz Mercedes-AMG SL Roadster · Mercedes-Benz CLE Cabriolet · Ford Mustang · BMW M2 · Toyota GR Corolla · Mercedes-Benz Mercedes-AMG GT · Tesla Cybertruck · GMC Hummer EV Pickup
+**In:** Mazda MX-5 Miata · Toyota GR86 · Subaru BRZ · Chevrolet Corvette Stingray · Chevrolet Corvette Grand Sport · Nissan Z · Toyota GR Supra · Jeep Wrangler · Ford Bronco · Mercedes-Benz Mercedes-AMG SL Roadster · Mercedes-Benz CLE Cabriolet · Ford Mustang · Honda Prelude · Hyundai ELANTRA N · Subaru WRX · Volkswagen Golf GTI · Volkswagen Golf R · Volkswagen Jetta GLI · Dodge Charger · BMW M4 · BMW 4 Series · BMW M2 · Toyota GR Corolla · Mercedes-Benz Mercedes-AMG GT · Tesla Cybertruck · GMC Hummer EV Pickup
 
 ### 35. Not Cool, Just Brilliant
 *Uncool. Unbeatable.*  
