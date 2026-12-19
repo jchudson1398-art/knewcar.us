@@ -5,7 +5,8 @@ import Footer from "../components/Footer.astro";
 import PlusScript from "../components/PlusScript.astro";
 import MyNumbers from "../components/MyNumbers.astro";
 import PremiumNudge from "../components/PremiumNudge.astro";
-import { PAYMENTS_LIVE, PREVIEW_BUILD } from "../site";
+import AccountScript from "../components/AccountScript.astro";
+import { CHECKOUT_KEY, PAYMENTS_LIVE, PREVIEW_BUILD, SHOW_ACCOUNTS } from "../site";
 
 interface Props {
   title: string;
@@ -17,7 +18,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en" data-preview={PREVIEW_BUILD ? "1" : undefined}>
+<html lang="en" data-preview={PREVIEW_BUILD ? "1" : undefined} data-rc={CHECKOUT_KEY || undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,5 +47,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <PlusScript />
     <MyNumbers />
     {(PAYMENTS_LIVE || PREVIEW_BUILD) && <PremiumNudge />}
+    {SHOW_ACCOUNTS && <AccountScript />}
   </body>
 </html>

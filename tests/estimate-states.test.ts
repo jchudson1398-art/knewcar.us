@@ -55,3 +55,13 @@ test("state-specific rules", () => {
   assert.equal(wa.tax.find((l) => /Luxury/.test(l.label))!.amount, Math.round((12150000 - 10200000) * 0.08));
   assert.equal(run("WA").tax.some((l) => /Luxury/.test(l.label)), false);
 });
+
+test("California's fees switch to the 2027 amounts on January 1, 2027", () => {
+  const fee = (today: string, label: string) => feesFor(input("CA", { today, price: 3000000 }), data, null).fixed.find((f) => f.label === label)?.amount;
+  assert.equal(fee("2026-12-31", "Registration fee"), 73);
+  assert.equal(fee("2027-01-01", "Registration fee"), 76);
+  assert.equal(fee("2026-12-31", "California Highway Patrol fee"), 34);
+  assert.equal(fee("2027-01-01", "California Highway Patrol fee"), 35);
+  assert.equal(fee("2026-12-31", "Transportation improvement fee"), 132);
+  assert.equal(fee("2027-01-01", "Transportation improvement fee"), 138);
+});

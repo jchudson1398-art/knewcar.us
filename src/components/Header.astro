@@ -9,9 +9,9 @@ import Wordmark from "./Wordmark.astro";
     <nav aria-label="Main">
       {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
     </nav>
-    {SHOW_ACCOUNTS && <a href="/sign-in" class="account">
+    {SHOW_ACCOUNTS && <a href="/sign-in" class="account" data-account-link>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"></path></svg>
-      Account
+      <span data-account-word>Account</span>
     </a>}
   </div>
 </header>

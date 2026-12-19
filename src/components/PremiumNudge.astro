@@ -65,8 +65,9 @@ const perMonth = `$${(Number(WEB_PLAN.yearly.replace("$", "")) / 12).toFixed(2)}
     </div>
   </dialog>
 
-  <!-- Joining without leaving the page (Jacob, 2026-12-17): the account, then the My Numbers questions straight after.
-       Until checkout and website accounts are connected this is the preview's stand-in: nothing is sent or kept. -->
+  <!-- Joining without leaving the page (Jacob, 2026-12-17): the account, then checkout, then the My Numbers questions.
+       Real since 2026-12-19 wherever checkout is connected (src/lib/member.ts). On a preview without a checkout key it
+       is still the stand-in: nothing is sent or kept. -->
   <dialog class="nc na" data-nudge-acct aria-labelledby="na-title">
     <form class="nc-body" data-nudge-form novalidate>
       <span class="nc-badge">★ PREMIUM</span>
@@ -74,26 +75,30 @@ const perMonth = `$${(Number(WEB_PLAN.yearly.replace("$", "")) / 12).toFixed(2)}
       <h2 id="na-title">Create your<br /><span>account.</span></h2>
       <p class="na-lead">One account for the website and the KnewCar app. Your numbers come next.</p>
       <label><span>Email</span><input class="input" name="email" type="email" autocomplete="email" required /></label>
-      <label><span>Password</span><input class="input" name="password" type="password" autocomplete="new-password" minlength="6" required /></label>
+      <label><span>Password</span><input class="input" name="password" type="password" autocomplete="new-password" minlength="8" required /></label>
+      <p class="na-hint" data-na-new>At least 8 characters.</p>
       <!-- Typed twice so a slip is caught here, not at the next sign-in (Jacob, 2026-12-19). -->
-      <label><span>Password again</span><input class="input" name="password2" type="password" autocomplete="new-password" required /></label>
+      <label data-na-new><span>Password again</span><input class="input" name="password2" type="password" autocomplete="new-password" required /></label>
       <div class="na-plans" role="radiogroup" aria-label="Plan">
         <label><input type="radio" name="plan" value="yearly" checked /><span><small>Yearly</small><b>{WEB_PLAN.yearly}</b><small>About {perMonth} a month</small></span></label>
         <label><input type="radio" name="plan" value="monthly" /><span><small>Monthly</small><b>{WEB_PLAN.monthly}</b><small>Month to month</small></span></label>
       </div>
       <p class="na-msg" data-nudge-msg role="status" aria-live="polite"></p>
       <button type="submit" class="nc-btn">Continue</button>
-      <p class="nc-fine">Preview: checkout and accounts are not connected yet. No account is created, nothing is charged, and what you type here is not kept.</p>
+      <p class="na-have" data-na-have>Already have a KnewCar account? <a href="/sign-in?back=/upgrade">Sign in</a></p>
+      <p class="nc-fine" data-na-fine>Preview: checkout and accounts are not connected yet. No account is created, nothing is charged, and what you type here is not kept.</p>
     </form>
   </dialog>
 </div>
 
 <script>
   import { isPlus, setPlus, testAccessAllowed } from "../lib/plus";
+  import { MIN_PASSWORD, signUp, who } from "../lib/account";
+  import { buy, checkoutReady, type Plan } from "../lib/member";
   import { payer } from "../lib/card-pay";
 
   const root = document.querySelector<HTMLElement>("[data-nudge]");
-  const quiet = /^\/(upgrade|sign-in|privacy|terms)\/?$/.test(location.pathname);
+  const quiet = /^\/(upgrade|sign-in|account|reset-password|privacy|terms)\/?$/.test(location.pathname);
   if (root && !quiet) {
     const card = root.querySelector<HTMLDialogElement>("[data-nudge-card]")!;
     const get = (k: string) => { try { return sessionStorage.getItem(k); } catch { return "1"; } };
@@ -153,24 +158,51 @@ const perMonth = `$${(Number(WEB_PLAN.yearly.replace("$", "")) / 12).toFixed(2)}
     // the buttons stay plain links to the Premium page.
     const acct = root.querySelector<HTMLDialogElement>("[data-nudge-acct]")!;
     const form = root.querySelector<HTMLFormElement>("[data-nudge-form]")!;
+    const real = checkoutReady();
+    if (real) {
+      root.querySelector<HTMLElement>("[data-na-fine]")!.textContent = "Renews automatically until you cancel. Cancel any time from your account. Checkout opens next.";
+    }
     root.querySelectorAll<HTMLAnchorElement>('a[href="/upgrade"]').forEach((a) => a.addEventListener("click", (e) => {
-      if (!testAccessAllowed()) return;
+      if (!real && !testAccessAllowed()) return;
       e.preventDefault();
       if (card.open) card.close();
       put("kc_nudge_first", "1"); put("kc_nudge_card", "1");
+      // Signed in already: only the plan is left to choose, so the account boxes step aside.
+      const me = real ? who() : null;
+      form.querySelectorAll<HTMLElement>("label:has([name=email]), label:has([name=password]), [data-na-new], [data-na-have]").forEach((el) => (el.hidden = !!me));
+      root.querySelector("#na-title")!.innerHTML = me ? "Choose your<br /><span>plan.</span>" : "Create your<br /><span>account.</span>";
       acct.showModal();
-      form.querySelector<HTMLInputElement>("[name=email]")!.focus();
+      (me ? form.querySelector<HTMLInputElement>("[name=plan]:checked") : form.querySelector<HTMLInputElement>("[name=email]"))!.focus();
     }));
     form.addEventListener("input", () => set("[data-nudge-msg]", ""));
-    form.addEventListener("submit", (e) => {
+    const go = form.querySelector<HTMLButtonElement>(".nc-btn")!;
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = form.querySelector<HTMLInputElement>("[name=email]")!, pass = form.querySelector<HTMLInputElement>("[name=password]")!, again = form.querySelector<HTMLInputElement>("[name=password2]")!;
-      const bad = !email.validity.valid ? "Enter your email address." : !pass.validity.valid ? "Choose a password of at least 6 characters." : again.value !== pass.value ? "The two passwords don't match. Type it again." : "";
-      set("[data-nudge-msg]", bad);
-      if (bad) return void (!email.validity.valid ? email : !pass.validity.valid ? pass : again).focus();
-      form.reset(); acct.close();
-      setPlus(true);
-      document.dispatchEvent(new CustomEvent("kc:plus"));
+      const plan = (form.querySelector<HTMLInputElement>("[name=plan]:checked")?.value ?? "yearly") as Plan;
+      if (!(real && who())) {
+        const email = form.querySelector<HTMLInputElement>("[name=email]")!, pass = form.querySelector<HTMLInputElement>("[name=password]")!, again = form.querySelector<HTMLInputElement>("[name=password2]")!;
+        const bad = !email.validity.valid || !email.value.trim() ? "Enter your email address." : pass.value.length < MIN_PASSWORD ? `Choose a password of at least ${MIN_PASSWORD} characters.` : again.value !== pass.value ? "The two passwords don't match. Type it again." : "";
+        set("[data-nudge-msg]", bad);
+        if (bad) return void (!email.validity.valid || !email.value.trim() ? email : pass.value.length < MIN_PASSWORD ? pass : again).focus();
+        if (!real) {   // the preview's stand-in
+          form.reset(); acct.close();
+          setPlus(true);
+          document.dispatchEvent(new CustomEvent("kc:plus"));
+          return;
+        }
+        go.disabled = true; set("[data-nudge-msg]", "Creating your account…");
+        const { error, confirm } = await signUp(email.value.trim(), pass.value);
+        go.disabled = false;
+        if (error) return void set("[data-nudge-msg]", error);
+        if (confirm) return void set("[data-nudge-msg]", `Almost done. Open the link we sent to ${email.value.trim()} to confirm your email, then sign in and choose Premium.`);
+      }
+      go.disabled = true; set("[data-nudge-msg]", "Opening checkout…");
+      acct.close();
+      const r = await buy(plan);
+      go.disabled = false; set("[data-nudge-msg]", "");
+      if (r.result === "error") { acct.showModal(); set("[data-nudge-msg]", r.message ?? ""); }
+      else if (r.result === "cancelled") acct.showModal();
+      else form.reset();   // Premium is on: buy() told the page, and My Numbers opens its questions
     });
 
     // For looking at it without the wait: /?popup opens the full card straight away.
@@ -247,6 +279,9 @@ const perMonth = `$${(Number(WEB_PLAN.yearly.replace("$", "")) / 12).toFixed(2)}
   .na { width: min(420px, calc(100vw - 24px)); }
   .na .nc-body { position: relative; padding-top: 64px; }
   .na-lead { margin: 0; color: var(--sub); }
+  .na-hint { margin: -4px 0 0; color: var(--sub); font-size: 12px; }
+  .na-have { margin: 0; text-align: center; color: var(--sub); font-size: var(--fs-14); }
+  [data-nudge-acct] [hidden] { display: none !important; }
   .na label { display: grid; gap: 6px; font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--sub); }
   .na-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .na-plans label { position: relative; display: block; }

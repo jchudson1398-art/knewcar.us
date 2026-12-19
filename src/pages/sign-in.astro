@@ -1,93 +1,106 @@
 ---
+// Sign in, or make an account (Jacob, 2026-12-19). The same accounts as the KnewCar app. A new password is typed
+// twice (Jacob, 2026-12-19) and needs at least 8 characters, as in the app. ?back=/path returns there afterwards;
+// ?new opens on "Create an account".
 import Base from "../layouts/Base.astro";
 import { SHOW_ACCOUNTS } from "../site";
 ---
 
 <Base title="Sign in" description="Sign in to KnewCar with the same account you use in the app.">
-  <section class="page-head"><div class="wrap"><p class="eyebrow">Account</p><h1>Sign <span class="mint">in</span></h1><p class="lead">Use the same email and password as the KnewCar app.</p></div></section>
+  <section class="page-head"><div class="wrap"><p class="eyebrow">Account</p><h1 data-head>Sign <span class="mint">in</span></h1><p class="lead">One account for the website and the KnewCar app.</p></div></section>
   {!SHOW_ACCOUNTS && <section class="wrap box"><div class="card"><p>Website accounts aren't open yet. Browsing is free and needs no account.</p><a class="btn btn-primary" href="/explore">Explore cars</a></div></section>}
   {SHOW_ACCOUNTS && <section class="wrap box">
-    <form class="card" data-auth novalidate>
-      <div class="signed" data-signed hidden>
-        <p>Signed in as <strong data-email></strong></p>
-        <button type="button" class="btn btn-ghost" data-out>Sign out</button>
+    <div class="card">
+      <div class="seg tabs" role="tablist" aria-label="Sign in or create an account">
+        <button type="button" role="tab" data-tab="in" aria-pressed="true">Sign in</button>
+        <button type="button" role="tab" data-tab="new" aria-pressed="false">Create an account</button>
       </div>
-      <div class="fields" data-fields>
+      <form class="fields" data-auth novalidate>
         <label for="email">Email</label>
         <input id="email" name="email" type="email" autocomplete="email" required />
         <label for="password">Password</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required />
-        <!-- Shown once "Create an account" is tapped: the password typed twice, so a slip is caught (Jacob, 2026-12-19). -->
-        <label for="password2" data-again hidden>Password again</label>
-        <input id="password2" name="password2" type="password" autocomplete="new-password" data-again hidden />
-        <button type="submit" class="btn btn-primary">Sign in</button>
-        <button type="button" class="btn btn-ghost" data-create>Create an account</button>
-      </div>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <p class="hint" data-only="new" hidden>At least 8 characters.</p>
+        <label for="password2" data-only="new" hidden>Password again</label>
+        <input id="password2" name="password2" type="password" autocomplete="new-password" data-only="new" hidden />
+        <button type="submit" class="btn btn-primary" data-go>Sign in</button>
+        <button type="button" class="link" data-forgot data-only="in">Forgot your password?</button>
+      </form>
       <p class="msg" data-msg role="status" aria-live="polite"></p>
-    </form>
+    </div>
   </section>}
 </Base>
 
 <style>
-  .box .card { max-width: var(--w-text); }
-  .fields, .signed { display: grid; gap: var(--sp-8); }
+  .box .card { max-width: 480px; display: grid; gap: var(--sp-16); }
+  .tabs { display: flex; }
+  .tabs button { flex: 1; }
+  .fields { display: grid; gap: var(--sp-8); }
   [hidden] { display: none !important; }
   label { font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--sub); margin-top: var(--sp-8); }
-  label:first-child { margin-top: 0; }
   input { height: 48px; padding: 0 var(--sp-12); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); color: var(--text); font: var(--fw-body) var(--fs-16) var(--font); }
   input:focus { outline: none; border-color: var(--mint); box-shadow: 0 0 0 1px var(--mint); }
+  .hint { margin: 0; font-size: var(--fs-12); color: var(--sub); }
   .btn { margin-top: var(--sp-8); }
-  .msg { margin: var(--sp-16) 0 0 !important; min-height: 1.5em; }
+  .link { justify-self: start; padding: var(--sp-8) 0; border: 0; background: none; color: var(--sub); font: inherit; font-size: var(--fs-14); text-decoration: underline; cursor: pointer; }
+  .msg { margin: 0 !important; min-height: 1.5em; }
 </style>
 
 <script>
-  import { createClient } from "@supabase/supabase-js";
-  import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "../site";
+  import { MIN_PASSWORD, sendReset, signIn, signUp, who } from "../lib/account";
+  const form = document.querySelector<HTMLFormElement>("[data-auth]");
+  if (form) {
+    const q = new URLSearchParams(location.search);
+    const raw = q.get("back") ?? "";
+    const back = raw.startsWith("/") && !raw.startsWith("//") ? raw : "/account";
+    if (who()) location.replace(back);
+    const msg = document.querySelector<HTMLElement>("[data-msg]")!;
+    const head = document.querySelector<HTMLElement>("[data-head]")!;
+    const go = form.querySelector<HTMLButtonElement>("[data-go]")!;
+    const email = form.querySelector<HTMLInputElement>("#email")!, pass = form.querySelector<HTMLInputElement>("#password")!, again = form.querySelector<HTMLInputElement>("#password2")!;
+    let mode: "in" | "new" = q.has("new") ? "new" : "in";
+    const paint = () => {
+      document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tab === mode)));
+      document.querySelectorAll<HTMLElement>("[data-only]").forEach((el) => (el.hidden = el.dataset.only !== mode));
+      go.textContent = mode === "new" ? "Create my account" : "Sign in";
+      head.innerHTML = mode === "new" ? 'Create your <span class="mint">account</span>' : 'Sign <span class="mint">in</span>';
+      pass.autocomplete = mode === "new" ? "new-password" : "current-password";
+      msg.textContent = "";
+    };
+    document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.tab as "in" | "new"; paint(); }));
+    paint();
+    const busy = (on: boolean) => { go.disabled = on; };
 
-  const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  // The form is left out of a production build until website accounts are open (SHOW_ACCOUNTS in src/site.ts).
-  const found = document.querySelector<HTMLFormElement>("[data-auth]");
-  if (found) {
-  const form = found;
-  const fields = form.querySelector<HTMLElement>("[data-fields]")!;
-  const signed = form.querySelector<HTMLElement>("[data-signed]")!;
-  const msg = form.querySelector<HTMLElement>("[data-msg]")!;
-  const email = form.querySelector<HTMLInputElement>("#email")!;
-  const password = form.querySelector<HTMLInputElement>("#password")!;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const address = email.value.trim();
+      if (!email.validity.valid || !address) { msg.textContent = "Enter your email address."; return void email.focus(); }
+      if (mode === "in") {
+        if (!pass.value) { msg.textContent = "Enter your password."; return void pass.focus(); }
+        busy(true); msg.textContent = "Signing in…";
+        const err = await signIn(address, pass.value);
+        busy(false);
+        if (err) { msg.textContent = err; return; }
+        msg.textContent = "You're signed in.";
+        location.href = back;
+        return;
+      }
+      if (pass.value.length < MIN_PASSWORD) { msg.textContent = `Choose a password of at least ${MIN_PASSWORD} characters.`; return void pass.focus(); }
+      if (again.value !== pass.value) { msg.textContent = "The two passwords don't match. Type it again."; return void again.focus(); }
+      busy(true); msg.textContent = "Creating your account…";
+      const { error, confirm } = await signUp(address, pass.value);
+      busy(false);
+      if (error) { msg.textContent = error; return; }
+      if (confirm) { msg.textContent = `Almost done. We sent a link to ${address}. Open it to confirm your email, then sign in here.`; mode = "in"; paint(); msg.textContent = `Almost done. We sent a link to ${address}. Open it to confirm your email, then sign in here.`; return; }
+      location.href = back;
+    });
 
-  const paint = (address: string | null) => {
-    fields.hidden = !!address;
-    signed.hidden = !address;
-    signed.querySelector("[data-email]")!.textContent = address ?? "";
-  };
-  const ready = () => {
-    if (form.reportValidity()) return true;
-    msg.textContent = "Enter your email and a password of at least 6 characters.";
-    return false;
-  };
-  supabase.auth.getSession().then(({ data }) => paint(data.session?.user.email ?? null));
-  supabase.auth.onAuthStateChange((_e, session) => paint(session?.user.email ?? null));
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (!ready()) return;
-    msg.textContent = "Signing in…";
-    const { error } = await supabase.auth.signInWithPassword({ email: email.value.trim(), password: password.value });
-    msg.textContent = error ? "That email and password didn't match. Check them and try again." : "You're signed in.";
-  });
-  form.querySelector("[data-create]")!.addEventListener("click", async () => {
-    if (!ready()) return;
-    const again = form.querySelector<HTMLInputElement>("#password2")!;
-    if (again.hidden) {
-      form.querySelectorAll<HTMLElement>("[data-again]").forEach((x) => (x.hidden = false));
-      msg.textContent = "Type your password once more, then tap Create an account.";
-      return void again.focus();
-    }
-    if (again.value !== password.value) { msg.textContent = "The two passwords don't match. Type it again."; return void again.focus(); }
-    msg.textContent = "Creating your account…";
-    const { data, error } = await supabase.auth.signUp({ email: email.value.trim(), password: password.value });
-    msg.textContent = error ? `We couldn't create the account: ${error.message}` : data.session ? "Account created. You're signed in." : "Check your email to confirm your account, then sign in.";
-  });
-  form.querySelector("[data-out]")!.addEventListener("click", async () => { await supabase.auth.signOut(); msg.textContent = "Signed out."; });
+    form.querySelector("[data-forgot]")!.addEventListener("click", async () => {
+      const address = email.value.trim();
+      if (!address || !email.validity.valid) { msg.textContent = "Type your email address above, then tap Forgot your password again."; return void email.focus(); }
+      msg.textContent = "Sending…";
+      const err = await sendReset(address);
+      msg.textContent = err ?? `If there's an account for ${address}, a link to choose a new password is on its way.`;
+    });
   }
 </script>

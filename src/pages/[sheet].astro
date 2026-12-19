@@ -7,6 +7,8 @@ import Base from "../layouts/Base.astro";
 import { COLLECTIONS, GROUPS } from "../lib/collections";
 import { CATALOG, carName } from "../lib/catalog";
 import { PREVIEW_BUILD } from "../site";
+// Built on preview builds only: the live site has no /list-editor page at all.
+export const getStaticPaths = () => (PREVIEW_BUILD ? [{ params: { sheet: "list-editor" } }] : []);
 import ideas from "../data/collection-ideas.json";
 
 const IDEAS = ideas as Record<string, { rule?: string; add: string[] }>;

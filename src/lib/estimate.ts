@@ -38,6 +38,8 @@ export interface EstimateInput {
   hasPlateToTransfer: boolean;
   /** New York only: the county is in the Metropolitan Commuter Transportation District. */
   nyMctd: boolean;
+  /** The day of the purchase, "YYYY-MM-DD"; today when left out. Picks fees that change on a date (California, 2027-01-01). */
+  today?: string;
   /** Curb weight in pounds, or null when unknown. */
   weightLb: number | null;
   /** How sure the weight is: read from the manufacturer, from a third party or a range, or typed by the shopper. */
@@ -318,7 +320,7 @@ export function estimate(input: EstimateInput, fees: StateFees): Estimate {
 export interface RatesFile {
   /** The other 45 states and DC (src/data/state-rules.json), passed in beside the five states' own tables. */
   rules?: Rules;
-  CA: { fees: { registration: { amount: number }; chp: { amount: number }; vlfPercentOfPrice: number; transportationImprovementFee: { valueFrom: number; valueTo: number | null; fee: number }[]; smogAbatement: { amount: number }; tireFeePerTire: number; tiresCharged: number; plate: number } };
+  CA: { fees: { registration: { amount: number }; chp: { amount: number }; from2027?: { from: string; registration: number; chp: number; transportationImprovementFee: { valueFrom: number; valueTo: number | null; fee: number }[] }; vlfPercentOfPrice: number; transportationImprovementFee: { valueFrom: number; valueTo: number | null; fee: number }[]; smogAbatement: { amount: number }; tireFeePerTire: number; tiresCharged: number; plate: number } };
   NY: { fees: { title: number; plates: number; tireFeePerTire: number; tiresCharged: number; mctdFeeTwoYears: number; registrationByWeight: WeightBand<{ twoYearFee: number }>[]; countyUseTaxTwoYears: { county: string; amount: number; amountOver3500lb: number }[] } };
   FL: { fees: { title: number; newPlate: number; initialRegistration: number; tempTag: number; tireFeePerTire: number; registrationByWeight: WeightBand<{ annualFee: number }>[] } };
   VA: { fees: { titleDmv: number; titleCode: number; highwayUseFeeEv: number; registrationByWeight: WeightBand<{ annualFee: number }>[] } };
@@ -345,10 +347,13 @@ export function feesFor(input: EstimateInput, data: RatesFile, county: string | 
 
   if (input.state === "CA") {
     const f = data.CA.fees;
-    fixed.push({ label: "Registration fee", amount: f.registration.amount });
-    fixed.push({ label: "California Highway Patrol fee", amount: f.chp.amount });
+    // California's DMV fees go up every January 1; the new amounts are kept beside the old and used from their date.
+    const day = input.today ?? new Date().toISOString().slice(0, 10);
+    const next = f.from2027 && day >= f.from2027.from ? f.from2027 : null;
+    fixed.push({ label: "Registration fee", amount: next?.registration ?? f.registration.amount });
+    fixed.push({ label: "California Highway Patrol fee", amount: next?.chp ?? f.chp.amount });
     fixed.push({ label: `Vehicle license fee (${f.vlfPercentOfPrice}% of the price)`, amount: Math.round(dollars * f.vlfPercentOfPrice) / 100, tag: "estimate", note: "The DMV reads this from a price table, so the exact amount may differ slightly. Charged again every year." });
-    const tier = f.transportationImprovementFee.find((t) => dollars >= t.valueFrom && (t.valueTo === null || dollars < t.valueTo + 1));
+    const tier = (next?.transportationImprovementFee ?? f.transportationImprovementFee).find((t) => dollars >= t.valueFrom && (t.valueTo === null || dollars < t.valueTo + 1));
     if (tier) fixed.push({ label: "Transportation improvement fee", amount: tier.fee, note: "Set by the vehicle's price." });
     if (input.electric) notIncluded.push({ label: "Smog abatement fee", note: `We have not confirmed whether an electric vehicle pays the $${f.smogAbatement.amount} fee.` });
     else fixed.push({ label: "Smog abatement fee", amount: f.smogAbatement.amount });

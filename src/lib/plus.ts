@@ -1,13 +1,14 @@
 // Browser-side state for Premium (the website's paid plan): whether this visitor has it, and their saved and compare lists.
 //
-// TEMPORARY while payments are not connected (PAYMENTS_LIVE = false in src/site.ts): Premium is a flag in this
-// browser set by the test unlock on /upgrade, and lists are kept in this browser only. When RevenueCat checkout
-// and server-side entitlements exist, isPlus() must ask the server and the lists must move to the account.
+// Premium comes from the signed-in account's plan in RevenueCat (src/lib/member.ts, 2026-12-19). On a preview the
+// test switch on /upgrade still works too. Saved and compare lists are kept in this browser only for now; moving
+// them to the account needs a new table and Jacob's approval.
 //
 // Test access has two locks, and both must pass (go-live safety list, 2026-12-15):
 //   1. the page was made by a preview build, which writes data-preview on <html> (PREVIEW_BUILD in src/site.ts);
 //   2. the address is a preview address: this computer, or a Vercel preview of the KnewCar team.
 // On the live site neither passes, so setting kc_plus by hand in the browser unlocks nothing there.
+import { memberActive } from "./member";
 const PLUS = "kc_plus";
 const PREVIEW_HOSTS = [/^localhost$/, /^127\.0\.0\.1$/, /-knew-car\.vercel\.app$/];
 export const testAccessAllowed = (): boolean =>
@@ -19,8 +20,9 @@ const write = (k: string, v: string[]) => {
   try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable: nothing is kept */ }
 };
 
+/** Premium: the account's own plan (RevenueCat, src/lib/member.ts), or on a preview the test switch. */
 export const isPlus = (): boolean => {
-  try { return testAccessAllowed() && localStorage.getItem(PLUS) === "1"; } catch { return false; }
+  try { return memberActive() || (testAccessAllowed() && localStorage.getItem(PLUS) === "1"); } catch { return false; }
 };
 export const setPlus = (on: boolean) => {
   try { on ? localStorage.setItem(PLUS, "1") : localStorage.removeItem(PLUS); } catch { /* ignore */ }
