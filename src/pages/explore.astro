@@ -389,7 +389,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   const UNDER = 300;
   import { LEASE_ABOUT } from "../lib/lease";
   import { combinedMpg } from "../lib/numbers";
-  import { getNumbers, goalWords } from "../lib/numbers";
+  import { getNumbers, shortMpg } from "../lib/numbers";
   import { mountGauge, type Gauge } from "../lib/gauge";
   type Row = (string | number)[];
   interface Data { k?: string[]; l?: unknown[]; makes: string[]; types: string[]; fuels: string[]; drives: string[]; bodies: string[]; s: string[]; m: Row[]; c: Row[]; r: Record<string, number[]>; n?: Record<string, string>; f?: Record<string, number> }
@@ -586,7 +586,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       // Fuel economy on the front of a configuration card (the same line as lib/mpg.ts mpgFront).
       const mpg = t.querySelector<HTMLElement>(".mpg")!;
       mpg.hidden = it.kind !== "config";
-      set(mpg, it.kind !== "config" ? "" : !it.mpgText ? "No EPA rating yet" : it.mpgKind === 1 ? `${it.mpgLabel} ${it.mpgText}` : it.mpgText);
+      set(mpg, shortMpg(it.kind !== "config" ? "" : !it.mpgText ? "No EPA rating yet" : it.mpgKind === 1 ? `${it.mpgLabel} ${it.mpgText}` : it.mpgText));
       // The price line (the same wording as lib/catalog.ts): a build's own MSRP; a model's low and high; for a build
       // with no verified MSRP, the range of the model's other versions, worded as a range; or that none is verified.
       const span = (low: number, high: number) => (low === high ? money(low) : `${money(low)} to ${money(high)}`);

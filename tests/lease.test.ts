@@ -88,3 +88,13 @@ test("the share of the car's price a lease costs: every payment plus what is due
   assert.equal(share(p, 0), null);
   assert.equal(share({ ...p, monthly: 2000 }, 40000), null);
 });
+
+test("the front of a card shows the combined figure only", async () => {
+  const { shortMpg, combinedMpg } = await import("../src/lib/numbers.ts");
+  assert.equal(shortMpg("EPA 25 city / 33 hwy / 28 combined MPG"), "EPA 28 combined MPG");
+  assert.equal(shortMpg("Est. 18 city / 25 hwy / 21 combined MPG"), "Est. 21 combined MPG");
+  assert.equal(shortMpg("EPA 34 mi electric, then 22 city / 28 hwy / 25 combined MPG"), "EPA 34 mi electric, then 25 combined MPG");
+  assert.equal(shortMpg("Est. 273 mi range / 112 MPGe"), "Est. 273 mi range / 112 MPGe");
+  assert.equal(shortMpg("No EPA rating yet"), "No EPA rating yet");
+  assert.equal(combinedMpg(shortMpg("EPA 25 city / 33 hwy / 28 combined MPG")), 28);
+});

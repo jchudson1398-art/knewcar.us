@@ -137,3 +137,8 @@ export const markAsked = () => { try { localStorage.setItem(ASKED, "1"); } catch
 export const hasAny = (n: Numbers): boolean => n.trade > 0 || n.owed > 0 || n.goal > 0 || n.down > 0 || n.credit !== DEFAULTS.credit || n.terms.join() !== DEFAULTS.terms.join() || n.pay !== DEFAULTS.pay || n.leaseTerm !== DEFAULTS.leaseTerm || n.miles !== DEFAULTS.miles || n.gas || n.gasPrice > 0;
 /** The payment goal in words: "$500" or "$400 to $500". */
 export const goalWords = (n: Numbers): string => { const m = (v: number) => `$${v.toLocaleString("en-US")}`; return n.goalMin ? `${m(n.goalMin)} to ${m(n.goal)}` : m(n.goal); };
+
+/** The fuel economy line for the front of a card: the combined figure only (Jacob, 2026-12-19: "show only the combined
+ *  mpg and not each individual"). "EPA 25 city / 33 hwy / 28 combined MPG" becomes "EPA 28 combined MPG". Lines with
+ *  no city and highway pair (electric range, owner-reported estimates) are left as they are. */
+export const shortMpg = (text: string): string => text.replace(/\d+\s*city\s*\/\s*\d+\s*hwy\s*\/\s*/i, "");

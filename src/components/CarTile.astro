@@ -5,6 +5,7 @@
 // Clicking a model card opens the model's page. Clicking a configuration card flips it over to show that build's
 // details, with a link on the back to the model's page (Jacob, 2026-11-29). Without JavaScript every card is a link.
 import { mpgFront, mpgKind, mpgLine } from "../lib/mpg";
+import { shortMpg } from "../lib/numbers";
 import { CONFIGS, carImage, carName, carSearchText, carUrl, configPrice, id8, modelPrice, modelRange, money, othersWord, priceText, rangeText, trimImage, type Car, type Config } from "../lib/catalog";
 interface Props { car: Car; trim?: Car["trims"][number]; config?: Config; eager?: boolean; hide?: boolean }
 const { car, trim, config, eager = false, hide = false } = Astro.props;
@@ -56,7 +57,7 @@ const facts: [string, string][] = config
       <button type="button" class="save" data-save={config ? id8(config) : ""} hidden={!config} aria-pressed="false" aria-label={`Save ${[carName(car), config?.trim, config?.drive, config?.note].filter(Boolean).join(" ")}`}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg></button>
     </div>
     <p class="sub">{sub}</p>
-    <p class="mpg" hidden={!config}>{config ? mpgFront(car.key, config) : ""}</p>
+    <p class="mpg" hidden={!config}>{config ? shortMpg(mpgFront(car.key, config)) : ""}</p>
     <div class="row">
       <p class={label.amount ? "price" : "price none"}><span class="amt">{label.amount}</span> <span class="unit">{label.unit}</span></p>
       <button type="button" class="cmp" data-compare={car.key} data-compare-short aria-pressed="false">Compare</button>
