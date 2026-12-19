@@ -75,6 +75,8 @@ const perMonth = `$${(Number(WEB_PLAN.yearly.replace("$", "")) / 12).toFixed(2)}
       <p class="na-lead">One account for the website and the KnewCar app. Your numbers come next.</p>
       <label><span>Email</span><input class="input" name="email" type="email" autocomplete="email" required /></label>
       <label><span>Password</span><input class="input" name="password" type="password" autocomplete="new-password" minlength="6" required /></label>
+      <!-- Typed twice so a slip is caught here, not at the next sign-in (Jacob, 2026-12-19). -->
+      <label><span>Password again</span><input class="input" name="password2" type="password" autocomplete="new-password" required /></label>
       <div class="na-plans" role="radiogroup" aria-label="Plan">
         <label><input type="radio" name="plan" value="yearly" checked /><span><small>Yearly</small><b>{WEB_PLAN.yearly}</b><small>About {perMonth} a month</small></span></label>
         <label><input type="radio" name="plan" value="monthly" /><span><small>Monthly</small><b>{WEB_PLAN.monthly}</b><small>Month to month</small></span></label>
@@ -162,10 +164,10 @@ const perMonth = `$${(Number(WEB_PLAN.yearly.replace("$", "")) / 12).toFixed(2)}
     form.addEventListener("input", () => set("[data-nudge-msg]", ""));
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const email = form.querySelector<HTMLInputElement>("[name=email]")!, pass = form.querySelector<HTMLInputElement>("[name=password]")!;
-      const bad = !email.validity.valid ? "Enter your email address." : !pass.validity.valid ? "Choose a password of at least 6 characters." : "";
+      const email = form.querySelector<HTMLInputElement>("[name=email]")!, pass = form.querySelector<HTMLInputElement>("[name=password]")!, again = form.querySelector<HTMLInputElement>("[name=password2]")!;
+      const bad = !email.validity.valid ? "Enter your email address." : !pass.validity.valid ? "Choose a password of at least 6 characters." : again.value !== pass.value ? "The two passwords don't match. Type it again." : "";
       set("[data-nudge-msg]", bad);
-      if (bad) return void (email.validity.valid ? pass : email).focus();
+      if (bad) return void (!email.validity.valid ? email : !pass.validity.valid ? pass : again).focus();
       form.reset(); acct.close();
       setPlus(true);
       document.dispatchEvent(new CustomEvent("kc:plus"));

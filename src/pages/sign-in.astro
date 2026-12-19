@@ -17,6 +17,9 @@ import { SHOW_ACCOUNTS } from "../site";
         <input id="email" name="email" type="email" autocomplete="email" required />
         <label for="password">Password</label>
         <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required />
+        <!-- Shown once "Create an account" is tapped: the password typed twice, so a slip is caught (Jacob, 2026-12-19). -->
+        <label for="password2" data-again hidden>Password again</label>
+        <input id="password2" name="password2" type="password" autocomplete="new-password" data-again hidden />
         <button type="submit" class="btn btn-primary">Sign in</button>
         <button type="button" class="btn btn-ghost" data-create>Create an account</button>
       </div>
@@ -74,6 +77,13 @@ import { SHOW_ACCOUNTS } from "../site";
   });
   form.querySelector("[data-create]")!.addEventListener("click", async () => {
     if (!ready()) return;
+    const again = form.querySelector<HTMLInputElement>("#password2")!;
+    if (again.hidden) {
+      form.querySelectorAll<HTMLElement>("[data-again]").forEach((x) => (x.hidden = false));
+      msg.textContent = "Type your password once more, then tap Create an account.";
+      return void again.focus();
+    }
+    if (again.value !== password.value) { msg.textContent = "The two passwords don't match. Type it again."; return void again.focus(); }
     msg.textContent = "Creating your account…";
     const { data, error } = await supabase.auth.signUp({ email: email.value.trim(), password: password.value });
     msg.textContent = error ? `We couldn't create the account: ${error.message}` : data.session ? "Account created. You're signed in." : "Check your email to confirm your account, then sign in.";
