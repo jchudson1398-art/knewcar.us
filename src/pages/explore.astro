@@ -53,10 +53,8 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     <!-- The Configurations / Models switch and "Sort by" ride with the search box, so they also come back at the top
          when the shopper scrolls up (Jacob, 2026-12-19). -->
     <div class="sst" data-sst>
-      <SearchBar />
-      <div class="tools">
-        <div class="seg" role="group" aria-label="Show"><button type="button" data-view="config" aria-pressed="true">Configurations</button><button type="button" data-view="model" aria-pressed="false">Models</button></div>
-        <label class="sortbox">
+      <SearchBar>
+        <label class="sortbox" slot="beside">
           <span>Sort by</span>
           <select data-sort>
             <option value="shuffle">Shuffled</option>
@@ -66,6 +64,9 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
             <option value="high">MSRP: high to low</option>
           </select>
         </label>
+      </SearchBar>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Show"><button type="button" data-view="config" aria-pressed="true">Configurations</button><button type="button" data-view="model" aria-pressed="false">Models</button></div>
       </div>
     </div>
 
@@ -330,7 +331,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   .fbar .clear[hidden] { display: none; }
   .tools { display: flex; flex-wrap: wrap; gap: var(--sp-12); align-items: center; justify-content: space-between; }
   /* "Sort by" is the same box as "Maximum MSRP" in the search bar. */
-  .sortbox { display: flex; flex-direction: column; justify-content: center; min-width: 250px; min-height: 48px; padding: 0 var(--sp-16); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); cursor: pointer; }
+  .sortbox { display: flex; flex-direction: column; justify-content: center; min-width: 0; min-height: 48px; padding: 0 var(--sp-16); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); cursor: pointer; }
   .sortbox:focus-within { border-color: var(--mint); box-shadow: 0 0 0 1px var(--mint); }
   .sortbox span { font-size: var(--fs-12); font-weight: var(--fw-label); color: var(--sub); line-height: 1.2; }
   .sortbox select { width: 100%; border: 0; background: transparent; color: var(--text); font: var(--fw-label) var(--fs-16) var(--font); padding: 0; margin-left: calc(var(--sp-4) * -1); cursor: pointer; }
@@ -362,10 +363,8 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     .sst.back :global(.search .btn) { display: none; }
     /* Back at the top on a phone: the switch and "Sort by" share one slim row. */
     .sst.back { gap: var(--sp-8); }
-    .sst.back .tools { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-8); }
     .sst.back .seg button { min-height: 36px; padding: 0 var(--sp-4); font-size: var(--fs-12); }
-    .sst.back .sortbox { min-height: 46px; padding: 0 var(--sp-12); }
-    .sst.back .sortbox select { font-size: var(--fs-14); }
+    .sortbox { padding: 0 var(--sp-12); }
     .fbar .clear { flex: none; }
   }
   .more { display: flex; justify-content: center; }
@@ -641,6 +640,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
     const byPay = () => (pmin || pmax) && !!pay && isPlus() && !pay.cash();
     const leasing = () => !!pay && isPlus() && pay.leasing();
     function apply(updateUrl = true) {
+      document.dispatchEvent(new CustomEvent("kc:msrp"));   // the MSRP drop-down repaints what it says
       // "trucks" should find "truck": drop a trailing s from each word before matching.
       const words = query.toLowerCase().split(/\s+/).filter(Boolean).map((w) => (w.length > 3 ? w.replace(/s$/, "") : w));
       let unlisted = 0;                         // builds that match everything else but have no drivetrain on record

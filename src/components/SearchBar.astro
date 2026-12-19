@@ -1,55 +1,100 @@
 ---
 // The search panel that sits right above a car grid: what to look for and an MSRP range (lowest and highest). Submitting it opens
-// /explore with the results loaded.
+// /explore with the results loaded. The MSRP range is one drop-down that opens to show the lowest and highest (Jacob,
+// 2026-12-19: "have the msrp range be a drop down where it shows the no min no max only when you click"). A page can
+// put one more box beside it with slot="beside" (Explore puts "Sort by" there).
 interface Props { value?: string; id?: string }
 const { value = "", id = "car-search" } = Astro.props;
 const LOWS = [20000, 25000, 30000, 40000, 50000, 60000, 80000, 100000];
 const HIGHS = [25000, 30000, 40000, 50000, 60000, 80000, 100000, 150000];
 const money = (n: number) => "$" + n.toLocaleString("en-US");
+const beside = Astro.slots.has("beside");
 ---
 
-<form class="search" role="search" action="/explore" method="get" data-search>
+<form class={beside ? "search with-beside" : "search"} role="search" action="/explore" method="get" data-search>
   <div class="field what">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
     <label class="sr" for={id}>Search cars</label>
     <input id={id} type="search" name="q" value={value} placeholder="Search by make, model or trim" autocomplete="off" enterkeyhint="search" />
   </div>
-  <div class="field cap" role="group" aria-label="MSRP range">
-    <span>MSRP range</span>
-    <div class="range">
-      <select name="min" data-min aria-label="Lowest MSRP">
-        <option value="">No minimum</option>
-        {LOWS.map((n) => <option value={n}>{money(n)}</option>)}
-      </select>
-      <i aria-hidden="true">to</i>
-      <select name="max" data-max aria-label="Highest MSRP">
-        <option value="">No maximum</option>
-        {HIGHS.map((n) => <option value={n}>{money(n)}</option>)}
-      </select>
+  <details class="field cap" data-msrp>
+    <summary aria-label="MSRP range">
+      <span>MSRP range</span>
+      <b data-msrp-say>Any</b>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+    </summary>
+    <div class="range" role="group" aria-label="MSRP range">
+      <label><span>Lowest</span>
+        <select name="min" data-min aria-label="Lowest MSRP">
+          <option value="">No minimum</option>
+          {LOWS.map((n) => <option value={n}>{money(n)}</option>)}
+        </select>
+      </label>
+      <label><span>Highest</span>
+        <select name="max" data-max aria-label="Highest MSRP">
+          <option value="">No maximum</option>
+          {HIGHS.map((n) => <option value={n}>{money(n)}</option>)}
+        </select>
+      </label>
     </div>
-  </div>
+  </details>
+  {beside && <div class="beside"><slot name="beside" /></div>}
   <button type="submit" class="btn btn-primary">Search</button>
 </form>
 
 <style>
   .search {
-    display: grid; grid-template-columns: minmax(0, 1fr) 330px auto; gap: var(--sp-12); width: 100%; padding: var(--sp-12); border-radius: var(--r-18);
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 220px auto; gap: var(--sp-12); width: 100%; padding: var(--sp-12); border-radius: var(--r-18);
     background: var(--card);
   }
+  .search.with-beside { grid-template-columns: minmax(0, 1fr) 200px 240px auto; }
+  .beside { display: grid; min-width: 0; }
   .field { display: flex; align-items: center; gap: var(--sp-12); min-height: 48px; padding: 0 var(--sp-16); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); color: var(--text); }
   .field:focus-within { border-color: var(--mint); box-shadow: 0 0 0 1px var(--mint); }
   .what svg { flex: none; color: var(--sub); }
   input { flex: 1; min-width: 0; height: 46px; border: 0; background: transparent; color: var(--text); font: var(--fw-body) var(--fs-16) var(--font); }
   input::placeholder { color: var(--sub); }
   input:focus, select:focus { outline: none; }
-  .cap { flex-direction: column; align-items: stretch; justify-content: center; gap: 0; }
-  .range { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--sp-8); }
-  .range i { font-style: normal; font-size: var(--fs-14); color: var(--sub); }
-  .cap span { font-size: var(--fs-12); font-weight: var(--fw-label); color: var(--sub); line-height: 1.2; }
+  /* The MSRP drop-down: closed it is one box with what is chosen; open, the two menus hang under it. */
+  .cap { position: relative; display: block; padding: 0; min-width: 0; }
+  .cap summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--sp-8); min-height: 46px; padding: 0 var(--sp-16); cursor: pointer; list-style: none; border-radius: var(--r-12); }
+  .cap summary::-webkit-details-marker { display: none; }
+  .cap summary:focus-visible { outline: none; }
+  .cap summary span { grid-column: 1; font-size: var(--fs-12); font-weight: var(--fw-label); color: var(--sub); line-height: 1.2; align-self: end; }
+  .cap summary b { grid-column: 1; font-size: var(--fs-16); font-weight: var(--fw-label); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: start; }
+  .cap summary svg { grid-column: 2; grid-row: 1 / span 2; color: var(--sub); transition: transform .15s ease; }
+  .cap[open] summary svg { transform: rotate(180deg); }
+  .cap.set summary b { color: var(--mint); }
+  .range { position: absolute; z-index: 60; top: calc(100% + 8px); left: 0; width: max(100%, 280px); display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); padding: var(--sp-12); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--card); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); }
+  .range label { display: grid; gap: 2px; padding: 6px var(--sp-12); border-radius: var(--r-8); border: 1px solid var(--line); background: var(--ground-2); }
+  .range label span { font-size: var(--fs-12); font-weight: var(--fw-label); color: var(--sub); }
   select { width: 100%; border: 0; background: transparent; color: var(--text); font: var(--fw-label) var(--fs-16) var(--font); padding: 0; margin-left: calc(var(--sp-4) * -1); cursor: pointer; }
   /* The open list: light text on the card colour, so every choice can be read. */
   select option { color: var(--text); background: var(--card); }
   .btn { padding: 0 var(--sp-32); }
-  /* On a phone each part gets its own row, so both ends of the range can be read in full. */
-  @media (max-width: 720px) { .search { grid-template-columns: minmax(0, 1fr); } .cap { padding-top: var(--sp-4); padding-bottom: var(--sp-4); } .btn { min-height: 48px; } }
+  @media (max-width: 1000px) { .search.with-beside { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .search.with-beside .what, .search.with-beside .btn { grid-column: 1 / -1; } }
+  /* On a phone the search box has its own row; the MSRP drop-down shares the next with the box beside it. */
+  @media (max-width: 720px) {
+    .search { grid-template-columns: minmax(0, 1fr); }
+    .search.with-beside { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); }
+    .cap summary { padding: 0 var(--sp-12); }
+    .btn { min-height: 48px; }
+  }
 </style>
+<script>
+  // What the closed MSRP drop-down says, and closing it on a tap outside or Escape.
+  const money = (n: number) => `$${n / 1000}k`;   // short, so both ends fit the closed box on a phone
+  document.querySelectorAll<HTMLDetailsElement>("[data-msrp]").forEach((box) => {
+    const lo = box.querySelector<HTMLSelectElement>("[data-min]")!, hi = box.querySelector<HTMLSelectElement>("[data-max]")!, say = box.querySelector<HTMLElement>("[data-msrp-say]")!;
+    const paint = () => {
+      const a = Number(lo.value) || 0, b = Number(hi.value) || 0;
+      say.textContent = a && b ? `${money(a)} to ${money(b)}` : a ? `${money(a)} and up` : b ? `Up to ${money(b)}` : "Any";
+      box.classList.toggle("set", !!(a || b));
+    };
+    box.addEventListener("change", paint);
+    document.addEventListener("kc:msrp", paint);   // a page that sets the menus itself says so
+    document.addEventListener("click", (e) => { if (box.open && !box.contains(e.target as Node)) box.open = false; });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && box.open) { box.open = false; box.querySelector("summary")!.focus(); } });
+    paint();
+  });
+</script>
