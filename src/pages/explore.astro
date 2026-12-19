@@ -535,10 +535,8 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       if (canGoal() && !goalOpt.isConnected) sortSel.prepend(goalOpt);
       if (!canGoal()) { goalOpt.remove(); if (sort === "goal") sort = "shuffle"; }
       sortSel.value = sort;
-      goalNote.hidden = sort !== "goal";
-      const n = getNumbers();
-      if (sort === "goal") set(goalNote.querySelector("[data-goal-note-text]"), n.goalMin ? `Cars from ${goalWords(n)} a month come first, then those up to $300 under, with a few up to $50 over mixed in, in yellow. Everything else comes after, nearest first.`
-        : `Cars from $300 under your ${goalWords(n)} a month come first, closest first, with a few up to $50 over mixed in, in yellow. Everything else comes after, nearest first.`);
+      // The bar that explained the order is gone (Jacob, 2026-12-19: "take out that little bar"). "Sort by" still changes the order.
+      goalNote.hidden = true;
     };
     const again = async () => {
       await paintAllPay(); items.forEach((t) => payOf.delete(t)); budgetMode(mode);
