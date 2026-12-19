@@ -80,6 +80,7 @@ flagged along the way also goes in `docs/launch-flags.md`.
 | 64 | Two lists made bigger | Jacob 2026-12-19: "For the second car, I say yes" (nine cars added, 17 to 26) and, for Less Time at the Pump, "let's do the 35. 35 miles per gallon" (17 to 29). Old Soul, New Keys, Plugged In and Under $25K Club left as they are, by his word. | Waiting on Jacob |
 | 65 | Password typed twice when making an account | Jacob 2026-12-19: "have a password and then a second row to put the password in so that they make sure that they match". The "Create your account" pop-up has a "Password again" box and will not go on until the two match. The sign-in page shows the same box once "Create an account" is tapped. Signing in still asks once. | Waiting on Jacob |
 | 66 | Campus Ready made bigger | Jacob 2026-12-19: "loosen campus ready to under $30k and 28 mpg". The rule is now under $30,000 and 28 MPG combined or better, checked for each version as before. | Waiting on Jacob |
+| 67 | Two small fixes | (1) Model page: the "fits your goal" line now counts gas when gas is switched on, and says "with gas", the same as the cards. (2) Explore, Budget by monthly payment: a member paying cash now reads that there is no monthly payment to search by, in place of the Premium message. | Waiting on Jacob |
 
 ## Soon to do (not built; reminders so they are not forgotten)
 

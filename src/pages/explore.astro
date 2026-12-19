@@ -151,8 +151,8 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
         <div class="seg small" role="group" aria-label="Budget by"><button type="button" data-budget="msrp" aria-pressed="true">MSRP</button><button type="button" data-budget="pay" aria-pressed="false">Monthly payment</button></div>
         <div class="gauge" data-gauge data-floor={msrpFloor}></div>
         <div class="gauge-lock" data-gauge-lock hidden>
-          <p>Searching by monthly payment is part of Premium. It uses your My Numbers answers to estimate each car's payment.</p>
-          <a class="btn btn-ghost" href="/upgrade">See Premium</a>
+          <p data-gauge-lock-say>Searching by monthly payment is part of Premium. It uses your My Numbers answers to estimate each car's payment.</p>
+          <a class="btn btn-ghost" href="/upgrade" data-gauge-lock-go>See Premium</a>
         </div>
         <div class="gauge-in" data-gauge-in>
           <label><span data-in-label="lo">Lowest MSRP</span><input type="text" inputmode="numeric" data-in="lo" autocomplete="off" /></label>
@@ -297,6 +297,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   .seg.small { display: inline-flex; margin-bottom: var(--sp-8); }
   .gauge { max-width: 420px; margin: 0 auto; touch-action: none; }
   .gauge[hidden], .gauge-lock[hidden], .gauge-in[hidden] { display: none; }
+  .gauge-lock a[hidden] { display: none; }
   .gauge :global(.gauge-svg) { width: 100%; height: auto; display: block; cursor: pointer; user-select: none; -webkit-user-select: none; }
   .gauge :global(.g-track) { fill: none; stroke: var(--ground-2); stroke-width: 16; stroke-linecap: round; }
   .gauge :global(.g-fill) { fill: none; stroke: var(--mint); stroke-width: 16; stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(94, 234, 196, .5)); }
@@ -770,6 +771,10 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       budgetBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.budget === mode)));
       const locked = mode === "pay" && !(pay && isPlus() && !pay.cash());
       gaugeEl.hidden = gaugeIn.hidden = locked; gaugeLock.hidden = !locked;
+      // A member paying cash has no monthly payment to search by; that is not a Premium lock.
+      const cashOnly = locked && !!pay && isPlus() && pay.cash();
+      set(gaugeLock.querySelector("[data-gauge-lock-say]"), cashOnly ? "You chose to pay cash, so there is no monthly payment to search by. Choose Finance or Lease in My Numbers to search by payment." : "Searching by monthly payment is part of Premium. It uses your My Numbers answers to estimate each car's payment.");
+      gaugeLock.querySelector<HTMLElement>("[data-gauge-lock-go]")!.hidden = cashOnly;
       const R = mode === "msrp" ? MSRP : PAY;
       const lo = (mode === "msrp" ? min : pmin) || R.min, hi = (mode === "msrp" ? max : pmax) || R.max;
       set(bar.querySelector('[data-in-label="lo"]'), mode === "msrp" ? "Lowest MSRP" : "Lowest payment"); set(bar.querySelector('[data-in-label="hi"]'), mode === "msrp" ? "Highest MSRP" : "Highest payment");

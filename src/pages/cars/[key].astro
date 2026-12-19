@@ -437,6 +437,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     }
     // The lease estimate (Jacob, 2026-12-18): the manufacturer's own figure for this configuration, or a note that
     // there is none. It does not depend on the MSRP sums below, or on the state chosen.
+    let gasCents = 0;   // counted in "fits your goal" below, as on the cards
     {
       // Gas in the budget (Jacob, 2026-12-18): shown as its own row, from this configuration's combined MPG.
       {
@@ -447,6 +448,7 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
         const st = select.value in est.STATE_NAMES ? select.value : "TX", avg = table.regular[st] ?? 0;
         const g = nums.gasMonthly(mine0, mpg, avg);
         line("gas").hidden = g === null;
+        gasCents = (g ?? 0) * 100;
         if (g !== null) { line("gas").querySelector("dt")!.textContent = `Gas, estimated, ${mine0.gasPrice > 0 ? `based off your fuel price of $${mine0.gasPrice.toFixed(2)}` : `based off the average fuel price in ${(est.STATE_NAMES as Record<string, string>)[st]} of $${avg.toFixed(2)}`} (${mine0.miles.toLocaleString("en-US")}${mine0.miles >= 20000 ? "+" : ""} miles a year at ${mpg} MPG)`; put("gas", `$${g.toLocaleString("en-US")}/mo`); }
       }
       leases ??= await (await import("../../lib/lease")).leaser();
@@ -510,15 +512,16 @@ const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join("
     li.querySelector<HTMLElement>('[data-line="tax"] dt')!.textContent = lib.taxLabel(state, stateRates.rules);
     if (d.overGoal !== null) {
       const g = `$${mine.goal.toLocaleString("en-US")}`;
-      const fits = all.filter((x) => x.overGoal! <= 0), closest = all[all.length - 1];
+      const over = (x: { overGoal: number | null }) => x.overGoal! + gasCents, gasWord = gasCents ? " with gas" : "";
+      const fits = all.filter((x) => over(x) <= 0), closest = all[all.length - 1];
       const words = (ts: number[]) => (ts.length < 3 ? ts.join(" and ") : `${ts.slice(0, -1).join(", ")} and ${ts[ts.length - 1]}`);
       goal.hidden = false;
       goal.classList.toggle("over", fits.length === 0);
       goal.textContent = !many
-        ? (fits.length ? `Fits your ${g} a month goal` : `${usd(d.overGoal)} a month over your ${g} goal`)
-        : fits.length === all.length ? `Fits your ${g} a month goal at every length you chose`
-        : fits.length ? `Fits your ${g} a month goal at ${words(fits.map((x) => x.term))} months`
-        : `Over your ${g} a month goal at every length you chose. Closest: ${closest.term} months, ${usd(closest.overGoal!)} over`;
+        ? (fits.length ? `Fits your ${g} a month goal${gasWord}` : `${usd(over(d))} a month over your ${g} goal${gasWord}`)
+        : fits.length === all.length ? `Fits your ${g} a month goal${gasWord} at every length you chose`
+        : fits.length ? `Fits your ${g} a month goal${gasWord} at ${words(fits.map((x) => x.term))} months`
+        : `Over your ${g} a month goal${gasWord} at every length you chose. Closest: ${closest.term} months, ${usd(over(closest))} over`;
     }
     // How this state treats a trade-in, in the estimator's own words.
     const tradeRule = mine.trade ? e.notes.filter((t: string) => /trade-in/.test(t)).join(" ") : "";
