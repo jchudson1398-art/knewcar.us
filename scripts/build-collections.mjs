@@ -38,8 +38,9 @@ const C = [];
 const add = (group, name, line, how, rule, inn, maybe = [], ask = "") => C.push({ group, name, line, how, rule, in: inn, maybe, ask, approved: C.length < 12 });
 
 // ---- The 12 Jacob approved ----
-add("Life stage", "Campus Ready", "Small price, small fuel bill, easy to park.", "rule", "Starts under $28,000, is a car or small SUV, and has an EPA rating of 30 MPG combined or better.",
-  pick((m) => priced(m) && from[m.key] < 28000 && (best[m.key] ?? 0) >= 30 && m.type !== "Truck"),
+add("Life stage", "Campus Ready", "Small price, small fuel bill, easy to park.", "rule", "Starts under $30,000, is a car or small SUV, and has an EPA rating of 28 MPG combined or better.",
+  // Jacob 2026-12-19: "loosen campus ready to under $30k and 28 mpg".
+  pick((m) => priced(m) && from[m.key] < 30000 && (best[m.key] ?? 0) >= 28 && m.type !== "Truck"),
   [], "");
 add("Life stage", "The First Set of Keys", "Easy to drive, easy to afford, easy to live with.", "rule", "Starts under $30,000, from a mainstream brand, and is not a truck, van or sports car.",
   pick((m) => priced(m) && from[m.key] < 30000 && !LUX.has(m.make) && !["Truck", "Van", "Coupe", "Convertible"].includes(m.type)),
@@ -191,7 +192,7 @@ const slug = (n) => n.toLowerCase().replace(/\$/g, "").replace(/[^a-z0-9]+/g, "-
 // Limits the website checks on each configuration, not on the model (Jacob 2026-12-17: "you saw the car but ignored
 // the trims... only cars w an msrp of 25k or less are allowed in that one"). cap: MSRP at or under; floor: MSRP at or
 // over; mpg: EPA combined at or over; evCap: an electric configuration also gets in at or under this MSRP.
-const LIMITS = { "Under $25K Club": { cap: 25000 }, "Campus Ready": { cap: 28000, mpg: 30 }, "The First Set of Keys": { cap: 30000 },
+const LIMITS = { "Under $25K Club": { cap: 25000 }, "Campus Ready": { cap: 30000, mpg: 28 }, "The First Set of Keys": { cap: 30000 },
   "The Daily Grind": { mpg: 35, evCap: 45000 }, "Less Time at the Pump": { mpg: 35 }, "Entry-Level Luxury": { cap: 45000 },
   "The Career Upgrade": { cap: 50000 }, "Plugged In, Not Priced Out": { cap: 40000 }, "Small Budget, Big Adventures": { cap: 35000, awd: true },
   "More Car for Your Money": { cap: 40000 }, "Snow Day": { cap: 60000, awd: true }, "Best of Both": { plug: true }, "Big, Not Thirsty": { hybrid: true }, "The Dream Garage": { floor: 100000 } };

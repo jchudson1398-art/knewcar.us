@@ -8,11 +8,11 @@ Worksheet for Jacob, 2026-12-19. Nothing here is on the website yet.
 
 ### 1. Campus Ready
 *Small price, small fuel bill, easy to park.*  
-Life stage · By rule · 26 in
+Life stage · By rule · 37 in
 
-**Decided by Jacob.** **How:** Starts under $28,000, is a car or small SUV, and has an EPA rating of 30 MPG combined or better.
+**Decided by Jacob.** **How:** Starts under $30,000, is a car or small SUV, and has an EPA rating of 28 MPG combined or better.
 
-**In:** Buick Encore GX · Buick Encore GX Limited · Buick Envista · Chevrolet Trailblazer · Chevrolet Trax · Honda Civic · Hyundai ELANTRA · Hyundai ELANTRA Hybrid · Hyundai KONA · Hyundai SONATA · Hyundai VENUE · Kia K4 · Kia K4 Hatchback · Kia K5 · Kia Niro · Kia Seltos · Mazda Mazda3 · Nissan Altima · Nissan Kicks · Nissan Sentra · Subaru Crosstrek · Toyota Corolla · Toyota Corolla Cross · Toyota Corolla Hatchback · Volkswagen Jetta · Volkswagen Taos
+**In:** Buick Encore GX · Buick Encore GX Limited · Buick Envista · Chevrolet Trailblazer · Chevrolet Trax · Honda Accord · Honda Civic · Honda HR-V · Hyundai ELANTRA · Hyundai ELANTRA Hybrid · Hyundai KONA · Hyundai SONATA · Hyundai TUCSON · Hyundai VENUE · Kia K4 · Kia K4 Hatchback · Kia K5 · Kia Niro · Kia Seltos · Kia Sportage · Mazda CX-50 · Mazda Mazda3 · Nissan Altima · Nissan Kicks · Nissan Rogue · Nissan Sentra · Subaru Crosstrek · Subaru Forester · Subaru Impreza · Toyota Camry · Toyota Corolla · Toyota Corolla Cross · Toyota Corolla Cross Hybrid · Toyota Corolla Hatchback · Toyota Prius · Volkswagen Jetta · Volkswagen Taos
 
 ### 2. The First Set of Keys
 *Easy to drive, easy to afford, easy to live with.*  

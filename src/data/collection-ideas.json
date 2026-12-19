@@ -25,17 +25,6 @@
       "jeep-compass"
     ]
   },
-  "campus-ready": {
-    "rule": "Only 17 show because every version must be under $28,000 and rated 30 MPG or better. Moving the rule to under $30,000 and 28 MPG or better would show 34.",
-    "add": [
-      "honda-hr-v",
-      "subaru-impreza",
-      "toyota-prius",
-      "toyota-corolla-cross-hybrid",
-      "honda-accord",
-      "toyota-camry"
-    ]
-  },
   "entry-level-luxury": {
     "rule": "The rule is a luxury brand under $45,000. Under $50,000 it would show 29 in place of 16.",
     "add": []
