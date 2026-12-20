@@ -221,3 +221,28 @@ f7760d46-74eb-5eea-b6df-b57f43722042|3.0L 6-cylinder plug-in hybrid, 454 hp|engi
 723f732f-343f-5061-ac00-8b5450c2511d|4.4L twin-turbo V8, 523 hp|engine: 4.4 Liter Twin-Turbo V8; power from the source description: 523 hp
 2b4c7105-31b9-526e-a0ca-9ab34afca239|2.0L 4-cylinder, 250 PS|engine: 2.0L 4 Cylinder; power from the source description: 250 PS
 92f3d6e1-cef2-5aa0-8930-559ae8461908|3.0L 6-cylinder, 400 PS|engine: 3.0L 6 Cylinder; power from the source description: 400 PS
+# Volvo (2026-12-20): seats and interior theme from the catalog attributes (seats; theme).
+2ca31cb5-e6f5-5752-80a1-2a0837078450|6 seats|seats: 6
+d2faa301-1daf-51d7-976b-d95a8d393f9f|7 seats|seats: 7
+0f1fb273-7b13-5187-a3a7-ff0883cbdbc5|6 seats|seats: 6
+503ad3e9-7abd-5175-b2a2-84041acb414b|7 seats|seats: 7
+9ab50850-9b09-50ff-a268-ace664dc6c9f|6 seats|seats: 6
+f7aa1bd1-a862-552e-8642-e5b4f34af7e1|7 seats|seats: 7
+b832424a-8c95-5155-8ee8-dc20b3075c58|7 seats|seats: 7
+feaae7ac-c7b4-57b0-9379-2fa5d1b7cc85|6 seats|seats: 6
+ac45674b-c875-55b5-bd2b-aa7ff95f1c22|7 seats|seats: 7; theme: Bright Theme
+bd29ea19-d66c-54d4-9d23-3b3f6d69000f|6 seats|seats: 6; theme: Bright Theme
+779288e5-61ec-5c8e-b55c-7043b01391f6|7 seats|seats: 7; theme: Bright Theme
+9c685d44-f4f3-5a08-846a-ce31f79ee130|6 seats|seats: 6; theme: Bright Theme
+4606384f-5f7e-5d6e-98ec-93ea16975b66|7 seats|seats: 7; theme: Bright Theme
+c8e30122-3711-5a48-bcc8-d0ad0347f1f6|6 seats|seats: 6; theme: Bright Theme
+3f9243f6-5b35-5e04-a4ca-9ece8d29d5c5|7 seats, Dark Theme|seats: 7; theme: Dark Theme
+83bd5124-dd8a-5534-ba59-b77bf422ae56|6 seats, Bright Theme|seats: 6; theme: Bright Theme
+cd619241-1352-5f58-b1d0-deed22875928|7 seats, Bright Theme|seats: 7; theme: Bright Theme
+e35b4af5-718d-5569-9d17-2632fa165fef|6 seats, Dark Theme|seats: 6; theme: Dark Theme
+c6007521-f62f-5ca6-b92f-4b5230334bc0|6 seats|seats: 6; theme: Bright Theme
+ea9da64a-5599-53a0-94cc-720375f0b4fb|7 seats|seats: 7; theme: Bright Theme
+0e535155-52d1-5016-8e38-4aa19fe7c9df|7 seats, Dark Theme|seats: 7; theme: Dark Theme
+3807426f-ecf2-50dc-a59b-70725ff0d9a2|6 seats, Dark Theme|seats: 6; theme: Dark Theme
+60ab9d60-5985-5f18-8517-cdec152aba75|6 seats, Bright Theme|seats: 6; theme: Bright Theme
+cdb3d391-f645-5b73-b816-b8874216adbb|7 seats, Bright Theme|seats: 7; theme: Bright Theme

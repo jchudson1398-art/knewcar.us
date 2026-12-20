@@ -102,8 +102,8 @@ PLUG_IN_ONLY = {"bmw-xm", "bmw-m5", "mitsubishi-outlander-phev"}
 # to the EPA's gas and hybrid versions only, so a configuration whose own name says it is electric or a plug-in
 # (Charger Daytona, ES 350e, CLA 250+ with EQ Technology, 550e ...) gets no figure rather than a gas one.
 ADDED_BRANDS = {"Acura", "Audi", "BMW", "Buick", "Cadillac", "Chrysler", "Dodge", "GMC", "Genesis", "Lexus", "Lincoln",
-                "Mercedes-Benz", "Ram", "Tesla", "Alfa Romeo", "Land Rover", "Porsche"}
-OWN_POWER = re.compile(r"\belectric\b|E-Hybrid|EQ Technology|\bDaytona\b|\b[A-Za-z]*\d{2,3}e\b|PHEV|plug-in|e-tron|Electrified", re.I)
+                "Mercedes-Benz", "Ram", "Tesla", "Alfa Romeo", "Land Rover", "Porsche", "Volvo"}
+OWN_POWER = re.compile(r"\belectric\b|E-Hybrid|^T8\b|EQ Technology|\bDaytona\b|\b[A-Za-z]*\d{2,3}e\b|PHEV|plug-in|e-tron|Electrified", re.I)
 def other_power(car, x):
     return car["make"] in ADDED_BRANDS and kind_of(car) not in ("EV", "Plug-in Hybrid") and bool(OWN_POWER.search(x["trim"]))
 

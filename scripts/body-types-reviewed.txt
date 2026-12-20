@@ -102,3 +102,11 @@ Porsche|Macan|SUV|Porsche sells it as a compact SUV
 Porsche|Macan Electric|SUV|The electric Macan SUV
 Porsche|Panamera|Sedan|Porsche sells it as a four-door sports sedan
 Porsche|Taycan|Sedan|Porsche sells it as an electric four-door sports sedan
+# Added 2026-12-20 for Volvo. General knowledge; FOR JACOB TO CHECK. The V60 Cross Country is a wagon, which has no site type.
+Volvo|EX30|SUV|Volvo sells it as a small electric SUV
+Volvo|EX40|SUV|Volvo sells it as a small electric SUV
+Volvo|EX60|SUV|Volvo sells it as a midsize electric SUV
+Volvo|EX90|SUV|Volvo sells it as a three-row electric SUV
+Volvo|XC40|SUV|Volvo sells it as a small SUV
+Volvo|XC60|SUV|Volvo sells it as a midsize SUV
+Volvo|XC90|SUV|Volvo sells it as a three-row SUV

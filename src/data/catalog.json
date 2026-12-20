@@ -17778,5 +17778,444 @@
   ],
   "msrpFrom": 31205,
   "msrpTo": 43085
+ },
+ {
+  "key": "volvo-ex30",
+  "make": "Volvo",
+  "model": "EX30",
+  "year": 2026,
+  "type": "SUV",
+  "fuel": "Electric",
+  "configs": 4,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Single Motor Extended Range Plus",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 38950,
+    "photo": true
+   },
+   {
+    "name": "Twin Motor Performance Plus",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 44950,
+    "photo": true
+   },
+   {
+    "name": "Twin Motor Performance Ultra",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 46650,
+    "photo": true
+   },
+   {
+    "name": "Twin Motor Performance Ultra Cross Country",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 47650,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 38950,
+  "msrpTo": 47650
+ },
+ {
+  "key": "volvo-ex40",
+  "make": "Volvo",
+  "model": "EX40",
+  "year": 2026,
+  "type": "SUV",
+  "fuel": "Electric",
+  "configs": 3,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Single Motor Plus",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 55150,
+    "photo": true
+   },
+   {
+    "name": "Twin Motor Plus",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 56900,
+    "photo": true
+   },
+   {
+    "name": "Twin Motor Ultra Black Edition",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 60850,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 55150,
+  "msrpTo": 60850
+ },
+ {
+  "key": "volvo-ex60",
+  "make": "Volvo",
+  "model": "EX60",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": "Electric",
+  "configs": 4,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "P10 AWD Plus",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 60750,
+    "photo": true
+   },
+   {
+    "name": "P10 AWD Ultra",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 67350,
+    "photo": true
+   },
+   {
+    "name": "P6 Plus",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 58400,
+    "photo": true
+   },
+   {
+    "name": "P6 Ultra",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 65000,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 58400,
+  "msrpTo": 67350
+ },
+ {
+  "key": "volvo-ex90",
+  "make": "Volvo",
+  "model": "EX90",
+  "year": 2026,
+  "type": "SUV",
+  "fuel": "Electric",
+  "configs": 9,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Single Motor Plus",
+    "drive": [],
+    "msrp": 76695,
+    "photo": true
+   },
+   {
+    "name": "Twin Motor Performance Plus",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 84995,
+    "photo": true
+   },
+   {
+    "name": "Twin Motor Performance Ultra",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 89345,
+    "photo": true
+   },
+   {
+    "name": "Twin Motor Plus",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 79995,
+    "photo": true
+   },
+   {
+    "name": "Twin Motor Ultra",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 84345,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 76695,
+  "msrpTo": 89345
+ },
+ {
+  "key": "volvo-v60-cross-country",
+  "make": "Volvo",
+  "model": "V60 Cross Country",
+  "year": 2026,
+  "type": null,
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "B5 AWD Plus",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 52300,
+    "photo": true
+   },
+   {
+    "name": "B5 AWD Ultra",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 57600,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 52300,
+  "msrpTo": 57600
+ },
+ {
+  "key": "volvo-xc40",
+  "make": "Volvo",
+  "model": "XC40",
+  "year": 2026,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 6,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "B4 FWD Core",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 39900,
+    "photo": true
+   },
+   {
+    "name": "B4 FWD Plus",
+    "drive": [
+     "FWD"
+    ],
+    "msrp": 43900,
+    "photo": true
+   },
+   {
+    "name": "B5 AWD Core",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 42600,
+    "photo": true
+   },
+   {
+    "name": "B5 AWD Plus",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 47300,
+    "photo": true
+   },
+   {
+    "name": "B5 AWD Ultra",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 51250,
+    "photo": true
+   },
+   {
+    "name": "B5 AWD Ultra Black Edition",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 51900,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 39900,
+  "msrpTo": 51900
+ },
+ {
+  "key": "volvo-xc60",
+  "make": "Volvo",
+  "model": "XC60",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 15,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "B5 AWD Core",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 49700,
+    "photo": true
+   },
+   {
+    "name": "B5 AWD Plus",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 54900,
+    "photo": true
+   },
+   {
+    "name": "B5 AWD Ultra",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 59650,
+    "photo": true
+   },
+   {
+    "name": "T8 AWD Plus",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 66200,
+    "photo": true
+   },
+   {
+    "name": "T8 AWD Ultra",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 70950,
+    "photo": true
+   },
+   {
+    "name": "T8 AWD Ultra Black Edition",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 72050,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 49700,
+  "msrpTo": 72050
+ },
+ {
+  "key": "volvo-xc90",
+  "make": "Volvo",
+  "model": "XC90",
+  "year": 2026,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 19,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "B5 AWD Core",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 61050,
+    "photo": true
+   },
+   {
+    "name": "B5 AWD Plus",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 65050,
+    "photo": true
+   },
+   {
+    "name": "B5 AWD Ultra",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 69650,
+    "photo": true
+   },
+   {
+    "name": "B6 AWD Core",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 66150,
+    "photo": true
+   },
+   {
+    "name": "B6 AWD Plus",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 68800,
+    "photo": true
+   },
+   {
+    "name": "B6 AWD Ultra",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 73350,
+    "photo": true
+   },
+   {
+    "name": "T8 AWD Core",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 76200,
+    "photo": true
+   },
+   {
+    "name": "T8 AWD Plus",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 78850,
+    "photo": true
+   },
+   {
+    "name": "T8 AWD Ultra",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 83400,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 61050,
+  "msrpTo": 83400
  }
 ]

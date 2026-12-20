@@ -289,8 +289,15 @@ volkswagen-jetta (4 configurations with one exact rating): Jetta FWD 34; Jetta S
 volkswagen-jetta-gli (1 configurations with one exact rating): GLI FWD 29
 volkswagen-taos (4 configurations with one exact rating): Taos 4motion 28; Taos FWD 30
 volkswagen-tiguan (8 configurations with one exact rating): Tiguan 4motion 26; Tiguan FWD 28; Tiguan S FWD 29; Tiguan SEL 4Motion 25; Tiguan 4motion 25; Tiguan FWD 28; Tiguan S FWD 29; Tiguan SEL 4Motion 25
+volvo-ex30 (3 configurations with one exact rating): EX30 Cross Country (18 Inch Wheels) AWD 203; EX30 Cross Country (19 Inch Wheels) AWD 227; EX30 Single motor extended range RWD 261; EX30 Twin Performance AWD 253
+volvo-ex40 (3 configurations with one exact rating): EX40 RWD 296; EX40 Twin AWD 260
+volvo-ex60 (0 configurations with one exact rating): EX60 P10 AWD electric 330; EX60 P10 AWD electric (22 Inch Wheels) 312; EX60 P6 electric (22 Inch Wheels) RWD 295; EX60 P6 electric RWD 307
+volvo-ex90 (0 configurations with one exact rating): EX90 (21 Inch Wheels) RWD 291; EX90 RWD 276; EX90 Twin Motor (21 Inch Wheels) AWD 305; EX90 Twin Motor AWD 298; EX90 Twin Motor Performance (21 Inch Wheels) AWD 305; EX90 Twin Motor Performance AWD 298
+volvo-xc40 (6 configurations with one exact rating): XC40 B4 FWD 27; XC40 B5 AWD 26
+volvo-xc60 (7 configurations with one exact rating): XC60 B5 AWD 26; XC60 B5 AWD 26
+volvo-xc90 (12 configurations with one exact rating): XC90 B5 AWD 24; XC90 B6 AWD 23
 toyota-rav4-plug-in-hybrid (from Toyota, not the EPA file): SE; XSE; Woodland; GR SPORT
 toyota-prius-plug-in-hybrid (from Toyota, not the EPA file): 2026 SE; 2026 XSE, XSE Premium; 2027 SE; 2027 XSE, XSE Premium, Nightshade
 nissan-rogue-plug-in-hybrid (from Nissan, not the EPA file): Rogue Plug-in Hybrid
 
-No EPA record found (no MPG shown): buick-encore-gx-limited, cadillac-escalade-esv, cadillac-escalade-iq, cadillac-escalade-iql, genesis-gv80-coupe, gmc-hummer-ev-pickup, gmc-hummer-ev-suv, gmc-savana-cargo, gmc-savana-passenger, gmc-sierra-2500-hd, gmc-sierra-3500-hd, land-rover-defender-octa, mercedes-benz-cla-coupe, mercedes-benz-cla-sedan, mercedes-benz-mercedes-amg-gt-4-door-coupe, mercedes-benz-mercedes-maybach-gls-suv, nissan-rogue-hybrid, porsche-cayenne-electric, ram-ram-2500, ram-ram-3500, toyota-mirai
+No EPA record found (no MPG shown): buick-encore-gx-limited, cadillac-escalade-esv, cadillac-escalade-iq, cadillac-escalade-iql, genesis-gv80-coupe, gmc-hummer-ev-pickup, gmc-hummer-ev-suv, gmc-savana-cargo, gmc-savana-passenger, gmc-sierra-2500-hd, gmc-sierra-3500-hd, land-rover-defender-octa, mercedes-benz-cla-coupe, mercedes-benz-cla-sedan, mercedes-benz-mercedes-amg-gt-4-door-coupe, mercedes-benz-mercedes-maybach-gls-suv, nissan-rogue-hybrid, porsche-cayenne-electric, ram-ram-2500, ram-ram-3500, toyota-mirai, volvo-v60-cross-country

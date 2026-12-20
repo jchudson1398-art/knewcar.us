@@ -318,3 +318,11 @@ Volkswagen|Jetta|4|2027|S~f;SE~f;SEL~f;Sport~f
 Volkswagen|Jetta GLI|1|2027|Autobahn~f
 Volkswagen|Taos|9|2027|S~af;SE~af;SE Black~af;SEL~a;Sport~af
 Volkswagen|Tiguan|14|2027,2026|S~af;SE~af;SE R-Line Black~af;SEL R-Line Turbo~a
+Volvo|EX30|4|2026|Single Motor Extended Range Plus~r;Twin Motor Performance Plus~a;Twin Motor Performance Ultra~a;Twin Motor Performance Ultra Cross Country~a
+Volvo|EX40|3|2026|Single Motor Plus~r;Twin Motor Plus~a;Twin Motor Ultra Black Edition~a
+Volvo|EX60|4|2027|P10 AWD Plus~a;P10 AWD Ultra~a;P6 Plus~r;P6 Ultra~r
+Volvo|EX90|9|2026|Single Motor Plus~;Twin Motor Performance Plus~a;Twin Motor Performance Ultra~a;Twin Motor Plus~a;Twin Motor Ultra~a
+Volvo|V60 Cross Country|2|2026|B5 AWD Plus~a;B5 AWD Ultra~a
+Volvo|XC40|6|2026|B4 FWD Core~f;B4 FWD Plus~f;B5 AWD Core~a;B5 AWD Plus~a;B5 AWD Ultra~a;B5 AWD Ultra Black Edition~a
+Volvo|XC60|15|2027,2026|B5 AWD Core~a;B5 AWD Plus~a;B5 AWD Ultra~a;T8 AWD Plus~a;T8 AWD Ultra~a;T8 AWD Ultra Black Edition~a
+Volvo|XC90|19|2026|B5 AWD Core~a;B5 AWD Plus~a;B5 AWD Ultra~a;B6 AWD Core~a;B6 AWD Plus~a;B6 AWD Ultra~a;T8 AWD Core~a;T8 AWD Plus~a;T8 AWD Ultra~a

@@ -177,7 +177,7 @@ land-rover-range-rover-sport 2027 Dynamic SE (3.0L 6-cylinder plug-in hybrid, 45
 land-rover-range-rover-sport 2027 Dynamic SE (3.0L 6-cylinder plug-in hybrid, 543 hp): no figure, its note says it is not the gas version
 land-rover-range-rover-sport 2027 Twenty Edition (3.0L 6-cylinder plug-in hybrid, 544 hp): no figure, its note says it is not the gas version
 
-No line: 39 configurations. Each shows "No EPA rating yet".
+No line: 56 configurations. Each shows "No EPA rating yet".
 2026 cadillac-escalade-iq | LUXURY | AWD
 2026 cadillac-escalade-iq | PREMIUM LUXURY | AWD
 2026 cadillac-escalade-iq | PREMIUM SPORT | AWD
@@ -192,6 +192,20 @@ No line: 39 configurations. Each shows "No EPA rating yet".
 2026 mercedes-benz-mercedes-amg-gt-4-door-coupe | AMG GT 63 S E PERFORMANCE 4-door Coupe | -
 2026 mercedes-benz-s-class-sedan | S 580e 4MATIC Sedan | -
 2026 toyota-prius-plug-in-hybrid | Nightshade Edition | FWD
+2026 volvo-v60-cross-country | B5 AWD Plus | AWD
+2026 volvo-v60-cross-country | B5 AWD Ultra | AWD
+2026 volvo-xc60 | T8 AWD Core | AWD
+2026 volvo-xc60 | T8 AWD Plus | AWD
+2026 volvo-xc60 | T8 AWD Polestar Engineered | AWD
+2026 volvo-xc60 | T8 AWD Ultra Black Edition | AWD
+2026 volvo-xc60 | T8 AWD Ultra | AWD
+2026 volvo-xc90 | T8 AWD Core | AWD
+2026 volvo-xc90 | T8 AWD Plus | AWD
+2026 volvo-xc90 | T8 AWD Plus | AWD
+2026 volvo-xc90 | T8 AWD Ultra | AWD
+2026 volvo-xc90 | T8 AWD Ultra | AWD
+2026 volvo-xc90 | T8 AWD Ultra | AWD
+2026 volvo-xc90 | T8 AWD Ultra | AWD
 2027 land-rover-defender-octa | OCTA Black | AWD
 2027 land-rover-defender-octa | OCTA | AWD
 2027 mercedes-benz-glc-suv | GLC 350e 4MATIC SUV | -
@@ -217,3 +231,6 @@ No line: 39 configurations. Each shows "No EPA rating yet".
 2027 porsche-panamera | Panamera 4S E-Hybrid | AWD
 2027 porsche-panamera | Panamera Turbo E-Hybrid | AWD
 2027 porsche-panamera | Panamera Turbo S E-Hybrid | AWD
+2027 volvo-xc60 | T8 AWD Plus | AWD
+2027 volvo-xc60 | T8 AWD Ultra Black Edition | AWD
+2027 volvo-xc60 | T8 AWD Ultra | AWD

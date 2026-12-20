@@ -318,3 +318,11 @@ Volkswagen|Jetta|Sedan|app
 Volkswagen|Jetta GLI|Sedan|app
 Volkswagen|Taos|SUV|app
 Volkswagen|Tiguan|SUV|app
+Volvo|EX30|SUV|reviewed
+Volvo|EX40|SUV|reviewed
+Volvo|EX60|SUV|reviewed
+Volvo|EX90|SUV|reviewed
+Volvo|V60 Cross Country||none
+Volvo|XC40|SUV|reviewed
+Volvo|XC60|SUV|reviewed
+Volvo|XC90|SUV|reviewed
