@@ -7,7 +7,7 @@ import data from "../data/collections.json";
 import { CATALOG, CONFIGS, id8, plugInByName } from "./catalog";
 import { mpgLine, epaFor } from "./mpg";
 
-type Raw = { slug: string; name: string; line: string; group: string; how: string; models: string[]; trims: string[]; cap?: number; floor?: number; mpg?: number; evCap?: number; awd?: boolean; plug?: boolean; hybrid?: boolean };
+type Raw = { slug: string; name: string; line: string; group: string; how: string; models: string[]; trims: string[]; cap?: number; floor?: number; mpg?: number; evCap?: number; awd?: boolean; plug?: boolean; hybrid?: boolean; withBody?: string };
 /** `from` is the lowest MSRP among the collection's configurations (null when none has one). `makes` is its brands, the ones with the most models first, at most four; `moreMakes` counts the rest. */
 export interface Collection extends Raw { count: number; cover: string; href: string; ids: string[]; keys: string[]; from: number | null; makes: string[]; moreMakes: number }
 const byKey = new Map(CATALOG.map((c) => [c.key, c]));
@@ -20,7 +20,8 @@ export const COLLECTIONS: Collection[] = (data as Raw[]).map((c) => {
   const whole = new Set(c.models), trims = new Set(c.trims);
   const limited = c.cap != null || c.floor != null || c.mpg != null;
   const list = CONFIGS.filter(({ car, config }) => {
-    if (!whole.has(car.key) && !trims.has(`${car.key}|${config.trim}`)) return false;
+    // withBody: any build with that body joins too, whatever its model (the Mazda3 and Civic hatchbacks).
+    if (!whole.has(car.key) && !trims.has(`${car.key}|${config.trim}`) && !(c.withBody && config.body === c.withBody)) return false;
     // All-wheel drive only, where the drivetrain is on record (some brands do not list it; those stay in).
     if (c.awd && config.drive && !["AWD", "4WD"].includes(config.drive)) return false;
     const kind = epaFor(car.key, config)?.kind;

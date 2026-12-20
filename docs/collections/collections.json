@@ -1788,6 +1788,32 @@
  },
  {
   "group": "Unconventional",
+  "name": "The Long Roof Club",
+  "line": "SUV space. Car manners.",
+  "how": "rule",
+  "rule": "Every hatchback and wagon we list, plus the liftbacks that open like one.",
+  "in": [
+   "kia-k4-hatchback",
+   "subaru-impreza",
+   "toyota-corolla-hatchback",
+   "toyota-gr-corolla",
+   "toyota-prius",
+   "toyota-prius-plug-in-hybrid",
+   "volkswagen-golf-gti",
+   "volkswagen-golf-r",
+   "volvo-v60-cross-country",
+   "mercedes-benz-e-class-wagon",
+   "acura-integra",
+   "audi-a6-sportback-e-tron",
+   "audi-s6-sportback-e-tron"
+  ],
+  "maybe": [],
+  "ask": "",
+  "approved": false,
+  "decided": true
+ },
+ {
+  "group": "Unconventional",
   "name": "Not Cool, Just Brilliant",
   "line": "Uncool. Unbeatable.",
   "how": "picked",

@@ -284,7 +284,15 @@ Unconventional · Picked · 26 in
 
 **In:** Mazda MX-5 Miata · Toyota GR86 · Subaru BRZ · Chevrolet Corvette Stingray · Chevrolet Corvette Grand Sport · Nissan Z · Toyota GR Supra · Jeep Wrangler · Ford Bronco · Mercedes-Benz Mercedes-AMG SL Roadster · Mercedes-Benz CLE Cabriolet · Ford Mustang · Honda Prelude · Hyundai ELANTRA N · Subaru WRX · Volkswagen Golf GTI · Volkswagen Golf R · Volkswagen Jetta GLI · Dodge Charger · BMW M4 · BMW 4 Series · BMW M2 · Toyota GR Corolla · Mercedes-Benz Mercedes-AMG GT · Tesla Cybertruck · GMC Hummer EV Pickup
 
-### 35. Not Cool, Just Brilliant
+### 35. The Long Roof Club
+*SUV space. Car manners.*  
+Unconventional · By rule · 13 in
+
+**Decided by Jacob.** **How:** Every hatchback and wagon we list, plus the liftbacks that open like one.
+
+**In:** Kia K4 Hatchback · Subaru Impreza · Toyota Corolla Hatchback · Toyota GR Corolla · Toyota Prius · Toyota Prius Plug-in Hybrid · Volkswagen Golf GTI · Volkswagen Golf R · Volvo V60 Cross Country · Mercedes-Benz E-Class Wagon · Acura Integra · Audi A6 Sportback e-tron · Audi S6 Sportback e-tron
+
+### 36. Not Cool, Just Brilliant
 *Uncool. Unbeatable.*  
 Unconventional · Picked · 21 in
 
@@ -292,7 +300,7 @@ Unconventional · Picked · 21 in
 
 **In:** Toyota Sienna · Honda Odyssey · Kia Carnival MPV · Kia Carnival MPV Hybrid · Chrysler Pacifica · Chrysler Voyager · Ford Maverick · Toyota Prius · Subaru Outback · Toyota Crown Signia · Mercedes-Benz E-Class Wagon · Toyota Corolla Hatchback · Subaru Impreza · Kia Niro · Honda Ridgeline · Toyota Camry · Toyota Corolla · Ford Transit · Kia K4 Hatchback · Hyundai SANTA CRUZ · Chevrolet Bolt
 
-### 36. Anything but an SUV
+### 37. Anything but an SUV
 *There are other shapes.*  
 Unconventional · By rule · 102 in
 
@@ -300,7 +308,7 @@ Unconventional · By rule · 102 in
 
 **In:** Acura Integra · Alfa Romeo Giulia · Audi A3 · Audi A5 · Audi A6 Sedan · Audi A6 Sportback e-tron · Audi A8 · Audi RS 3 · Audi RS e-tron GT · Audi S e-tron GT · Audi S3 · Audi S5 · Audi S6 Sportback e-tron · Audi S8 · BMW 2 Series · BMW 3 Series · BMW 4 Series · BMW 5 Series · BMW 7 Series · BMW 8 Series · BMW M2 · BMW M3 · BMW M4 · BMW M5 · BMW i3 · BMW i4 · BMW i5 · BMW i7 · Cadillac CT5 · Cadillac CT5 V-SERIES · Chevrolet Corvette Grand Sport · Chevrolet Corvette Stingray · Dodge Charger · Ford Mustang · Genesis G70 · Genesis G80 · Genesis G90 · Genesis GV80 Coupe · Honda Accord · Honda Civic · Honda Prelude · Hyundai ELANTRA · Hyundai ELANTRA Hybrid · Hyundai ELANTRA N · Hyundai SONATA · Kia K4 · Kia K4 Hatchback · Kia K5 · Lexus ES · Lexus IS · Mazda MX-5 Miata · Mazda Mazda3 · Mercedes-Benz C-Class Sedan · Mercedes-Benz CLA Coupe · Mercedes-Benz CLA Sedan · Mercedes-Benz CLE Cabriolet · Mercedes-Benz CLE Coupe · Mercedes-Benz E-Class Sedan · Mercedes-Benz E-Class Wagon · Mercedes-Benz EQE Sedan · Mercedes-Benz EQS Sedan · Mercedes-Benz GLC Coupe · Mercedes-Benz GLE Coupe · Mercedes-Benz Mercedes-AMG GT · Mercedes-Benz Mercedes-AMG GT 4-door Coupe · Mercedes-Benz Mercedes-AMG GT Electric 4-door Coupe · Mercedes-Benz Mercedes-AMG SL Roadster · Mercedes-Benz Mercedes-Maybach S-Class Sedan · Mercedes-Benz Mercedes-Maybach SL Roadster · Mercedes-Benz S-Class Sedan · Mitsubishi Eclipse Sportback · Nissan Altima · Nissan Z · Nissan Sentra · Porsche 911 · Porsche Panamera · Porsche Taycan · Subaru BRZ · Subaru Impreza · Subaru WRX · Tesla Model 3 · Toyota Camry · Toyota Corolla · Toyota Corolla Hatchback · Toyota GR Corolla · Toyota GR Supra · Toyota GR86 · Toyota Mirai · Toyota Prius · Toyota Prius Plug-in Hybrid · Toyota Crown · Volkswagen Golf GTI · Volkswagen Golf R · Volkswagen Jetta · Volkswagen Jetta GLI · Volvo V60 Cross Country · Chrysler Pacifica · Chrysler Voyager · Honda Odyssey · Kia Carnival MPV · Kia Carnival MPV Hybrid · Toyota Sienna
 
-### 37. The Dream Garage
+### 38. The Dream Garage
 *Looking is free.*  
 Unconventional · By rule · 51 in
 
@@ -308,7 +316,7 @@ Unconventional · By rule · 51 in
 
 **In:** Audi Q9 · Audi RS Q8 performance · Audi RS e-tron GT · Audi S e-tron GT · Audi S8 · Audi SQ8 · Audi SQ9 · BMW 7 Series · BMW 8 Series · BMW M5 · BMW X6 M · BMW X7 · BMW XM · BMW i7 · Cadillac ESCALADE · Cadillac ESCALADE ESV · Cadillac ESCALADE IQ · Cadillac ESCALADE IQL · Chevrolet Silverado EV · Ford Mustang · GMC Hummer EV Pickup · GMC Hummer EV SUV · Genesis G90 · Jeep Grand Wagoneer · Land Rover Defender 130 · Land Rover Defender OCTA · Land Rover Range Rover · Land Rover Range Rover Sport · Lexus LX · Lincoln Navigator · Mercedes-Benz EQS SUV · Mercedes-Benz EQS Sedan · Mercedes-Benz G-Class SUV · Mercedes-Benz GLE Coupe · Mercedes-Benz GLE SUV · Mercedes-Benz GLS SUV · Mercedes-Benz Mercedes-AMG GT · Mercedes-Benz Mercedes-AMG GT 4-door Coupe · Mercedes-Benz Mercedes-AMG GT Electric 4-door Coupe · Mercedes-Benz Mercedes-AMG SL Roadster · Mercedes-Benz Mercedes-Maybach EQS SUV · Mercedes-Benz Mercedes-Maybach GLS SUV · Mercedes-Benz Mercedes-Maybach S-Class Sedan · Mercedes-Benz Mercedes-Maybach SL Roadster · Mercedes-Benz S-Class Sedan · Porsche 911 · Porsche Cayenne · Porsche Cayenne Electric · Porsche Macan Electric · Porsche Panamera · Porsche Taycan
 
-### 38. Best of Both
+### 39. Best of Both
 *Electric for the errands, gas for the road trip.*  
 Everyday · By rule · 19 in, 6 to check
 
@@ -320,7 +328,7 @@ Everyday · By rule · 19 in, 6 to check
 
 **Note:** These stay out until I have checked each one. We do not publish a fact we have not confirmed.
 
-### 39. Plugged In, Not Priced Out
+### 40. Plugged In, Not Priced Out
 *Electric without the luxury bill.*  
 Budget · By rule · 19 in
 
@@ -328,7 +336,7 @@ Budget · By rule · 19 in
 
 **In:** Chevrolet Bolt · Chevrolet Equinox EV · Ford Mustang Mach-E · Honda Prologue · Hyundai IONIQ 5 · Kia EV3 · Kia EV6 · Kia Niro EV · Mitsubishi Eclipse Sportback · Nissan LEAF · Subaru Solterra · Subaru Trailseeker · Subaru Uncharted · Tesla Model 3 · Tesla Model Y · Toyota C-HR · Toyota bZ · Volvo EX30 · Chevrolet Blazer EV
 
-### 40. Snow Day
+### 41. Snow Day
 *All-wheel drive, no SUV required.*  
 Everyday · By rule · 23 in
 
@@ -336,7 +344,7 @@ Everyday · By rule · 23 in
 
 **In:** Alfa Romeo Giulia · BMW 2 Series · Cadillac CT5 · Cadillac CT5 V-SERIES · Dodge Charger · Genesis G70 · Genesis G80 · Hyundai SONATA · Kia K5 · Lexus ES · Lexus IS · Nissan Altima · Subaru Impreza · Tesla Model 3 · Toyota Camry · Toyota Corolla · Toyota GR Corolla · Toyota Prius · Toyota Crown · Volkswagen Golf R · Volvo V60 Cross Country · Subaru WRX · Mazda Mazda3
 
-### 41. Big, Not Thirsty
+### 42. Big, Not Thirsty
 *Room for everyone, without the fuel bill.*  
 Everyday · By rule · 20 in, 1 to check
 

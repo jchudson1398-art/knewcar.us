@@ -152,6 +152,11 @@ add("Unconventional", "Vitamin D", "Roof optional.", "rule", "Every convertible,
 add("Unconventional", "The Second Car", "Sunday morning, no passengers.", "picked", "Weekend toys for people who already own something sensible.",
   k("mazda-mx-5-miata toyota-gr86 subaru-brz chevrolet-corvette-stingray chevrolet-corvette-grand-sport nissan-nissan-z toyota-gr-supra jeep-wrangler ford-bronco mercedes-benz-mercedes-amg-sl-roadster mercedes-benz-cle-cabriolet ford-mustang honda-prelude hyundai-elantra-n subaru-wrx volkswagen-golf-gti volkswagen-golf-r volkswagen-jetta-gli dodge-charger bmw-m4 bmw-4-series"),   // the last nine: Jacob 2026-12-19, "For the second car, I say yes."
   k("bmw-m2 toyota-gr-corolla mercedes-benz-mercedes-amg-gt tesla-cybertruck gmc-hummer-ev-pickup"), "See the note on Heart Over Head: three lists, or fewer?");
+// Jacob 2026-12-20: "let's put them all in a long roof club ... and make that another lifestyle". Every hatchback and
+// wagon: the models the site types as Hatchback, the two wagons, and the liftbacks that open like a hatchback. The
+// hatchback versions of the Mazda3 and Civic join by their body (see "withBody" below and lib/collections.ts).
+add("Unconventional", "The Long Roof Club", "SUV space. Car manners.", "rule", "Every hatchback and wagon we list, plus the liftbacks that open like one.",
+  [...pick((m) => m.type === "Hatchback"), ...k("volvo-v60-cross-country mercedes-benz-e-class-wagon acura-integra audi-a6-sportback-e-tron audi-s6-sportback-e-tron")], [], "");
 add("Unconventional", "Not Cool, Just Brilliant", "Uncool. Unbeatable.", "picked", "Unfashionable shapes that do the job better than anything else.",
   k("toyota-sienna honda-odyssey kia-carnival-mpv kia-carnival-mpv-hybrid chrysler-pacifica chrysler-voyager ford-maverick toyota-prius subaru-outback toyota-toyota-crown-signia mercedes-benz-e-class-wagon toyota-corolla-hatchback subaru-impreza kia-niro honda-ridgeline"),
   k("toyota-camry toyota-corolla ford-transit kia-k4-hatchback hyundai-santa-cruz chevrolet-bolt"), "");
@@ -206,7 +211,7 @@ const slug = (n) => n.toLowerCase().replace(/\$/g, "").replace(/[^a-z0-9]+/g, "-
 const LIMITS = { "Under $25K Club": { cap: 25000 }, "Campus Ready": { cap: 30000, mpg: 28 }, "The First Set of Keys": { cap: 30000 },
   "The Daily Grind": { mpg: 35, evCap: 45000 }, "Less Time at the Pump": { mpg: 35 }, "Entry-Level Luxury": { cap: 45000 },
   "The Career Upgrade": { cap: 50000 }, "Plugged In, Not Priced Out": { cap: 40000 }, "Small Budget, Big Adventures": { cap: 35000, awd: true },
-  "More Car for Your Money": { cap: 40000 }, "Snow Day": { cap: 60000, awd: true }, "Best of Both": { plug: true }, "Big, Not Thirsty": { hybrid: true }, "The Dream Garage": { floor: 100000 } };
+  "More Car for Your Money": { cap: 40000 }, "Snow Day": { cap: 60000, awd: true }, "Best of Both": { plug: true }, "Big, Not Thirsty": { hybrid: true }, "The Dream Garage": { floor: 100000 }, "The Long Roof Club": { withBody: "Hatchback" } };
 fs.writeFileSync("src/data/collections.json", JSON.stringify(C.filter((c) => c.how !== "your call").map((c) => ({ ...(LIMITS[c.name] ?? {}), slug: slug(c.name), name: c.name, line: c.line, group: c.group, how: c.rule, models: c.in.filter((x) => !x.includes(": ")), trims: c.in.filter((x) => x.includes(": ")).map((x) => x.replace(": ", "|")) }))) + "\n");
 let md = `# KnewCar collections: 40 to choose from\n\nWorksheet for Jacob, ${new Date().toISOString().slice(0, 10)}. Nothing here is on the website yet.\n\n**Where it stands.** Jacob approved every collection and every "maybe" on 2026-12-16. A car can sit in more than one collection, and a shopper can pick more than one collection at a time. "By rule" means the data decides and the list updates itself when the catalog changes. "Picked" means the cars were chosen by hand, because our data does not hold that fact (seats, transmission, cargo room, horsepower, styling). "To check" is a short list of cars held back until a fact is confirmed.\n\n`;
 let n = 0;
