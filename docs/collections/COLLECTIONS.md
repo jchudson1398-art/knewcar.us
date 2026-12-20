@@ -118,11 +118,11 @@ Life stage · Picked · 22 in
 
 ### 14. Life in the Slow Lane
 *Easy in, easy out, easy to see out of.*  
-Life stage · Picked · 41 in
+Life stage · Picked · 45 in
 
 **Decided by Jacob.** **How:** Upright, simple, easy to get into. We hold no data on visibility or seat height, so this is model knowledge only.
 
-**In:** Subaru Forester · Subaru Outback · Subaru Crosstrek · Honda CR-V · Honda HR-V · Toyota RAV4 · Toyota Corolla Cross · Buick Encore GX · Nissan Kicks · Nissan Rogue · Kia Sportage · Hyundai TUCSON · Toyota Camry · Hyundai KONA · Chevrolet Trax · Chevrolet Trailblazer · Mazda CX-5 · Mazda CX-50 · Volkswagen Taos · Volkswagen Tiguan · GMC Terrain · Honda Accord · Hyundai SONATA · Toyota Corolla Cross Hybrid · Kia Sportage Hybrid · Hyundai TUCSON Hybrid · Nissan Rogue Hybrid · Toyota Crown Signia · Hyundai SANTA FE · Nissan Murano · Lexus ES · Lexus RX · Buick Encore GX Limited · Kia Niro · Jeep Compass · Buick Envista · Buick Envision · Lexus NX · Lexus UX · Chevrolet Equinox · Kia Seltos
+**In:** Subaru Forester · Subaru Outback · Subaru Crosstrek · Honda CR-V · Honda HR-V · Toyota RAV4 · Toyota Corolla Cross · Buick Encore GX · Nissan Kicks · Nissan Rogue · Kia Sportage · Hyundai TUCSON · Toyota Camry · Hyundai KONA · Chevrolet Trax · Chevrolet Trailblazer · Mazda CX-5 · Mazda CX-50 · Volkswagen Taos · Volkswagen Tiguan · GMC Terrain · Honda Accord · Hyundai SONATA · Toyota Corolla Cross Hybrid · Kia Sportage Hybrid · Hyundai TUCSON Hybrid · Nissan Rogue Hybrid · Toyota Crown Signia · Hyundai SANTA FE · Nissan Murano · Lexus ES · Lexus RX · Buick Encore GX Limited · Kia Niro · Jeep Compass · Volvo XC40 · Volvo XC60 · Volvo XC90 · Volvo EX40 · Buick Envista · Buick Envision · Lexus NX · Lexus UX · Chevrolet Equinox · Kia Seltos
 
 ### 15. The Career Upgrade
 *The first car you bought because you wanted it.*  
