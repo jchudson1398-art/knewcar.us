@@ -1,86 +1,114 @@
 ---
+// The KnewCar app, explained in full (Jacob, 2026-12-20: "implement a more detailed and comprehensive page outlining
+// the app and why people might want to use it"). Every claim here is one the site already made (the old How it works
+// and Pricing pages, the Home walkthrough, Terms and Privacy); nothing new is promised. The app is iPhone only, for
+// Texas shoppers. This page may talk about the app's offers (it is on the offer-word check's list of app pages).
 import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { APP_STORE_URL, PRICES, WEB_PLAN } from "../site";
+
+const why = [
+  { t: "Starts with your budget", d: "Tell it what you want to spend each month. Every car it shows you already fits, so you never fall for a car and then try to make the numbers work." },
+  { t: "A rate that fits your credit", d: "Pick an estimated credit range on a slider. The app uses a rate for that range, not a best-case rate, so the payment is realistic for you." },
+  { t: "This month's manufacturer offers", d: "It checks manufacturers' published cash, special APR and lease programs for your ZIP code and applies the ones that may fit what you told it." },
+  { t: "Every assumption shown", d: "Each estimate lists the price, the offers applied, the rate or money factor, the term, the taxes and fees assumed, and what the dealer still has to confirm." },
+  { t: "No credit check, ever", d: "Nothing is pulled from your credit file. Your estimated score stays on your phone and is never stored on our servers." },
+  { t: "Built for the way you shop", d: "Browse a list or swipe through your matches, save the ones you like with the exact payment you saw, and compare them side by side." },
+];
+
+const screens = [
+  { img: "signup", t: "Create a free account", d: "Sign up with your email and start with a free preview. The same account works on this website." },
+  { img: "budget", t: "Tell it what you want to spend", d: "Your monthly range, down payment, trade-in and what you still owe on it, finance or lease, the miles you drive a year, and your ZIP code." },
+  { img: "credit", t: "No credit check, ever", d: "Choose an estimated credit range, or tell it you're not sure. That range sets the rate behind every payment." },
+  { img: "browse", t: "See the cars that fit you", d: "Only the new cars whose estimated payment lands in your range, with the payment on every card." },
+  { img: "swipe", t: "Swipe through your matches", d: "Prefer to decide one car at a time? Swipe right to keep it, left to pass." },
+  { img: "saved", t: "Save the ones you like", d: "Each saved car keeps the exact payment setup you saw, so you can come back to it later." },
+  { img: "compare", t: "Compare side by side", d: "Put your favorites next to each other: price, payment and what each estimate includes." },
+  { img: "detail", t: "See every offer and rate", d: "Open any car to see how its payment was worked out, line by line, and what to confirm at the dealership." },
+];
+
+const who = [
+  { t: "First-time buyers", d: "Know what a payment really looks like before anyone at a dealership tells you." },
+  { t: "Leasing", d: "Lease payments with this month's manufacturer lease programs, for the miles you actually drive." },
+  { t: "Trading in", d: "Put in what your car is worth and what you still owe; the payment counts both." },
+  { t: "Growing families", d: "Find the three-row SUVs and minivans that fit the budget, not just the garage." },
+  { t: "Rebuilding credit", d: "See payments at the rate for your credit range, so there are no surprises at the finance desk." },
+  { t: "Anyone short on time", d: "Skip the lots and the back-and-forth. Walk in knowing which cars fit and why." },
+];
+
+const compare: [string, string, string, string][] = [
+  ["Every new model and trim, with MSRP", "Free", "Yes", "Yes"],
+  ["Tax, fees and out-the-door estimate for your state", "", "Yes", "Texas"],
+  ["Monthly payment estimates", "", "Yes", "Yes"],
+  ["Lease estimates", "", "Where we have them", "Yes"],
+  ["Save and compare cars", "", "Yes", "Yes"],
+  ["Cars matched to your budget and credit", "", "Sorted by your payment", "Yes"],
+  ["This month's manufacturer offers applied", "", "", "Yes"],
+  ["Swipe through your matches", "", "", "Yes"],
+];
 
 const faqs = [
-  {
-    q: "Why shop by payment instead of by car?",
-    a: "Because the monthly payment is what you actually live with. Starting with your budget means every car you look at already fits it, instead of falling for a car and then trying to make the numbers work.",
-  },
-  {
-    q: "Why does my credit range matter so much?",
-    a: "Your credit range is one of the biggest factors in the interest rate a lender offers, and the rate can change the payment on the same car by $100 a month or more. KnewCar uses the range you choose so your estimates are realistic for you, not a best-case rate.",
-  },
-  {
-    q: "Is KnewCar a dealer or a lender?",
-    a: "No. KnewCar doesn't sell cars or make loans. The app helps you understand manufacturers' published offers and estimated payments before you talk to a dealer.",
-  },
-  {
-    q: "Does using KnewCar affect my credit?",
-    a: "No. There's no credit check. You choose an estimated credit range on a slider, or tell us you're not sure. Your exact score stays on your phone and is never sent to our servers.",
-  },
-  {
-    q: "Where do the offers come from?",
-    a: "From manufacturers' own published cash, lease, and finance programs for your area. We check them regularly and show when an offer may not apply to you.",
-  },
-  {
-    q: "Will the dealer give me the exact payment KnewCar shows?",
-    a: "Not necessarily. The app shows an estimate based on what you entered and the manufacturer offers published at the time. The final price, rate, fees, taxes, and eligibility are set by the dealer and lender. Every estimate lists what still needs to be confirmed.",
-  },
-  {
-    q: "Which brands are included?",
-    a: "We're starting with a set of major brands and adding more as we confirm their programs. You'll see which brands are covered inside the app.",
-  },
-  {
-    q: "What does KnewCar cost?",
-    a: "You can try KnewCar free first. After that, you can choose a paid option. See the Pricing page for details.",
-  },
-  {
-    q: "Can I delete my account?",
-    a: "Yes. You can delete your account and saved data at any time from the Profile screen in the app.",
-  },
+  { q: "Why shop by payment instead of by car?", a: "Because the monthly payment is what you actually live with. Starting with your budget means every car you look at already fits it, instead of falling for a car and then trying to make the numbers work." },
+  { q: "Why does my credit range matter so much?", a: "Your credit range is one of the biggest factors in the interest rate a lender offers, and the rate can change the payment on the same car by $100 a month or more. KnewCar uses the range you choose so your estimates are realistic for you, not a best-case rate." },
+  { q: "Is KnewCar a dealer or a lender?", a: "No. KnewCar doesn't sell cars or make loans. The app helps you understand manufacturers' published offers and estimated payments before you talk to a dealer." },
+  { q: "Does using KnewCar affect my credit?", a: "No. There's no credit check. You choose an estimated credit range on a slider, or tell us you're not sure. Your exact score stays on your phone and is never sent to our servers." },
+  { q: "Where do the offers come from?", a: "From manufacturers' own published cash, lease, and finance programs for your area. We check them regularly and show when an offer may not apply to you." },
+  { q: "Will the dealer give me the exact payment KnewCar shows?", a: "Not necessarily. The app shows an estimate based on what you entered and the manufacturer offers published at the time. The final price, rate, fees, taxes, and eligibility are set by the dealer and lender. Every estimate lists what still needs to be confirmed." },
+  { q: "Is the app only for Texas?", a: "For now, yes: the manufacturer offers in the app are for Texas shoppers. Anywhere in the U.S., you can browse every model and trim on this website for free." },
+  { q: "Which brands are included?", a: "We're starting with a set of major brands and adding more as we confirm their programs. You'll see which brands are covered inside the app." },
+  { q: "What does KnewCar cost?", a: "You can try KnewCar free first. After that, you can choose a paid option: monthly, yearly, or a one-time 3-Month Shopper Pass that never renews." },
+  { q: "Can I delete my account?", a: "Yes. You can delete your account and saved data at any time from the Profile screen in the app." },
 ];
 ---
 
-<Base title="How it works" description="How the KnewCar app estimates new-car payments from manufacturer cash, lease, and finance programs, and what the dealer still needs to confirm.">
-  <section class="page-head">
-    <div class="wrap">
-      <p class="eyebrow">How the KnewCar app works · Texas</p>
-      <h1>Payment first. <span class="mint">Assumptions shown.</span></h1>
-      <p class="lead">The KnewCar app starts with your monthly budget and credit range, then works backward to the new cars that fit, including any manufacturer offers that may help.</p>
+<Base title="The KnewCar app" description="The KnewCar iPhone app: shop new cars by monthly payment, with a rate for your credit range and this month's manufacturer offers for Texas shoppers. No credit check.">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">The KnewCar app · iPhone · Texas</p>
+      <h1>Shop by payment. <span class="mint">Walk in knowing.</span></h1>
+      <p class="lead">KnewCar starts with what you want to spend each month and your credit range, then works backward to the new cars that fit, with this month's manufacturer offers applied and every assumption shown.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href={APP_STORE_URL}>Download on the App Store</a>
+        <a class="btn btn-ghost" href="#pricing">See pricing</a>
+      </div>
+      <ul class="ticks">
+        <li><Icon name="check" size={18} /> Free to try</li>
+        <li><Icon name="check" size={18} /> No credit check</li>
+        <li><Icon name="check" size={18} /> Not a dealer or a lender</li>
+      </ul>
       <p class="also">Not in Texas, or just looking? <a href="/explore">Browse every model and trim free on the website</a>.</p>
+    </div>
+    <div class="hero-phones" aria-hidden="true">
+      <img class="ph back" src="/img/app/budget.webp" alt="" width="540" height="1105" />
+      <img class="ph front" src="/img/app/browse.webp" alt="" width="540" height="1105" />
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap steps">
-      <div class="step">
-        <span class="step-n">1</span>
-        <div>
-          <h3>Tell us your budget</h3>
-          <p>A few quick questions: the monthly range you're comfortable with, your estimated credit range, down payment, trade-in and what you still owe on it, finance or lease, yearly mileage, and your ZIP code.</p>
-        </div>
+    <div class="wrap">
+      <p class="eyebrow">Why KnewCar</p>
+      <h2>The payment is what you live with. <span class="mint">So start there.</span></h2>
+      <p class="lead">Most car shopping starts with a car and ends with a surprise at the finance desk. KnewCar turns that around.</p>
+      <div class="why">
+        {why.map((w) => (
+          <article class="card w"><span class="w-mark"><Icon name="check" size={20} /></span><h3>{w.t}</h3><p>{w.d}</p></article>
+        ))}
       </div>
-      <div class="step">
-        <span class="step-n">2</span>
-        <div>
-          <h3>We estimate a realistic payment</h3>
-          <p>We use a rate that matches your credit range, then check manufacturers' current cash, special APR, and lease programs for your ZIP code and apply the ones that may fit what you told us.</p>
-        </div>
-      </div>
-      <div class="step">
-        <span class="step-n">3</span>
-        <div>
-          <h3>See only cars that fit your budget</h3>
-          <p>Browse or swipe through the new vehicles whose estimated payment lands in your range. Save the ones you like. Each saved car keeps the exact payment setup you saw.</p>
-        </div>
-      </div>
-      <div class="step">
-        <span class="step-n">4</span>
-        <div>
-          <h3>Walk in prepared</h3>
-          <p>Every estimate shows how it was calculated: price, offers applied, rate or money factor, term, taxes and fees assumed, and what the dealer and lender still need to confirm.</p>
-        </div>
-      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Inside the app</p>
+      <h2>From budget to shortlist, <span class="mint">in eight screens.</span></h2>
+      <ol class="screens">
+        {screens.map((s, i) => (
+          <li class="scr">
+            <img src={`/img/app/${s.img}.webp`} alt={`KnewCar app: ${s.t}`} width="540" height="1105" loading="lazy" />
+            <div><span class="n">{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -100,11 +128,65 @@ const faqs = [
     </div>
   </section>
 
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Who it's for</p>
+      <h2>Made for real <span class="mint">car shoppers.</span></h2>
+      <div class="who">
+        {who.map((w) => <article class="card"><h3>{w.t}</h3><p>{w.d}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">App and website</p>
+      <h2>One account, <span class="mint">two ways to shop.</span></h2>
+      <p class="lead">The website is for browsing anywhere in the U.S. The app is for shoppers in Texas who want this month's manufacturer offers in the payment.</p>
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead><tr><th></th><th>Website<br /><small>free</small></th><th>Website Premium<br /><small>{WEB_PLAN.monthly}/mo or {WEB_PLAN.yearly}/yr</small></th><th>KnewCar app<br /><small>iPhone · Texas</small></th></tr></thead>
+          <tbody>
+            {compare.map(([what, free, plus, app]) => (
+              <tr><th scope="row">{what}</th>{[free, plus, app].map((v) => <td class={v ? "y" : "n"}>{v ? (v === "Yes" ? <Icon name="check" size={18} /> : v) : "—"}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <h2>Try it free. <span class="mint">Then pick what fits.</span></h2>
+      <div class="plans">
+        <article class="card plan"><h3>Monthly</h3><p class="price">{PRICES.monthly}<span>/month</span></p><p>Renews monthly until canceled.</p></article>
+        <article class="card plan best"><span class="badge">No recurring fees</span><h3>3-Month Shopper Pass</h3><p class="price">{PRICES.pass}<span> once</span></p><p>Three months of access for one payment. It never renews.</p></article>
+        <article class="card plan"><h3>Yearly</h3><p class="price">{PRICES.yearly}<span>/year</span></p><p>Renews yearly until canceled.</p></article>
+      </div>
+      <p class="fine center">App purchases are made through Apple. Prices in USD; sales tax may apply. <a href="/pricing">Full pricing details</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap trust">
+      <div class="card">
+        <h3>Your information stays yours</h3>
+        <ul>
+          <li>No credit check. Your estimated score is saved only on your phone and is never stored on our servers.</li>
+          <li>We don't sell your personal information or share it with dealers or lenders without your permission.</li>
+          <li>Delete your account and saved data at any time from the Profile screen.</li>
+        </ul>
+        <p class="fine"><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="faq">
     <div class="wrap faq">
       <p class="eyebrow">FAQ</p>
       <h2>Questions, <span class="mint">answered.</span></h2>
-      <p class="lead">Short answers about payments, credit, offers and your account.</p>
       <div class="list">
         {faqs.map((f) => (
           <details>
@@ -115,19 +197,64 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <section class="section">
+    <div class="wrap final card">
+      <h2>Know your payment <span class="mint">before you walk in.</span></h2>
+      <p class="lead">Free to try on iPhone, for shoppers in Texas.</p>
+      <div class="cta"><a class="btn btn-primary" href={APP_STORE_URL}>Download on the App Store</a><a class="btn btn-ghost" href="/explore">Browse cars on the website</a></div>
+    </div>
+  </section>
 </Base>
 
 <style>
-  .also { color: var(--sub); margin: var(--sp-16) 0 0; max-width: var(--w-text); }
-  .steps { display: grid; gap: var(--sp-16); }
-  .step { display: flex; gap: var(--sp-16); align-items: flex-start; max-width: var(--w-text); padding: var(--sp-24); border-radius: var(--r-18); background: var(--card); }
-  .step p { color: var(--sub); margin: var(--sp-8) 0 0; }
-  .step h3 { line-height: 32px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--sp-32); align-items: center; padding-top: var(--sp-48, 48px); padding-bottom: var(--sp-32); }
+  .hero h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.05; }
+  .cta { display: flex; flex-wrap: wrap; gap: var(--sp-12); margin-top: var(--sp-24); }
+  .ticks { list-style: none; padding: 0; margin: var(--sp-24) 0 0; display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-24); color: var(--sub); }
+  .ticks li { display: inline-flex; align-items: center; gap: 6px; }
+  .ticks :global(svg) { color: var(--mint); }
+  .also { color: var(--sub); margin: var(--sp-16) 0 0; }
+  .hero-phones { position: relative; height: 520px; }
+  .ph { position: absolute; width: 230px; height: auto; border-radius: 30px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); border: 1px solid var(--line); }
+  .ph.back { right: 52%; top: 40px; transform: rotate(-6deg); opacity: 0.85; }
+  .ph.front { right: 12%; top: 0; transform: rotate(4deg); }
+  .why, .who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-16); margin-top: var(--sp-32); }
+  .why h3, .who h3 { font-size: var(--fs-18); margin: 0; }
+  .why p, .who p { color: var(--sub); margin: var(--sp-8) 0 0; }
+  .w-mark { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: var(--mint-soft); color: var(--mint); margin-bottom: var(--sp-12); }
+  .screens { list-style: none; padding: 0; margin: var(--sp-32) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-24) var(--sp-16); }
+  .scr img { width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); background: var(--card); }
+  .scr div { margin-top: var(--sp-12); }
+  .scr .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--mint); color: var(--mint-ink); font-weight: 700; font-size: 13px; }
+  .scr h3 { font-size: var(--fs-16); margin: var(--sp-8) 0 0; }
+  .scr p { color: var(--sub); font-size: var(--fs-14); margin: 4px 0 0; }
   .example { max-width: var(--w-text); }
   .example .big { font-size: var(--fs-24); line-height: 1.25; margin: 0; color: var(--text); }
   .example strong { font-weight: var(--fw-head); }
   .example ul { color: var(--sub); margin: var(--sp-16) 0 0; padding-left: var(--sp-24); display: grid; gap: var(--sp-8); }
   .example .fine { color: var(--faint); margin-top: var(--sp-16); }
+  .tablewrap { overflow-x: auto; margin-top: var(--sp-24); border-radius: var(--r-18); background: var(--card); }
+  .cmp { width: 100%; min-width: 620px; border-collapse: collapse; }
+  .cmp th, .cmp td { padding: 14px 16px; border-bottom: 1px solid var(--rule); text-align: center; vertical-align: middle; }
+  .cmp thead th { font-size: var(--fs-14); }
+  .cmp thead small { color: var(--sub); font-weight: var(--fw-body); }
+  .cmp tbody th { text-align: left; font-weight: var(--fw-label); }
+  .cmp td.y { color: var(--mint); font-size: var(--fs-14); font-weight: var(--fw-label); }
+  .cmp td.n { color: var(--faint); }
+  .cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-16); margin-top: var(--sp-24); align-items: start; }
+  .plan { position: relative; display: grid; gap: var(--sp-8); }
+  .plan h3 { margin: 0; }
+  .plan p { margin: 0; color: var(--sub); }
+  .plan .price { font-size: var(--fs-32); font-weight: var(--fw-head); color: var(--text); }
+  .plan .price span { font-size: var(--fs-16); color: var(--sub); font-weight: var(--fw-label); }
+  .plan.best { box-shadow: inset 0 0 0 1px var(--mint); }
+  .badge { justify-self: start; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--mint-soft); color: var(--mint); }
+  .center { text-align: center; }
+  .fine { color: var(--faint); margin-top: var(--sp-16); }
+  .trust .card { max-width: var(--w-text); }
+  .trust ul { color: var(--sub); padding-left: var(--sp-24); display: grid; gap: var(--sp-8); }
   .list { margin-top: var(--sp-32); display: grid; gap: var(--sp-12); max-width: var(--w-text); }
   details { border-radius: var(--r-18); background: var(--card); padding: 0 var(--sp-24); }
   summary { cursor: pointer; list-style: none; padding: var(--sp-24) 0; font-weight: var(--fw-label); font-size: var(--fs-18); line-height: 1.4; display: flex; justify-content: space-between; gap: var(--sp-16); }
@@ -135,4 +262,17 @@ const faqs = [
   summary::after { content: "+"; color: var(--sub); font-size: var(--fs-24); line-height: 1; }
   details[open] summary::after { content: "–"; }
   details p { color: var(--sub); margin: 0 0 var(--sp-24); }
+  .final { text-align: center; padding: var(--sp-48, 48px) var(--sp-24); }
+  .final .lead { margin-left: auto; margin-right: auto; }
+  .final .cta { justify-content: center; }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-phones { height: 380px; }
+    .ph { width: 170px; }
+    .why, .who, .plans { grid-template-columns: 1fr 1fr; }
+    .screens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .why, .who, .plans { grid-template-columns: 1fr; }
+  }
 </style>
