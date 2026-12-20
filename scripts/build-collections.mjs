@@ -133,8 +133,12 @@ add("Budget", "The Sweet Spot", "Not the cheapest one. Not the loaded one. The r
 add("Budget", "Less Time at the Pump", "The highest MPG numbers we list.", "rule", "EPA rating of 35 MPG combined or better. Not electric, not plug-in.",
   // Jacob 2026-12-19: "let's do the 35. 35 miles per gallon."
   pick((m) => (best[m.key] ?? 0) >= 35), [], "This is the top end of The Daily Grind (35+). Keep both, or one list?");
-add("Budget", "Entry-Level Luxury", "The way in.", "rule", "A luxury brand with at least one version under $45,000.",
-  pick((m) => LUX.has(m.make) && priced(m) && from[m.key] < 45000), pick((m) => m.make === "Tesla" && priced(m) && from[m.key] < 45000), "Does Tesla count as a luxury brand for this?");
+add("Budget", "Entry-Level Luxury", "The way in.", "rule", "A luxury brand, Buick, or a top Mazda trim, with at least one version under $45,000.",
+  [...pick((m) => LUX.has(m.make) && priced(m) && from[m.key] < 45000),
+    // Jacob 2026-12-20: "Buick needs to be added to entry-level luxury. I think high-end Mazdas should also be added":
+    // every Buick, and Mazda's top trims (Premium Plus, Turbo S Premium, PHEV SC Plus). The $45,000 limit still applies.
+    ...pick((m) => m.make === "Buick" && priced(m) && from[m.key] < 45000), ...trims(/Premium Plus|Turbo S Premium|SC Plus/i, (m) => m.make === "Mazda")],
+  pick((m) => m.make === "Tesla" && priced(m) && from[m.key] < 45000), "Does Tesla count as a luxury brand for this?");
 add("Budget", "Small Budget, Big Adventures", "Trailhead money, not trail-rig money.", "rule", "SUV or truck, all-wheel or four-wheel drive available, starting under $35,000. Where our data does not list the drivetrain (Ford, Jeep, Subaru, Mazda) I added the model by hand.",
   [...new Set([...pick((m) => ["SUV", "Truck"].includes(m.type) && awd(m) && priced(m) && from[m.key] < 35000 && !LUX.has(m.make) && m.fuel !== "Electric"),
     ...k("subaru-crosstrek subaru-forester subaru-outback ford-bronco-sport ford-maverick ford-ranger jeep-compass mazda-cx-50 nissan-frontier")])],

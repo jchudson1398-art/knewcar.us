@@ -246,11 +246,11 @@ Budget · By rule · 35 in
 
 ### 30. Entry-Level Luxury
 *The way in.*  
-Budget · By rule · 20 in
+Budget · By rule · 37 in
 
-**Decided by Jacob.** **How:** A luxury brand with at least one version under $45,000.
+**Decided by Jacob.** **How:** A luxury brand, Buick, or a top Mazda trim, with at least one version under $45,000.
 
-**In:** Acura ADX · Acura Integra · Alfa Romeo Giulia · Alfa Romeo Tonale · Audi A3 · Audi Q3 · BMW 2 Series · BMW X1 · BMW X2 · Cadillac XT5 · Genesis G70 · Lexus UX · Mercedes-Benz CLA Coupe · Mercedes-Benz CLA Sedan · Mercedes-Benz GLA SUV · Mercedes-Benz GLB SUV · Volvo EX30 · Volvo XC40 · Tesla Model 3 · Tesla Model Y
+**In:** Acura ADX · Acura Integra · Alfa Romeo Giulia · Alfa Romeo Tonale · Audi A3 · Audi Q3 · BMW 2 Series · BMW X1 · BMW X2 · Cadillac XT5 · Genesis G70 · Lexus UX · Mercedes-Benz CLA Coupe · Mercedes-Benz CLA Sedan · Mercedes-Benz GLA SUV · Mercedes-Benz GLB SUV · Volvo EX30 · Volvo XC40 · Buick Encore GX · Buick Encore GX Limited · Buick Envision · Buick Envista · Mazda CX-30 (2.5 Turbo Premium Plus) · Mazda CX-5 (2.5 S Premium Plus) · Mazda CX-50 (2.5 Turbo Premium Plus, Hybrid Premium Plus) · Mazda CX-70 (3.3 Turbo Premium Plus, 3.3 Turbo S Premium, 3.3 Turbo S Premium Plus, PHEV SC Plus) · Mazda CX-90 (3.3 Turbo Premium Plus, 3.3 Turbo S Premium Plus, 3.3 Turbo S Premium Sport) · Mazda Mazda3 (2.5 S Premium Plus, 2.5 Turbo Premium Plus) · Tesla Model 3 · Tesla Model Y
 
 ### 31. Small Budget, Big Adventures
 *Trailhead money, not trail-rig money.*  
