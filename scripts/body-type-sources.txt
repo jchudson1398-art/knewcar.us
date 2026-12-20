@@ -228,6 +228,11 @@ Mercedes-Benz|Mercedes-Maybach GLS SUV|SUV|catalog
 Mercedes-Benz|Mercedes-Maybach S-Class Sedan|Sedan|catalog
 Mercedes-Benz|Mercedes-Maybach SL Roadster|Convertible|catalog
 Mercedes-Benz|S-Class Sedan|Sedan|catalog
+Mitsubishi|Eclipse Cross|SUV|reviewed
+Mitsubishi|Eclipse Sportback||none
+Mitsubishi|Outlander|SUV|reviewed
+Mitsubishi|Outlander PHEV|SUV|reviewed
+Mitsubishi|Outlander Sport|SUV|reviewed
 Nissan|Altima|Sedan|app
 Nissan|Armada|SUV|app
 Nissan|Frontier|Truck|app

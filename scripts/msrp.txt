@@ -228,6 +228,11 @@ Mercedes-Benz|Mercedes-Maybach GLS SUV|185000
 Mercedes-Benz|Mercedes-Maybach S-Class Sedan|210200,247450
 Mercedes-Benz|Mercedes-Maybach SL Roadster|225900
 Mercedes-Benz|S-Class Sedan|112550,134600,134600
+Mitsubishi|Eclipse Cross|31645,27795,29395,31345,30495,31945
+Mitsubishi|Eclipse Sportback|37745
+Mitsubishi|Outlander|30460
+Mitsubishi|Outlander PHEV|53695,43245,45445,48945
+Mitsubishi|Outlander Sport|25395,26895,26295,27795,29545,23995,27645,29145,29795,29995
 Nissan|Altima|29190,30690,27790,30790
 Nissan|Armada|80690,75790,84590,78990,64290,67290
 Nissan|Frontier|36490,39790,36990,40290,42190,42690,38890,33890,36890,37480,40780,36490,39790,36990,40290,32490,35490

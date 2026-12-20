@@ -21,6 +21,7 @@
 019485|studio_v1/mercedes-benz/2027/g-class-suv/01948510-3bc5-5da2-8e46-16dc8af9ecd5/2027_mercedes_benz_amg_g_63_suv_g63w4_2989_studio_v1.png
 019cb9|studio_v1/cadillac/2027/lyriq/019cb9dc-2770-5b78-8606-de63150b0ee8/2027_cadillac_lyriq_luxury_rwd_485152_g4j_studio_v1.png
 01a9ff|studio_v1/lexus/2026/tx/01a9ff6e-9539-52ce-a9bc-42f90ce27777/2026_lexus_tx_tx_350_f_sport_handling_awd_awd_9357_0089_studio_v1.png
+01ae9e|studio_v1/mitsubishi/2026/outlander/01ae9e76-2413-50f6-a05e-4bcbdd0b5610/2026_mitsubishi_outlander_sel_1_5t_s_awc_w85_studio_v1.png
 01aee3|studio_v1/cadillac/2026/lyriq/01aee31d-3c8c-5b64-9129-a1411ab0f1d1/2026_cadillac_lyriq_v_series_premium_awd_468081_gbl_studio_v1.png
 01f9b5|studio_v1/buick/2026/envista/01f9b555-5b94-5e02-ac1a-37266c2b2e75/2026_buick_envista_avenir_fwd_473572_gas_studio_v1.png
 020bb4|hero_v1/hyundai/2026/elantra-hybrid/020bb4b0-1b30-539c-9782-c31c139b9e98/2026_hyundai_elantra_hybrid_blue_fwd_494c2fbs_hero_v1.png
@@ -47,6 +48,7 @@
 03b05b|studio_v1/mercedes-benz/2027/mercedes-amg-gt/03b05bf5-32ee-5758-8f2a-5999be04db04/2027_mercedes_benz_amg_gt_63_pro_4matic_coupe_amggt63x_2376_studio_v1.png
 03c436|hero_v1/hyundai/2026/venue/03c436e6-f814-52c5-a941-7f5696496117/2026_hyundai_venue_sel_fwd_30422f45_hero_v1.png
 0403ed|studio_v1/buick/2027/encore-gx-limited/0403ed01-8389-5f8c-8788-df90c7f75928/2027_buick_encore_gx_limited_preferred_awd_489415_gaz_studio_v1.png
+0420eb|studio_v1/mitsubishi/2026/eclipse-cross/0420ebf2-eaad-5af7-be98-025f87688135/2026_mitsubishi_eclipse_cross_es_1_5t_s_awc_p62_studio_v1.png
 042e2a|studio_v1/hyundai/2027/santa-fe-hybrid/042e2ae3-de6b-5806-b658-8cf7cd3e9420/2027_hyundai_santa_fe_hybrid_calligraphy_na_sfmafd5gw6as_studio_v1.png
 044080|hero_v1/honda/2027/prelude/044080e1-dc44-534a-8c25-9bab41b172a4/2027_honda_prelude_hybrid_two_tone_fwd_hero_v1.png
 049bf8|hero_v1/ram/2026/ram-2500/049bf80e-7d8e-56d3-a027-1d726cc2abdf/2026_ram_ram_2500_power_wagon_dj7x91a_hero_v1.png
@@ -90,6 +92,7 @@
 07dd00|hero_v1/nissan/2027/rogue/07dd0025-cac4-5385-abb4-58a0f2e99b23/2027_nissan_rogue_s_intelligent_awd_22017_hero_v1.png
 0809b0|studio_v1/mercedes-benz/2027/mercedes-maybach-sl-roadster/0809b06c-52ef-59d8-a15b-40231ae973c2/2027_mercedes_benz_mercedes_maybach_sl_680_monogram_series_sl680z4_2470_studio_v1.png
 080fd7|studio_v1/jeep/2027/grand-cherokee/080fd7a8-0428-5dc3-9074-b1fa6bbd673b/2027_jeep_grand_cherokee_grand_cherokee_limited_reserve_4x4_cuj202720wljp74b_studio_v1.png
+081988|studio_v1/mitsubishi/2026/eclipse-cross/08198877-f51f-57b0-8a2d-40dcd6fa6520/2026_mitsubishi_eclipse_cross_le_1_5t_s_awc_u25_studio_v1.png
 081a66|hero_v1/chevrolet/2026/suburban/081a6670-b345-4d80-b683-f218a1d6e833/2026_chevrolet_suburban_lt_g478689_hero_v1.png
 0844e2|hero_v1/nissan/2027/frontier/0844e29b-0291-523e-ac59-f45571d552d7/2027_nissan_frontier_crew_cab_pro_4x_long_bed_4x4_33417_hero_v1.png
 08539d|studio_v1/lincoln/2027/corsair/08539d56-917e-51f1-9b3f-4a1510838e78/2027_lincoln_corsair_reserve_pn4mn_studio_v1.png
@@ -142,6 +145,7 @@
 0dda6b|studio_v1/toyota/2026/tacoma/0dda6b4d-fc44-584e-acdc-6414580cf1cb/2026_toyota_tacoma_sr5_four_wd_7570_studio_v1.png
 0de62f|studio_v1/chrysler/2026/pacifica/0de62f87-ede0-57a9-817d-e2dd793c3f04/2026_chrysler_pacifica_select_cuc202605ruch53a_pse_studio_v1.png
 0dfaf2|studio_v1/kia/2026/sportage/0dfaf2c3-b09d-5601-a7fd-bd32071fb7fd/2026_kia_sportage_sx_fwd_4ac2265_studio_v1.png
+0e2679|studio_v1/mitsubishi/2026/outlander/0e267987-8c64-5032-8367-4ec5f21d6485/2026_mitsubishi_outlander_se_1_5t_2wd_u25_studio_v1.png
 0e4f23|studio_v1/audi/2027/sq8/0e4f23fc-1992-5f71-9c42-e7258e1ee9b5/2027_audi_sq8_suv_tfsi_prestige_tiptronic_0q0q_studio_v1.png
 0e5a5d|hero_v1/nissan/2026/armada/0e5a5d5f-fbb1-5bf4-b04c-b2dd71414fec/2026_nissan_armada_sl_intelligent_4wd_56216_hero_v1.png
 0e8112|studio_v1/cadillac/2026/xt5/0e8112a6-3ce7-5d71-b9d5-885ee7b0dde7/2026_cadillac_xt5_premium_luxury_awd_480109_gb8_studio_v1.png
@@ -151,6 +155,7 @@
 0f3d86|hero_v1/kia/2027/telluride-hybrid/0f3d860d-d71c-5b73-960d-f5baf3da6148/2027_kia_telluride_hybrid_ex_awd_jah4445_hero_v1.png
 0f43a5|hero_v1/gmc/2027/savana-passenger/0f43a57c-2c07-7d1c-c620-7776df8e3b17/2027_gmc_savana_passenger_ls_g486693_hero_v1.png
 0f79f1|hero_v1/nissan/2027/nissan-z/0f79f1cc-a6fd-5885-8913-9bdc8652fe8e/2027_nissan_z_nismo_automatic_transmission_rwd_41217_hero_v1.png
+0fab6b|studio_v1/mitsubishi/2026/outlander-sport/0fab6bb7-231d-5a8d-9e1d-af05f6063cba/2026_mitsubishi_outlander_sport_2_0_se_p62_studio_v1.png
 0fad53|studio_v1/toyota/2027/prius/0fad53e8-4e31-5101-87a1-9a5fa17d1482/2027_toyota_prius_nightshade_awd_awd_1266_studio_v1.png
 0fbc5e|hero_v1/jeep/2026/grand-cherokee/0fbc5ec5-8ec1-59d7-8b12-699fb9e1406c/2026_jeep_grand_cherokee_l_summit_4x4_cuj202620wljt75b_hero_v1.png
 0fd0d6|hero_v1/bmw/2026/7-series/0fd0d6cb-ec7d-5baa-8843-5780e78d9d66/2026_bmw_7_series_760i_xdrive_sedan_267i_hero_v1.png
@@ -450,6 +455,7 @@
 30298f|studio_v1/toyota/2026/tundra/30298fea-69c8-584c-a4ff-9476fe1fb936/2026_toyota_tundra_1794_edition_four_wd_8376_studio_v1.png
 30583f|hero_v1/subaru/2026/wrx/30583f4b-6bd9-504e-9fed-250090db5f75/2026_subaru_wrx_ts_tuh_6mt_hero_v1.png
 305c8d|studio_v1/toyota/2026/tundra/305c8d0e-2086-5745-9dad-09e009410d25/2026_toyota_tundra_sr_four_wd_8342_studio_v1.png
+3073e7|studio_v1/mitsubishi/2027/outlander-sport/3073e7ba-0f17-543f-a830-37178df08483/2027_mitsubishi_outlander_sport_2_0_es_awc_m11_studio_v1.png
 308ef6|hero_v1/hyundai/2026/palisade/308ef686-0ade-591f-b966-6091b2ce0eab/2026_hyundai_palisade_se_awd_j2412a65_hero_v1.png
 309d51|studio_v1/lexus/2026/nx/309d51ea-6518-5190-abb0-6953f26e7028/2026_lexus_nx_nx_350_awd_awd_9834_01j7_studio_v1.png
 309e39|hero_v1/hyundai/2027/palisade-hybrid/309e399c-3d2b-5ec1-8cd8-8688fa03c67b/2027_hyundai_palisade_hybrid_calligraphy_awd_plhaal9gw7as_hero_v1.png
@@ -465,6 +471,7 @@
 318202|studio_v1/toyota/2026/rav4/3182023e-614c-5ec6-8284-ab4a3ceb6a14/2026_toyota_rav4_se_awd_4524_studio_v1.png
 31906c|studio_v1/genesis/2027/gv80/31906c51-117e-59e1-b406-469808da7880/2027_genesis_gv80_2_5t_prestige_awd_awd_8s4aal9gw7a5_wht_studio_v1.png
 31929f|studio_v1/dodge/2026/charger/31929fb8-8db9-51dd-88e7-9cfdea0fc400/2026_dodge_charger_scat_pack_cud202614lbep29b_studio_v1.png
+31c287|studio_v1/mitsubishi/2026/eclipse-cross/31c28705-5da8-5b48-b248-015e6a07208b/2026_mitsubishi_eclipse_cross_se_1_5t_s_awc_d06_studio_v1.png
 31d461|hero_v1/volkswagen/2027/jetta/31d46107-4060-5939-9507-90447f395cd5/2027_volkswagen_jetta_se_fwd_bu53rs_hero_v1.png
 323ea1|studio_v1/dodge/2026/charger/323ea1be-0d6d-564c-9188-18d17f927985/2026_dodge_charger_daytona_scat_pack_plus_cud202614lb7s29b_studio_v1.png
 324001|hero_v1/bmw/2027/m3/324001f1-342d-55d1-940f-641fef9246f3/2027_bmw_m3_m3_sedan_rwd_27tn_hero_v1.png
@@ -490,6 +497,7 @@
 33c646|studio_v1/mercedes-benz/2026/gls-suv/33c646a6-79af-57f1-a914-afcba67f77e6/2026_mercedes_benz_amg_gls_63_suv_gls63w4_2489_studio_v1.png
 3413f3|hero_v1/gmc/2027/yukon/3413f340-77c9-1588-1c4a-86d4965a7abe/2027_gmc_yukon_at4_g487577_hero_v1.png
 34410f|hero_v1/ford/2026/expedition/34410f07-b33c-50d7-8347-8a087e0b25e3/2026_ford_expedition_tremor_hero_v1.png
+3445cb|studio_v1/mitsubishi/2027/outlander-sport/3445cb19-034b-56cb-83ad-fa8f65967bb4/2027_mitsubishi_outlander_sport_2_0_trail_awc_x42_studio_v1.png
 3448cd|hero_v1/gmc/2027/acadia/3448cd6b-e7ea-573b-8427-5cf31b691ac4/2027_gmc_acadia_denali_awd_485124_hero_v1.png
 34709f|studio_v1/lexus/2027/es/34709f9d-6cfa-55c7-ad93-0918bdcf0e36/2027_lexus_es_es_350h_premium_plus_awd_awd_9026_04y5_studio_v1.png
 347987|hero_v1/nissan/2026/kicks/34798761-08df-5763-a9a4-fb7b48cbf398/2026_nissan_kicks_s_fwd_21116_hero_v1.png
@@ -498,6 +506,7 @@
 348982|hero_v1/gmc/2026/sierra-3500-hd/34898269-4ce7-bbac-c426-681cac70c3b7/2026_gmc_sierra_3500_hd_sle_g476538_hero_v1.png
 34aeec|studio_v1/kia/2027/k4/34aeec14-f3d8-5851-8c44-8d347c07160b/2027_kia_k4_gt_line_fwd_2ac3254_studio_v1.png
 34b85e|studio_v1/cadillac/2026/escalade-iq/34b85e5e-37e3-5ea6-ad35-cfb82c797b90/2026_cadillac_escalade_iq_sport_awd_471108_g4j_studio_v1.png
+34c1ba|studio_v1/mitsubishi/2026/outlander/34c1ba38-f025-5050-9891-250c2f7464c0/2026_mitsubishi_outlander_sel_1_5t_2wd_d14_studio_v1.png
 34cd06|studio_v1/genesis/2026/gv80-coupe/34cd0639-3889-5a7b-a2c2-aa770672d390/2026_genesis_gv80_coupe_3_5t_e_sc_prestige_black_awd_awd_8shaaj9gc7a5_uyh_studio_v1.png
 34d1bb|hero_v1/volkswagen/2026/atlas/34d1bb9e-531c-5a78-ab99-f07e8be5f1ce/2026_volkswagen_atlas_sel_awd_ca34pr_hero_v1.png
 34e47a|hero_v1/bmw/2027/5-series/34e47a8b-6b5e-5ecd-a454-18332bb6b668/2027_bmw_5_series_530i_xdrive_sedan_awd_275b_hero_v1.png
@@ -579,11 +588,13 @@
 3cf85b|hero_v1/kia/2027/telluride/3cf85ba0-d37d-59f2-85b7-cb3efddde5e6/2027_kia_telluride_s_awd_jac4435_hero_v1.png
 3cf94f|studio_v1/lincoln/2026/nautilus/3cf94fa9-a9a8-55b9-950c-d537132584a1/2026_lincoln_nautilus_lincoln_black_label_pn4gm_studio_v1.png
 3d05af|hero_v1/jeep/2026/grand-wagoneer/3d05af69-6148-5c8b-856e-5c50b54df2b2/2026_jeep_grand_wagoneer_85th_anniversary_edition_4x4_cuj202616wsjm75d_hero_v1.png
+3d3293|studio_v1/mitsubishi/2026/outlander/3d329350-6bb9-5688-bef7-7797f98e1a05/2026_mitsubishi_outlander_le_1_5t_s_awc_u28_studio_v1.png
 3d59cd|studio_v1/chrysler/2027/pacifica/3d59cd6b-6c35-50e4-81d6-6d32ef98df06/2027_chrysler_pacifica_limited_cuc202705ruft53a_pr6_studio_v1.png
 3dc9c2|hero_v1/ram/2027/ram-1500/3dc9c2e2-47ae-5634-bd9a-54f8b2cd6a95/2027_ram_ram_1500_rumble_bee_dt6s48a_hero_v1.png
 3dcbfb|studio_v1/dodge/2027/durango/3dcbfb90-93b7-52d6-8477-7e93106b8cb5/2027_dodge_durango_srt_hellcat_cud202711wdem75h_studio_v1.png
 3dd7b8|hero_v1/nissan/2026/nissan-z/3dd7b85a-c384-5483-8354-9bf12592875b/2026_nissan_z_sport_automatic_transmission_rwd_41016_hero_v1.png
 3e3189|studio_v1/chrysler/2026/pacifica/3e3189e1-4d45-5e81-a94d-bff76b085108/2026_chrysler_pacifica_pinnacle_cuc202605rucs53a_pr6_studio_v1.png
+3e43a3|studio_v1/mitsubishi/2026/outlander/3e43a3ed-09c5-56e2-8c36-170ac11bc221/2026_mitsubishi_outlander_es_1_5t_2wd_w85_studio_v1.png
 3e736f|studio_v1/kia/2027/k4/3e736f9e-4f6e-50e9-a0bc-b820df441ab2/2027_kia_k4_lx_fwd_2ac3214_studio_v1.png
 3e7cd8|hero_v1/chevrolet/2026/silverado-3500-hd/3e7cd884-cc7e-40ca-9c34-0e63d67d038a/2026_chevrolet_silverado_3500_hd_high_country_g477097_hero_v1.png
 3e87c4|studio_v1/lexus/2026/nx/3e87c4e2-416f-5036-bc45-320c4322b2c4/2026_lexus_nx_nx_350h_awd_awd_9844_03t5_studio_v1.png
@@ -594,6 +605,7 @@
 3f9bb2|hero_v1/gmc/2026/savana-passenger/3f9bb278-3b46-dec7-7c66-59fb18841145/2026_gmc_savana_passenger_lt_g481007_hero_v1.png
 3f9ffe|hero_v1/subaru/2026/brz/3f9ffe19-36d4-5fb9-b4d9-be3b2287bad5/2026_subaru_brz_ts_tzr_6mt_hero_v1.png
 3fa644|studio_v1/acura/2026/rdx/3fa6440e-e667-544e-b881-1db360631ee2/2026_acura_rdx_a_spec_awd_tc2h6tknw_nh_932m_studio_v1.png
+3fd882|studio_v1/mitsubishi/2026/eclipse-cross/3fd8821d-d5f6-52cb-a544-75c31ef39618/2026_mitsubishi_eclipse_cross_sel_1_5t_s_awc_w85_studio_v1.png
 401b94|hero_v1/chevrolet/2027/equinox/401b94f4-75e1-5cc0-b5c1-92aa0d6d7454/2027_chevrolet_equinox_activ_awd_483493_lsd_hero_v1.png
 40304a|studio_v1/dodge/2026/durango/40304a76-cbb6-590f-85ac-d3f19cfe6889/2026_dodge_durango_gt_hemi_v8_premium_awd_america250_cud202611wdes75i_studio_v1.png
 4042dc|hero_v1/hyundai/2027/ioniq-5/4042dcea-24c3-5e63-b4b1-d31847e32b34/2027_hyundai_ioniq_5_sel_rwd_i54arzhzw5az_hero_v1.png
@@ -610,7 +622,9 @@
 416607|studio_v1/cadillac/2026/escalade/41660794-b438-53db-b4e6-409088255713/2026_cadillac_escalade_1sa_rwd_478551_gxd_studio_v1.png
 416750|studio_v1/cadillac/2026/ct5-v-series/41675050-fe70-5b95-93f1-d11e0eecb4b0/2026_cadillac_ct5_v_series_v_series_rwd_471100_gae_studio_v1.png
 4172a9|studio_v1/audi/2027/sq9/4172a90f-f114-5e6b-aeec-36d228a6ca06/2027_audi_sq9_sq9_suv_tfsi_tiptronic_6y6y_studio_v1.png
+4189df|studio_v1/mitsubishi/2026/outlander/4189df43-7bf4-5440-a5c3-f68ec1ef4878/2026_mitsubishi_outlander_le_1_5t_2wd_p62_studio_v1.png
 41bf0f|hero_v1/mazda/2026/cx-90/41bf0f48-c878-4da4-bba5-3ed09e08a601/2026_mazda_cx_90_3_3_turbo_s_premium_plus_hero_v1.png
+41e2d2|studio_v1/mitsubishi/2026/outlander-sport/41e2d22f-527d-575b-bca3-6bbe7879f51e/2026_mitsubishi_outlander_sport_2_4_sel_u25_studio_v1.png
 42011b|hero_v1/hyundai/2026/palisade/42011b4d-930c-59e8-8739-c77f6c582c65/2026_hyundai_palisade_sel_convenience_fwd_j2422f65_hero_v1.png
 423ab9|hero_v1/toyota/2027/prius-plug-in-hybrid/423ab9d6-ddd0-4287-874d-7d057f3e9556/2027_toyota_prius_plug_in_hybrid_xse_fwd_1237_hero_v1.png
 4255e6|hero_v1/volkswagen/2026/tiguan/4255e659-d8dd-5593-8b60-dc68b8f9b092/2026_volkswagen_tiguan_se_r_line_black_awd_rm1vpj_hero_v1.png
@@ -641,6 +655,7 @@
 456f4b|studio_v1/genesis/2026/g90/456f4bb1-2c8e-54d1-973e-d6ee3db4b1bb/2026_genesis_g90_3_5t_e_sc_awd_awd_9c6aaj9gs4a5_sss_studio_v1.png
 458b58|studio_v1/buick/2026/envision/458b581c-a29a-5a06-9eae-4a9daf4ad2ac/2026_buick_envision_avenir_awd_473764_gas_studio_v1.png
 4598d4|studio_v1/chrysler/2027/pacifica/4598d4d5-b798-5aaf-b196-52d68bee8782/2027_chrysler_pacifica_pinnacle_cuc202705rufs53a_pbj_studio_v1.png
+45b02c|studio_v1/mitsubishi/2027/outlander-sport/45b02c4e-3cf1-5aff-9348-bc15746b16c3/2027_mitsubishi_outlander_sport_2_0_se_2wd_p62_studio_v1.png
 45c3ed|studio_v1/audi/2027/sq5/45c3ed33-95ff-57f8-b458-31c28bee9ecd/2027_audi_sq5_suv_tfsi_s_tronic_s5s5_studio_v1.png
 45c5b7|studio_v1/chrysler/2026/pacifica/45c5b773-09ad-5903-833b-8d851f6cce4f/2026_chrysler_pacifica_limited_cuc202605ruct53a_pbj_studio_v1.png
 45c5dd|hero_v1/toyota/2026/camry/45c5dd6d-097b-4867-bd48-57ddb1c06ddb/2026_toyota_camry_xse_awd_2556_hero_v1.png
@@ -677,6 +692,7 @@
 48617f|studio_v1/kia/2026/carnival-mpv/48617f01-8a81-569a-ab86-f89d9b58ea5f/2026_kia_carnival_mpv_ex_fwd_mac4245_studio_v1.png
 488613|hero_v1/chevrolet/2026/silverado-2500-hd/48861331-cf79-4766-beef-57e643a389bc/2026_chevrolet_silverado_2500_hd_ltz_g476289_hero_v1.png
 48abc1|hero_v1/bmw/2027/5-series/48abc133-93d2-5b62-8c25-d34c735526fd/2027_bmw_5_series_530i_sedan_rwd_275a_hero_v1.png
+48ced6|studio_v1/mitsubishi/2026/outlander-sport/48ced6da-d4ef-55d4-bda5-27c30c378843/2026_mitsubishi_outlander_sport_2_0_le_c22_studio_v1.png
 48d702|studio_v1/toyota/2027/tundra/48d702bd-284d-5678-805d-2953704ddede/2027_toyota_tundra_sr_four_wd_8348_studio_v1.png
 492e04|studio_v1/nissan/2026/rogue/492e04c4-40aa-56c4-911d-dac918992191/2026_nissan_rogue_s_intelligent_awd_54016_qak_studio_v1.png
 497f6a|studio_v1/lexus/2027/gx/497f6a2e-7e3b-5337-b098-df74bebaeed3/2027_lexus_gx_gx_550_luxury_plus_four_wd_9704_01j7_studio_v1.png
@@ -696,6 +712,7 @@
 4adb30|hero_v1/nissan/2026/altima/4adb3057-82bb-5cfb-af9c-f5fe16cdbcfe/2026_nissan_altima_sv_fwd_13316_hero_v1.png
 4add82|studio_v1/acura/2026/rdx/4add829d-5ad9-5e7e-8f89-e5b86ce806c8/2026_acura_rdx_technology_awd_tc2h5tknw_nh_893p_studio_v1.png
 4af799|studio_v1/dodge/2026/charger/4af79961-f680-55a6-8b72-39d723ba0460/2026_dodge_charger_daytona_scat_pack_cud202614lb7s29a_studio_v1.png
+4b4527|studio_v1/mitsubishi/2026/outlander/4b4527f2-d867-53a7-8af6-69f40fec2c9e/2026_mitsubishi_outlander_es_1_5t_s_awc_d14_studio_v1.png
 4b91d8|studio_v1/lexus/2026/is/4b91d840-1221-5faf-9962-a3d4df211a11/2026_lexus_is_is_350_f_sport_rwd_9510_01l1_studio_v1.png
 4b9d02|hero_v1/nissan/2027/kicks/4b9d0234-3502-5a96-89f1-b37bde5cb9bb/2027_nissan_kicks_rock_creek_intelligent_awd_k01_21217_hero_v1.png
 4baf59|hero_v1/honda/2026/ridgeline/4baf593b-20ad-5a60-a44b-e3a14b369d30/2026_honda_ridgeline_sport_awd_hero_v1.png
@@ -907,6 +924,7 @@
 63597e|hero_v1/chevrolet/2026/equinox-ev/63597e4c-e80c-5db3-ac6b-9ab32214b431/2026_chevrolet_equinox_ev_lt_2_awd_478454_en0_hero_v1.png
 63671c|studio_v1/mercedes-benz/2027/gls-suv/63671c60-c4e9-51be-b7bf-cdac6d56393e/2027_mercedes_benz_gls_450_4matic_suv_gls450w4_2040_studio_v1.png
 63b2e3|studio_v1/audi/2027/q5-sportback/63b2e354-d50e-540c-be46-0e2132914b84/2027_audi_q5_sportback_tfsi_quattro_s_tronic_6y6y_studio_v1.png
+63bbca|studio_v1/mitsubishi/2027/outlander-sport/63bbcabc-415f-5110-b691-1551fecc7cfc/2027_mitsubishi_outlander_sport_2_0_le_awc_c22_studio_v1.png
 63e275|studio_v1/nissan/2027/pathfinder/63e275fb-e34d-5ba9-8ac7-eb1125fa30d3/2027_nissan_pathfinder_special_edition_2wd_52717_kh3_studio_v1.png
 641245|hero_v1/chevrolet/2026/equinox-ev/641245c7-ea0e-54f2-a36a-2b6bd889215e/2026_chevrolet_equinox_ev_lt_1_fwd_478451_en0_hero_v1.png
 6416a9|studio_v1/lincoln/2026/navigator/6416a931-2419-599b-adbc-c6bce7a80890/2026_lincoln_navigator_black_label_pn4lt_studio_v1.png
@@ -973,6 +991,7 @@
 6af8a3|studio_v1/mazda/2027/mazda3/6af8a302-db31-59a0-8f05-418d020425f2/2027_mazda_mazda3_sedan_2_5_s_select_sport_27m3sses_46g_studio_v1.png
 6b05a1|hero_v1/volkswagen/2026/atlas-cross-sport/6b05a1db-21d7-5cf0-afae-e7e5853042ca/2026_volkswagen_atlas_cross_sport_se_with_technology_fwd_cmd7pz_hero_v1.png
 6b36e6|studio_v1/mercedes-benz/2026/mercedes-amg-gt-4-door-coupe/6b36e6fd-4125-532a-8c3d-486fef12493a/2026_mercedes_benz_amg_gt_63_s_e_performance_4_door_coupe_gt63c4se_2149_studio_v1.png
+6b6fce|studio_v1/mitsubishi/2026/outlander-sport/6b6fce17-a9cc-553c-bc55-d38c9c090eca/2026_mitsubishi_outlander_sport_2_0_ralliart_w85_studio_v1.png
 6b8bb6|hero_v1/jeep/2026/grand-wagoneer/6b8bb62d-3ad7-5d36-ae41-18756683b66e/2026_jeep_grand_wagoneer_l_limited_reserve_4x4_cuj202616wsjh76d_hero_v1.png
 6b9992|hero_v1/jeep/2026/compass/6b9992ca-cdde-585d-a8a3-83427cef476a/2026_jeep_compass_limited_4x4_cuj202614mpjp74a_hero_v1.png
 6bd13b|hero_v1/hyundai/2026/tucson/6bd13b5a-04bb-5d68-8948-8ea2c7464e2f/2026_hyundai_tucson_xrt_awd_85442a4s_hero_v1.png
@@ -1046,6 +1065,7 @@
 73acbe|hero_v1/chevrolet/2026/colorado/73acbe4f-22b7-5463-8c06-6dff0cd46f77/2026_chevrolet_colorado_wt_4wd_483307_l3b_hero_v1.png
 73f530|studio_v1/cadillac/2026/optiq/73f53048-c6ae-5669-b8e2-c16d1673a598/2026_cadillac_optiq_premium_luxury_rwd_473182_g4j_studio_v1.png
 73f7fa|studio_v1/mazda/2027/mazda3/73f7fa9d-bd81-561c-8cfe-50e8364d08c3/2027_mazda_mazda3_sedan_2_5_s_premium_27m3spr_46v_studio_v1.png
+743aba|studio_v1/mitsubishi/2026/outlander/743aba07-c31a-5ce3-ab6c-daf9108f4241/2026_mitsubishi_outlander_trail_edition_s_awc_xgu_studio_v1.png
 74501d|studio_v1/toyota/2026/tacoma/74501dda-8b6f-5d03-bf7a-ae501fc37a9d/2026_toyota_tacoma_sr_four_wd_7547_studio_v1.png
 74641c|hero_v1/gmc/2026/sierra-1500/74641c3a-0adc-e998-ecf9-677a48d48cc6/2026_gmc_sierra_1500_sle_g474983_hero_v1.png
 74a817|studio_v1/cadillac/2026/ct5-v-series/74a81738-93b6-5b10-91d1-d11aa4884993/2026_cadillac_ct5_v_series_v_series_awd_471099_gaz_studio_v1.png
@@ -1109,6 +1129,7 @@
 7cf94f|hero_v1/hyundai/2026/palisade/7cf94f88-5b6c-5ea7-8ef8-88765213ad45/2026_hyundai_palisade_se_fwd_j2412f65_hero_v1.png
 7cfcbe|studio_v1/toyota/2026/prius/7cfcbe6b-4bfc-58d3-9bd8-d406a773378a/2026_toyota_prius_xle_awd_awd_1265_studio_v1.png
 7d3d88|hero_v1/kia/2027/ev3/7d3d882e-38f8-5871-add5-38f7117e4d62/2027_kia_ev3_land_awd_9ae5465_hero_v1.png
+7d60a5|studio_v1/mitsubishi/2026/outlander-sport/7d60a5d1-9a50-5084-a4c6-6452ddb55c82/2026_mitsubishi_outlander_sport_2_0_es_m11_studio_v1.png
 7d7956|hero_v1/bmw/2027/m5/7d795644-418d-5425-a43e-db71806254d0/2027_bmw_m5_m5_touring_275g_hero_v1.png
 7d8878|studio_v1/cadillac/2026/escalade-iq/7d8878bd-314f-50d0-83dc-239adecfb918/2026_cadillac_escalade_iq_luxury_awd_471107_g42_studio_v1.png
 7d9938|hero_v1/honda/2026/cr-v/7d9938f1-cb46-545f-a404-9f33bdd1d286/2026_honda_crv_ex_l_awd_hero_v1.png
@@ -1161,6 +1182,7 @@
 831679|hero_v1/chevrolet/2026/tahoe/83167985-37e9-4c38-a2df-8b9814d91fe8/2026_chevrolet_tahoe_ls_g478179_hero_v1.png
 832fc6|hero_v1/ram/2027/ram-3500/832fc604-3dba-56ba-8e80-cf4b6b8b3e78/2027_ram_ram_3500_big_horn_d23h62c_hero_v1.png
 834026|studio_v1/mercedes-benz/2026/gle-suv/83402625-8593-55b7-b8a2-06e9653b53cd/2026_mercedes_benz_gle_450_4matic_suv_gle450w4_2149_studio_v1.png
+834d39|studio_v1/mitsubishi/2027/outlander-sport/834d39bd-b77b-53f8-9d18-0a8a4fccc8fc/2027_mitsubishi_outlander_sport_2_0_se_awc_u17_studio_v1.png
 83ac04|hero_v1/kia/2027/carnival-mpv-hybrid/83ac046a-4a1a-5eb4-9aa6-07fdae7227f5/2027_kia_carnival_hybrid_ex_fwd_mah4245_hero_v1.png
 83df13|hero_v1/subaru/2026/outback/83df1320-49be-57d4-843b-026b8c0491b7/2026_subaru_outback_premium_tdd_cvt_hero_v1.png
 83f0d1|hero_v1/nissan/2026/nissan-z/83f0d15e-5b02-5446-975a-bcf8d9496db3/2026_nissan_z_performance_automatic_transmission_rwd_41116_hero_v1.png
@@ -1264,6 +1286,7 @@
 8f7c94|hero_v1/ford/2026/maverick/8f7c94af-b0cc-5150-9152-1219df5462fe/2026_ford_maverick_xl_hero_v1.png
 8f917b|studio_v1/cadillac/2027/escalade-esv/8f917b2e-7892-5575-a04d-5faad3832d18/2027_cadillac_escalade_esv_v_series_awd_488038_gxd_studio_v1.png
 8f9559|hero_v1/chevrolet/2026/tahoe/8f955978-173a-4e32-9b38-e971b290339f/2026_chevrolet_tahoe_lt_g478180_hero_v1.png
+8f9cd4|studio_v1/mitsubishi/2026/outlander/8f9cd4b3-3e01-538d-b6c9-61b3f6681b34/2026_mitsubishi_outlander_black_edition_2wd_xp2_studio_v1.png
 8fab5a|hero_v1/chevrolet/2026/silverado-1500/8fab5a8e-e763-463c-a248-2f28d732379d/2026_chevrolet_silverado_1500_custom_g474886_hero_v1.png
 8fc9ac|hero_v1/ram/2026/ram-3500/8fc9acd8-c828-505b-b5af-19cdb16e4d37/2026_ram_ram_3500_big_horn_d23h62c_hero_v1.png
 8fffdc|studio_v1/dodge/2026/charger/8fffdc6d-e86b-5db7-bb96-c175b871c443/2026_dodge_charger_r_t_cud202614lbel49b_studio_v1.png
@@ -1341,6 +1364,7 @@
 97dd89|studio_v1/lexus/2027/rx/97dd8959-aca1-533f-8962-280f6b999ced/2027_lexus_rx_rx_350_f_sport_handling_awd_awd_9415_01l2_studio_v1.png
 97f866|studio_v1/subaru/2027/forester/97f866d8-d3f0-59c0-8cd8-4639c05949d0/2027_subaru_forester_premium_hybrid_vfe_g1u_studio_v1.png
 9821d8|hero_v1/chevrolet/2026/silverado-ev/9821d8e3-095e-53f6-b2a6-3dbca86d77da/2026_chevrolet_silverado_ev_lt_standard_range_4wd_471785_en0_hero_v1.png
+98344c|studio_v1/mitsubishi/2026/eclipse-cross/98344c02-88d6-5b58-9a9f-e1462d62315b/2026_mitsubishi_eclipse_cross_black_edition_1_5t_s_awc_u17_studio_v1.png
 987b88|hero_v1/ford/2026/mustang-mach-e/987b888a-f298-58dc-86b7-3e0db251166c/2026_ford_mustang_mach_e_gt_hero_v1.png
 988de0|hero_v1/ram/2026/ram-2500/988de0c7-735b-500f-992c-918e001a2166/2026_ram_ram_2500_longhorn_dj2m92b_hero_v1.png
 98a1b6|hero_v1/chevrolet/2027/traverse/98a1b63c-0c06-5ad6-a796-39ff09e544f2/2027_chevrolet_traverse_lt_fwd_484885_lk0_hero_v1.png
@@ -1348,10 +1372,12 @@
 98bfa5|hero_v1/toyota/2026/highlander/98bfa50d-6c9a-48d9-8c00-451227947c37/2026_toyota_highlander_hybrid_platinum_awd_6967_hero_v1.png
 98d1a4|studio_v1/audi/2027/s8/98d1a4a6-dcbd-5ecc-87b4-337cab696b20/2027_audi_s8_l_tfsi_tiptronic_9e9e_studio_v1.png
 98da36|hero_v1/nissan/2027/kicks/98da36ae-e856-5ad0-b6f5-c8760603fe64/2027_nissan_kicks_s_fwd_21117_hero_v1.png
+98e879|studio_v1/mitsubishi/2027/eclipse-sportback/98e879df-5579-56a1-89e7-4e14783516f5/2027_mitsubishi_eclipse_sportback_ev_naw_studio_v1.png
 98e945|hero_v1/bmw/2026/x5/98e94500-8ac8-5b12-bada-0c93a77297f5/2026_bmw_x5_x5_xdrive40i_26xg_hero_v1.png
 992b42|hero_v1/gmc/2027/acadia/992b4296-4275-542a-b891-275db70d12ae/2027_gmc_acadia_denali_ultimate_awd_485125_hero_v1.png
 992b4d|studio_v1/mercedes-benz/2026/mercedes-amg-gt-4-door-coupe/992b4d3b-f0fd-5a2d-9e35-2998796136ce/2026_mercedes_benz_amg_gt_53_4_door_coupe_gt53c4_2149_studio_v1.png
 994c16|studio_v1/lexus/2026/nx/994c163d-23e5-57eb-b7c6-085e75e9f349/2026_lexus_nx_nx_350h_luxury_fwd_fwd_9850_01l1_studio_v1.png
+9998b6|studio_v1/mitsubishi/2027/outlander-sport/9998b6f6-c47b-5f51-9623-183c1da42c39/2027_mitsubishi_outlander_sport_2_4_sel_awc_w85_studio_v1.png
 99ab75|hero_v1/nissan/2026/altima/99ab7539-aae2-5dcd-9e02-31088c257bc9/2026_nissan_altima_sv_intelligent_awd_13216_hero_v1.png
 99f721|hero_v1/hyundai/2026/tucson/99f7211c-e7a7-5822-9385-8679862a41f6/2026_hyundai_tucson_sel_fwd_85432f4s_hero_v1.png
 9a16bc|hero_v1/nissan/2026/armada/9a16bc13-0230-5b23-9df3-54c6a66a5657/2026_nissan_armada_sv_intelligent_4wd_56016_hero_v1.png
@@ -1505,6 +1531,7 @@ aa8810|hero_v1/hyundai/2026/elantra/aa881034-2091-52bb-a6ff-65f395308ff2/2026_hy
 aa8965|hero_v1/hyundai/2026/palisade/aa8965b0-e3ea-5ea8-905e-bf61cb00e9de/2026_hyundai_palisade_xrt_pro_awd_j2452a65_hero_v1.png
 aa9335|studio_v1/jeep/2027/grand-cherokee/aa9335a3-ed59-594e-9ea0-ee2d2304332c/2027_jeep_grand_cherokee_grand_cherokee_laredo_x_4x2_cuj202720wlth74f_studio_v1.png
 aab357|hero_v1/hyundai/2027/ioniq-5/aab3572a-48fd-5c91-a93b-e3d1f18fe390/2027_hyundai_ioniq_5_limited_awd_i56aayczw5az_hero_v1.png
+aab7ed|studio_v1/mitsubishi/2026/outlander/aab7ed2e-0618-57a5-99a3-9d02c88f99f7/2026_mitsubishi_outlander_black_edition_s_awc_xfu_studio_v1.png
 aac5cd|studio_v1/mazda/2027/mazda3/aac5cdda-c686-5367-a0d5-3e72c8462d47/2027_mazda_mazda3_hatchback_2_5_s_preferred_27m3hpf_46v_studio_v1.png
 aae2c2|studio_v1/mercedes-benz/2026/s-class-sedan/aae2c2b1-edc1-5eed-84cc-8beef5a3ec49/2026_mercedes_benz_s_580e_4matic_sedan_s580ev4_2715_studio_v1.png
 aaf763|hero_v1/kia/2026/sorento/aaf7636f-f8d8-582e-96ef-2d8e3ef9ee25/2026_kia_sorento_s_fwd_7ac3235_hero_v1.png
@@ -1515,6 +1542,7 @@ ab3673|hero_v1/chevrolet/2026/equinox/ab36731d-0852-5b38-baec-9e07c87d59a0/2026_
 ab5d5a|hero_v1/chevrolet/2027/suburban/ab5d5a6c-247d-49db-8e7c-73b7381ae55f/2027_chevrolet_suburban_lt_g487609_hero_v1.png
 ab7e31|hero_v1/ford/2026/super-duty/ab7e310b-19d5-5cec-b7bd-3db45bb6aa08/2026_ford_super_duty_f_250_platinum_hero_v1.png
 ab8a35|studio_v1/lexus/2026/nx/ab8a3562-d07f-572a-91ca-8c015df53a2e/2026_lexus_nx_nx_350_premium_awd_awd_9835_08y6_studio_v1.png
+ab8f15|studio_v1/mitsubishi/2026/outlander-phev/ab8f15bf-f9eb-5545-b4eb-0868ba132b64/2026_mitsubishi_outlander_phev_es_s_awc_u25_studio_v1.png
 abb51c|hero_v1/toyota/2026/4runner/abb51cd6-7e74-4d78-9bb3-cd180e6c3e9b/2026_toyota_4runner_trd_off_road_i_force_max_4wd_8628_hero_v1.png
 abc592|hero_v1/toyota/2026/tacoma/abc592db-7a71-4aa5-9bb7-590adcc082b6/2026_toyota_tacoma_limited_4wd_7582_hero_v1.png
 ac1a0e|hero_v1/nissan/2027/sentra/ac1a0e7d-8cfd-54c0-b096-a83cdde5ef1e/2027_nissan_sentra_s_xtronic_cvt_fwd_12017_hero_v1.png
@@ -1525,6 +1553,8 @@ ac34ca|studio_v1/lexus/2027/rx/ac34caad-aa46-53db-a6f8-5ab6d21f8dff/2027_lexus_r
 ac5799|studio_v1/audi/2026/s-e-tron-gt/ac579963-9ee0-52da-aa51-f2bf5a0dd02a/2026_audi_s_e-tron_gt_s_e-tron_gt_prestige_6y6y_studio_v1.png
 ac785a|hero_v1/mazda/2026/cx-70/ac785ab7-ac2a-4e49-8df6-ce9cd320f80a/2026_mazda_cx_70_3_3_turbo_premium_hero_v1.png
 ac9679|hero_v1/jeep/2026/wrangler/ac967908-4f34-5564-b410-dd3c3e509c8c/2026_jeep_wrangler_4_door_sport_cuj202610jljl74a_hero_v1.png
+ac9a59|studio_v1/mitsubishi/2027/outlander-sport/ac9a598f-8dfa-587e-8887-2712eb556d3a/2027_mitsubishi_outlander_sport_2_0_ralliart_awc_p62_studio_v1.png
+acdc7b|studio_v1/mitsubishi/2027/outlander-sport/acdc7bfd-f86d-5ae3-8f5b-0b03a7505682/2027_mitsubishi_outlander_sport_2_0_s_2wd_u25_studio_v1.png
 ad16ae|hero_v1/hyundai/2027/ioniq-5/ad16aefd-6523-596e-acff-65a10bf02840/2027_hyundai_ioniq_5_se_standard_range_rwd_i50arzhzw5az_hero_v1.png
 ad19e9|studio_v1/mercedes-benz/2026/glb-suv/ad19e925-e876-5306-b2bf-097a71326b0b/2026_mercedes_benz_glb_250_4matic_suv_glb250w4_2970_studio_v1.png
 ad5c01|hero_v1/gmc/2027/yukon-xl/ad5c01dc-49da-6c66-7470-b6a4019097bf/2027_gmc_yukon_xl_denali_ultimate_g487742_hero_v1.png
@@ -1684,6 +1714,7 @@ bfbe73|studio_v1/buick/2027/enclave/bfbe7303-1bc1-548c-b447-3aa2594133ad/2027_bu
 bfcb2f|hero_v1/ford/2026/explorer/bfcb2f31-90ee-55ac-9816-2da78b5eda81/2026_ford_explorer_active_hero_v1.png
 bfd730|hero_v1/nissan/2026/kicks/bfd730d7-f9a3-5195-982b-8ebc4a2a8ba8/2026_nissan_kicks_sr_fwd_21516_hero_v1.png
 bfeed0|hero_v1/hyundai/2027/santa-fe-hybrid/bfeed0ce-9db6-52bf-a69b-bc17c8413314/2027_hyundai_santa_fe_hybrid_se_awd_sfeaad5gw7as_hero_v1.png
+bfefd3|studio_v1/mitsubishi/2026/outlander-sport/bfefd32b-a458-5ab1-9c42-028ffac9ebfe/2026_mitsubishi_outlander_sport_2_0_trail_edition_u17_studio_v1.png
 c00156|hero_v1/nissan/2026/frontier/c0015631-9d17-5eac-adab-c0f646241808/2026_nissan_frontier_crew_cab_sv_long_bed_4x2_33316_hero_v1.png
 c02a95|hero_v1/nissan/2027/sentra/c02a951c-b4f2-5a1f-bfb3-a1920b8c761d/2027_nissan_sentra_sr_xtronic_cvt_fwd_12217_hero_v1.png
 c040a4|studio_v1/toyota/2026/corolla-cross/c040a407-f41a-5d3f-becd-da359b730e93/2026_toyota_corolla_cross_le_awd_6304_studio_v1.png
@@ -1781,11 +1812,13 @@ cbdc39|hero_v1/honda/2027/passport/cbdc39f6-3038-51b7-b812-67394f121508/2027_hon
 cc1955|studio_v1/buick/2026/encore-gx/cc1955c7-02b4-545d-be2a-4dd379d98085/2026_buick_encore_gx_preferred_fwd_469562_gzb_studio_v1.png
 cc9599|studio_v1/lexus/2027/lx/cc959970-5e8a-55f7-a6c0-cb97e340de44/2027_lexus_lx_lx_600_premium_four_wd_9621_01k2_studio_v1.png
 cc9b27|studio_v1/audi/2027/q9/cc9b2715-fddd-5c4b-a7ff-87b4a7168b2a/2027_audi_q9_tfsi_quattro_premium_tiptronic_f0f0_studio_v1.png
+cca880|studio_v1/mitsubishi/2026/outlander/cca88000-5b2a-54f7-9876-08d79bee43cd/2026_mitsubishi_outlander_se_1_5t_s_awc_u35_studio_v1.png
 ccc1f9|hero_v1/jeep/2026/grand-wagoneer/ccc1f977-fa5b-5b61-a43e-bbfc27c73e7f/2026_jeep_grand_wagoneer_summit_4x4_cuj202616wsjr75d_hero_v1.png
 cd01de|studio_v1/lexus/2027/tx/cd01dea7-e531-562c-8fc7-2d64aa4bc005/2027_lexus_tx_tx_500h_f_sport_performance_luxury_awd_awd_9361_0089_studio_v1.png
 cd290b|hero_v1/gmc/2027/acadia/cd290b88-857d-5a58-980b-4f0aa51e9ffc/2027_gmc_acadia_denali_ultimate_fwd_485121_hero_v1.png
 cd5af6|hero_v1/nissan/2027/nissan-z/cd5af60f-6443-51a6-9b55-bb63d9455d38/2027_nissan_z_sport_automatic_transmission_rwd_41017_hero_v1.png
 cd7ed0|hero_v1/mazda/2026/cx-70/cd7ed073-ac01-4559-9f07-d66df88ce78d/2026_mazda_cx_70_3_3_turbo_s_premium_hero_v1.png
+cd8cc3|studio_v1/mitsubishi/2026/outlander/cd8cc3e2-3273-57d6-808b-08d678da3443/2026_mitsubishi_outlander_ralliart_1_5t_s_awc_xw4_studio_v1.png
 cde71c|studio_v1/toyota/2027/tundra/cde71ce0-cea9-5c79-8098-5ffdc657957d/2027_toyota_tundra_sr5_four_wd_8346_studio_v1.png
 cdfde7|studio_v1/toyota/2027/tundra/cdfde709-9cd2-5d4c-8ab8-4439345e1cbc/2027_toyota_tundra_sr_rwd_8242_studio_v1.png
 ce4c59|studio_v1/jeep/2027/grand-cherokee/ce4c59f9-8636-55a3-808d-6f133c65792f/2027_jeep_grand_cherokee_grand_cherokee_l_laredo_x_4x4_cuj202720wljh75e_studio_v1.png
@@ -1875,6 +1908,7 @@ d6857a|hero_v1/ford/2026/mustang/d6857af8-9f5c-55a7-aefa-b1edd3e43cb1/2026_ford_
 d6868d|studio_v1/toyota/2026/c-hr/d6868dfd-053f-5e4b-952d-bbc02aed151a/2026_toyota_c_hr_xse_awd_2419_studio_v1.png
 d694d8|hero_v1/toyota/2026/sienna/d694d82d-8e3f-4f77-ad5e-f479959f05a7/2026_toyota_sienna_xle_fwd_5408_hero_v1.png
 d6cbe7|hero_v1/jeep/2026/compass/d6cbe73a-4a87-5c97-b1fa-6bffe236ca13/2026_jeep_compass_limited_altitude_4x4_cuj202614mpjp74e_hero_v1.png
+d6d171|studio_v1/mitsubishi/2027/outlander-sport/d6d1717a-08ac-5689-ba4c-d5fe6377fa1e/2027_mitsubishi_outlander_sport_2_0_le_2wd_d06_studio_v1.png
 d6d608|studio_v1/toyota/2027/tundra/d6d60868-4839-528a-94bf-c07523d6ed13/2027_toyota_tundra_platinum_i_force_max_four_wd_8422_studio_v1.png
 d6ef4e|studio_v1/toyota/2026/prius/d6ef4e08-3774-576b-8ed4-4b6c53b7a430/2026_toyota_prius_le_awd_awd_1263_studio_v1.png
 d70102|hero_v1/mazda/2026/cx-50/d70102e3-dd77-44a1-8db5-3a4cef90572a/2026_mazda_cx_50_2_5_turbo_hero_v1.png
@@ -1903,10 +1937,12 @@ d9f68d|studio_v1/kia/2026/niro/d9f68d31-761f-5fad-9a3d-b4316007bce2/2026_kia_nir
 d9fdc6|hero_v1/ram/2026/ram-1500/d9fdc673-a9c7-597a-bf53-4e73e86db7fc/2026_ram_ram_1500_lone_star_dt1h41b_hero_v1.png
 da00a9|studio_v1/hyundai/2026/santa-cruz/da00a914-b6b0-571b-a1ba-e0b100a0a0d3/2026_hyundai_santa_cruz_xrt_awd_90462at5_studio_v1.png
 da0f96|hero_v1/chevrolet/2027/equinox-ev/da0f96b4-4f6a-5381-9a78-dca52f5a30d3/2027_chevrolet_equinox_ev_lt_1_awd_485857_en0_hero_v1.png
+da24b8|studio_v1/mitsubishi/2026/outlander-phev/da24b8eb-0d9a-5b77-bb8e-1fe75d4cbcfe/2026_mitsubishi_outlander_phev_black_edition_s_awc_xw4_studio_v1.png
 da4971|hero_v1/hyundai/2026/palisade/da497160-2567-5bd3-b5ab-e65eee4e4a11/2026_hyundai_palisade_calligraphy_awd_j2492a65_hero_v1.png
 dac4a1|hero_v1/chevrolet/2026/trax/dac4a12a-c870-592a-ab77-fb24d8bb8cab/2026_chevrolet_trax_1rs_fwd_473886_lbp_hero_v1.png
 dac6b2|hero_v1/toyota/2026/4runner/dac6b2c4-2aa7-4dc8-8758-8b518103c42c/2026_toyota_4runner_trd_off_road_premium_i_force_max_4wd_8630_hero_v1.png
 db1f3f|hero_v1/nissan/2026/pathfinder/db1f3f7d-ae18-57fc-afd9-6d9ba61689cc/2026_nissan_pathfinder_sl_4wd_52616_hero_v1.png
+db223d|studio_v1/mitsubishi/2026/outlander-phev/db223dcc-fdf9-581c-8f26-a32d634282eb/2026_mitsubishi_outlander_phev_sel_s_awc_u35_studio_v1.png
 db79c4|studio_v1/lincoln/2027/corsair/db79c4ef-1e82-54b8-bc71-0a71172b6494/2027_lincoln_corsair_premiere_pn3kp_studio_v1.png
 db7a34|hero_v1/mazda/2026/mx-5-miata/db7a34fa-55eb-4c8a-87bd-a318c304be62/2026_mazda_mx_5_miata_rf_club_hero_v1.png
 dba02e|hero_v1/ford/2026/explorer/dba02ed9-37da-5ebd-af87-15a68f2725f9/2026_ford_explorer_platinum_hero_v1.png
@@ -1945,6 +1981,7 @@ def15f|studio_v1/mercedes-benz/2027/gls-suv/def15fbc-56bd-5ecd-8403-09c0dc8e88b6
 df0fd0|studio_v1/genesis/2027/g70/df0fd0bb-78e0-597a-a12e-47a9c9a5e883/2027_genesis_g70_2_5t_sport_advanced_rwd_rwd_7c3brl9gs4a5_wht_studio_v1.png
 df144d|studio_v1/toyota/2026/gr86/df144d6e-d17f-518e-89b1-f551bb0687b8/2026_toyota_gr86_gr86_premium_rwd_6254_studio_v1.png
 df1b89|studio_v1/lexus/2026/is/df1b89f8-ed52-53ae-a98b-147bd1e7f910/2026_lexus_is_is_350_f_sport_special_appearance_package_rwd_9510ap_0096_studio_v1.png
+df57c5|studio_v1/mitsubishi/2026/outlander-phev/df57c5b5-65d1-5291-b1b7-43919b7fff23/2026_mitsubishi_outlander_phev_se_s_awc_d14_studio_v1.png
 df730e|studio_v1/volkswagen/2027/tiguan/df730ebe-f656-55a3-8eda-46e7fb47bdf9/2027_volkswagen_tiguan_sel_r_line_turbo_rm14qj_studio_v1.png
 df86ac|hero_v1/gmc/2026/sierra-ev/df86ac30-4c37-5c99-a9d7-03a398f9e481/2026_gmc_sierra_ev_at4_max_range_4wd_471580_hero_v1.png
 df892f|studio_v1/mercedes-benz/2026/gle-suv/df892f10-a896-5ca3-9b6b-054c0ff2c5d6/2026_mercedes_benz_amg_gle_63_s_4matic_suv_gle63w4s_2489_studio_v1.png
@@ -2102,6 +2139,7 @@ eeaaf2|studio_v1/lexus/2026/gx/eeaaf25e-f5d0-5fbf-8900-7852d89e9009/2026_lexus_g
 eed246|studio_v1/ford/2026/bronco/eed246e9-3259-5dda-bcc7-55fa3bf8bb9b/2026_ford_bronco_badlands_4_door_pn4en_studio_v1.png
 eedf5a|hero_v1/jeep/2026/gladiator/eedf5a38-3d7d-5931-813a-000508ba1314/2026_jeep_gladiator_sport_4x4_cuj202611jtjl98a_hero_v1.png
 eee0ad|hero_v1/honda/2026/passport/eee0ad5e-074f-519d-aa00-7b647cc4c4e7/2026_honda_passport_rtl_blackout_awd_hero_v1.png
+eef2e5|studio_v1/mitsubishi/2026/eclipse-cross/eef2e552-aa9c-538e-a26a-1347b3b17afe/2026_mitsubishi_eclipse_cross_ralliart_1_5t_s_awc_x42_studio_v1.png
 ef1a79|hero_v1/ford/2026/f-150/ef1a792c-0575-5f1c-b58b-aabc7071ad5b/2026_ford_f_150_raptor_hero_v1.png
 ef31b5|hero_v1/jeep/2026/grand-wagoneer/ef31b567-f110-53a2-a6cf-39218526f0ea/2026_jeep_grand_wagoneer_l_limited_4x4_cuj202616wsjh76a_hero_v1.png
 ef3914|hero_v1/ram/2026/ram-2500/ef3914f6-1926-590b-a66d-75e8972b3990/2026_ram_ram_2500_rebel_dj7x91b_hero_v1.png
@@ -2110,6 +2148,7 @@ ef7529|hero_v1/honda/2026/prologue/ef7529f8-1a1a-58a4-b9d4-11d6073ec779/2026_hon
 ef9630|hero_v1/hyundai/2026/santa-fe/ef9630d8-cf6d-5112-bd92-48aa2409615c/2026_hyundai_santa_fe_limited_fwd_65492ft5_hero_v1.png
 efa994|hero_v1/ford/2027/expedition/efa9947e-96e7-54be-a6a8-b2633b4aeeb1/2027_ford_expedition_platinum_hero_v1.png
 efad7e|hero_v1/kia/2027/ev3/efad7ef6-dd1a-5887-a0db-966560322481/2027_kia_ev3_wind_awd_9ae5455_hero_v1.png
+eff47f|studio_v1/mitsubishi/2026/outlander-sport/eff47ff1-7b03-5ab4-8626-0a6ca64f3375/2026_mitsubishi_outlander_sport_2_0_s_d06_studio_v1.png
 f00f6e|hero_v1/ford/2026/bronco-sport/f00f6e9e-de76-51d9-92e6-a3aed1f29eac/2026_ford_bronco_sport_badlands_hero_v1.png
 f01552|hero_v1/mazda/2026/cx-70/f0155202-28cf-416b-a3ba-3907fa1d9dee/2026_mazda_cx_70_3_3_turbo_premium_plus_hero_v1.png
 f01f39|hero_v1/toyota/2027/prius/f01f3979-e912-4996-8b3d-3c58b6bbda22/2027_toyota_prius_nightshade_fwd_1216_hero_v1.png
@@ -2217,6 +2256,7 @@ fae6b2|hero_v1/kia/2026/ev6/fae6b2f2-b4de-551b-84ee-461ce34de70b/2026_kia_ev6_li
 faecdf|hero_v1/chevrolet/2026/colorado/faecdff6-16b8-5f94-975b-b35aa78144a6/2026_chevrolet_colorado_lt_4wd_477173_l3b_hero_v1.png
 fb0b54|studio_v1/mercedes-benz/2027/mercedes-amg-sl-roadster/fb0b54f9-e42a-5405-b1bd-e339545c8ace/2027_mercedes_benz_amg_sl_63_roadster_sl63r4_2992_studio_v1.png
 fb2dcd|studio_v1/jeep/2027/cherokee/fb2dcdc1-19d9-5bfc-8760-566ad1dacfb8/2027_jeep_cherokee_cherokee_laredo_4x4_cuj202700kmjm74a_studio_v1.png
+fb7bae|studio_v1/mitsubishi/2027/outlander-sport/fb7baebf-add2-5211-8fc4-1c2f0d3a4fc5/2027_mitsubishi_outlander_sport_2_0_es_2wd_w85_studio_v1.png
 fb8715|hero_v1/toyota/2026/grand-highlander/fb8715fc-d0cd-4152-8024-c3a6c6f0c638/2026_toyota_grand_highlander_le_fwd_6700_hero_v1.png
 fc092a|studio_v1/cadillac/2026/escalade/fc092a28-d246-509d-a720-3d79c30540bf/2026_cadillac_escalade_sport_four_wd_478558_gxd_studio_v1.png
 fc0ff4|studio_v1/audi/2027/s5/fc0ff44d-08d1-569f-b75a-e469100db863/2027_audi_s5_tfsi_s_tronic_5u5u_studio_v1.png

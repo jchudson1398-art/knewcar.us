@@ -11906,6 +11906,220 @@
   "msrpTo": 134600
  },
  {
+  "key": "mitsubishi-eclipse-cross",
+  "make": "Mitsubishi",
+  "model": "Eclipse Cross",
+  "year": 2026,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 6,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "BLACK EDITION 1.5T S-AWC",
+    "drive": [],
+    "msrp": 31645,
+    "photo": true
+   },
+   {
+    "name": "ES 1.5T S-AWC",
+    "drive": [],
+    "msrp": 27795,
+    "photo": true
+   },
+   {
+    "name": "LE 1.5T S-AWC",
+    "drive": [],
+    "msrp": 29395,
+    "photo": true
+   },
+   {
+    "name": "RALLIART 1.5T S-AWC",
+    "drive": [],
+    "msrp": 31345,
+    "photo": true
+   },
+   {
+    "name": "SE 1.5T S-AWC",
+    "drive": [],
+    "msrp": 30495,
+    "photo": true
+   },
+   {
+    "name": "SEL 1.5T S-AWC",
+    "drive": [],
+    "msrp": 31945,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 27795,
+  "msrpTo": 31945
+ },
+ {
+  "key": "mitsubishi-eclipse-sportback",
+  "make": "Mitsubishi",
+  "model": "Eclipse Sportback",
+  "year": 2027,
+  "type": null,
+  "fuel": "Electric",
+  "configs": 1,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "EV",
+    "drive": [],
+    "msrp": 37745,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 37745,
+  "msrpTo": 37745
+ },
+ {
+  "key": "mitsubishi-outlander",
+  "make": "Mitsubishi",
+  "model": "Outlander",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 13,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "ES 1.5T 2WD",
+    "drive": [],
+    "msrp": 30460,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 30460,
+  "msrpTo": 30460
+ },
+ {
+  "key": "mitsubishi-outlander-phev",
+  "make": "Mitsubishi",
+  "model": "Outlander PHEV",
+  "year": 2026,
+  "type": "SUV",
+  "fuel": "Hybrid",
+  "configs": 4,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "BLACK EDITION S-AWC",
+    "drive": [],
+    "msrp": 53695,
+    "photo": true
+   },
+   {
+    "name": "ES S-AWC",
+    "drive": [],
+    "msrp": 43245,
+    "photo": true
+   },
+   {
+    "name": "SE S-AWC",
+    "drive": [],
+    "msrp": 45445,
+    "photo": true
+   },
+   {
+    "name": "SEL S-AWC",
+    "drive": [],
+    "msrp": 48945,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 43245,
+  "msrpTo": 53695
+ },
+ {
+  "key": "mitsubishi-outlander-sport",
+  "make": "Mitsubishi",
+  "model": "Outlander Sport",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 17,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "2.0 ES 2WD",
+    "drive": [],
+    "msrp": 25395,
+    "photo": true
+   },
+   {
+    "name": "2.0 ES AWC",
+    "drive": [],
+    "msrp": 26895,
+    "photo": true
+   },
+   {
+    "name": "2.0 LE 2WD",
+    "drive": [],
+    "msrp": 26295,
+    "photo": true
+   },
+   {
+    "name": "2.0 LE AWC",
+    "drive": [],
+    "msrp": 27795,
+    "photo": true
+   },
+   {
+    "name": "2.0 RALLIART AWC",
+    "drive": [],
+    "msrp": 29545,
+    "photo": true
+   },
+   {
+    "name": "2.0 S 2WD",
+    "drive": [],
+    "msrp": 23995,
+    "photo": true
+   },
+   {
+    "name": "2.0 SE 2WD",
+    "drive": [],
+    "msrp": 27645,
+    "photo": true
+   },
+   {
+    "name": "2.0 SE AWC",
+    "drive": [],
+    "msrp": 29145,
+    "photo": true
+   },
+   {
+    "name": "2.0 TRAIL AWC",
+    "drive": [],
+    "msrp": 29795,
+    "photo": true
+   },
+   {
+    "name": "2.4 SEL AWC",
+    "drive": [],
+    "msrp": 29995,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 23995,
+  "msrpTo": 29995
+ },
+ {
   "key": "nissan-altima",
   "make": "Nissan",
   "model": "Altima",

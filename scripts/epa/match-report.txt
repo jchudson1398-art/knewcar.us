@@ -208,6 +208,9 @@ mercedes-benz-mercedes-maybach-eqs-suv (1 configurations with one exact rating):
 mercedes-benz-mercedes-maybach-s-class-sedan (2 configurations with one exact rating): Maybach S680 4matic AWD 14; S580 4matic Maybach AWD 18
 mercedes-benz-mercedes-maybach-sl-roadster (1 configurations with one exact rating): SL680 Maybach AWD 16
 mercedes-benz-s-class-sedan (0 configurations with one exact rating): S500 4matic AWD 23; S580 4matic AWD 19; S500 4matic AWD 23; S580 4matic AWD 20
+mitsubishi-eclipse-cross (6 configurations with one exact rating): Eclipse Cross 4WD 25; Eclipse Cross ES 4WD 26
+mitsubishi-eclipse-sportback (1 configurations with one exact rating): Eclipse Sportback FWD 282
+mitsubishi-outlander (0 configurations with one exact rating): Outlander Sport 2WD FWD 27; Outlander Sport 4WD 26; Outlander Sport 4WD 25; Outlander 2WD FWD 28; Outlander 4WD 27
 nissan-altima (12 configurations with one exact rating): Altima AWD 28; Altima FWD 30
 nissan-armada (14 configurations with one exact rating): Armada 2WD RWD 18; Armada 4WD 17; Armada 4WD PRO-4X 16
 nissan-frontier (0 configurations with one exact rating): Frontier 2WD RWD 21; Frontier 4WD 19; Frontier 4WD PRO4X 18
@@ -270,4 +273,4 @@ toyota-rav4-plug-in-hybrid (from Toyota, not the EPA file): SE; XSE; Woodland; G
 toyota-prius-plug-in-hybrid (from Toyota, not the EPA file): 2026 SE; 2026 XSE, XSE Premium; 2027 SE; 2027 XSE, XSE Premium, Nightshade
 nissan-rogue-plug-in-hybrid (from Nissan, not the EPA file): Rogue Plug-in Hybrid
 
-No EPA record found (no MPG shown): buick-encore-gx-limited, cadillac-escalade-esv, cadillac-escalade-iq, cadillac-escalade-iql, genesis-gv80-coupe, gmc-hummer-ev-pickup, gmc-hummer-ev-suv, gmc-savana-cargo, gmc-savana-passenger, gmc-sierra-2500-hd, gmc-sierra-3500-hd, mercedes-benz-cla-coupe, mercedes-benz-cla-sedan, mercedes-benz-mercedes-amg-gt-4-door-coupe, mercedes-benz-mercedes-maybach-gls-suv, nissan-rogue-hybrid, ram-ram-2500, ram-ram-3500, toyota-mirai
+No EPA record found (no MPG shown): buick-encore-gx-limited, cadillac-escalade-esv, cadillac-escalade-iq, cadillac-escalade-iql, genesis-gv80-coupe, gmc-hummer-ev-pickup, gmc-hummer-ev-suv, gmc-savana-cargo, gmc-savana-passenger, gmc-sierra-2500-hd, gmc-sierra-3500-hd, mercedes-benz-cla-coupe, mercedes-benz-cla-sedan, mercedes-benz-mercedes-amg-gt-4-door-coupe, mercedes-benz-mercedes-maybach-gls-suv, mitsubishi-outlander-phev, mitsubishi-outlander-sport, nissan-rogue-hybrid, ram-ram-2500, ram-ram-3500, toyota-mirai

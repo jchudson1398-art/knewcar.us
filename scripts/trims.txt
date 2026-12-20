@@ -228,6 +228,11 @@ Mercedes-Benz|Mercedes-Maybach GLS SUV|1|2027|Mercedes-Maybach GLS 680 SUV~
 Mercedes-Benz|Mercedes-Maybach S-Class Sedan|2|2027|Mercedes-Maybach S 580 4MATIC~;Mercedes-Maybach S 680 4MATIC~
 Mercedes-Benz|Mercedes-Maybach SL Roadster|1|2027|Mercedes-Maybach SL 680 Monogram Series~
 Mercedes-Benz|S-Class Sedan|6|2027,2026|S 500 4MATIC Sedan~;S 580 4MATIC Sedan~;S 580e 4MATIC Sedan~
+Mitsubishi|Eclipse Cross|6|2026|BLACK EDITION 1.5T S-AWC~;ES 1.5T S-AWC~;LE 1.5T S-AWC~;RALLIART 1.5T S-AWC~;SE 1.5T S-AWC~;SEL 1.5T S-AWC~
+Mitsubishi|Eclipse Sportback|1|2027|EV~
+Mitsubishi|Outlander|13|2027,2026|ES 1.5T 2WD~
+Mitsubishi|Outlander PHEV|4|2026|BLACK EDITION S-AWC~;ES S-AWC~;SE S-AWC~;SEL S-AWC~
+Mitsubishi|Outlander Sport|17|2027,2026|2.0 ES 2WD~;2.0 ES AWC~;2.0 LE 2WD~;2.0 LE AWC~;2.0 RALLIART AWC~;2.0 S 2WD~;2.0 SE 2WD~;2.0 SE AWC~;2.0 TRAIL AWC~;2.4 SEL AWC~
 Nissan|Altima|12|2027,2026|SR FWD~f;SR Intelligent AWD~a;SV FWD~f;SV Premium FWD~f
 Nissan|Armada|15|2027,2026|NISMO Intelligent 4WD~4;Platinum Intelligent 4WD~4;Platinum Reserve Intelligent 4WD~4;PRO-4X Premium Intelligent 4WD~4;SL 4x2~;SL Intelligent 4WD~4
 Nissan|Frontier|32|2027,2026|Crew Cab Dark Armor 4x2~;Crew Cab Dark Armor 4x4~;Crew Cab Dark Armor Long Bed 4x2~;Crew Cab Dark Armor Long Bed 4x4~;Crew Cab PRO-4X 4x4~;Crew Cab PRO-4X Long Bed 4x4~;Crew Cab PRO-X 4x2~;Crew Cab S 4x2~;Crew Cab S 4x4~;Crew Cab Sport Edition 4x2~;Crew Cab Sport Edition 4x4~;Crew Cab SV 4x2~;Crew Cab SV 4x4~;Crew Cab SV Long Bed 4x2~;Crew Cab SV Long Bed 4x4~;King Cab S 4x2~;King Cab S 4x4~

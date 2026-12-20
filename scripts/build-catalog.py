@@ -27,17 +27,20 @@ ELECTRIC = {"Honda Prologue", "Hyundai IONIQ 5", "Hyundai IONIQ 5 N", "Hyundai I
             # Names that say it themselves (e-tron, EQE/EQS, Electric, Electrified, EV) are caught by the rule below.
             "Tesla Cybertruck", "Tesla Model 3", "Tesla Model Y", "BMW i3", "BMW i4", "BMW i5", "BMW i7", "BMW iX3",
             "Cadillac LYRIQ", "Cadillac OPTIQ", "Cadillac VISTIQ", "Cadillac ESCALADE IQ", "Cadillac ESCALADE IQL",
-            "Genesis GV60", "Genesis GV60 Magma", "Lexus RZ", "Lexus TZ"}
+            "Genesis GV60", "Genesis GV60 Magma", "Lexus RZ", "Lexus TZ",
+            # Mitsubishi (2026-12-20): the catalog names the Eclipse Sportback's only trim "EV".
+            "Mitsubishi Eclipse Sportback"}
 HYBRID = {"Honda Prelude", "Toyota Camry", "Toyota Land Cruiser", "Toyota Prius", "Toyota RAV4", "Toyota Sequoia",
           "Toyota Sienna", "Toyota Toyota Crown", "Toyota Toyota Crown Signia"}
 HYBRID_AVAILABLE = {"Ford Maverick", "Honda Accord", "Honda Civic", "Honda CR-V", "Mazda CX-50", "Mazda CX-70",
                     "Mazda CX-90", "Toyota 4Runner", "Toyota Corolla", "Toyota Corolla Cross", "Toyota Grand Highlander",
                     "Toyota Highlander", "Toyota Tacoma", "Toyota Tundra", "Hyundai SONATA"}
 
+HYBRID_EXTRA = {"Mitsubishi Outlander PHEV"}   # 2026-12-20: plug-in hybrid by its own name ("PHEV")
 def fuel(make, model):
     full = f"{make} {model}"
     if full in ELECTRIC or re.search(r"(^| )EV\d*( |$)|^EV\d|e-tron|(^| )EQ[A-Z]( |$)|Electric|Electrified", model): return "Electric"
-    if full in HYBRID or re.search(r"hybrid|i-force max", model, re.I): return "Hybrid"
+    if full in HYBRID or full in HYBRID_EXTRA or re.search(r"hybrid|i-force max", model, re.I): return "Hybrid"
     if full in HYBRID_AVAILABLE: return "Hybrid available"
     return None
 

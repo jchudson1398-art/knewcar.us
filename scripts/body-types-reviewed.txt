@@ -74,3 +74,9 @@ Tesla|Cybertruck|Truck|Tesla sells the Cybertruck as a pickup truck
 Tesla|Model 3|Sedan|Tesla sells the Model 3 as a sedan
 Tesla|Model Y|SUV|Tesla sells the Model Y as an SUV
 Toyota|Mirai|Sedan|Toyota sells the Mirai as a sedan
+# Added 2026-12-20 for Mitsubishi (no app rule, no catalog body style, no EPA match yet). General knowledge only; FOR JACOB TO CHECK.
+# The 2027 Eclipse Sportback (electric) is left without a type: it is new and its body was not confirmed.
+Mitsubishi|Eclipse Cross|SUV|Mitsubishi sells it as a compact crossover SUV
+Mitsubishi|Outlander|SUV|Mitsubishi sells it as a three-row midsize SUV
+Mitsubishi|Outlander PHEV|SUV|The plug-in hybrid version of the Outlander SUV
+Mitsubishi|Outlander Sport|SUV|Mitsubishi sells it as a subcompact crossover SUV
