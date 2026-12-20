@@ -383,8 +383,6 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   // loaded once; only the cards on screen exist in the page, and more are added as the shopper scrolls.
   import { isPlus } from "../lib/plus";
   import { payer, paintLease, paintRows, STRETCH } from "../lib/card-pay";
-  /** In the payment order, one a-little-over car follows every this many cars that fit. */
-  const EVERY = 4;
   /** How far under the payment still counts as in the window shown first, in dollars a month (Jacob, 2026-12-18). */
   const UNDER = 300;
   import { LEASE_ABOUT } from "../lib/lease";
@@ -657,24 +655,19 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       const priceOf = (t: Item) => t.price || (sort === "high" ? -1 : Infinity);
       // Closest to the payment: cars inside the range first (dearest first), then the rest by how far outside it they are.
       const g = getNumbers(), lo = g.goalMin || g.goal, hi = g.goal;
-      // Jacob, 2026-12-18. First the window: cars from $300 a month under the payment to $50 over it. In the window,
-      // the cars at or under the payment come closest first, and every few cars one that is a little over (up to
-      // $50) is mixed in, in yellow. Cars outside the window are shown only once the window has run out, and then by
-      // how far outside it they are, nearest first, whether they are under it or over it.
+      // Jacob, 2026-12-20 (replacing 2026-12-18's "closest first, one a little over every four"): first the window,
+      // cars from $300 a month under the payment to $50 over it, in a random order, so the ones a little over (in
+      // yellow) are mixed in from the very first row. The same for finance and lease. Once the window runs out, the
+      // cars over it follow, cheapest over first ("then we can switch it to where it will implement higher"), and then
+      // the cars more than $300 under it, nearest first.
       if (sort === "goal") {
-        const fit: Item[] = [], bit: Item[] = [], rest: Item[] = [], none: Item[] = [], m = new Map<Item, number>();
+        const inside: Item[] = [], over: Item[] = [], under: Item[] = [], none: Item[] = [], m = new Map<Item, number>();
         const floor = lo - UNDER, top = hi + STRETCH;
-        for (const t of list) { const v = monthly(t); if (v === null) none.push(t); else { m.set(t, v); (v > top || v < floor ? rest : v <= hi ? fit : bit).push(t); } }
-        const rank = (t: Item) => { const v = m.get(t)!; return v >= lo ? hi - v : 1e6 + (lo - v); };   // inside a range first, then below it
-        fit.sort((a, b) => rank(a) - rank(b) || a.luck - b.luck);
-        const away = (t: Item) => { const v = m.get(t)!; return v > top ? v - top : floor - v; };
-        rest.sort((a, b) => away(a) - away(b) || a.luck - b.luck);
-        // The ones mixed in are drawn from anywhere in the $50 band (so they are not all $1 over); whatever of the
-        // band is left once the cars that fit run out follows in order, nearest the payment first.
-        bit.sort((a, b) => a.luck - b.luck);
-        const out: Item[] = []; let k = 0;
-        fit.forEach((t, i) => { out.push(t); if ((i + 1) % EVERY === 0 && k < bit.length) out.push(bit[k++]); });
-        list = [...out, ...bit.slice(k).sort((a, b) => m.get(a)! - m.get(b)! || a.luck - b.luck), ...rest, ...none];
+        for (const t of list) { const v = monthly(t); if (v === null) none.push(t); else { m.set(t, v); (v > top ? over : v < floor ? under : inside).push(t); } }
+        inside.sort((a, b) => a.luck - b.luck);
+        over.sort((a, b) => m.get(a)! - m.get(b)! || a.luck - b.luck);
+        under.sort((a, b) => m.get(b)! - m.get(a)! || a.luck - b.luck);
+        list = [...inside, ...over, ...under, ...none];
       } else list.sort((a, b) =>
         sort === "shuffle" ? a.luck - b.luck :
         sort === "name" ? a.nameSort.localeCompare(b.nameSort) :
