@@ -1,3 +1,5 @@
+# CHECKED BY JACOB 2026-12-20, on the body types check sheet with photos: "All those guesses are accurate, and all of those
+# models, especially in Range Rover, they're all going to be SUVs." Every line below is approved.
 # Body types for models that neither the app's list, the catalog nor the EPA file settles. One line per model:
 # make|model|type|basis
 # FOR JACOB TO CHECK. Written 2026-12-11 from general knowledge of how each manufacturer presents the model; the
