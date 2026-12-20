@@ -518,7 +518,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
       el.classList.toggle("fits", line?.fits === true);
       el.classList.toggle("over", line?.fits === false);
       el.classList.toggle("none", !!line?.none);
-      el.classList.toggle("stretch", !!line?.stretch); t.classList.toggle("stretch", !!line?.stretch);
+      el.classList.toggle("stretch", !!line?.stretch); t.classList.toggle("stretch", !!line?.stretch); t.classList.toggle("fits", line?.fits === true && !line?.stretch);
       paintLease(t, line);
       const otd = t.querySelector<HTMLElement>("[data-otd]");
       paintRows(t.querySelector<HTMLElement>("[data-otd-rows]"), line?.rows);
