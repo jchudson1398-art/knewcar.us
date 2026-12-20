@@ -392,7 +392,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
   import { getNumbers, shortMpg } from "../lib/numbers";
   import { mountGauge, type Gauge } from "../lib/gauge";
   type Row = (string | number)[];
-  interface Data { k?: string[]; l?: unknown[]; makes: string[]; types: string[]; fuels: string[]; drives: string[]; bodies: string[]; s: string[]; m: Row[]; c: Row[]; r: Record<string, number[]>; n?: Record<string, string>; f?: Record<string, number> }
+  interface Data { k?: string[]; v?: string[]; l?: unknown[]; makes: string[]; types: string[]; fuels: string[]; drives: string[]; bodies: string[]; s: string[]; m: Row[]; c: Row[]; r: Record<string, number[]>; n?: Record<string, string>; f?: Record<string, number> }
   /** One card's worth of facts, for a build or for a model. */
   interface Item {
     kind: "config" | "model"; key: string; make: string; model: string; year: number; type: string; fuel: string;
@@ -477,7 +477,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
         return { key: String(key), make, model: String(model), year: Number(year), type, fuel, trims: Number(trims), from: Number(from), to: Number(to), configs: Number(configs), search, drives: new Set<string>(), fuelSet: new Set<string>() };
       });
       const out: Item[] = [];
-      const plugIns = new Set(d.k ?? []);
+      const plugIns = new Set(d.k ?? []), openTops = new Set(d.v ?? []);
       for (const [slug, , ids] of (d.l ?? []) as [string, string, string[]][]) {
         colIds[slug] = new Set(ids); colModels[slug] = new Set();
       }
@@ -491,7 +491,7 @@ const patternModel = cars.find((c) => c.fuel === "Electric") ?? cars[0];
         const fuelName = fuel === "Electric" ? "Electric" : plugIns.has(String(r[10])) ? "Plug-in hybrid" : fuel.startsWith("Hybrid") ? "Hybrid" : "Gasoline";
         car.fuelSet.add(fuelName);
         for (const slug in colIds) if (colIds[slug].has(String(r[10]))) colModels[slug].add(car.key);
-        out.push({ kind: "config", key: car.key, make: car.make, model: car.model, year, type: car.type, fuel, fuels: [fuelName], drives: dr ? [dr] : [], price: Number(r[5]), sub,
+        out.push({ kind: "config", key: car.key, make: car.make, model: car.model, year, type: openTops.has(String(r[10])) ? "Convertible" : car.type, fuel, fuels: [fuelName], drives: dr ? [dr] : [], price: Number(r[5]), sub,
           text: `${car.search} ${year} ${trim} ${dr} ${body}`.toLowerCase(), nameSort: `${car.make} ${car.model} ${9999 - year} ${sub}`, luck: Math.random(),
           trim, drive: dr, body, img: String(r[6]), mpgLabel: pick(d.s, r[7]), mpgText: pick(d.s, r[8]), mpgKind: Number(r[9]), id8: String(r[10]), dest: Number(r[11]) || 0, top: d.f?.["i" + r[10]], from: car.from, to: car.to, configs: car.configs,
           alt: Number(r[5]) ? undefined : d.r[`${r[0]}|${year}`] });

@@ -15,7 +15,7 @@
 //      configuration shows its own MSRP or says none is verified (Jacob, 2026-12-15).
 // Numbers that point into a list are -1 when there is none; a missing MSRP is 0. mpg kind: 0 none, 1 the exact EPA
 // sticker for the build, 2 an estimate (lib/mpg.ts mpgLine).
-import { CATALOG, CONFIGS, id8 } from "../lib/catalog";
+import { CATALOG, CONFIGS, id8, openTop, plugInByName } from "../lib/catalog";
 import { epaFor, mpgLine } from "../lib/mpg";
 import { COLLECTIONS } from "../lib/collections";
 
@@ -44,10 +44,14 @@ export const GET = () => {
   const n = Object.fromEntries(CONFIGS.filter(({ config }) => config.note).map(({ config }) => ["i" + id8(config), config.note]));
   const f = Object.fromEntries(CONFIGS.filter(({ config }) => config.to).map(({ config }) => ["i" + id8(config), config.to]));
   // k: the builds whose own EPA sticker says plug-in hybrid, by id8 (for the fuel filter).
-  const k = CONFIGS.filter(({ car, config }) => epaFor(car.key, config)?.kind === "plugIn").map(({ config }) => id8(config));
+  // A build whose own name or note says it is a plug-in (E-Hybrid, T8, PHEV ...) counts too (Jacob, 2026-12-20).
+  const k = CONFIGS.filter(({ car, config }) => epaFor(car.key, config)?.kind === "plugIn" || plugInByName(car, config)).map(({ config }) => id8(config));
+  // v: open-top builds of models that are not convertibles themselves (911 Cabriolet, CLE Cabriolet, SL Roadster ...),
+  // so the Convertible body style finds them (Jacob, 2026-12-20).
+  const v = CONFIGS.filter(({ car, config }) => car.type !== "Convertible" && openTop(car, config)).map(({ config }) => id8(config));
   console.log(`plug-in hybrid builds: ${k.length}`);
   // l: the collections, as [slug, name, the id8 of every build in it] (lib/collections.ts decides build by build).
   const l = COLLECTIONS.map((x) => [x.slug, x.name, x.ids]);
   console.log("collections: " + COLLECTIONS.map((x) => `${x.name} ${x.keys.length} models / ${x.ids.length} builds`).join("; "));
-  return new Response(JSON.stringify({ ...lists, m, c, r, n, f, k, l }), { headers: { "Content-Type": "application/json" } });
+  return new Response(JSON.stringify({ ...lists, m, c, r, n, f, k, v, l }), { headers: { "Content-Type": "application/json" } });
 };

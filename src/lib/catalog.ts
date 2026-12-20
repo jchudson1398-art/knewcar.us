@@ -84,6 +84,12 @@ export interface Config {
 export const configSub = (c: Config) => [c.trim, c.drive, c.body, c.note].filter(Boolean).join(" · ");
 /** The short form of a configuration id used in links and data files: its first 8 characters (unique; checked by scripts/build-configs.py). */
 export const id8 = (c: Config) => c.id.slice(0, 8);
+/** A plug-in hybrid by its own name or note: "Plug-in", PHEV, 4xe, Porsche's E-Hybrid, Volvo's T8 (Jacob 2026-12-20: "the T8 and the Porsche hybrid, definitely add those to the plugins"). */
+export const PLUG_IN_NAME = /plug-in|phev|4xe|e-hybrid|^T8\b/i;
+export const plugInByName = (car: Car, c: Config) => PLUG_IN_NAME.test(car.key) || PLUG_IN_NAME.test(c.trim) || /plug-in hybrid/i.test(c.note ?? "");
+/** An open-top build: the model is a convertible, or the build's own name says Convertible, Cabriolet or Roadster (Jacob 2026-12-20: "Definitely add Cabriolet as a convertible ... across all convertibles, even in the body style"). */
+export const OPEN_TOP = /convertible|cabriolet|roadster/i;
+export const openTop = (car: Car, c: Config) => car.type === "Convertible" || OPEN_TOP.test(c.trim) || OPEN_TOP.test(c.body ?? "");
 const byKey = new Map(CATALOG.map((c) => [c.key, c]));
 export const CONFIGS = (configData as Config[]).map((config) => ({ config, car: byKey.get(config.key)! }));
 

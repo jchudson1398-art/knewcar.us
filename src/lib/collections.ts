@@ -4,7 +4,7 @@
 // 2026-12-17: "only cars w an msrp of 25k or less are allowed in that one").
 import fs from "node:fs";
 import data from "../data/collections.json";
-import { CATALOG, CONFIGS, id8 } from "./catalog";
+import { CATALOG, CONFIGS, id8, plugInByName } from "./catalog";
 import { mpgLine, epaFor } from "./mpg";
 
 type Raw = { slug: string; name: string; line: string; group: string; how: string; models: string[]; trims: string[]; cap?: number; floor?: number; mpg?: number; evCap?: number; awd?: boolean; plug?: boolean; hybrid?: boolean };
@@ -24,8 +24,8 @@ export const COLLECTIONS: Collection[] = (data as Raw[]).map((c) => {
     // All-wheel drive only, where the drivetrain is on record (some brands do not list it; those stay in).
     if (c.awd && config.drive && !["AWD", "4WD"].includes(config.drive)) return false;
     const kind = epaFor(car.key, config)?.kind;
-    if (c.plug && !(kind === "plugIn" || /plug-in|phev|4xe/i.test(`${car.key} ${config.trim}`))) return false;
-    if (c.hybrid && !(car.fuel === "Hybrid" || kind === "hybrid" || kind === "plugIn" || /hybrid|i-force max|phev|plug-in/i.test(`${car.key} ${config.trim}`))) return false;
+    if (c.plug && !(kind === "plugIn" || plugInByName(car, config))) return false;
+    if (c.hybrid && !(car.fuel === "Hybrid" || kind === "hybrid" || kind === "plugIn" || plugInByName(car, config) || /hybrid|i-force max|phev|plug-in/i.test(`${car.key} ${config.trim}`))) return false;
     if (!limited) return true;
     const price = config.msrp ?? 0;
     if ((c.cap != null || c.floor != null) && !price) return false;          // no MSRP on record: cannot say it fits

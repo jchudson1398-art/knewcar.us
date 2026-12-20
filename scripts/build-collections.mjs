@@ -7,7 +7,8 @@ const cfg = JSON.parse(fs.readFileSync("src/data/configs.json", "utf8"));
 const MPG = JSON.parse(fs.readFileSync("src/data/mpg.json", "utf8"));
 const BYID = JSON.parse(fs.readFileSync("src/data/mpg-by-id.json", "utf8"));
 
-const LUX = new Set(["Acura", "Audi", "BMW", "Cadillac", "Genesis", "Lexus", "Lincoln", "Mercedes-Benz"]);
+// Porsche, Land Rover, Alfa Romeo and Volvo: Jacob 2026-12-20, "I would like the luxury brands to include all of those".
+const LUX = new Set(["Acura", "Audi", "BMW", "Cadillac", "Genesis", "Lexus", "Lincoln", "Mercedes-Benz", "Porsche", "Land Rover", "Alfa Romeo", "Volvo"]);
 const by = Object.fromEntries(cat.map((m) => [m.key, m]));
 const from = {}, best = {}, kinds = {};
 for (const c of cfg) if (c.msrp > 0) from[c.key] = Math.min(from[c.key] ?? 1e9, c.msrp);
@@ -31,8 +32,10 @@ const pick = (fn) => cat.filter(fn).map((m) => m.key);
 const trims = (re, fn = () => true) => cat.filter(fn).flatMap((m) => m.trims.filter((t) => re.test(t.name)).map((t) => `${m.key}: ${t.name}`));
 const k = (s) => s.trim().split(/\s+/);
 
-const THREE_ROW = k(`chevrolet-traverse chevrolet-tahoe chevrolet-suburban chrysler-pacifica chrysler-voyager dodge-durango ford-expedition ford-explorer gmc-acadia gmc-yukon gmc-yukon-xl honda-odyssey honda-pilot hyundai-palisade hyundai-palisade-hybrid hyundai-santa-fe hyundai-santa-fe-hybrid hyundai-ioniq-9 kia-carnival-mpv kia-carnival-mpv-hybrid kia-ev9 kia-sorento kia-sorento-hybrid kia-sorento-plug-in-hybrid kia-telluride kia-telluride-hybrid mazda-cx-90 nissan-armada nissan-pathfinder subaru-ascent toyota-grand-highlander toyota-highlander toyota-sequoia toyota-sienna volkswagen-atlas buick-enclave`);
-const THREE_ROW_LUX = k(`acura-mdx audi-q7 audi-q9 bmw-x7 cadillac-escalade cadillac-escalade-esv cadillac-escalade-iq cadillac-escalade-iql cadillac-vistiq lexus-gx lexus-lx lexus-tx lexus-tz lincoln-aviator lincoln-navigator mercedes-benz-gls-suv jeep-grand-wagoneer`);
+// Mitsubishi Outlander and Outlander PHEV: Jacob 2026-12-20 ("maybe the Outlander has a 3-row"); both are sold with a third row.
+const THREE_ROW = k(`mitsubishi-outlander mitsubishi-outlander-phev chevrolet-traverse chevrolet-tahoe chevrolet-suburban chrysler-pacifica chrysler-voyager dodge-durango ford-expedition ford-explorer gmc-acadia gmc-yukon gmc-yukon-xl honda-odyssey honda-pilot hyundai-palisade hyundai-palisade-hybrid hyundai-santa-fe hyundai-santa-fe-hybrid hyundai-ioniq-9 kia-carnival-mpv kia-carnival-mpv-hybrid kia-ev9 kia-sorento kia-sorento-hybrid kia-sorento-plug-in-hybrid kia-telluride kia-telluride-hybrid mazda-cx-90 nissan-armada nissan-pathfinder subaru-ascent toyota-grand-highlander toyota-highlander toyota-sequoia toyota-sienna volkswagen-atlas buick-enclave`);
+// Discovery and Defender 130: Jacob 2026-12-20 ("Yes to the Discovery and the Defender"); Volvo XC90 and EX90 are three-row too.
+const THREE_ROW_LUX = k(`land-rover-discovery land-rover-defender-130 volvo-xc90 volvo-ex90 acura-mdx audi-q7 audi-q9 bmw-x7 cadillac-escalade cadillac-escalade-esv cadillac-escalade-iq cadillac-escalade-iql cadillac-vistiq lexus-gx lexus-lx lexus-tx lexus-tz lincoln-aviator lincoln-navigator mercedes-benz-gls-suv jeep-grand-wagoneer`);
 
 const C = [];
 const add = (group, name, line, how, rule, inn, maybe = [], ask = "") => C.push({ group, name, line, how, rule, in: inn, maybe, ask, approved: C.length < 12 });
@@ -152,15 +155,19 @@ add("Unconventional", "Anything but an SUV", "There are other shapes.", "rule", 
 add("Unconventional", "The Dream Garage", "Looking is free.", "rule", "At least one version at $100,000 or more.", pick((m) => (m.msrpTo ?? 0) >= 100000 || from[m.key] >= 100000), [], "Models that only reach $100,000 on the top trim (F-150, Escalade) are in. Or should it be starting price only?");
 // ---- Four of mine, all by rule ----
 add("Everyday", "Best of Both", "Electric for the errands, gas for the road trip.", "rule", "Every plug-in hybrid we list.",
-  [...new Set([...pick((m) => kinds[m.key]?.has("plugIn")), ...pick((m) => /plug-in/.test(m.key))])], k("mazda-cx-90 mazda-cx-70 jeep-wrangler jeep-grand-cherokee bmw-5-series bmw-x5 lexus-nx lexus-rx lexus-tx"), "The maybes are models I believe have a plug-in version that our EPA data does not tag yet. I can check each.");
+  [...new Set([...pick((m) => kinds[m.key]?.has("plugIn")), ...pick((m) => /plug-in/.test(m.key)),
+    // Plug-ins by their own trim name or engine note: Porsche E-Hybrid, Volvo T8, Range Rover PHEVs (Jacob, 2026-12-20).
+    ...pick((m) => m.trims.some((t) => /plug-in|phev|e-hybrid|^T8\b/i.test(t.name)) || cfg.some((c) => c.key === m.key && /plug-in hybrid/i.test(c.note ?? "")))])], k("mazda-cx-90 mazda-cx-70 jeep-wrangler jeep-grand-cherokee bmw-5-series bmw-x5 lexus-nx lexus-rx lexus-tx"), "The maybes are models I believe have a plug-in version that our EPA data does not tag yet. I can check each.");
 add("Budget", "Plugged In, Not Priced Out", "Electric without the luxury bill.", "rule", "Electric, with at least one version under $40,000.", pick((m) => m.fuel === "Electric" && priced(m) && from[m.key] < 40000), pick((m) => m.fuel === "Electric" && priced(m) && from[m.key] >= 40000 && from[m.key] < 45000), "Cut-off at $40,000 or $45,000?");
 add("Everyday", "Snow Day", "All-wheel drive, no SUV required.", "rule", "A car, not an SUV, with all-wheel drive available, starting under $60,000.",
   [...new Set([...pick((m) => isCar(m) && m.type !== "Convertible" && awd(m) && priced(m) && from[m.key] < 60000), ...k("subaru-impreza subaru-wrx mazda-mazda3")])], [], "");
 add("Everyday", "Big, Not Thirsty", "Room for everyone, without the fuel bill.", "rule", "A hybrid that is a truck, a minivan or a three-row SUV.",
-  [...new Set([...k("ford-maverick toyota-tundra-i-force-max toyota-tacoma-i-force-max toyota-sienna kia-carnival-mpv-hybrid toyota-grand-highlander toyota-highlander hyundai-palisade-hybrid kia-telluride-hybrid kia-sorento-hybrid kia-sorento-plug-in-hybrid hyundai-santa-fe-hybrid toyota-sequoia")])],
+  [...new Set([...k("mitsubishi-outlander-phev volvo-xc90 ford-maverick toyota-tundra-i-force-max toyota-tacoma-i-force-max toyota-sienna kia-carnival-mpv-hybrid toyota-grand-highlander toyota-highlander hyundai-palisade-hybrid kia-telluride-hybrid kia-sorento-hybrid kia-sorento-plug-in-hybrid hyundai-santa-fe-hybrid toyota-sequoia")])],
   k("ford-f-150 mazda-cx-90 chrysler-pacifica lexus-tx toyota-tundra toyota-land-cruiser"), "The maybes have a hybrid version I need to confirm in our data.");
 
 // ---- Jacob's calls, 2026-12-16: for these, every maybe goes in ----
+// The Range Rover's seven-seat versions (long wheelbase, "Seven Seats" in the trim name): Jacob 2026-12-20, "some of the Range Rovers might have it too".
+C.find((x) => x.name === "Growing Together").maybe.push(...trims(/Seven Seats/i, (m) => m.key === "land-rover-range-rover"));
 for (const name of ["The First Set of Keys", "Growing Together", "City Limits"]) { const c = C.find((x) => x.name === name); c.in.push(...c.maybe); c.maybe = []; c.ask = ""; }
 // Jacob, later the same day: "approve all the maybes pretty much i dont see a reason not to". Every maybe goes in,
 // except where the maybe is a fact we have not confirmed (a manual gearbox, a plug-in or hybrid version): those

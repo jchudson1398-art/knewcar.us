@@ -24,11 +24,11 @@ Life stage · By rule · 51 in
 
 ### 3. Growing Together
 *More room for what matters.*  
-Life stage · Picked · 59 in
+Life stage · Picked · 69 in
 
 **Decided by Jacob.** **How:** Three-row SUVs and minivans from mainstream brands. Seat count is not in our data yet, so I picked these by model and each one needs a check before it is public.
 
-**In:** Chevrolet Traverse · Chevrolet Tahoe · Chevrolet Suburban · Chrysler Pacifica · Chrysler Voyager · Dodge Durango · Ford Expedition · Ford Explorer · GMC Acadia · GMC Yukon · GMC Yukon XL · Honda Odyssey · Honda Pilot · Hyundai PALISADE · Hyundai PALISADE Hybrid · Hyundai SANTA FE · Hyundai SANTA FE Hybrid · Hyundai IONIQ 9 · Kia Carnival MPV · Kia Carnival MPV Hybrid · Kia EV9 · Kia Sorento · Kia Sorento Hybrid · Kia Sorento Plug-in Hybrid · Kia Telluride · Kia Telluride Hybrid · Mazda CX-90 · Nissan Armada · Nissan Pathfinder · Subaru Ascent · Toyota Grand Highlander · Toyota Highlander · Toyota Sequoia · Toyota Sienna · Volkswagen Atlas · Buick Enclave · Acura MDX · Audi Q7 · Audi Q9 · BMW X7 · Cadillac ESCALADE · Cadillac ESCALADE ESV · Cadillac ESCALADE IQ · Cadillac ESCALADE IQL · Cadillac VISTIQ · Lexus GX · Lexus LX · Lexus TX · Lexus TZ · Lincoln Aviator · Lincoln Navigator · Mercedes-Benz GLS SUV · Jeep Grand Wagoneer · Jeep Grand Cherokee · Toyota 4Runner · Mercedes-Benz GLB SUV · Mercedes-Benz GLE SUV · Genesis GV80 · Volkswagen Tiguan
+**In:** Mitsubishi Outlander · Mitsubishi Outlander PHEV · Chevrolet Traverse · Chevrolet Tahoe · Chevrolet Suburban · Chrysler Pacifica · Chrysler Voyager · Dodge Durango · Ford Expedition · Ford Explorer · GMC Acadia · GMC Yukon · GMC Yukon XL · Honda Odyssey · Honda Pilot · Hyundai PALISADE · Hyundai PALISADE Hybrid · Hyundai SANTA FE · Hyundai SANTA FE Hybrid · Hyundai IONIQ 9 · Kia Carnival MPV · Kia Carnival MPV Hybrid · Kia EV9 · Kia Sorento · Kia Sorento Hybrid · Kia Sorento Plug-in Hybrid · Kia Telluride · Kia Telluride Hybrid · Mazda CX-90 · Nissan Armada · Nissan Pathfinder · Subaru Ascent · Toyota Grand Highlander · Toyota Highlander · Toyota Sequoia · Toyota Sienna · Volkswagen Atlas · Buick Enclave · Land Rover Discovery · Land Rover Defender 130 · Volvo XC90 · Volvo EX90 · Acura MDX · Audi Q7 · Audi Q9 · BMW X7 · Cadillac ESCALADE · Cadillac ESCALADE ESV · Cadillac ESCALADE IQ · Cadillac ESCALADE IQL · Cadillac VISTIQ · Lexus GX · Lexus LX · Lexus TX · Lexus TZ · Lincoln Aviator · Lincoln Navigator · Mercedes-Benz GLS SUV · Jeep Grand Wagoneer · Jeep Grand Cherokee · Toyota 4Runner · Mercedes-Benz GLB SUV · Mercedes-Benz GLE SUV · Genesis GV80 · Volkswagen Tiguan · Land Rover Range Rover (Autobiography LWB Seven Seats, Base LWB Seven Seats, SE LWB Seven Seats, Westminster Edition LWB Seven Seats)
 
 ### 4. City Limits
 *Fits the spot everyone else drove past.*  
@@ -80,11 +80,11 @@ Budget · By rule · 16 in
 
 ### 10. Luxury Without the Label
 *The top trim of a brand you already trust.*  
-Budget · By rule · 212 in
+Budget · By rule · 211 in
 
 **Decided by Jacob.** **How:** The top trim names from mainstream brands: Calligraphy, Signature, Platinum, SX Prestige, Avenir, Denali, High Country, King Ranch, Summit, Tungsten, Capstone, Pinnacle, Elite.
 
-**In:** Buick Enclave (Avenir, Sport Touring) · Buick Encore GX (Avenir, Sport Touring) · Buick Encore GX Limited (Avenir, Sport Touring) · Buick Envision (Avenir, Sport Touring) · Buick Envista (Avenir, Sport Touring) · Chevrolet Silverado 1500 (High Country) · Chevrolet Silverado 2500 HD (High Country) · Chevrolet Silverado 3500 HD (High Country) · Chevrolet Suburban (High Country, Premier) · Chevrolet Tahoe (High Country, Premier) · Chevrolet Traverse (High Country) · Chrysler Pacifica (Pinnacle, Limited) · Ford Expedition (King Ranch, Platinum) · Ford Explorer (Platinum) · Ford F-150 (King Ranch, Platinum, Lariat) · Ford Super Duty (F-250 King Ranch, F-250 Platinum, F-350 King Ranch, F-350 Platinum, F-450 King Ranch, F-450 Platinum, F-250 Lariat, F-350 Lariat, F-450 Lariat) · GMC Acadia (Denali, Denali Ultimate) · GMC Canyon (Denali) · GMC Sierra 1500 (Denali, Denali Ultimate) · GMC Sierra 2500 HD (Denali, Denali Ultimate) · GMC Sierra 3500 HD (Denali, Denali Ultimate) · GMC Sierra EV (Denali Extended Range, Denali Max Range) · GMC Terrain (Denali) · GMC Yukon (Denali, Denali Ultimate) · GMC Yukon XL (Denali, Denali Ultimate) · Honda Odyssey (Elite, Touring) · Honda Passport (TrailSport Elite, TrailSport Elite Blackout) · Honda Pilot (Elite, Touring, Touring Blackout) · Honda Prologue (Elite, Touring) · Hyundai IONIQ 9 (Calligraphy, Calligraphy Design, Limited) · Hyundai PALISADE (Calligraphy, Limited) · Hyundai PALISADE Hybrid (Calligraphy, Calligraphy Black Ink, Limited) · Hyundai SANTA FE (Calligraphy, Limited) · Hyundai SANTA FE Hybrid (Calligraphy, Limited) · Jeep Grand Cherokee (L Summit 4x4, Summit 4x4, L Limited 4x2, L Limited 4x4, L Limited Reserve 4x4, Limited 4x2, Limited 4x4, Limited Reserve 4x4) · Jeep Grand Wagoneer (Long Wheelbase Summit 4x4, Long Wheelbase Summit Obsidian 4x4, Long Wheelbase Summit Reserve 4x4, Summit 4x4, Summit Obsidian 4x4, Summit Reserve 4x4, Limited 4x4, Limited Altitude 4x4, Long Wheelbase Limited 4x4, Long Wheelbase Limited Altitude 4x4) · Kia Carnival MPV (SX Prestige) · Kia Carnival MPV Hybrid (SX Prestige) · Kia Sorento (X-Line SX Prestige AWD, X-Pro SX Prestige AWD) · Kia Sorento Hybrid (X-Line SX Prestige AWD) · Kia Sorento Plug-in Hybrid (X-Line SX Prestige AWD) · Kia Sportage (SX Prestige, X-Pro Prestige) · Kia Sportage Hybrid (SX Prestige) · Kia Sportage Plug-in Hybrid (X-Line Prestige) · Kia Telluride (SX Prestige, X-Line SX Prestige, X-Pro SX Prestige) · Kia Telluride Hybrid (SX Prestige, X-Line SX Prestige) · Nissan Armada (Platinum Intelligent 4WD, Platinum Reserve Intelligent 4WD) · Nissan Murano (Platinum Intelligent AWD) · Nissan LEAF (Platinum+ 75 kWh lithium-ion battery) · Nissan Pathfinder (Platinum 2WD, Platinum 4WD) · Nissan Rogue (Platinum Intelligent AWD) · Nissan Rogue Hybrid (Platinum Dual Motor AWD) · Nissan Rogue Plug-in Hybrid (Platinum Intelligent AWD) · Ram 1500 (Tungsten, Laramie, Limited) · Toyota 4Runner (Platinum, Limited, Limited i-FORCE MAX) · Toyota Grand Highlander (Hybrid MAX Platinum, Platinum, Hybrid Limited, Hybrid MAX Limited, Limited) · Toyota Highlander (Hybrid Platinum, Platinum, Hybrid Limited, Limited) · Toyota Sequoia (Capstone, Platinum, Limited) · Toyota Sienna (Platinum, Limited) · Toyota Crown (Platinum, Limited) · Toyota Tundra (Capstone, Platinum, Platinum i-FORCE MAX, Limited, Limited i-FORCE MAX) · Toyota Tundra i-FORCE MAX (Capstone, Platinum i-FORCE MAX, Limited i-FORCE MAX) · Ford Maverick (Lariat) · Ford Ranger (Lariat) · Honda Accord (Touring Hybrid) · Honda CR-V (Sport Touring Hybrid) · Honda Civic (Sport Touring Hybrid) · Hyundai ELANTRA (Limited) · Hyundai ELANTRA Hybrid (Limited) · Hyundai IONIQ 5 (Limited) · Hyundai KONA (Limited) · Hyundai SONATA (Limited Hybrid) · Hyundai TUCSON (Limited) · Hyundai TUCSON Hybrid (Limited) · Hyundai TUCSON Plug-in Hybrid (Limited) · Jeep Cherokee (Limited 4x4, Limited Altitude 4x4) · Jeep Compass (Limited 4x4, Limited Altitude 4x4) · Kia Niro (SX Touring) · Mazda CX-30 (2.5 Turbo Premium Plus) · Mazda CX-5 (2.5 S Premium Plus) · Mazda CX-50 (2.5 Turbo Premium Plus, Hybrid Premium Plus) · Mazda CX-70 (3.3 Turbo Premium Plus, 3.3 Turbo S Premium Plus) · Mazda CX-90 (3.3 Turbo Premium Plus, 3.3 Turbo S Premium Plus) · Mazda MX-5 Miata (Grand Touring) · Mazda Mazda3 (2.5 S Premium Plus, 2.5 Turbo Premium Plus) · Porsche 911 (911 GT3 with Touring Package) · Ram 2500 (Laramie, Limited) · Ram 3500 (Laramie, Limited) · Subaru Ascent (Limited 7-Passenger, Limited 8-Passenger, Limited Bronze Edition 7-Passenger, Onyx Edition Touring 7-Passenger, Touring 7-Passenger) · Subaru BRZ (Limited) · Subaru Crosstrek (Limited, Limited Hybrid) · Subaru Forester (Limited, Limited Hybrid, Touring Hybrid) · Subaru Outback (Limited, Limited XT, Touring, Touring XT) · Subaru Solterra (Limited, Limited XT, Touring XT) · Subaru Trailseeker (Limited, Touring, Touring Leather) · Subaru WRX (Limited) · Toyota GR Corolla (GR Corolla Premium Plus) · Toyota Prius (Limited, Limited AWD) · Toyota RAV4 (Limited) · Toyota Tacoma (Limited, Limited i-FORCE MAX) · Toyota Crown Signia (Limited) · Toyota bZ (Limited)
+**In:** Buick Enclave (Avenir, Sport Touring) · Buick Encore GX (Avenir, Sport Touring) · Buick Encore GX Limited (Avenir, Sport Touring) · Buick Envision (Avenir, Sport Touring) · Buick Envista (Avenir, Sport Touring) · Chevrolet Silverado 1500 (High Country) · Chevrolet Silverado 2500 HD (High Country) · Chevrolet Silverado 3500 HD (High Country) · Chevrolet Suburban (High Country, Premier) · Chevrolet Tahoe (High Country, Premier) · Chevrolet Traverse (High Country) · Chrysler Pacifica (Pinnacle, Limited) · Ford Expedition (King Ranch, Platinum) · Ford Explorer (Platinum) · Ford F-150 (King Ranch, Platinum, Lariat) · Ford Super Duty (F-250 King Ranch, F-250 Platinum, F-350 King Ranch, F-350 Platinum, F-450 King Ranch, F-450 Platinum, F-250 Lariat, F-350 Lariat, F-450 Lariat) · GMC Acadia (Denali, Denali Ultimate) · GMC Canyon (Denali) · GMC Sierra 1500 (Denali, Denali Ultimate) · GMC Sierra 2500 HD (Denali, Denali Ultimate) · GMC Sierra 3500 HD (Denali, Denali Ultimate) · GMC Sierra EV (Denali Extended Range, Denali Max Range) · GMC Terrain (Denali) · GMC Yukon (Denali, Denali Ultimate) · GMC Yukon XL (Denali, Denali Ultimate) · Honda Odyssey (Elite, Touring) · Honda Passport (TrailSport Elite, TrailSport Elite Blackout) · Honda Pilot (Elite, Touring, Touring Blackout) · Honda Prologue (Elite, Touring) · Hyundai IONIQ 9 (Calligraphy, Calligraphy Design, Limited) · Hyundai PALISADE (Calligraphy, Limited) · Hyundai PALISADE Hybrid (Calligraphy, Calligraphy Black Ink, Limited) · Hyundai SANTA FE (Calligraphy, Limited) · Hyundai SANTA FE Hybrid (Calligraphy, Limited) · Jeep Grand Cherokee (L Summit 4x4, Summit 4x4, L Limited 4x2, L Limited 4x4, L Limited Reserve 4x4, Limited 4x2, Limited 4x4, Limited Reserve 4x4) · Jeep Grand Wagoneer (Long Wheelbase Summit 4x4, Long Wheelbase Summit Obsidian 4x4, Long Wheelbase Summit Reserve 4x4, Summit 4x4, Summit Obsidian 4x4, Summit Reserve 4x4, Limited 4x4, Limited Altitude 4x4, Long Wheelbase Limited 4x4, Long Wheelbase Limited Altitude 4x4) · Kia Carnival MPV (SX Prestige) · Kia Carnival MPV Hybrid (SX Prestige) · Kia Sorento (X-Line SX Prestige AWD, X-Pro SX Prestige AWD) · Kia Sorento Hybrid (X-Line SX Prestige AWD) · Kia Sorento Plug-in Hybrid (X-Line SX Prestige AWD) · Kia Sportage (SX Prestige, X-Pro Prestige) · Kia Sportage Hybrid (SX Prestige) · Kia Sportage Plug-in Hybrid (X-Line Prestige) · Kia Telluride (SX Prestige, X-Line SX Prestige, X-Pro SX Prestige) · Kia Telluride Hybrid (SX Prestige, X-Line SX Prestige) · Nissan Armada (Platinum Intelligent 4WD, Platinum Reserve Intelligent 4WD) · Nissan Murano (Platinum Intelligent AWD) · Nissan LEAF (Platinum+ 75 kWh lithium-ion battery) · Nissan Pathfinder (Platinum 2WD, Platinum 4WD) · Nissan Rogue (Platinum Intelligent AWD) · Nissan Rogue Hybrid (Platinum Dual Motor AWD) · Nissan Rogue Plug-in Hybrid (Platinum Intelligent AWD) · Ram 1500 (Tungsten, Laramie, Limited) · Toyota 4Runner (Platinum, Limited, Limited i-FORCE MAX) · Toyota Grand Highlander (Hybrid MAX Platinum, Platinum, Hybrid Limited, Hybrid MAX Limited, Limited) · Toyota Highlander (Hybrid Platinum, Platinum, Hybrid Limited, Limited) · Toyota Sequoia (Capstone, Platinum, Limited) · Toyota Sienna (Platinum, Limited) · Toyota Crown (Platinum, Limited) · Toyota Tundra (Capstone, Platinum, Platinum i-FORCE MAX, Limited, Limited i-FORCE MAX) · Toyota Tundra i-FORCE MAX (Capstone, Platinum i-FORCE MAX, Limited i-FORCE MAX) · Ford Maverick (Lariat) · Ford Ranger (Lariat) · Honda Accord (Touring Hybrid) · Honda CR-V (Sport Touring Hybrid) · Honda Civic (Sport Touring Hybrid) · Hyundai ELANTRA (Limited) · Hyundai ELANTRA Hybrid (Limited) · Hyundai IONIQ 5 (Limited) · Hyundai KONA (Limited) · Hyundai SONATA (Limited Hybrid) · Hyundai TUCSON (Limited) · Hyundai TUCSON Hybrid (Limited) · Hyundai TUCSON Plug-in Hybrid (Limited) · Jeep Cherokee (Limited 4x4, Limited Altitude 4x4) · Jeep Compass (Limited 4x4, Limited Altitude 4x4) · Kia Niro (SX Touring) · Mazda CX-30 (2.5 Turbo Premium Plus) · Mazda CX-5 (2.5 S Premium Plus) · Mazda CX-50 (2.5 Turbo Premium Plus, Hybrid Premium Plus) · Mazda CX-70 (3.3 Turbo Premium Plus, 3.3 Turbo S Premium Plus) · Mazda CX-90 (3.3 Turbo Premium Plus, 3.3 Turbo S Premium Plus) · Mazda MX-5 Miata (Grand Touring) · Mazda Mazda3 (2.5 S Premium Plus, 2.5 Turbo Premium Plus) · Ram 2500 (Laramie, Limited) · Ram 3500 (Laramie, Limited) · Subaru Ascent (Limited 7-Passenger, Limited 8-Passenger, Limited Bronze Edition 7-Passenger, Onyx Edition Touring 7-Passenger, Touring 7-Passenger) · Subaru BRZ (Limited) · Subaru Crosstrek (Limited, Limited Hybrid) · Subaru Forester (Limited, Limited Hybrid, Touring Hybrid) · Subaru Outback (Limited, Limited XT, Touring, Touring XT) · Subaru Solterra (Limited, Limited XT, Touring XT) · Subaru Trailseeker (Limited, Touring, Touring Leather) · Subaru WRX (Limited) · Toyota GR Corolla (GR Corolla Premium Plus) · Toyota Prius (Limited, Limited AWD) · Toyota RAV4 (Limited) · Toyota Tacoma (Limited, Limited i-FORCE MAX) · Toyota Crown Signia (Limited) · Toyota bZ (Limited)
 
 ### 11. Save the Manuals
 *Three pedals, still on sale.*  
@@ -126,11 +126,11 @@ Life stage · Picked · 45 in
 
 ### 15. The Career Upgrade
 *The first car you bought because you wanted it.*  
-Life stage · By rule · 28 in
+Life stage · By rule · 36 in
 
 **Decided by Jacob.** **How:** A luxury brand, or a Tesla, starting under $50,000, and a car rather than an SUV.
 
-**In:** Acura Integra · Audi A3 · BMW 2 Series · BMW 3 Series · Cadillac CT5 · Genesis G70 · Lexus ES · Lexus IS · Mercedes-Benz C-Class Sedan · Mercedes-Benz CLA Coupe · Mercedes-Benz CLA Sedan · Tesla Model 3 · Acura ADX · Acura RDX · Audi Q3 · BMW X1 · BMW X2 · Cadillac OPTIQ · Cadillac XT5 · Genesis GV60 · Genesis GV70 · Lexus NX · Lexus RZ · Lexus UX · Lincoln Corsair · Mercedes-Benz GLA SUV · Mercedes-Benz GLB SUV · Mercedes-Benz GLC SUV
+**In:** Acura Integra · Alfa Romeo Giulia · Audi A3 · BMW 2 Series · BMW 3 Series · Cadillac CT5 · Genesis G70 · Lexus ES · Lexus IS · Mercedes-Benz C-Class Sedan · Mercedes-Benz CLA Coupe · Mercedes-Benz CLA Sedan · Tesla Model 3 · Acura ADX · Acura RDX · Alfa Romeo Stelvio · Alfa Romeo Tonale · Audi Q3 · BMW X1 · BMW X2 · Cadillac OPTIQ · Cadillac XT5 · Genesis GV60 · Genesis GV70 · Land Rover Discovery Sport · Land Rover Range Rover Evoque · Lexus NX · Lexus RZ · Lexus UX · Lincoln Corsair · Mercedes-Benz GLA SUV · Mercedes-Benz GLB SUV · Mercedes-Benz GLC SUV · Volvo EX30 · Volvo XC40 · Volvo XC60
 
 ### 16. Four-Legged Passengers
 *Low floor, big hatch, wipe-clean everything.*  
@@ -142,11 +142,11 @@ Everyday · Picked · 24 in
 
 ### 17. The Weekend Shuttle
 *Practice, carpool, snacks, repeat.*  
-Everyday · By rule · 36 in
+Everyday · By rule · 38 in
 
 **Decided by Jacob.** **How:** Every minivan, plus the mainstream three-row SUVs that start under $45,000.
 
-**In:** Chrysler Pacifica · Chrysler Voyager · Honda Odyssey · Kia Carnival MPV · Kia Carnival MPV Hybrid · Toyota Sienna · Chevrolet Traverse · Dodge Durango · Ford Explorer · GMC Acadia · Honda Pilot · Hyundai PALISADE · Hyundai PALISADE Hybrid · Hyundai SANTA FE · Hyundai SANTA FE Hybrid · Kia Sorento · Kia Sorento Hybrid · Kia Telluride · Mazda CX-90 · Nissan Pathfinder · Subaru Ascent · Toyota Grand Highlander · Volkswagen Atlas · Chevrolet Tahoe · Chevrolet Suburban · Ford Expedition · GMC Yukon · GMC Yukon XL · Hyundai IONIQ 9 · Kia EV9 · Kia Sorento Plug-in Hybrid · Kia Telluride Hybrid · Nissan Armada · Toyota Highlander · Toyota Sequoia · Buick Enclave
+**In:** Chrysler Pacifica · Chrysler Voyager · Honda Odyssey · Kia Carnival MPV · Kia Carnival MPV Hybrid · Toyota Sienna · Mitsubishi Outlander · Mitsubishi Outlander PHEV · Chevrolet Traverse · Dodge Durango · Ford Explorer · GMC Acadia · Honda Pilot · Hyundai PALISADE · Hyundai PALISADE Hybrid · Hyundai SANTA FE · Hyundai SANTA FE Hybrid · Kia Sorento · Kia Sorento Hybrid · Kia Telluride · Mazda CX-90 · Nissan Pathfinder · Subaru Ascent · Toyota Grand Highlander · Volkswagen Atlas · Chevrolet Tahoe · Chevrolet Suburban · Ford Expedition · GMC Yukon · GMC Yukon XL · Hyundai IONIQ 9 · Kia EV9 · Kia Sorento Plug-in Hybrid · Kia Telluride Hybrid · Nissan Armada · Toyota Highlander · Toyota Sequoia · Buick Enclave
 
 ### 18. Built for Getting Things Done
 *For the people who get the call when someone is moving.*  
@@ -214,11 +214,11 @@ Budget · Needs your call · 25 in
 
 ### 26. More Car for Your Money
 *Size up without paying up.*  
-Budget · By rule · 28 in
+Budget · By rule · 29 in
 
 **Decided by Jacob.** **How:** Three rows or a truck bed, starting under $40,000.
 
-**In:** Dodge Durango · Ford Explorer · Hyundai PALISADE · Hyundai SANTA FE · Hyundai SANTA FE Hybrid · Kia Carnival MPV · Kia Sorento · Kia Sorento Hybrid · Kia Telluride · Mazda CX-90 · Nissan Pathfinder · Volkswagen Atlas · Chevrolet Colorado · Chevrolet Silverado 1500 · Ford F-150 · Ford Maverick · Ford Ranger · GMC Canyon · Jeep Gladiator · Nissan Frontier · Toyota Tacoma · Kia K5 · Hyundai SONATA · Nissan Altima · Toyota Camry · Honda Accord · Chevrolet Equinox · Volkswagen Tiguan
+**In:** Mitsubishi Outlander · Dodge Durango · Ford Explorer · Hyundai PALISADE · Hyundai SANTA FE · Hyundai SANTA FE Hybrid · Kia Carnival MPV · Kia Sorento · Kia Sorento Hybrid · Kia Telluride · Mazda CX-90 · Nissan Pathfinder · Volkswagen Atlas · Chevrolet Colorado · Chevrolet Silverado 1500 · Ford F-150 · Ford Maverick · Ford Ranger · GMC Canyon · Jeep Gladiator · Nissan Frontier · Toyota Tacoma · Kia K5 · Hyundai SONATA · Nissan Altima · Toyota Camry · Honda Accord · Chevrolet Equinox · Volkswagen Tiguan
 
 ### 27. Looks More Expensive
 *Nobody will guess the price.*  
@@ -246,11 +246,11 @@ Budget · By rule · 35 in
 
 ### 30. Entry-Level Luxury
 *The way in.*  
-Budget · By rule · 16 in
+Budget · By rule · 20 in
 
 **Decided by Jacob.** **How:** A luxury brand with at least one version under $45,000.
 
-**In:** Acura ADX · Acura Integra · Audi A3 · Audi Q3 · BMW 2 Series · BMW X1 · BMW X2 · Cadillac XT5 · Genesis G70 · Lexus UX · Mercedes-Benz CLA Coupe · Mercedes-Benz CLA Sedan · Mercedes-Benz GLA SUV · Mercedes-Benz GLB SUV · Tesla Model 3 · Tesla Model Y
+**In:** Acura ADX · Acura Integra · Alfa Romeo Giulia · Alfa Romeo Tonale · Audi A3 · Audi Q3 · BMW 2 Series · BMW X1 · BMW X2 · Cadillac XT5 · Genesis G70 · Lexus UX · Mercedes-Benz CLA Coupe · Mercedes-Benz CLA Sedan · Mercedes-Benz GLA SUV · Mercedes-Benz GLB SUV · Volvo EX30 · Volvo XC40 · Tesla Model 3 · Tesla Model Y
 
 ### 31. Small Budget, Big Adventures
 *Trailhead money, not trail-rig money.*  
@@ -310,13 +310,13 @@ Unconventional · By rule · 51 in
 
 ### 38. Best of Both
 *Electric for the errands, gas for the road trip.*  
-Everyday · By rule · 12 in, 7 to check
+Everyday · By rule · 19 in, 6 to check
 
 **Decided by Jacob.** **How:** Every plug-in hybrid we list.
 
-**In:** BMW 5 Series · BMW 7 Series · BMW M5 · BMW X5 · BMW XM · Hyundai TUCSON Plug-in Hybrid · Kia Sorento Plug-in Hybrid · Kia Sportage Plug-in Hybrid · Mitsubishi Outlander PHEV · Nissan Rogue Plug-in Hybrid · Toyota Prius Plug-in Hybrid · Toyota RAV4 Plug-in Hybrid
+**In:** BMW 5 Series · BMW 7 Series · BMW M5 · BMW X5 · BMW XM · Hyundai TUCSON Plug-in Hybrid · Kia Sorento Plug-in Hybrid · Kia Sportage Plug-in Hybrid · Mitsubishi Outlander PHEV · Nissan Rogue Plug-in Hybrid · Toyota Prius Plug-in Hybrid · Toyota RAV4 Plug-in Hybrid · Land Rover Range Rover · Land Rover Range Rover Sport · Mazda CX-70 · Porsche Cayenne · Porsche Panamera · Volvo XC60 · Volvo XC90
 
-**To check:** Mazda CX-90 · Mazda CX-70 · Jeep Wrangler · Jeep Grand Cherokee · Lexus NX · Lexus RX · Lexus TX
+**To check:** Mazda CX-90 · Jeep Wrangler · Jeep Grand Cherokee · Lexus NX · Lexus RX · Lexus TX
 
 **Note:** These stay out until I have checked each one. We do not publish a fact we have not confirmed.
 
@@ -338,11 +338,11 @@ Everyday · By rule · 23 in
 
 ### 41. Big, Not Thirsty
 *Room for everyone, without the fuel bill.*  
-Everyday · By rule · 18 in, 1 to check
+Everyday · By rule · 20 in, 1 to check
 
 **Decided by Jacob.** **How:** A hybrid that is a truck, a minivan or a three-row SUV.
 
-**In:** Ford Maverick · Toyota Tundra i-FORCE MAX · Toyota Tacoma i-Force MAX · Toyota Sienna · Kia Carnival MPV Hybrid · Toyota Grand Highlander · Toyota Highlander · Hyundai PALISADE Hybrid · Kia Telluride Hybrid · Kia Sorento Hybrid · Kia Sorento Plug-in Hybrid · Hyundai SANTA FE Hybrid · Toyota Sequoia · Ford F-150 · Mazda CX-90 · Lexus TX · Toyota Tundra · Toyota Land Cruiser
+**In:** Mitsubishi Outlander PHEV · Volvo XC90 · Ford Maverick · Toyota Tundra i-FORCE MAX · Toyota Tacoma i-Force MAX · Toyota Sienna · Kia Carnival MPV Hybrid · Toyota Grand Highlander · Toyota Highlander · Hyundai PALISADE Hybrid · Kia Telluride Hybrid · Kia Sorento Hybrid · Kia Sorento Plug-in Hybrid · Hyundai SANTA FE Hybrid · Toyota Sequoia · Ford F-150 · Mazda CX-90 · Lexus TX · Toyota Tundra · Toyota Land Cruiser
 
 **To check:** Chrysler Pacifica
 
