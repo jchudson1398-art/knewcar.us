@@ -53,7 +53,9 @@ BASE = {"mazda-mazda3": "3", "mazda-mx-5-miata": "MX-5", "toyota-gr86": "GR 86",
         "mercedes-benz-gls-suv": "GLS-Class", "mercedes-benz-mercedes-maybach-gls-suv": "GLS-Class",
         "mercedes-benz-mercedes-amg-gt": "AMG GT", "mercedes-benz-mercedes-amg-gt-electric-4-door-coupe": "AMG GT",
         "mercedes-benz-mercedes-amg-sl-roadster": "SL-Class", "mercedes-benz-mercedes-maybach-sl-roadster": "SL-Class",
-        "mercedes-benz-s-class-sedan": "S-Class", "mercedes-benz-mercedes-maybach-s-class-sedan": "S-Class"}
+        "mercedes-benz-s-class-sedan": "S-Class", "mercedes-benz-mercedes-maybach-s-class-sedan": "S-Class",
+        # Mitsubishi (2026-12-20): the EPA files the Outlander Sport and the Outlander PHEV under "Outlander".
+        "mitsubishi-outlander-sport": "Outlander", "mitsubishi-outlander-phev": "Outlander"}
 # Not matched on purpose, because the EPA's names do not tell these apart from a sister model (no rating is shown):
 # Mercedes-Benz CLA Coupe and CLA Sedan, Mercedes-AMG GT 4-door Coupe, Buick Encore GX Limited, Cadillac Escalade ESV,
 # Genesis GV80 Coupe.
@@ -73,8 +75,9 @@ ONLY = {"chevrolet-corvette-stingray": r"^Corvette$", "chevrolet-corvette-grand-
         "mercedes-benz-gle-coupe": r"(?i)coupe", "mercedes-benz-mercedes-maybach-gls-suv": r"Maybach",
         "mercedes-benz-mercedes-amg-gt": r"\(coupe\)", "mercedes-benz-mercedes-amg-gt-electric-4-door-coupe": r"4dr Coupe",
         "mercedes-benz-mercedes-amg-sl-roadster": r"^AMG SL", "mercedes-benz-mercedes-maybach-sl-roadster": r"Maybach",
-        "mercedes-benz-mercedes-maybach-s-class-sedan": r"Maybach"}
-NOT = {"volkswagen-atlas": r"Cross Sport", "kia-k4": r"Hatchback", "hyundai-ioniq-5": r"\bN$|Robo taxi",
+        "mercedes-benz-mercedes-maybach-s-class-sedan": r"Maybach",
+        "mitsubishi-outlander-sport": r"^Outlander Sport", "mitsubishi-outlander-phev": r"PHEV"}
+NOT = {"mitsubishi-outlander": r"Sport|PHEV", "volkswagen-atlas": r"Cross Sport", "kia-k4": r"Hatchback", "hyundai-ioniq-5": r"\bN$|Robo taxi",
        "toyota-corolla": r"Hatchback|^GR ", "toyota-bz": r"Woodland", "chevrolet-silverado-1500": r"Cab Chassis",
        "hyundai-elantra": r"^Elantra N$", "ford-f-150": r"RAPTOR R", "ford-mustang": r"GTD",
        "gmc-yukon": r"XL", "gmc-sierra-1500": r"Cab Chassis|Municipal", "bmw-x6": r"^X6 M Comp", "cadillac-ct5": r" V\b",
@@ -83,7 +86,7 @@ NOT = {"volkswagen-atlas": r"Cross Sport", "kia-k4": r"Hatchback", "hyundai-ioni
        "mercedes-benz-eqs-sedan": r"\(SUV\)", "mercedes-benz-eqs-suv": r"Maybach", "mercedes-benz-glc-suv": r"(?i)coupe",
        "mercedes-benz-gle-suv": r"(?i)coupe", "mercedes-benz-gls-suv": r"Maybach", "mercedes-benz-s-class-sedan": r"Maybach"}
 # Models the EPA file lists only as plug-in hybrids, where the site's name does not say so.
-PLUG_IN_ONLY = {"bmw-xm", "bmw-m5"}
+PLUG_IN_ONLY = {"bmw-xm", "bmw-m5", "mitsubishi-outlander-phev"}
 # Brands added 2026-12-11: the catalog records no powertrain for them. A model that is not all-electric is matched
 # to the EPA's gas and hybrid versions only, so a configuration whose own name says it is electric or a plug-in
 # (Charger Daytona, ES 350e, CLA 250+ with EQ Technology, 550e ...) gets no figure rather than a gas one.
