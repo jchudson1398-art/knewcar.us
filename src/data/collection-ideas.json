@@ -18,5 +18,152 @@
   "best-of-both": {
     "rule": "This is every plug-in hybrid our data can confirm. Four BMW models and two Mazda models have plug-in versions we could not tie to a rating yet.",
     "add": []
+  },
+  "growing-together": {
+    "add": [
+      "mitsubishi-outlander",
+      "mitsubishi-outlander-phev",
+      "volvo-xc90",
+      "volvo-ex90",
+      "land-rover-defender-130",
+      "land-rover-discovery"
+    ]
+  },
+  "the-weekend-shuttle": {
+    "add": [
+      "mitsubishi-outlander",
+      "mitsubishi-outlander-phev"
+    ]
+  },
+  "city-limits": {
+    "add": [
+      "mitsubishi-outlander-sport",
+      "volvo-ex30",
+      "volvo-xc40",
+      "land-rover-range-rover-evoque",
+      "alfa-romeo-tonale"
+    ]
+  },
+  "out-of-office": {
+    "add": [
+      "land-rover-defender-90",
+      "land-rover-defender-110",
+      "land-rover-defender-130",
+      "land-rover-discovery",
+      "volvo-v60-cross-country",
+      "mitsubishi-outlander"
+    ]
+  },
+  "the-scenic-route": {
+    "add": [
+      "porsche-911",
+      "porsche-macan",
+      "alfa-romeo-giulia"
+    ]
+  },
+  "quiet-luxury": {
+    "add": [
+      "volvo-xc60",
+      "volvo-xc90",
+      "volvo-ex90",
+      "land-rover-range-rover",
+      "land-rover-range-rover-velar",
+      "porsche-panamera"
+    ]
+  },
+  "your-next-chapter": {
+    "add": [
+      "volvo-xc60",
+      "volvo-ex60",
+      "land-rover-range-rover-velar",
+      "land-rover-discovery-sport",
+      "porsche-macan"
+    ]
+  },
+  "four-legged-passengers": {
+    "add": [
+      "volvo-v60-cross-country",
+      "volvo-xc90",
+      "land-rover-defender-110",
+      "land-rover-discovery",
+      "mitsubishi-outlander"
+    ]
+  },
+  "the-sleeper-club": {
+    "add": [
+      "volvo-ex30",
+      "porsche-panamera",
+      "porsche-cayenne",
+      "volvo-xc60"
+    ]
+  },
+  "old-soul-new-keys": {
+    "add": [
+      "land-rover-defender-90",
+      "land-rover-defender-110",
+      "porsche-911"
+    ]
+  },
+  "heart-over-head": {
+    "add": [
+      "porsche-911",
+      "alfa-romeo-giulia",
+      "alfa-romeo-stelvio",
+      "land-rover-defender-octa",
+      "land-rover-defender-90",
+      "porsche-taycan",
+      "land-rover-range-rover-sport"
+    ]
+  },
+  "head-over-heart": {
+    "add": [
+      "volvo-xc60",
+      "volvo-xc90",
+      "mitsubishi-outlander"
+    ]
+  },
+  "looks-more-expensive": {
+    "add": [
+      "mitsubishi-eclipse-cross",
+      "mitsubishi-outlander"
+    ]
+  },
+  "hidden-in-plain-sight": {
+    "add": [
+      "mitsubishi-outlander",
+      "mitsubishi-outlander-phev",
+      "volvo-v60-cross-country",
+      "mitsubishi-eclipse-cross"
+    ]
+  },
+  "the-second-car": {
+    "add": [
+      "porsche-911",
+      "land-rover-defender-90"
+    ]
+  },
+  "not-cool-just-brilliant": {
+    "add": [
+      "volvo-v60-cross-country"
+    ]
+  },
+  "ahead-of-the-curve": {
+    "add": [
+      "mitsubishi-outlander-phev"
+    ]
+  },
+  "life-in-the-slow-lane": {
+    "add": [
+      "volvo-xc40",
+      "volvo-xc60",
+      "mitsubishi-outlander-sport"
+    ]
+  },
+  "small-budget-big-adventures": {
+    "add": [
+      "mitsubishi-eclipse-cross",
+      "mitsubishi-outlander",
+      "mitsubishi-outlander-sport"
+    ]
   }
 }
