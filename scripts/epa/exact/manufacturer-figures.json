@@ -1,0 +1,180 @@
+{
+ "_about": "Fuel economy figures read from each manufacturer's own US site for builds the EPA file (fueleconomy.gov, 2026-11-20) does not list. One entry per page read; quote is the page's wording.",
+ "figures": [
+  {
+   "ids": [
+    "0cc97f19-3b20-59a1-b44a-9cd8ff391541",
+    "4594844e-e368-518b-921d-0f75bac6eaf2",
+    "533c51e4-5647-503e-a46c-6a5e231885dd",
+    "5efff022-8805-513a-91f7-0c7572967b9c",
+    "7575ddb0-19bf-5e48-8a09-082c6d99f67d",
+    "858934b7-2f91-5c38-8de0-ca5868a1e377",
+    "c1af66db-e2b5-562a-8dcf-a616d666d983",
+    "c2728fe4-d399-5bc3-a2ef-3d34d8e62a56",
+    "cfb51636-322e-5d38-93a2-d3aa359a76a8",
+    "d805ec0e-a8e3-52b9-8498-f0d8d7740377",
+    "f0198aa8-a015-56ec-8027-755265a709d7",
+    "fde3e736-a2a0-51a2-95a5-fbb4a055a87c"
+   ],
+   "source": "Land Rover",
+   "sticker": {
+    "kind": "electric",
+    "rangeMiles": 329,
+    "upTo": true
+   },
+   "url": "https://www.rangerover.com/en-us/range-rover/electric.html",
+   "quote": "EPA certified range up to 329 miles.",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "69c62e82-d9a5-540e-8399-971da2754bf5",
+    "7178a2a4-614b-5202-b8f3-4537af425c6f",
+    "ab526c84-acb7-55fa-b13d-8b99972a2cee",
+    "bb5c7218-47d4-5117-977f-6ebed8ab1332"
+   ],
+   "source": "Land Rover",
+   "sticker": {
+    "kind": "plugIn",
+    "electricRangeMiles": 51
+   },
+   "url": "https://www.rangerover.com/en-us/range-rover-sport.html",
+   "quote": "2026 Range Rover Sport. All-electric range is 51 miles with fully charged battery in full EV mode. Figure is EPA estimate.",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "00ec3547-37b4-5bb7-bf70-f3155c9e89f6"
+   ],
+   "source": "Porsche",
+   "sticker": {
+    "kind": "electric",
+    "rangeMiles": 318,
+    "upTo": true
+   },
+   "url": "https://www.porsche.com/usa/models/taycan/taycan-models/taycan/",
+   "quote": "Driving Range (EPA Estimate) (up to) 318 mi",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "3da726e4-e6a3-55b6-88d4-7671b5375084"
+   ],
+   "source": "Porsche",
+   "sticker": {
+    "kind": "electric",
+    "rangeMiles": 315,
+    "upTo": true
+   },
+   "url": "https://www.porsche.com/usa/models/taycan/taycan-models/taycan-4/",
+   "quote": "Driving Range (EPA Estimate) (up to) 315 mi",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "e271db18-2c34-59d3-afeb-3a16275738a3"
+   ],
+   "source": "Porsche",
+   "sticker": {
+    "kind": "electric",
+    "rangeMiles": 315,
+    "upTo": true
+   },
+   "url": "https://www.porsche.com/usa/models/taycan/taycan-models/taycan-4s/",
+   "quote": "Driving Range (EPA Estimate) (up to) 315 mi",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "22368511-f69c-54f7-8771-79f1760ec628"
+   ],
+   "source": "Mercedes-Benz",
+   "sticker": {
+    "kind": "plugIn",
+    "electricRangeMiles": 54
+   },
+   "url": "https://www.mbusa.com/en/vehicles/model/glc/suv/glc350e4",
+   "quote": "2027 GLC 350e 4MATIC SUV: Electric range 54 miles (EPA estimated driving range with a fully charged battery); fuel economy (city/highway) 60/70 MPGe",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "0334e2dd-0bb1-5d54-a60e-6aac8a0a0553",
+    "34b85e5e-37e3-5ea6-ad35-cfb82c797b90",
+    "4104ebca-33fd-5c93-80ff-7709fdab00d7",
+    "7d8878bd-314f-50d0-83dc-239adecfb918"
+   ],
+   "source": "Cadillac",
+   "sticker": {
+    "kind": "electric",
+    "rangeMiles": 465,
+    "makerEstimate": true
+   },
+   "url": "https://www.cadillac.com/electric/escalade-iq",
+   "quote": "465 MILES RANGE, Cadillac estimated",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "00ee6e35-93c5-5f11-9020-64c9a19254c1",
+    "c074267c-dd3c-5f8b-8df3-02aa14ae52c5",
+    "ce97474d-170a-585f-ad3c-35edfa671a14",
+    "d25b062c-5bf8-5890-85a2-b2ba8f41d231"
+   ],
+   "source": "Cadillac",
+   "sticker": {
+    "kind": "electric",
+    "rangeMiles": 460,
+    "makerEstimate": true
+   },
+   "url": "https://www.cadillac.com/electric/escalade-iql",
+   "quote": "460 MILES RANGE, Cadillac estimated",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "ec83465f-640e-5772-b22c-42ddc501e69a"
+   ],
+   "source": "Nissan",
+   "sticker": {
+    "kind": "hybrid",
+    "city": 41,
+    "highway": 35,
+    "combined": 37
+   },
+   "url": "https://www.nissanusa.com/vehicles/crossovers-suvs/rogue-hybrid/specs-trims.html",
+   "quote": "Fuel Economy City 41 MPG, Highway 35 MPG, Combined 37 MPG",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "1e4e76d2-5276-5fa5-9326-4f3d451cafc1"
+   ],
+   "source": "Nissan",
+   "sticker": {
+    "kind": "hybrid",
+    "city": 41,
+    "highway": 36,
+    "combined": 38
+   },
+   "url": "https://www.nissanusa.com/vehicles/crossovers-suvs/rogue-hybrid/specs-trims.html",
+   "quote": "Fuel Economy City 41 MPG, Highway 36 MPG, Combined 38 MPG",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "26530d0b-e933-5730-895a-88734320e597"
+   ],
+   "source": "Nissan",
+   "sticker": {
+    "kind": "hybrid",
+    "city": 41,
+    "highway": 35,
+    "combined": 37
+   },
+   "url": "https://www.nissanusa.com/vehicles/crossovers-suvs/rogue-hybrid/specs-trims.html",
+   "quote": "Fuel Economy City 41 MPG, Highway 35 MPG, Combined 37 MPG",
+   "read": "2026-12-20"
+  }
+ ]
+}

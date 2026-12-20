@@ -2,6 +2,7 @@
 // fueleconomy.gov). Shown like a window sticker: one set of numbers per version, never a range (Jacob, 2026-11-29).
 import data from "../data/mpg.json";
 import byIdData from "../data/mpg-by-id.json";
+import exactByIdData from "../data/mpg-exact-by-id.json";
 import type { Config } from "./catalog";
 
 export interface Sticker {
@@ -11,7 +12,17 @@ export interface Sticker {
   rangeMiles?: number | null; mpge?: number | null; cityMpge?: number | null; highwayMpge?: number | null;
   electricRangeMiles?: number | null;
   source?: string;
+  /** The manufacturer words the range as "up to". */
+  upTo?: boolean;
+  /** The manufacturer's own estimate, where the EPA does not rate the vehicle. */
+  makerEstimate?: boolean;
 }
+/**
+ * One exact figure per configuration id (Jacob, 2026-12-20: every car its EPA rating, else the manufacturer's own
+ * published figure): the EPA row for the build's own engine, drive and body, or the manufacturer's page
+ * (scripts/epa/exact/). It comes before every other line, so it replaces "Est." and "No EPA rating yet".
+ */
+const EXACT_BY_ID = exactByIdData as unknown as Record<string, Sticker>;
 /** A model the EPA file does not list: the manufacturer's own EPA estimates, or Jacob's "Est." figures. */
 export interface Extra { source?: string; sourceUrl?: string; note?: string; estimate?: { name: string; parts: [string, string][] }[] }
 const D = data as unknown as {
@@ -41,6 +52,8 @@ export const epaFor = (key: string, c: Config): Sticker | null => D.configs[`${k
  */
 export function mpgLine(key: string, c: Config): { label: string; text: string; estimated: boolean } | null {
   // An electric or plug-in look-alike of a gas version: no figure rather than the gas one (scripts/build-mpg-by-id.py).
+  const own = EXACT_BY_ID[c.id];
+  if (own) return { label: own.source ? (own.makerEstimate ? `${own.source} est.` : `${own.source} EPA est.`) : "EPA", text: stickerLine(own), estimated: false };
   if ((BY_ID[c.id] as { none?: boolean } | undefined)?.none) return null;
   const exact = epaFor(key, c);
   if (exact) return { label: exact.source ? `${exact.source} EPA est.` : "EPA", text: stickerLine(exact), estimated: false };
@@ -80,7 +93,7 @@ export function stickerParts(s: Sticker): [string, string][] {
 
 /** One line: "29 city / 37 highway / 32 combined MPG", or "312 mi range / 104 MPGe". */
 export function stickerLine(s: Sticker): string {
-  if (s.kind === "electric") return [s.rangeMiles && `${s.rangeMiles} mi range`, s.mpge && `${s.mpge} MPGe`].filter(Boolean).join(" / ");
+  if (s.kind === "electric") return [s.rangeMiles && `${s.upTo ? "Up to " : ""}${s.rangeMiles} mi range`, s.mpge && `${s.mpge} MPGe`].filter(Boolean).join(" / ");
   const mpg = [s.city && `${s.city} city`, s.highway && `${s.highway} hwy`, s.combined && `${s.combined} combined`].filter(Boolean).join(" / ");
   if (s.kind === "plugIn" && !mpg) return [s.electricRangeMiles && `${s.electricRangeMiles} mi electric`, s.mpge && `${s.mpge} MPGe`].filter(Boolean).join(" / ");
   return s.kind === "plugIn" && s.electricRangeMiles ? `${s.electricRangeMiles} mi electric, then ${mpg} MPG` : `${mpg} MPG`;

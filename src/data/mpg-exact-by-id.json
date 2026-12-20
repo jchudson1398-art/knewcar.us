@@ -1,0 +1,2850 @@
+{
+"00720f69-5500-527d-8f2a-871b8ee5c47d": {
+"kind": "electric",
+"mpge": 81,
+"rangeMiles": 253
+},
+"00ec3547-37b4-5bb7-bf70-f3155c9e89f6": {
+"kind": "electric",
+"rangeMiles": 318,
+"source": "Porsche",
+"sourceUrl": "https://www.porsche.com/usa/models/taycan/taycan-models/taycan/",
+"upTo": true
+},
+"00ee6e35-93c5-5f11-9020-64c9a19254c1": {
+"kind": "electric",
+"makerEstimate": true,
+"rangeMiles": 460,
+"source": "Cadillac",
+"sourceUrl": "https://www.cadillac.com/electric/escalade-iql"
+},
+"0115691c-3972-5cce-ab15-c466a3b36bca": {
+"city": 17,
+"combined": 20,
+"highway": 24,
+"kind": "gas"
+},
+"019cb9dc-2770-5b78-8606-de63150b0ee8": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 326
+},
+"01ae9e76-2413-50f6-a05e-4bcbdd0b5610": {
+"city": 26,
+"combined": 27,
+"highway": 30,
+"kind": "hybrid"
+},
+"026b1ebc-c33d-545a-ae8d-fa92075ff268": {
+"kind": "electric",
+"mpge": 79,
+"rangeMiles": 266
+},
+"02f4c5b1-364f-5fe9-8d31-2ed42bf6344c": {
+"city": 18,
+"combined": 19,
+"highway": 21,
+"kind": "gas"
+},
+"0334e2dd-0bb1-5d54-a60e-6aac8a0a0553": {
+"kind": "electric",
+"makerEstimate": true,
+"rangeMiles": 465,
+"source": "Cadillac",
+"sourceUrl": "https://www.cadillac.com/electric/escalade-iq"
+},
+"03a79278-06d2-59ff-b16c-ee5b4f209b44": {
+"kind": "electric",
+"mpge": 85,
+"rangeMiles": 298
+},
+"03b1398a-bf42-51ae-b84f-9331aaf0246d": {
+"city": 18,
+"combined": 19,
+"highway": 21,
+"kind": "gas"
+},
+"0403ed01-8389-5f8c-8788-df90c7f75928": {
+"city": 26,
+"combined": 27,
+"highway": 28,
+"kind": "gas"
+},
+"049a72b1-0ecc-50e1-9217-eeda52c49151": {
+"city": 16,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"05fd3348-b046-52d1-a6b7-0b07d69b54c5": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"06020dd6-a62d-5341-9a72-7fe21c8fad94": {
+"city": 17,
+"combined": 20,
+"highway": 24,
+"kind": "gas"
+},
+"063e9da6-6a6c-5b91-bc1f-ab13589490f7": {
+"city": 14,
+"combined": 16,
+"highway": 21,
+"kind": "gas"
+},
+"0641db90-e3e6-55cf-8096-aa13db3c806f": {
+"city": 18,
+"combined": 20,
+"highway": 23,
+"kind": "gas"
+},
+"06562ae3-e270-5803-b73b-54b999502e63": {
+"city": 28,
+"combined": 28,
+"electricRangeMiles": 36,
+"highway": 28,
+"kind": "plugIn",
+"mpge": 63
+},
+"06ddbd4e-5837-51f9-a3af-843854c2f7e6": {
+"city": 16,
+"combined": 18,
+"highway": 21,
+"kind": "gas"
+},
+"0787edf1-52a8-586c-bf8d-5e35c8fa887a": {
+"city": 20,
+"combined": 23,
+"highway": 28,
+"kind": "gas"
+},
+"093e52d6-d519-5572-8c20-5b6ed8ec3b55": {
+"city": 17,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"095e43ba-b6ba-54b0-9f97-8d935c5ed78b": {
+"city": 11,
+"combined": 13,
+"highway": 17,
+"kind": "gas"
+},
+"09cb2c9b-68a1-5e3c-b6f9-518d53ae8287": {
+"city": 29,
+"combined": 30,
+"highway": 31,
+"kind": "gas"
+},
+"0a52c122-374c-581e-880b-cabf036795ba": {
+"city": 21,
+"combined": 24,
+"highway": 30,
+"kind": "gas"
+},
+"0aec712b-dd30-5e7d-af89-3d6cefcd52f0": {
+"city": 14,
+"combined": 16,
+"highway": 21,
+"kind": "gas"
+},
+"0b3e23f3-c441-5a85-a90b-8833f45bf527": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "hybrid"
+},
+"0c8f1d7f-2194-5914-b277-8f740a3e1549": {
+"city": 29,
+"combined": 30,
+"highway": 31,
+"kind": "gas"
+},
+"0cc97f19-3b20-59a1-b44a-9cd8ff391541": {
+"kind": "electric",
+"rangeMiles": 329,
+"source": "Land Rover",
+"sourceUrl": "https://www.rangerover.com/en-us/range-rover/electric.html",
+"upTo": true
+},
+"0cedba5d-1fd2-5785-bfa4-09ed30df3006": {
+"city": 24,
+"combined": 26,
+"highway": 29,
+"kind": "gas"
+},
+"0d8521b2-6c23-5602-bc78-0aa0234e9b4b": {
+"kind": "electric",
+"mpge": 109,
+"rangeMiles": 253
+},
+"0dae628c-c3b2-59f0-8a5b-825fc62a77c5": {
+"city": 20,
+"combined": 23,
+"highway": 27,
+"kind": "hybrid"
+},
+"0dc91eaf-799d-54f9-81a3-de29c2d6b0ac": {
+"city": 28,
+"combined": 28,
+"electricRangeMiles": 36,
+"highway": 28,
+"kind": "plugIn",
+"mpge": 63
+},
+"0de62f87-ede0-57a9-817d-e2dd793c3f04": {
+"city": 19,
+"combined": 22,
+"highway": 28,
+"kind": "gas"
+},
+"0e267987-8c64-5032-8367-4ec5f21d6485": {
+"city": 26,
+"combined": 28,
+"highway": 31,
+"kind": "hybrid"
+},
+"0e535155-52d1-5016-8e38-4aa19fe7c9df": {
+"city": 26,
+"combined": 27,
+"electricRangeMiles": 33,
+"highway": 27,
+"kind": "plugIn",
+"mpge": 58
+},
+"0e8112a6-3ce7-5d71-b9d5-885ee7b0dde7": {
+"city": 21,
+"combined": 23,
+"highway": 27,
+"kind": "gas"
+},
+"0ebdff59-9e68-5211-83af-dbe119e0edba": {
+"city": 17,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"0fab6bb7-231d-5a8d-9e1d-af05f6063cba": {
+"city": 23,
+"combined": 26,
+"highway": 29,
+"kind": "gas"
+},
+"1095ebec-bef7-5ec4-bc60-546bbdd71dbb": {
+"city": 22,
+"combined": 25,
+"highway": 31,
+"kind": "hybrid"
+},
+"10e12c4b-00f6-5db3-935d-61a9269b2636": {
+"city": 19,
+"combined": 22,
+"highway": 28,
+"kind": "gas"
+},
+"11c8adbc-cb1f-5580-8c7e-4a7a8ee6f98a": {
+"kind": "electric",
+"mpge": 134,
+"rangeMiles": 357
+},
+"129505dd-06d7-5329-8e75-46dffaab77ce": {
+"city": 16,
+"combined": 18,
+"highway": 23,
+"kind": "gas"
+},
+"12d7e077-1293-5991-a522-fcfc43901d18": {
+"city": 23,
+"combined": 26,
+"highway": 33,
+"kind": "hybrid"
+},
+"130b88f2-9f55-5c14-b5e5-27ff1dfa6366": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"140a4d69-3cbd-52f6-9eb0-033c205abddb": {
+"city": 18,
+"combined": 20,
+"highway": 22,
+"kind": "gas"
+},
+"14aa2e1f-5285-5e61-8c70-b052f5da8d05": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"151dcfc3-01e8-591f-be4d-5d29ff97caef": {
+"city": 17,
+"combined": 19,
+"highway": 22,
+"kind": "gas"
+},
+"16790509-69b7-579a-9b92-cee878b9df4b": {
+"city": 17,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"188ed30b-17f1-5299-b3a0-0c0e7347a79d": {
+"kind": "electric",
+"mpge": 114,
+"rangeMiles": 443
+},
+"18da37ce-1df8-55db-899b-fd0c0483e420": {
+"city": 16,
+"combined": 18,
+"highway": 21,
+"kind": "gas"
+},
+"193c16c1-8dee-5b14-a919-77924000cb0c": {
+"kind": "electric",
+"mpge": 86,
+"rangeMiles": 293
+},
+"1984db75-8229-528f-8b1c-07570b105f2e": {
+"city": 17,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"1a02d8cc-8db2-5457-9b03-0e71261b976b": {
+"city": 26,
+"combined": 27,
+"electricRangeMiles": 33,
+"highway": 27,
+"kind": "plugIn",
+"mpge": 58
+},
+"1a3f15fe-5218-576e-a2ec-4c9676238583": {
+"city": 17,
+"combined": 19,
+"highway": 25,
+"kind": "gas"
+},
+"1a69243e-d2dc-5b81-acd2-017e32196105": {
+"kind": "electric",
+"mpge": 89,
+"rangeMiles": 319
+},
+"1b275703-983e-5f0e-ad10-0b559ff6b218": {
+"city": 22,
+"combined": 24,
+"highway": 27,
+"kind": "gas"
+},
+"1b3503f8-f855-5445-b706-20000941646c": {
+"city": 21,
+"combined": 24,
+"highway": 29,
+"kind": "gas"
+},
+"1c60c0cc-36f4-5543-8f4e-169e265afd30": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"1c9c6083-c0f2-59a5-a213-3718e81aa55e": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"1d20e925-b7f9-5a85-8fef-e7dc6400fda6": {
+"city": 17,
+"combined": 19,
+"highway": 21,
+"kind": "gas"
+},
+"1d458814-2788-5134-a577-0f55ff28c6c2": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"1e4e76d2-5276-5fa5-9326-4f3d451cafc1": {
+"city": 41,
+"combined": 38,
+"highway": 36,
+"kind": "hybrid",
+"source": "Nissan",
+"sourceUrl": "https://www.nissanusa.com/vehicles/crossovers-suvs/rogue-hybrid/specs-trims.html"
+},
+"1e6c0e43-80f1-5adb-8d40-bb0f725f2cdd": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"1e9453f4-3d15-5b56-9b6c-830fda3747ef": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"1ea5df1e-6874-53db-b41f-700503eb3a32": {
+"city": 19,
+"combined": 22,
+"highway": 26,
+"kind": "hybrid"
+},
+"1ed6f772-0a7d-5dcb-bf0b-07effabb0892": {
+"city": 15,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"1f0fae98-6e26-50e2-9dfc-faf6f93c0585": {
+"city": 20,
+"combined": 22,
+"highway": 26,
+"kind": "gas"
+},
+"1f715cba-d378-5c72-acde-fd2add6220ea": {
+"kind": "electric",
+"mpge": 86,
+"rangeMiles": 299
+},
+"20e1c121-a537-5123-bfdc-3410f63eb589": {
+"city": 17,
+"combined": 19,
+"highway": 21,
+"kind": "gas"
+},
+"21044f48-2ee5-569c-bf12-ae9edd848886": {
+"city": 13,
+"combined": 15,
+"highway": 19,
+"kind": "gas"
+},
+"21fc6580-f2e3-5ed5-9169-ef41e12336d9": {
+"city": 17,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"22092e46-f0db-506b-8cd9-bf5c17f53e12": {
+"city": 19,
+"combined": 22,
+"highway": 28,
+"kind": "gas"
+},
+"22159555-c976-5094-8316-ae2ccc3f5481": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "hybrid"
+},
+"22368511-f69c-54f7-8771-79f1760ec628": {
+"electricRangeMiles": 54,
+"kind": "plugIn",
+"source": "Mercedes-Benz",
+"sourceUrl": "https://www.mbusa.com/en/vehicles/model/glc/suv/glc350e4"
+},
+"22707658-3a75-5e3a-9322-de45cb19943a": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"2348eb3c-4793-5681-bcb6-a628e2cc9178": {
+"city": 20,
+"combined": 22,
+"electricRangeMiles": 27,
+"highway": 23,
+"kind": "plugIn",
+"mpge": 52
+},
+"256bf6d0-8215-5fb0-9ff6-904d7c88ac4f": {
+"city": 20,
+"combined": 21,
+"electricRangeMiles": 28,
+"highway": 23,
+"kind": "plugIn",
+"mpge": 54
+},
+"257646b0-0f8d-5b6a-9c4e-b8d45fde8477": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"25cc01a0-59dc-5494-b0af-f4f894e6fa0d": {
+"city": 16,
+"combined": 19,
+"highway": 22,
+"kind": "gas"
+},
+"26530d0b-e933-5730-895a-88734320e597": {
+"city": 41,
+"combined": 37,
+"highway": 35,
+"kind": "hybrid",
+"source": "Nissan",
+"sourceUrl": "https://www.nissanusa.com/vehicles/crossovers-suvs/rogue-hybrid/specs-trims.html"
+},
+"269e366b-d712-5b0f-ac27-b2e874dd8f7a": {
+"city": 16,
+"combined": 18,
+"highway": 24,
+"kind": "gas"
+},
+"26abaa5c-0b73-5487-8a69-8a28d931d397": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"26bc1735-2336-5bb7-99eb-59ca329dc5f6": {
+"kind": "electric",
+"mpge": 80,
+"rangeMiles": 317
+},
+"26c632ff-38a3-5bde-86a6-26be65d5bd07": {
+"city": 20,
+"combined": 23,
+"highway": 29,
+"kind": "hybrid"
+},
+"26c8860a-cf9b-5443-a3c3-aabb025ee6fd": {
+"city": 21,
+"combined": 24,
+"highway": 28,
+"kind": "gas"
+},
+"26cce0c7-b558-5ecb-9341-ce1c1f567836": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"2730dc13-49e3-5c66-a45e-9dbb4988e54f": {
+"city": 17,
+"combined": 17,
+"highway": 18,
+"kind": "gas"
+},
+"2763325b-7b90-5bfa-b383-a2e1cd398b72": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"278cc763-462b-5e65-bf85-838e8768d83a": {
+"city": 17,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"27fc746e-e1ed-57f1-9ea1-585a3df149ae": {
+"city": 17,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"281923c0-ba3c-5722-ab0a-bae8a756cf7e": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 326
+},
+"29c8b7f4-adf2-5222-bea8-5ed4a5eb7969": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"29e725a4-16c8-54db-8210-29fff3a25bb2": {
+"city": 18,
+"combined": 19,
+"highway": 21,
+"kind": "gas"
+},
+"2affa8b0-3862-5545-be50-2fe70c3d6bd1": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"2cfdde2e-77b2-5770-bb9f-78cb9409cbcb": {
+"city": 15,
+"combined": 17,
+"highway": 19,
+"kind": "gas"
+},
+"2d6878ec-e979-598f-8b20-72619006c634": {
+"city": 20,
+"combined": 22,
+"highway": 26,
+"kind": "gas"
+},
+"2e605e77-ded3-5073-80bf-c12ea54cdca5": {
+"city": 28,
+"combined": 28,
+"electricRangeMiles": 36,
+"highway": 28,
+"kind": "plugIn",
+"mpge": 63
+},
+"2ea9eab7-08cc-51f4-b1b2-ea48784f73a0": {
+"city": 25,
+"combined": 28,
+"highway": 33,
+"kind": "hybrid"
+},
+"2f151f81-c1c1-58f5-8821-2b5bf1970cd1": {
+"city": 18,
+"combined": 21,
+"highway": 25,
+"kind": "gas"
+},
+"2f20264f-2646-5c29-a149-4f158dbb5074": {
+"city": 15,
+"combined": 17,
+"highway": 20,
+"kind": "gas"
+},
+"2f28157d-82fd-5e57-aa5e-afcc7f4306cf": {
+"city": 22,
+"combined": 24,
+"highway": 29,
+"kind": "gas"
+},
+"3073e7ba-0f17-543f-a830-37178df08483": {
+"city": 23,
+"combined": 26,
+"highway": 29,
+"kind": "gas"
+},
+"30fa32d3-b71f-5df1-a4d2-c133c797eaa7": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"3107e21a-c396-588e-9080-2ace029c7d61": {
+"kind": "electric",
+"mpge": 89,
+"rangeMiles": 319
+},
+"317c5031-481a-541f-99b4-6e08849204cc": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"31906c51-117e-59e1-b406-469808da7880": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"3201284a-2920-5a89-8643-81fd915cfb30": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 316
+},
+"32f03d5a-c83d-5169-b91f-a64d57e09b56": {
+"city": 17,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"330a8c88-8ee6-5456-9aaa-df6a36ca6c4d": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 290
+},
+"3382019e-6c82-591c-b3cc-dd15d0c75726": {
+"city": 28,
+"combined": 28,
+"electricRangeMiles": 36,
+"highway": 28,
+"kind": "plugIn",
+"mpge": 63
+},
+"33e21c75-756b-5bac-a90c-b46b6a88c856": {
+"kind": "electric",
+"mpge": 106,
+"rangeMiles": 296
+},
+"3445cb19-034b-56cb-83ad-fa8f65967bb4": {
+"city": 23,
+"combined": 26,
+"highway": 29,
+"kind": "gas"
+},
+"346b280a-32a5-58c2-b627-54890eef27ec": {
+"city": 16,
+"combined": 18,
+"highway": 23,
+"kind": "gas"
+},
+"34b85e5e-37e3-5ea6-ad35-cfb82c797b90": {
+"kind": "electric",
+"makerEstimate": true,
+"rangeMiles": 465,
+"source": "Cadillac",
+"sourceUrl": "https://www.cadillac.com/electric/escalade-iq"
+},
+"34c1ba38-f025-5050-9891-250c2f7464c0": {
+"city": 26,
+"combined": 28,
+"highway": 31,
+"kind": "hybrid"
+},
+"3807426f-ecf2-50dc-a59b-70725ff0d9a2": {
+"city": 26,
+"combined": 27,
+"electricRangeMiles": 33,
+"highway": 27,
+"kind": "plugIn",
+"mpge": 58
+},
+"38710189-a03d-5e3e-b0d6-0720a2199b8e": {
+"city": 24,
+"combined": 27,
+"highway": 33,
+"kind": "hybrid"
+},
+"3896ae29-2536-5cea-bb49-222fd018d096": {
+"city": 19,
+"combined": 21,
+"highway": 25,
+"kind": "gas"
+},
+"39922b7f-151d-576f-9d06-2eca00495a36": {
+"city": 15,
+"combined": 17,
+"highway": 20,
+"kind": "hybrid"
+},
+"39faae9a-c888-5d5b-bfa4-d4af672d8c58": {
+"city": 19,
+"combined": 22,
+"highway": 28,
+"kind": "gas"
+},
+"3ac738fe-c9ce-5e78-90df-a02746f1418f": {
+"kind": "electric",
+"mpge": 79,
+"rangeMiles": 312
+},
+"3b2d5f41-601d-591f-a529-af02a9acfe83": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "hybrid"
+},
+"3b70a4aa-88b4-5614-b876-eaa0a70e99df": {
+"city": 17,
+"combined": 20,
+"highway": 24,
+"kind": "gas"
+},
+"3bffa668-f036-5abd-9b21-2eb43e693589": {
+"city": 23,
+"combined": 26,
+"highway": 31,
+"kind": "gas"
+},
+"3d329350-6bb9-5688-bef7-7797f98e1a05": {
+"city": 26,
+"combined": 27,
+"highway": 30,
+"kind": "hybrid"
+},
+"3da726e4-e6a3-55b6-88d4-7671b5375084": {
+"kind": "electric",
+"rangeMiles": 315,
+"source": "Porsche",
+"sourceUrl": "https://www.porsche.com/usa/models/taycan/taycan-models/taycan-4/",
+"upTo": true
+},
+"3dcbfb90-93b7-52d6-8477-7e93106b8cb5": {
+"city": 12,
+"combined": 13,
+"highway": 17,
+"kind": "gas"
+},
+"3def6ad5-37c3-5e5b-89f7-e8bcdfaeae5e": {
+"city": 20,
+"combined": 22,
+"electricRangeMiles": 27,
+"highway": 23,
+"kind": "plugIn",
+"mpge": 52
+},
+"3e3189e1-4d45-5e81-a94d-bff76b085108": {
+"city": 19,
+"combined": 22,
+"highway": 28,
+"kind": "gas"
+},
+"3e43a3ed-09c5-56e2-8c36-170ac11bc221": {
+"city": 26,
+"combined": 28,
+"highway": 31,
+"kind": "hybrid"
+},
+"3f9243f6-5b35-5e04-a4ca-9ece8d29d5c5": {
+"city": 20,
+"combined": 23,
+"highway": 26,
+"kind": "gas"
+},
+"3fa6440e-e667-544e-b881-1db360631ee2": {
+"city": 21,
+"combined": 23,
+"highway": 26,
+"kind": "gas"
+},
+"3fa8e901-5961-5de3-84fc-5b2763508abd": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 294
+},
+"40304a76-cbb6-590f-85ac-d3f19cfe6889": {
+"city": 14,
+"combined": 16,
+"highway": 21,
+"kind": "gas"
+},
+"4104ebca-33fd-5c93-80ff-7709fdab00d7": {
+"kind": "electric",
+"makerEstimate": true,
+"rangeMiles": 465,
+"source": "Cadillac",
+"sourceUrl": "https://www.cadillac.com/electric/escalade-iq"
+},
+"41675050-fe70-5b95-93f1-d11e0eecb4b0": {
+"city": 18,
+"combined": 21,
+"highway": 27,
+"kind": "gas"
+},
+"4189df43-7bf4-5440-a5c3-f68ec1ef4878": {
+"city": 26,
+"combined": 28,
+"highway": 31,
+"kind": "hybrid"
+},
+"41e2d22f-527d-575b-bca3-6bbe7879f51e": {
+"city": 23,
+"combined": 25,
+"highway": 28,
+"kind": "gas"
+},
+"427cb025-c693-5b60-9449-c2858f27433a": {
+"kind": "electric",
+"mpge": 94,
+"rangeMiles": 260
+},
+"44276598-4017-5b1a-96ef-9f8473155d89": {
+"kind": "electric",
+"mpge": 86,
+"rangeMiles": 305
+},
+"448e66b0-cb1f-5baf-adbb-b7187ca32e04": {
+"kind": "electric",
+"mpge": 89,
+"rangeMiles": 319
+},
+"4577cce3-84e5-5821-9f2e-798a3824028c": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"4594844e-e368-518b-921d-0f75bac6eaf2": {
+"kind": "electric",
+"rangeMiles": 329,
+"source": "Land Rover",
+"sourceUrl": "https://www.rangerover.com/en-us/range-rover/electric.html",
+"upTo": true
+},
+"45b02c4e-3cf1-5aff-9348-bc15746b16c3": {
+"city": 24,
+"combined": 27,
+"highway": 30,
+"kind": "gas"
+},
+"45c5b773-09ad-5903-833b-8d851f6cce4f": {
+"city": 19,
+"combined": 22,
+"highway": 28,
+"kind": "gas"
+},
+"4606384f-5f7e-5d6e-98ec-93ea16975b66": {
+"city": 20,
+"combined": 23,
+"highway": 26,
+"kind": "gas"
+},
+"464c3f41-3be4-5f0a-8475-6975113a515a": {
+"city": 23,
+"combined": 26,
+"highway": 30,
+"kind": "gas"
+},
+"466f3178-78bf-51b8-af72-0e1512a87095": {
+"kind": "electric",
+"mpge": 79,
+"rangeMiles": 312
+},
+"47243b22-8acb-5fae-90e7-0e1d07e7d116": {
+"city": 22,
+"combined": 24,
+"highway": 29,
+"kind": "gas"
+},
+"48c38884-32e0-548c-8a6b-5ccef1d48d4f": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"48c47fe6-9dbd-5ad9-a77b-322963f29ff5": {
+"city": 17,
+"combined": 20,
+"highway": 24,
+"kind": "gas"
+},
+"48ced6da-d4ef-55d4-bda5-27c30c378843": {
+"city": 23,
+"combined": 26,
+"highway": 29,
+"kind": "gas"
+},
+"498c0575-00d8-5be7-83fe-3cf0f5643563": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"4add829d-5ad9-5e7e-8f89-e5b86ce806c8": {
+"city": 21,
+"combined": 23,
+"highway": 27,
+"kind": "gas"
+},
+"4b4527f2-d867-53a7-8af6-69f40fec2c9e": {
+"city": 26,
+"combined": 27,
+"highway": 30,
+"kind": "hybrid"
+},
+"4b91a854-fee8-56ad-9fd6-84f0a34c70aa": {
+"city": 17,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"4c9bd418-f965-566f-ab51-b164ff72c6ae": {
+"city": 17,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"4d1daca1-373e-592c-845b-dbca8a0bb147": {
+"city": 28,
+"combined": 28,
+"electricRangeMiles": 36,
+"highway": 28,
+"kind": "plugIn",
+"mpge": 63
+},
+"4e07e18c-b00e-53d9-92ca-4e24aea34bd7": {
+"kind": "electric",
+"mpge": 86,
+"rangeMiles": 305
+},
+"4e14cb7d-5d72-534a-9f4e-fa9bd82805f2": {
+"city": 21,
+"combined": 23,
+"highway": 26,
+"kind": "gas"
+},
+"4e93009b-9f95-550e-947c-62d6747590ae": {
+"city": 13,
+"combined": 15,
+"highway": 18,
+"kind": "gas"
+},
+"500af036-9e81-5362-b198-c5f90b868f55": {
+"city": 17,
+"combined": 20,
+"highway": 25,
+"kind": "gas"
+},
+"50b9980e-2e15-5a15-a1b0-abd926670255": {
+"city": 16,
+"combined": 18,
+"highway": 20,
+"kind": "gas"
+},
+"512dcd0e-f9ae-5f2b-8201-35acecaabcf4": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"512ee668-e8c7-5e52-ad5c-b7ce330c8fce": {
+"city": 18,
+"combined": 19,
+"electricRangeMiles": 27,
+"highway": 22,
+"kind": "plugIn",
+"mpge": 52
+},
+"51aedb2d-197c-579f-a6d2-ad513d77c1ec": {
+"city": 23,
+"combined": 26,
+"highway": 32,
+"kind": "hybrid"
+},
+"51e969e0-dd6a-5711-926b-d39f590ada43": {
+"city": 16,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"533c51e4-5647-503e-a46c-6a5e231885dd": {
+"kind": "electric",
+"rangeMiles": 329,
+"source": "Land Rover",
+"sourceUrl": "https://www.rangerover.com/en-us/range-rover/electric.html",
+"upTo": true
+},
+"543b66f4-4920-500b-86b4-7a709ae2c58e": {
+"city": 18,
+"combined": 19,
+"highway": 21,
+"kind": "gas"
+},
+"554f3d49-8087-57e3-9373-2ec6fdf9c5c6": {
+"city": 19,
+"combined": 21,
+"highway": 25,
+"kind": "gas"
+},
+"56625fce-e44a-57a3-b057-da26487205e3": {
+"city": 18,
+"combined": 21,
+"highway": 26,
+"kind": "gas"
+},
+"57f8fb02-7752-55f5-b30d-1403f2c3dec5": {
+"city": 22,
+"combined": 25,
+"highway": 31,
+"kind": "hybrid"
+},
+"5847c702-5392-5765-9226-0024d4ef0e9e": {
+"city": 16,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"592d2623-a8ba-5328-958c-1b6f5f3e933a": {
+"city": 19,
+"combined": 21,
+"highway": 25,
+"kind": "gas"
+},
+"59cb9569-29b8-5fec-ba89-b520508b46cb": {
+"city": 19,
+"combined": 21,
+"highway": 25,
+"kind": "gas"
+},
+"59d1a965-5f69-5d22-bdae-1a65602706a0": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"5ae25476-0585-56b2-a5f8-1a6097533f8b": {
+"city": 16,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"5bd6473b-4c0c-55bd-86a5-d51c5b5eb9ea": {
+"city": 14,
+"combined": 17,
+"highway": 22,
+"kind": "gas"
+},
+"5cc98d81-266d-586e-a5ee-23339708df89": {
+"city": 16,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"5efff022-8805-513a-91f7-0c7572967b9c": {
+"kind": "electric",
+"rangeMiles": 329,
+"source": "Land Rover",
+"sourceUrl": "https://www.rangerover.com/en-us/range-rover/electric.html",
+"upTo": true
+},
+"5f76ac2d-311e-5f7b-b205-5bc04cbff96f": {
+"city": 14,
+"combined": 16,
+"highway": 19,
+"kind": "gas"
+},
+"609a6f04-2267-5561-a037-b9537581a06e": {
+"city": 20,
+"combined": 22,
+"highway": 25,
+"kind": "gas"
+},
+"60ab9d60-5985-5f18-8517-cdec152aba75": {
+"city": 26,
+"combined": 27,
+"electricRangeMiles": 33,
+"highway": 27,
+"kind": "plugIn",
+"mpge": 58
+},
+"60bdac49-08cf-5aad-a7c6-f3a351d83941": {
+"city": 16,
+"combined": 19,
+"highway": 22,
+"kind": "gas"
+},
+"6117f879-2b4c-525f-8e46-03c6672bc4e1": {
+"city": 19,
+"combined": 22,
+"highway": 28,
+"kind": "gas"
+},
+"62994a1b-2010-5d84-b08d-15edcecf40a6": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"62c30665-7197-525d-99b8-7e5dfd70a74a": {
+"city": 22,
+"combined": 26,
+"highway": 31,
+"kind": "gas"
+},
+"63671c60-c4e9-51be-b7bf-cdac6d56393e": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "hybrid"
+},
+"63bbcabc-415f-5110-b691-1551fecc7cfc": {
+"city": 23,
+"combined": 26,
+"highway": 29,
+"kind": "gas"
+},
+"64c49e7d-3847-5f2d-9f02-f173a3185c4e": {
+"city": 16,
+"combined": 18,
+"highway": 21,
+"kind": "gas"
+},
+"64c6ebe6-3e30-5461-9995-5ed630b0e963": {
+"city": 24,
+"combined": 26,
+"highway": 29,
+"kind": "gas"
+},
+"650df986-ac3f-5bb5-90fb-687c82a96347": {
+"city": 15,
+"combined": 17,
+"highway": 21,
+"kind": "hybrid"
+},
+"652b8e66-ea7a-5270-9712-3d5274287f04": {
+"city": 12,
+"combined": 13,
+"highway": 17,
+"kind": "gas"
+},
+"6582576b-a6e5-59f4-a94d-5cc426630ab6": {
+"city": 17,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"665b4583-9c5d-5fa3-9ece-5ec883ec3998": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 278
+},
+"67c9a684-2156-5772-9ea9-e14ab094067f": {
+"city": 26,
+"combined": 30,
+"highway": 36,
+"kind": "hybrid"
+},
+"688109d9-4449-5380-9c75-1046686dc22a": {
+"city": 16,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"68af782b-c63d-52fb-9b5c-862df97845d1": {
+"kind": "electric",
+"mpge": 80,
+"rangeMiles": 317
+},
+"6933dc43-970c-556e-95f0-8386ee9245ef": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"694c8e64-ba4f-5f97-87fc-fe2b49b27fd6": {
+"kind": "electric",
+"mpge": 93,
+"rangeMiles": 302
+},
+"69c62e82-d9a5-540e-8399-971da2754bf5": {
+"electricRangeMiles": 51,
+"kind": "plugIn",
+"source": "Land Rover",
+"sourceUrl": "https://www.rangerover.com/en-us/range-rover-sport.html"
+},
+"69cb889b-59c9-579c-8686-7791b755c36e": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"6a112948-ef65-5b96-ada4-2c331bf319e3": {
+"city": 18,
+"combined": 20,
+"highway": 22,
+"kind": "gas"
+},
+"6a6ae054-def5-571a-97c6-dbf2247c5912": {
+"kind": "electric",
+"mpge": 89,
+"rangeMiles": 319
+},
+"6b6fce17-a9cc-553c-bc55-d38c9c090eca": {
+"city": 23,
+"combined": 26,
+"highway": 29,
+"kind": "gas"
+},
+"6c389651-ff23-56f1-996f-d99a031f2288": {
+"kind": "electric",
+"mpge": 112,
+"rangeMiles": 434
+},
+"6c8a75c8-05d3-5b5f-bb2b-aab3ad020119": {
+"city": 17,
+"combined": 19,
+"highway": 22,
+"kind": "gas"
+},
+"6cc818cf-5f67-5d13-ad2f-fe01a2b7eb08": {
+"city": 23,
+"combined": 26,
+"highway": 33,
+"kind": "hybrid"
+},
+"6d0fdd8a-5923-5584-b6f3-a39730ab6c5d": {
+"kind": "electric",
+"mpge": 102,
+"rangeMiles": 324
+},
+"6d972a4f-8b60-5603-ab13-e869a11c0898": {
+"kind": "electric",
+"mpge": 70,
+"rangeMiles": 220
+},
+"6f2c81f8-44c5-59be-8eb0-14d3b03e5db0": {
+"city": 16,
+"combined": 18,
+"highway": 21,
+"kind": "gas"
+},
+"6f4d415a-6cb8-5f3b-9f08-f93f22b201de": {
+"city": 23,
+"combined": 26,
+"highway": 30,
+"kind": "gas"
+},
+"7160d266-0d69-5516-882c-fdedd8aa9626": {
+"city": 18,
+"combined": 19,
+"highway": 21,
+"kind": "gas"
+},
+"71767ced-225c-51ea-a212-a8a174857c88": {
+"city": 18,
+"combined": 19,
+"highway": 21,
+"kind": "gas"
+},
+"7178a2a4-614b-5202-b8f3-4537af425c6f": {
+"electricRangeMiles": 51,
+"kind": "plugIn",
+"source": "Land Rover",
+"sourceUrl": "https://www.rangerover.com/en-us/range-rover-sport.html"
+},
+"721c61a2-6881-54aa-9fca-124072ccc5cc": {
+"city": 20,
+"combined": 22,
+"highway": 25,
+"kind": "gas"
+},
+"723f732f-343f-5061-ac00-8b5450c2511d": {
+"city": 16,
+"combined": 18,
+"highway": 21,
+"kind": "gas"
+},
+"7299200a-b857-5ab7-9655-1d579a483a42": {
+"kind": "electric",
+"mpge": 82,
+"rangeMiles": 276
+},
+"738dde81-99cc-5bf8-8f8c-21e72040da6f": {
+"city": 14,
+"combined": 15,
+"highway": 17,
+"kind": "gas"
+},
+"73b0c678-5329-5b3b-93d4-b14436abcdb1": {
+"city": 17,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"73cd2ea1-4071-5fda-b02f-d5b39c61f0d3": {
+"city": 23,
+"combined": 26,
+"highway": 30,
+"kind": "gas"
+},
+"743aba07-c31a-5ce3-ab6c-daf9108f4241": {
+"city": 26,
+"combined": 27,
+"highway": 30,
+"kind": "hybrid"
+},
+"747733e3-f471-5d48-8c70-be86cd6d1259": {
+"kind": "electric",
+"mpge": 86,
+"rangeMiles": 302
+},
+"75077c3f-fd9d-5131-89b5-0df681bf9b2f": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"7575ddb0-19bf-5e48-8a09-082c6d99f67d": {
+"kind": "electric",
+"rangeMiles": 329,
+"source": "Land Rover",
+"sourceUrl": "https://www.rangerover.com/en-us/range-rover/electric.html",
+"upTo": true
+},
+"7596ff2c-af01-5c9a-b93e-a5386a211a1d": {
+"city": 18,
+"combined": 21,
+"highway": 25,
+"kind": "gas"
+},
+"779288e5-61ec-5c8e-b55c-7043b01391f6": {
+"city": 22,
+"combined": 24,
+"highway": 27,
+"kind": "gas"
+},
+"78750c01-4352-5ac9-82af-a3d23e629c18": {
+"city": 18,
+"combined": 20,
+"highway": 22,
+"kind": "gas"
+},
+"78ec1543-6cb5-534f-af7f-f2ff76f62207": {
+"city": 14,
+"combined": 16,
+"highway": 20,
+"kind": "hybrid"
+},
+"7abead61-a376-52f1-b086-5929406ab60b": {
+"city": 14,
+"combined": 16,
+"highway": 21,
+"kind": "gas"
+},
+"7b927357-21a5-59c0-ad6c-fb7b5a071987": {
+"city": 21,
+"combined": 23,
+"highway": 26,
+"kind": "hybrid"
+},
+"7be4c1c1-c98e-54f4-b5e2-8288dea0044a": {
+"city": 23,
+"combined": 26,
+"highway": 32,
+"kind": "hybrid"
+},
+"7c29a187-8121-5f2d-9c68-4e8f87df39b5": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 326
+},
+"7c57ee0e-0534-5d15-b66c-e13e3a5500f8": {
+"city": 18,
+"combined": 21,
+"highway": 25,
+"kind": "gas"
+},
+"7c9dc87f-3aef-5d4d-9b22-e929fda63aa1": {
+"city": 16,
+"combined": 18,
+"highway": 23,
+"kind": "gas"
+},
+"7d60a5d1-9a50-5084-a4c6-6452ddb55c82": {
+"city": 23,
+"combined": 26,
+"highway": 29,
+"kind": "gas"
+},
+"7d8878bd-314f-50d0-83dc-239adecfb918": {
+"kind": "electric",
+"makerEstimate": true,
+"rangeMiles": 465,
+"source": "Cadillac",
+"sourceUrl": "https://www.cadillac.com/electric/escalade-iq"
+},
+"7dce9f7b-8ddd-5fe7-93b3-ea2d725f4def": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"7f3c88ad-2b8f-5919-905f-ca79a0aca157": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"7f57b2f0-fa3c-52e4-b4f0-59a89404c4fa": {
+"city": 16,
+"combined": 18,
+"highway": 23,
+"kind": "gas"
+},
+"7f8552a2-dfa6-5037-b8a4-05a5240cff58": {
+"city": 20,
+"combined": 23,
+"highway": 29,
+"kind": "gas"
+},
+"801ade7d-cfca-57ac-8072-899f788819f9": {
+"city": 17,
+"combined": 20,
+"highway": 27,
+"kind": "hybrid"
+},
+"807f4b96-72c7-5efe-8171-da4cbc024dd9": {
+"city": 22,
+"combined": 25,
+"highway": 29,
+"kind": "hybrid"
+},
+"808b1eb8-c26e-58fd-b829-31ad3956af36": {
+"city": 17,
+"combined": 20,
+"highway": 24,
+"kind": "gas"
+},
+"828e9a19-b3fd-5e29-9101-1349408b4986": {
+"kind": "electric",
+"mpge": 118,
+"rangeMiles": 312
+},
+"82c23081-c38a-5173-aab4-a79b490e0aa2": {
+"city": 12,
+"combined": 13,
+"highway": 17,
+"kind": "gas"
+},
+"8306dea3-6223-5415-9af1-a6696c3c722b": {
+"kind": "electric",
+"mpge": 86,
+"rangeMiles": 267
+},
+"83402625-8593-55b7-b8a2-06e9653b53cd": {
+"city": 19,
+"combined": 21,
+"highway": 25,
+"kind": "hybrid"
+},
+"834d39bd-b77b-53f8-9d18-0a8a4fccc8fc": {
+"city": 23,
+"combined": 26,
+"highway": 29,
+"kind": "gas"
+},
+"83bd5124-dd8a-5534-ba59-b77bf422ae56": {
+"city": 20,
+"combined": 23,
+"highway": 26,
+"kind": "gas"
+},
+"850fbdb2-a5b4-552e-bead-020b82ad3b56": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"853f720d-ac76-5b3c-aad5-3c09bf173aed": {
+"city": 13,
+"combined": 15,
+"highway": 18,
+"kind": "gas"
+},
+"858934b7-2f91-5c38-8de0-ca5868a1e377": {
+"kind": "electric",
+"rangeMiles": 329,
+"source": "Land Rover",
+"sourceUrl": "https://www.rangerover.com/en-us/range-rover/electric.html",
+"upTo": true
+},
+"869db564-198b-55a9-a2a0-b445824b3862": {
+"city": 11,
+"combined": 13,
+"highway": 17,
+"kind": "gas"
+},
+"871b3644-ac8d-560b-b9b5-19331d021add": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"87a9cb5f-d554-565b-8243-c4d2f3bfb58e": {
+"city": 20,
+"combined": 22,
+"highway": 25,
+"kind": "gas"
+},
+"88c83a8c-7f61-5024-a170-514eca8c965c": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"89613eb6-4d5b-5c26-abf1-1d7ff497be9f": {
+"kind": "electric",
+"mpge": 98,
+"rangeMiles": 390
+},
+"89f0af23-5fbf-5a68-bab5-e8c50e93c21d": {
+"city": 17,
+"combined": 19,
+"highway": 22,
+"kind": "gas"
+},
+"8af28760-e562-50c3-9ebf-52f2fcc50766": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"8b09835f-bcbf-51cc-8d75-bee1117a750b": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"8c21c9ea-c273-5104-b578-4e1bd4354146": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"8c487f01-4292-5a8c-bef8-23188e10aabb": {
+"city": 21,
+"combined": 22,
+"electricRangeMiles": 29,
+"highway": 23,
+"kind": "plugIn",
+"mpge": 53
+},
+"8c53ea64-6008-5a7d-992a-52503eab6198": {
+"kind": "electric",
+"mpge": 89,
+"rangeMiles": 319
+},
+"8caf145b-2ea4-578c-ad3c-75a0ca53ea4e": {
+"city": 21,
+"combined": 23,
+"highway": 27,
+"kind": "gas"
+},
+"8ce598fc-423a-5ad0-8297-5b40db909b30": {
+"city": 16,
+"combined": 18,
+"highway": 24,
+"kind": "gas"
+},
+"8d757ca5-9c67-5bcd-b2e1-e5d8aecb72de": {
+"city": 22,
+"combined": 26,
+"highway": 31,
+"kind": "gas"
+},
+"8f917b2e-7892-5575-a04d-5faad3832d18": {
+"city": 11,
+"combined": 13,
+"highway": 17,
+"kind": "gas"
+},
+"8f9cd4b3-3e01-538d-b6c9-61b3f6681b34": {
+"city": 26,
+"combined": 28,
+"highway": 31,
+"kind": "hybrid"
+},
+"915607be-f4a8-562e-8857-6170cb685226": {
+"city": 23,
+"combined": 26,
+"highway": 32,
+"kind": "hybrid"
+},
+"919f4006-5cea-54e1-947d-40910d4175e0": {
+"city": 15,
+"combined": 17,
+"highway": 19,
+"kind": "gas"
+},
+"91da7a65-3473-572a-9f33-25f97878fbcf": {
+"city": 18,
+"combined": 21,
+"highway": 25,
+"kind": "gas"
+},
+"93125ce3-c2fa-52aa-be3f-4edaf1d0f685": {
+"kind": "electric",
+"mpge": 93,
+"rangeMiles": 371
+},
+"934d566c-28be-5d57-bf9c-d6fe1de38b4b": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 326
+},
+"93ad362f-69c0-508a-9103-68cf209f7ab0": {
+"kind": "electric",
+"mpge": 91,
+"rangeMiles": 293
+},
+"93e92b8f-e581-55c4-8e53-6352acc11c59": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"948698b0-d789-58a0-bbeb-d067c9e33aa2": {
+"city": 24,
+"combined": 27,
+"highway": 33,
+"kind": "gas"
+},
+"948f2eda-9ca3-53a6-9489-4be04a44ca32": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 278
+},
+"949de58b-462b-5e54-84df-30de860562de": {
+"kind": "electric",
+"mpge": 94,
+"rangeMiles": 260
+},
+"94c1a042-b4ac-5d21-b890-f65bd64cc754": {
+"kind": "electric",
+"mpge": 86,
+"rangeMiles": 292
+},
+"95acc461-8ff4-5bf3-93b7-960f05076a1f": {
+"city": 20,
+"combined": 22,
+"highway": 25,
+"kind": "gas"
+},
+"95c6a645-48f9-5f10-a704-30d202fdc8ee": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 326
+},
+"965b1dec-4ea4-5a51-a65a-e45b376cb7b9": {
+"city": 15,
+"combined": 17,
+"highway": 19,
+"kind": "gas"
+},
+"96e3991b-52bf-53dd-8cd2-d2fe3584ac7d": {
+"kind": "electric",
+"mpge": 93,
+"rangeMiles": 302
+},
+"97027561-cb1a-5e17-80f7-c287db31772f": {
+"city": 21,
+"combined": 23,
+"highway": 27,
+"kind": "gas"
+},
+"977686c4-28f2-569b-b52a-e044f35daa12": {
+"city": 15,
+"combined": 18,
+"highway": 21,
+"kind": "hybrid"
+},
+"9878fcea-7971-5c6a-a954-8a9437fb8b1d": {
+"city": 15,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"98a0d2bf-a4e9-50bf-b619-ecc22bde20d3": {
+"city": 26,
+"combined": 28,
+"highway": 31,
+"kind": "hybrid"
+},
+"9998b6f6-c47b-5f51-9623-183c1da42c39": {
+"city": 23,
+"combined": 25,
+"highway": 28,
+"kind": "gas"
+},
+"99da5368-6aa4-5d02-a7b9-1da3b6f9e824": {
+"city": 18,
+"combined": 19,
+"highway": 21,
+"kind": "gas"
+},
+"9a1e5f13-d44c-5560-aa9f-888e20bd062a": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"9aa76d01-5748-531c-9030-3bb87b1e2b3c": {
+"city": 16,
+"combined": 18,
+"highway": 23,
+"kind": "gas"
+},
+"9b4186c6-ea1a-5a1f-9742-7b7ba5900a10": {
+"kind": "electric",
+"mpge": 81,
+"rangeMiles": 253
+},
+"9b73c990-9f7b-5238-999e-97d35219e81a": {
+"city": 18,
+"combined": 19,
+"highway": 21,
+"kind": "gas"
+},
+"9c685d44-f4f3-5a08-846a-ce31f79ee130": {
+"city": 22,
+"combined": 24,
+"highway": 27,
+"kind": "gas"
+},
+"9cc28354-9d00-5941-8bee-b6957ec1015c": {
+"city": 23,
+"combined": 26,
+"highway": 30,
+"kind": "gas"
+},
+"9f36f031-5446-50f0-8f8c-4acccad6d47b": {
+"city": 15,
+"combined": 17,
+"highway": 19,
+"kind": "gas"
+},
+"a0d345f5-cfe7-599e-b736-b10f32af2d79": {
+"city": 14,
+"combined": 17,
+"highway": 22,
+"kind": "gas"
+},
+"a0e34a04-84dc-59bd-9fbf-e911a6731604": {
+"city": 18,
+"combined": 20,
+"highway": 22,
+"kind": "gas"
+},
+"a1115cb8-0764-55e7-909a-397fd8bc3582": {
+"city": 21,
+"combined": 24,
+"highway": 30,
+"kind": "gas"
+},
+"a1d00f0d-1975-59f7-b8cd-35e6ed6c0695": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"a1ebbdbb-ee44-5a13-ac25-8715afbf654d": {
+"city": 23,
+"combined": 26,
+"highway": 30,
+"kind": "gas"
+},
+"a23f73d3-7493-572c-9ee3-9af9691f01b9": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"a2cfcf01-d517-5565-8fc7-e7641b3aef38": {
+"city": 15,
+"combined": 17,
+"highway": 19,
+"kind": "gas"
+},
+"a440a148-6710-53d8-9687-ca33bd18d2e5": {
+"city": 23,
+"combined": 26,
+"highway": 31,
+"kind": "hybrid"
+},
+"a4aae44f-291f-5c35-b136-9c2586ac721a": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"a4b1848e-7a29-5a4e-886d-ee7e51bacaaf": {
+"city": 16,
+"combined": 19,
+"highway": 22,
+"kind": "gas"
+},
+"a5f90790-1795-56fa-9e1f-a77bdead9a84": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"a786404c-fe6d-5507-8e4e-f4aa9cb97e87": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 326
+},
+"a81ba7ce-eb02-56b8-a792-d0fd078d5038": {
+"kind": "electric",
+"mpge": 86,
+"rangeMiles": 305
+},
+"a84e0111-5285-560d-8307-8e694ce6650a": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 326
+},
+"a9b29540-d8d7-5433-9699-0ece28a13a3d": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"aaa08458-95b3-5582-a81e-f27db273d88f": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"aab7ed2e-0618-57a5-99a3-9d02c88f99f7": {
+"city": 26,
+"combined": 27,
+"highway": 30,
+"kind": "hybrid"
+},
+"aaf781a3-cce2-5b68-af26-06c183555001": {
+"city": 29,
+"combined": 30,
+"highway": 31,
+"kind": "gas"
+},
+"ab526c84-acb7-55fa-b13d-8b99972a2cee": {
+"electricRangeMiles": 51,
+"kind": "plugIn",
+"source": "Land Rover",
+"sourceUrl": "https://www.rangerover.com/en-us/range-rover-sport.html"
+},
+"ab8f15bf-f9eb-5545-b4eb-0868ba132b64": {
+"city": 27,
+"combined": 27,
+"electricRangeMiles": 44,
+"highway": 27,
+"kind": "plugIn",
+"mpge": 73
+},
+"abfc6a31-61b8-5cb8-964f-384e37dfa6dc": {
+"city": 17,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"ac45674b-c875-55b5-bd2b-aa7ff95f1c22": {
+"city": 22,
+"combined": 24,
+"highway": 27,
+"kind": "gas"
+},
+"ac9a598f-8dfa-587e-8887-2712eb556d3a": {
+"city": 23,
+"combined": 26,
+"highway": 29,
+"kind": "gas"
+},
+"acdc7bfd-f86d-5ae3-8f5b-0b03a7505682": {
+"city": 24,
+"combined": 27,
+"highway": 30,
+"kind": "gas"
+},
+"ace0d78f-93a2-5b3d-b9ca-6063cbdca2d3": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"ad0a3cb8-d94b-5892-9116-42c1f82c8c85": {
+"city": 23,
+"combined": 26,
+"highway": 30,
+"kind": "gas"
+},
+"ad19e925-e876-5306-b2bf-097a71326b0b": {
+"city": 24,
+"combined": 27,
+"highway": 33,
+"kind": "hybrid"
+},
+"ad699c68-6586-5dc3-b3e1-5fe5ceec3d56": {
+"city": 30,
+"combined": 30,
+"highway": 31,
+"kind": "gas"
+},
+"ae0ffa3f-f61e-5566-98b6-aef99576bfc8": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"af1b1a5c-9d88-5f63-ba3e-bad9a955477e": {
+"city": 19,
+"combined": 21,
+"highway": 26,
+"kind": "gas"
+},
+"af7d13ce-33d3-5d6d-bf71-76ecbc910a5d": {
+"city": 29,
+"combined": 32,
+"highway": 37,
+"kind": "gas"
+},
+"b03d4866-9c51-53d1-8fe3-076ef5a856c3": {
+"kind": "electric",
+"mpge": 114,
+"rangeMiles": 309
+},
+"b1eba116-c9b6-5413-99e1-ad3b8d6b7882": {
+"city": 24,
+"combined": 27,
+"highway": 33,
+"kind": "hybrid"
+},
+"b284f020-c508-51e6-917a-6f210f47bde3": {
+"city": 20,
+"combined": 22,
+"highway": 26,
+"kind": "gas"
+},
+"b2f572b5-0d51-5818-8a18-4b773cd632a9": {
+"city": 16,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"b3d41294-975a-5400-942a-1902753134cf": {
+"city": 19,
+"combined": 21,
+"highway": 25,
+"kind": "gas"
+},
+"b456a356-6eee-540a-8e42-ec047dcce7ba": {
+"city": 18,
+"combined": 21,
+"highway": 25,
+"kind": "gas"
+},
+"b56309fb-9c6d-551c-aa66-d48c22c81b35": {
+"city": 19,
+"combined": 21,
+"highway": 25,
+"kind": "hybrid"
+},
+"b70d5b65-81d8-510d-91db-edc7f8a0ab14": {
+"city": 25,
+"combined": 28,
+"highway": 33,
+"kind": "hybrid"
+},
+"b776394e-ae61-556e-9cea-481e4b2f91a8": {
+"city": 19,
+"combined": 19,
+"electricRangeMiles": 24,
+"highway": 21,
+"kind": "plugIn",
+"mpge": 47
+},
+"b786f949-ac40-5ecd-a188-3366a0a84bc3": {
+"city": 24,
+"combined": 26,
+"highway": 29,
+"kind": "gas"
+},
+"b792c957-068d-58bf-a042-d59b53e8857e": {
+"city": 20,
+"combined": 23,
+"highway": 27,
+"kind": "hybrid"
+},
+"b7e56d95-ff50-5994-a989-17dbb798bd2c": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 326
+},
+"b863b470-74bf-555b-b815-0bd1b0d89c5a": {
+"city": 15,
+"combined": 17,
+"highway": 19,
+"kind": "gas"
+},
+"b8db7f97-c6c6-5abe-8707-bf45ca5e987d": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"b900d224-ea14-5a23-a284-3f7037031938": {
+"city": 15,
+"combined": 17,
+"highway": 19,
+"kind": "gas"
+},
+"b9065b5a-2136-590d-a3b0-f923fed5815b": {
+"city": 21,
+"combined": 22,
+"electricRangeMiles": 29,
+"highway": 23,
+"kind": "plugIn",
+"mpge": 53
+},
+"ba27cd35-acaf-5e4e-8a08-d16155e1ca2a": {
+"city": 17,
+"combined": 17,
+"highway": 18,
+"kind": "gas"
+},
+"ba81ab05-bdac-535d-9b3a-e5ddcfa69838": {
+"city": 18,
+"combined": 19,
+"electricRangeMiles": 28,
+"highway": 22,
+"kind": "plugIn",
+"mpge": 54
+},
+"bb5c7218-47d4-5117-977f-6ebed8ab1332": {
+"electricRangeMiles": 51,
+"kind": "plugIn",
+"source": "Land Rover",
+"sourceUrl": "https://www.rangerover.com/en-us/range-rover-sport.html"
+},
+"bbc2ad75-6694-5e5a-a48a-6b224ad05d80": {
+"city": 24,
+"combined": 27,
+"highway": 33,
+"kind": "hybrid"
+},
+"bcf7931f-6c6e-57f1-97df-87bddfac99fb": {
+"kind": "electric",
+"mpge": 116,
+"rangeMiles": 261
+},
+"bd29ea19-d66c-54d4-9d23-3b3f6d69000f": {
+"city": 22,
+"combined": 24,
+"highway": 27,
+"kind": "gas"
+},
+"bd87ee9d-a5a2-5f8c-b28e-7ebe918740f3": {
+"city": 15,
+"combined": 17,
+"highway": 19,
+"kind": "gas"
+},
+"be871d9e-261d-5805-bd3c-5aeb5a902617": {
+"city": 19,
+"combined": 19,
+"electricRangeMiles": 24,
+"highway": 21,
+"kind": "plugIn",
+"mpge": 47
+},
+"bfefd32b-a458-5ab1-9c42-028ffac9ebfe": {
+"city": 23,
+"combined": 26,
+"highway": 29,
+"kind": "gas"
+},
+"c074267c-dd3c-5f8b-8df3-02aa14ae52c5": {
+"kind": "electric",
+"makerEstimate": true,
+"rangeMiles": 460,
+"source": "Cadillac",
+"sourceUrl": "https://www.cadillac.com/electric/escalade-iql"
+},
+"c1af66db-e2b5-562a-8dcf-a616d666d983": {
+"kind": "electric",
+"rangeMiles": 329,
+"source": "Land Rover",
+"sourceUrl": "https://www.rangerover.com/en-us/range-rover/electric.html",
+"upTo": true
+},
+"c2728fe4-d399-5bc3-a2ef-3d34d8e62a56": {
+"kind": "electric",
+"rangeMiles": 329,
+"source": "Land Rover",
+"sourceUrl": "https://www.rangerover.com/en-us/range-rover/electric.html",
+"upTo": true
+},
+"c29a2acb-1b54-5675-8aa8-5ed6d220f672": {
+"city": 23,
+"combined": 26,
+"highway": 31,
+"kind": "gas"
+},
+"c39ad528-3980-5c5d-9f69-39016e6f76a8": {
+"city": 17,
+"combined": 20,
+"highway": 24,
+"kind": "gas"
+},
+"c518a87e-dec8-5cae-802a-75a48789ca16": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"c6007521-f62f-5ca6-b92f-4b5230334bc0": {
+"city": 26,
+"combined": 27,
+"electricRangeMiles": 33,
+"highway": 27,
+"kind": "plugIn",
+"mpge": 58
+},
+"c6a29626-6423-5fb5-ad56-fe5774bc608d": {
+"kind": "electric",
+"mpge": 86,
+"rangeMiles": 305
+},
+"c7a831f6-cbd4-509d-bc93-d5928c394946": {
+"city": 20,
+"combined": 23,
+"highway": 29,
+"kind": "gas"
+},
+"c8e30122-3711-5a48-bcc8-d0ad0347f1f6": {
+"city": 20,
+"combined": 23,
+"highway": 26,
+"kind": "gas"
+},
+"c8f56e9f-973d-5f24-9294-bc226fd717bd": {
+"city": 15,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"c9e24a9d-f6a9-5349-a6e2-89a4bde004c5": {
+"city": 24,
+"combined": 27,
+"highway": 33,
+"kind": "gas"
+},
+"cac30aa6-0e12-5bb7-af5c-4ab2ed9e2233": {
+"city": 17,
+"combined": 20,
+"highway": 24,
+"kind": "gas"
+},
+"cb6dfe5d-0b0f-513e-9f89-f5435eb9937e": {
+"kind": "electric",
+"mpge": 89,
+"rangeMiles": 319
+},
+"cb763c07-d93f-5d2c-adb5-438af6ea65f3": {
+"kind": "electric",
+"mpge": 105,
+"rangeMiles": 332
+},
+"cb8d0c32-4a33-569a-8cf9-8337736216ca": {
+"city": 14,
+"combined": 17,
+"highway": 22,
+"kind": "gas"
+},
+"cbdabf0b-b31b-57b1-a051-e8c0ac2b48a7": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"cc1955c7-02b4-545d-be2a-4dd379d98085": {
+"city": 29,
+"combined": 30,
+"highway": 31,
+"kind": "gas"
+},
+"cca88000-5b2a-54f7-9876-08d79bee43cd": {
+"city": 26,
+"combined": 27,
+"highway": 30,
+"kind": "hybrid"
+},
+"ccbecca0-949a-5e63-bf57-efa82397bca4": {
+"city": 19,
+"combined": 21,
+"highway": 25,
+"kind": "gas"
+},
+"cd619241-1352-5f58-b1d0-deed22875928": {
+"city": 20,
+"combined": 23,
+"highway": 26,
+"kind": "gas"
+},
+"cd8cc3e2-3273-57d6-808b-08d678da3443": {
+"city": 26,
+"combined": 27,
+"highway": 30,
+"kind": "hybrid"
+},
+"cdb3d391-f645-5b73-b816-b8874216adbb": {
+"city": 26,
+"combined": 27,
+"electricRangeMiles": 33,
+"highway": 27,
+"kind": "plugIn",
+"mpge": 58
+},
+"ce3ba595-1c74-5551-9a84-2c520d080e02": {
+"kind": "electric",
+"mpge": 109,
+"rangeMiles": 253
+},
+"ce79b98c-e635-5447-9961-685cc985054c": {
+"city": 13,
+"combined": 15,
+"highway": 19,
+"kind": "gas"
+},
+"ce97474d-170a-585f-ad3c-35edfa671a14": {
+"kind": "electric",
+"makerEstimate": true,
+"rangeMiles": 460,
+"source": "Cadillac",
+"sourceUrl": "https://www.cadillac.com/electric/escalade-iql"
+},
+"cee18187-cbb1-5a6e-adf7-b1700cde75e5": {
+"kind": "electric",
+"mpge": 123,
+"rangeMiles": 327
+},
+"cfa66400-9549-5d83-bfc1-f0fa116769c2": {
+"city": 17,
+"combined": 20,
+"highway": 25,
+"kind": "gas"
+},
+"cfb51636-322e-5d38-93a2-d3aa359a76a8": {
+"kind": "electric",
+"rangeMiles": 329,
+"source": "Land Rover",
+"sourceUrl": "https://www.rangerover.com/en-us/range-rover/electric.html",
+"upTo": true
+},
+"d0e0241a-b13f-5559-9f76-4d64191ed43c": {
+"city": 20,
+"combined": 23,
+"highway": 29,
+"kind": "gas"
+},
+"d25b062c-5bf8-5890-85a2-b2ba8f41d231": {
+"kind": "electric",
+"makerEstimate": true,
+"rangeMiles": 460,
+"source": "Cadillac",
+"sourceUrl": "https://www.cadillac.com/electric/escalade-iql"
+},
+"d36dd9fb-7bdd-5ff4-b1d9-534a14771d58": {
+"city": 14,
+"combined": 16,
+"highway": 21,
+"kind": "gas"
+},
+"d38ecf8f-4892-5da9-bda5-b5237df2d193": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"d3c9c5de-c5e1-5952-b629-903ead3a8082": {
+"city": 16,
+"combined": 18,
+"highway": 21,
+"kind": "hybrid"
+},
+"d417412f-6316-5979-bbf2-06bcc9d6268c": {
+"city": 26,
+"combined": 27,
+"highway": 28,
+"kind": "gas"
+},
+"d42334ad-d72c-5fbb-ab3a-aec29f52bbea": {
+"city": 13,
+"combined": 15,
+"highway": 19,
+"kind": "gas"
+},
+"d45a6b01-33c2-5f47-89fa-5712c83f3de5": {
+"city": 17,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"d4b82903-01d8-58ee-869e-b31d757c7336": {
+"city": 20,
+"combined": 22,
+"highway": 26,
+"kind": "hybrid"
+},
+"d59525e6-70d0-5596-aacb-45c7e14ec567": {
+"city": 24,
+"combined": 27,
+"highway": 33,
+"kind": "hybrid"
+},
+"d6b750d7-38a1-59f5-8246-45120b6e36b6": {
+"city": 17,
+"combined": 20,
+"highway": 24,
+"kind": "gas"
+},
+"d6d1717a-08ac-5689-ba4c-d5fe6377fa1e": {
+"city": 24,
+"combined": 27,
+"highway": 30,
+"kind": "gas"
+},
+"d7fde234-9e82-51ae-95f5-86c58abf3e8e": {
+"city": 20,
+"combined": 23,
+"highway": 28,
+"kind": "hybrid"
+},
+"d805ec0e-a8e3-52b9-8498-f0d8d7740377": {
+"kind": "electric",
+"rangeMiles": 329,
+"source": "Land Rover",
+"sourceUrl": "https://www.rangerover.com/en-us/range-rover/electric.html",
+"upTo": true
+},
+"d8583439-2868-57a6-a66d-d9842db44ff9": {
+"city": 23,
+"combined": 26,
+"highway": 30,
+"kind": "gas"
+},
+"d8b49a24-8950-51a3-86bd-92b06429000c": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"d96863fa-22b2-5e9d-a4bb-d2f8327da2bb": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 326
+},
+"d98a177b-32e4-5c45-9a9a-d7864a4b4431": {
+"city": 17,
+"combined": 20,
+"highway": 24,
+"kind": "gas"
+},
+"d9ec11ca-b7fc-520e-88a8-e193de2cd23f": {
+"city": 17,
+"combined": 20,
+"highway": 25,
+"kind": "gas"
+},
+"da24b8eb-0d9a-5b77-bb8e-1fe75d4cbcfe": {
+"city": 27,
+"combined": 27,
+"electricRangeMiles": 44,
+"highway": 27,
+"kind": "plugIn",
+"mpge": 73
+},
+"da9c54cb-01ef-592f-859e-c6cf20294db7": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"db223dcc-fdf9-581c-8f26-a32d634282eb": {
+"city": 27,
+"combined": 27,
+"electricRangeMiles": 44,
+"highway": 27,
+"kind": "plugIn",
+"mpge": 73
+},
+"dc35d5a1-c969-538e-b2a1-254a61296e2a": {
+"city": 18,
+"combined": 19,
+"highway": 21,
+"kind": "gas"
+},
+"dc4c12a0-c2d6-5b48-bf1c-955cb82e690c": {
+"city": 16,
+"combined": 18,
+"highway": 20,
+"kind": "gas"
+},
+"dcde9349-ee17-52f7-978e-a5107055d4b2": {
+"city": 15,
+"combined": 17,
+"highway": 19,
+"kind": "gas"
+},
+"dd574841-8d62-5331-9e17-0bcbb5353804": {
+"city": 25,
+"combined": 29,
+"highway": 34,
+"kind": "hybrid"
+},
+"ddc599ee-93b2-552f-8762-7a155f2dab88": {
+"city": 17,
+"combined": 18,
+"highway": 19,
+"kind": "gas"
+},
+"ddd5ecf8-5a12-5bfa-8f8d-513717dd907e": {
+"city": 24,
+"combined": 27,
+"highway": 33,
+"kind": "hybrid"
+},
+"de2455bb-bd56-5b2c-8444-ce91d0346dc9": {
+"kind": "electric",
+"mpge": 94,
+"rangeMiles": 308
+},
+"de6c411b-d492-5092-b0dc-a2bd02f51065": {
+"kind": "electric",
+"mpge": 90,
+"rangeMiles": 317
+},
+"ded11d54-4e47-5af8-94a2-44e6a09bdc61": {
+"city": 16,
+"combined": 18,
+"highway": 21,
+"kind": "gas"
+},
+"df57c5b5-65d1-5291-b1b7-43919b7fff23": {
+"city": 27,
+"combined": 27,
+"electricRangeMiles": 44,
+"highway": 27,
+"kind": "plugIn",
+"mpge": 73
+},
+"df892f10-a896-5ca3-9b6b-054c0ff2c5d6": {
+"city": 15,
+"combined": 17,
+"highway": 20,
+"kind": "hybrid"
+},
+"e03efd78-b67e-5c1b-b245-4af003f89b2b": {
+"city": 21,
+"combined": 23,
+"highway": 27,
+"kind": "gas"
+},
+"e047db5f-eba1-5ab1-814e-6edd554c3b46": {
+"city": 23,
+"combined": 26,
+"highway": 31,
+"kind": "hybrid"
+},
+"e11ff637-e1e3-5f37-a417-473f21a123e8": {
+"city": 19,
+"combined": 21,
+"highway": 25,
+"kind": "gas"
+},
+"e18f6cf5-967e-5cf2-87d9-c9888ab23a7f": {
+"city": 29,
+"combined": 33,
+"highway": 39,
+"kind": "hybrid"
+},
+"e271db18-2c34-59d3-afeb-3a16275738a3": {
+"kind": "electric",
+"rangeMiles": 315,
+"source": "Porsche",
+"sourceUrl": "https://www.porsche.com/usa/models/taycan/taycan-models/taycan-4s/",
+"upTo": true
+},
+"e27618bc-dd83-58cd-a5d7-707dc3cef833": {
+"city": 11,
+"combined": 13,
+"highway": 17,
+"kind": "gas"
+},
+"e35b4af5-718d-5569-9d17-2632fa165fef": {
+"city": 20,
+"combined": 23,
+"highway": 26,
+"kind": "gas"
+},
+"e3e510e5-5eb1-5788-8661-38bc110436a1": {
+"city": 21,
+"combined": 22,
+"electricRangeMiles": 29,
+"highway": 24,
+"kind": "plugIn",
+"mpge": 55
+},
+"e5074499-3a33-5cda-a376-dabc872222d0": {
+"kind": "electric",
+"mpge": 125,
+"rangeMiles": 294
+},
+"e577f6d8-521e-5747-a7b6-973787e0ec11": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 326
+},
+"e6153199-bbbc-519d-90d0-14ed2fed9147": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 326
+},
+"e6ce02c0-80cf-5d86-985e-33e91073d0a0": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"ea9da64a-5599-53a0-94cc-720375f0b4fb": {
+"city": 26,
+"combined": 27,
+"electricRangeMiles": 33,
+"highway": 27,
+"kind": "plugIn",
+"mpge": 58
+},
+"eac8791a-7a18-5491-a6e5-44d1c422d7cd": {
+"city": 29,
+"combined": 30,
+"highway": 31,
+"kind": "gas"
+},
+"eaf8b84d-e8e8-567e-89a1-16ec2a349b30": {
+"city": 29,
+"combined": 30,
+"highway": 31,
+"kind": "gas"
+},
+"eb2249a1-78da-59a9-b211-2444e5d42cf0": {
+"city": 17,
+"combined": 17,
+"highway": 18,
+"kind": "gas"
+},
+"eb644363-1e0a-59cf-adf0-370fbea16761": {
+"city": 18,
+"combined": 21,
+"highway": 26,
+"kind": "gas"
+},
+"ebb6369d-4129-5314-9122-f582d84cc59a": {
+"city": 17,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"ec83465f-640e-5772-b22c-42ddc501e69a": {
+"city": 41,
+"combined": 37,
+"highway": 35,
+"kind": "hybrid",
+"source": "Nissan",
+"sourceUrl": "https://www.nissanusa.com/vehicles/crossovers-suvs/rogue-hybrid/specs-trims.html"
+},
+"ed3bee66-19ae-58d1-8534-1afef1d74d74": {
+"city": 17,
+"combined": 18,
+"highway": 19,
+"kind": "gas"
+},
+"ed5d2eb0-3148-52b2-b0a3-342c2a922b15": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"ee532d6a-509a-50d1-9709-26929075af0a": {
+"city": 24,
+"combined": 27,
+"highway": 33,
+"kind": "hybrid"
+},
+"eea2d2cd-400e-5197-b74e-c9364c497bd5": {
+"city": 21,
+"combined": 24,
+"highway": 29,
+"kind": "gas"
+},
+"eff47ff1-7b03-5ab4-8626-0a6ca64f3375": {
+"city": 23,
+"combined": 26,
+"highway": 29,
+"kind": "gas"
+},
+"f0198aa8-a015-56ec-8027-755265a709d7": {
+"kind": "electric",
+"rangeMiles": 329,
+"source": "Land Rover",
+"sourceUrl": "https://www.rangerover.com/en-us/range-rover/electric.html",
+"upTo": true
+},
+"f031c4b6-6437-5f46-b10d-a6ceb3aff374": {
+"city": 17,
+"combined": 19,
+"highway": 21,
+"kind": "gas"
+},
+"f0423d0d-cd65-5558-ae3b-5ec33841406e": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"f04a93b0-e8a8-5caf-b0c6-a1197737f65a": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 326
+},
+"f1afb65b-39f3-575b-8a65-3e538436ee0d": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"f219a737-cc95-5d27-903f-5ffce63b7ac7": {
+"city": 20,
+"combined": 23,
+"highway": 28,
+"kind": "gas"
+},
+"f2b67479-6a11-5f78-87e5-f0b8e0ffbe5a": {
+"city": 18,
+"combined": 19,
+"highway": 22,
+"kind": "gas"
+},
+"f3bed55b-8fd2-59cc-8f25-c514daf497d2": {
+"city": 12,
+"combined": 13,
+"highway": 17,
+"kind": "gas"
+},
+"f3eea31f-c3dc-5569-8888-b7bcde3e6ed5": {
+"city": 20,
+"combined": 22,
+"highway": 26,
+"kind": "gas"
+},
+"f4016c67-d650-5be5-aa2a-c49198d15fef": {
+"city": 23,
+"combined": 26,
+"highway": 31,
+"kind": "hybrid"
+},
+"f54a255c-4521-52bc-a00c-1727bccb23c2": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"f5edc821-fd89-5309-8498-8c5fe0a2d333": {
+"city": 17,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"f66c1771-2402-5c05-8ea0-3424fda77f65": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"f681e0fd-4a58-54d7-a2af-7fb3a8fe47b8": {
+"city": 26,
+"combined": 27,
+"highway": 28,
+"kind": "gas"
+},
+"f6d89534-d6ee-56bf-8cf1-30e415010f63": {
+"city": 16,
+"combined": 19,
+"highway": 24,
+"kind": "hybrid"
+},
+"f707146c-ec8c-51c9-9e29-73e8ae3de18b": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"f711f5ee-051f-53cb-8737-d7e78436ebbb": {
+"city": 17,
+"combined": 19,
+"highway": 22,
+"kind": "gas"
+},
+"f7312825-b491-51c8-bbca-e978b3e5fb84": {
+"city": 23,
+"combined": 26,
+"highway": 31,
+"kind": "hybrid"
+},
+"f8b9c148-d600-5779-9102-c985cd82293e": {
+"city": 20,
+"combined": 23,
+"highway": 26,
+"kind": "gas"
+},
+"f8d73c86-3715-5777-9ef9-33e3fcd3d61d": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"f8e3cf0a-7c99-5ba3-a444-679526167772": {
+"city": 23,
+"combined": 26,
+"highway": 30,
+"kind": "gas"
+},
+"f8fc663f-bf4a-5bb5-940d-e48782337b84": {
+"city": 16,
+"combined": 18,
+"highway": 22,
+"kind": "gas"
+},
+"f90fc7a8-2f6c-593f-aef9-a2a67af0e1a5": {
+"kind": "electric",
+"mpge": 92,
+"rangeMiles": 326
+},
+"fa6a0f2c-8238-5bae-801a-19d8777f5683": {
+"city": 15,
+"combined": 16,
+"highway": 19,
+"kind": "gas"
+},
+"fb7baebf-add2-5211-8fc4-1c2f0d3a4fc5": {
+"city": 24,
+"combined": 27,
+"highway": 30,
+"kind": "gas"
+},
+"fb95fc45-a703-5d27-848a-e36808a32d42": {
+"city": 17,
+"combined": 17,
+"highway": 18,
+"kind": "gas"
+},
+"fc092a28-d246-509d-a720-3d79c30540bf": {
+"city": 14,
+"combined": 16,
+"highway": 18,
+"kind": "gas"
+},
+"fd3abc25-084f-5e43-8ae1-cff60f6165fe": {
+"city": 17,
+"combined": 19,
+"highway": 23,
+"kind": "gas"
+},
+"fde3e736-a2a0-51a2-95a5-fbb4a055a87c": {
+"kind": "electric",
+"rangeMiles": 329,
+"source": "Land Rover",
+"sourceUrl": "https://www.rangerover.com/en-us/range-rover/electric.html",
+"upTo": true
+},
+"fe12d320-31b8-5cd7-9a67-e72790f952ad": {
+"city": 19,
+"combined": 21,
+"highway": 24,
+"kind": "gas"
+},
+"fe130cce-673d-5690-b185-bae1d321ea01": {
+"city": 13,
+"combined": 15,
+"highway": 19,
+"kind": "gas"
+},
+"fe4d7404-e566-59e2-8cdb-5c32a1787634": {
+"city": 13,
+"combined": 15,
+"highway": 19,
+"kind": "gas"
+},
+"ffa7d274-c8dd-5e6f-be20-3a6c9b6989f1": {
+"city": 18,
+"combined": 21,
+"highway": 25,
+"kind": "gas"
+}
+}
