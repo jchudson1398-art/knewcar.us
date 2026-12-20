@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
+import { BRANDS } from "../site";
 
 const faqs = [
   {
@@ -29,7 +30,7 @@ const faqs = [
   },
   {
     q: "Which brands are included?",
-    a: "We're starting with a set of major brands and adding more as we confirm their programs. You'll see which brands are covered inside the app.",
+    a: `KnewCar covers ${BRANDS.length} brands today: ${BRANDS.join(", ")}. We add more as we confirm their programs.`,
   },
   {
     q: "What does KnewCar cost?",
