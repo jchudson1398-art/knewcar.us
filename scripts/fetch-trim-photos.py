@@ -13,6 +13,8 @@ scripts/build-catalog.py.
 usage: python3 scripts/fetch-trim-photos.py [--redo model-key,model-key,...]
 """
 import io, os, re, shutil, sys, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from photo_frame import reframe
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 
@@ -49,7 +51,7 @@ def fetch(job):
         shutil.copyfile(same, out); return None
     try:
         raw = urllib.request.urlopen(BASE + path, timeout=60).read()
-        four_by_three(Image.open(io.BytesIO(raw)).convert("RGB")).resize((560, 420), Image.LANCZOS).save(out, "WEBP", quality=78)
+        reframe(four_by_three(Image.open(io.BytesIO(raw)).convert("RGB")), path).resize((560, 420), Image.LANCZOS).save(out, "WEBP", quality=78)
         return None
     except Exception as e:
         return f"{out}: {path}: {e}"

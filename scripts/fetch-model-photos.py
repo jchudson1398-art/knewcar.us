@@ -8,6 +8,8 @@ lists the models whose card photo changed in scripts/photo-redo.json). --prune d
 usage: python3 scripts/fetch-model-photos.py [--redo model-key,model-key,...] [--prune]
 """
 import io, os, re, sys, time, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from photo_frame import reframe
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 
@@ -37,7 +39,7 @@ def fetch(job):
     for attempt in range(4):
         try:
             raw = urllib.request.urlopen(BASE + path, timeout=60).read()
-            four_by_three(Image.open(io.BytesIO(raw)).convert("RGB")).resize((560, 420), Image.LANCZOS).save(out, "WEBP", quality=72)
+            reframe(four_by_three(Image.open(io.BytesIO(raw)).convert("RGB")), path).resize((560, 420), Image.LANCZOS).save(out, "WEBP", quality=72)
             return None
         except Exception as e:
             err = str(e); time.sleep(10 * (attempt + 1))

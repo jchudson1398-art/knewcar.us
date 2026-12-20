@@ -28,6 +28,8 @@ Run scripts/build-catalog.py first: this script reads src/data/catalog.json for 
 usage: python3 scripts/build-configs.py [--no-download] [--redo id,id,...]
 """
 import io, json, os, re, sys, time, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from photo_frame import reframe
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 
@@ -151,7 +153,7 @@ def fetch(job):
     for attempt in range(4):
         try:
             raw = urllib.request.urlopen(BASE + path, timeout=60).read()
-            im = four_by_three(Image.open(io.BytesIO(raw)).convert("RGB"))
+            im = reframe(four_by_three(Image.open(io.BytesIO(raw)).convert("RGB")), path)
             if photo in REDO or not os.path.exists(dest): im.resize((560, 420), Image.LANCZOS).save(dest, "WEBP", quality=78)
             im.resize((1040, 780), Image.LANCZOS).save(large, "WEBP", quality=74)
             return None
