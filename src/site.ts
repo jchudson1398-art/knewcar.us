@@ -29,3 +29,14 @@ export const NAV = [
   { href: "/pricing", label: "Pricing" },
   { href: "/how-it-works#faq", label: "FAQ" },
 ] as const;
+
+/**
+ * Brands shoppers can see in the app today, A to Z. Keep this in step with the app: when a brand is switched on
+ * (manufacturers.shopper_visible in Supabase), add its name here; if one is switched off, remove it.
+ * The home page and the "Which brands are included?" FAQ both read this list.
+ */
+export const BRANDS = [
+  "Acura", "Alfa Romeo", "Audi", "BMW", "Buick", "Cadillac", "Chevrolet", "Chrysler", "Dodge", "Ford", "Genesis",
+  "GMC", "Honda", "Hyundai", "Jeep", "Kia", "Lexus", "Lincoln", "Mazda", "Mercedes-Benz", "Mitsubishi", "Nissan",
+  "Ram", "Subaru", "Tesla", "Toyota", "Volkswagen",
+] as const;

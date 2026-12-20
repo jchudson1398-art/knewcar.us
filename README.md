@@ -12,7 +12,7 @@ npm run build    # static files in dist/
 
 ## Where things are
 
-- `src/site.ts`: prices, contact email, and the Supabase project the waitlist form uses.
+- `src/site.ts`: prices, contact email, and the Supabase project the waitlist form uses, and `BRANDS`, the list of brands live in the app (add a brand here the day it is switched on in the app).
 - `src/pages/`: one file per page.
 - `src/components/`: header, footer, phone frame, waitlist form, icons.
 - `public/img/`: app screenshots, the mountain photo, and the social share image.
