@@ -29,7 +29,9 @@ ELECTRIC = {"Honda Prologue", "Hyundai IONIQ 5", "Hyundai IONIQ 5 N", "Hyundai I
             "Cadillac LYRIQ", "Cadillac OPTIQ", "Cadillac VISTIQ", "Cadillac ESCALADE IQ", "Cadillac ESCALADE IQL",
             "Genesis GV60", "Genesis GV60 Magma", "Lexus RZ", "Lexus TZ",
             # Mitsubishi (2026-12-20): the catalog names the Eclipse Sportback's only trim "EV".
-            "Mitsubishi Eclipse Sportback"}
+            "Mitsubishi Eclipse Sportback",
+            # Porsche (2026-12-20): the Taycan is sold only as an electric car (the EPA file lists it only as EV).
+            "Porsche Taycan"}
 HYBRID = {"Honda Prelude", "Toyota Camry", "Toyota Land Cruiser", "Toyota Prius", "Toyota RAV4", "Toyota Sequoia",
           "Toyota Sienna", "Toyota Toyota Crown", "Toyota Toyota Crown Signia"}
 HYBRID_AVAILABLE = {"Ford Maverick", "Honda Accord", "Honda Civic", "Honda CR-V", "Mazda CX-50", "Mazda CX-70",

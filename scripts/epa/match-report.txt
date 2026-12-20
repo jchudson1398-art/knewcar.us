@@ -4,6 +4,9 @@ acura-adx (6 configurations with one exact rating): ADX AWD 27; ADX FWD 28
 acura-integra (0 configurations with one exact rating): Integra A-Spec FWD 32; Integra A-Spec FWD 30; Integra FWD 32; Integra FWD 24
 acura-mdx (2 configurations with one exact rating): MDX AWD 21; MDX AWD Type-S 19; MDX FWD 22
 acura-rdx (0 configurations with one exact rating): RDX AWD 23; RDX AWD A-SPEC 23
+alfa-romeo-giulia (1 configurations with one exact rating): Giulia AWD 26; Giulia RWD 27
+alfa-romeo-stelvio (1 configurations with one exact rating): Stelvio AWD 24
+alfa-romeo-tonale (3 configurations with one exact rating): Tonale AWD 24
 audi-a3 (2 configurations with one exact rating): A3 quattro AWD 28; A3 quattro AWD 28
 audi-a5 (2 configurations with one exact rating): A5 quattro AWD 26
 audi-a6-sedan (3 configurations with one exact rating): A6 Sedan AWD 23
@@ -162,6 +165,15 @@ kia-sportage-hybrid (12 configurations with one exact rating): Sportage Hybrid A
 kia-sportage-plug-in-hybrid (4 configurations with one exact rating): Sportage Plug-in Hybrid AWD 36
 kia-telluride (12 configurations with one exact rating): Telluride AWD 20; Telluride FWD 22; Telluride X-Pro AWD 19
 kia-telluride-hybrid (4 configurations with one exact rating): Telluride FE Hybrid FWD 35; Telluride Hybrid AWD 31; Telluride Hybrid FWD 33
+land-rover-defender-110 (0 configurations with one exact rating): Defender 110 4WD 20; Defender 110 4WD 16; Defender 110 MHEV 4WD 17; Defender 110 P300 MHEV 4WD 19; Defender 110 Trophy MHEV 4WD 17; Defender 110 MHEV 4WD 20
+land-rover-defender-130 (0 configurations with one exact rating): Defender 130 4WD 16; Defender 130 Outbound 4WD 18; Defender 130 P400 MHEV 4WD 19; Defender 130 P300 MHEV 4WD 19; Defender 130 P400 MHEV 4WD 18
+land-rover-defender-90 (0 configurations with one exact rating): Defender 90 4WD 19; Defender 90 4WD 16; Defender 90 P300 MHEV 4WD 19; Defender 90 P400 MHEV 4WD 19; Defender 90 MHEV 4WD 20
+land-rover-discovery (0 configurations with one exact rating): Discovery 4WD 21; Discovery MHEV 4WD 19
+land-rover-discovery-sport (1 configurations with one exact rating): Discovery Sport AWD 20
+land-rover-range-rover (0 configurations with one exact rating): Range Rover LWB MHEV 4WD 18; Range Rover MHEV 4WD 19; Range Rover P400 LWB MHEV 4WD 21; Range Rover P400 MHEV 4WD 21; Range Rover SV LWB MHEV 4WD 18; Range Rover SV MHEV 4WD 18
+land-rover-range-rover-evoque (2 configurations with one exact rating): Range Rover Evoque AWD 22
+land-rover-range-rover-sport (0 configurations with one exact rating): Range Rover Sport MHEV 4WD 18; Range Rover Sport P360 MHEV 4WD 22; Range Rover Sport SVR MHEV 4WD 18; Range Rover Sport MHEV 4WD 19; Range Rover Sport P400 MHEV 4WD 22
+land-rover-range-rover-velar (5 configurations with one exact rating): Range Rover Velar AWD 23; Range Rover Velar P340 MHEV 4WD 22; Range Rover Velar P400 MHEV 4WD 21
 lexus-es (8 configurations with one exact rating): ES 350h AWD 44; ES 350h FWD 46
 lexus-gx (12 configurations with one exact rating): GX 550 4WD 17
 lexus-is (12 configurations with one exact rating): IS 350 AWD 22; IS 350 RWD 22
@@ -223,6 +235,12 @@ nissan-nissan-z (1 configurations with one exact rating): Z NISMO RWD 19; Z NISM
 nissan-pathfinder (11 configurations with one exact rating): Pathfinder 2WD FWD 23; Pathfinder 4WD 23; Pathfinder 4WD Platinum 22; Pathfinder 4WD Rock Creek 21
 nissan-rogue (16 configurations with one exact rating): Rogue AWD 29; Rogue AWD Rock Creek 28; Rogue FWD 30; Rogue AWD 31; Rogue AWD Rock Creek 29; Rogue FWD 32
 nissan-sentra (9 configurations with one exact rating): Sentra SR FWD 32; Sentra with Normal/Eco Modes FWD 33; Sentra with Sport/Normal/Eco Modes FWD 33; Sentra (2-mode) FWD 33; Sentra (3-mode) FWD 33; Sentra SL/SR FWD 32
+porsche-911 (1 configurations with one exact rating): 911 Carrera 4 GTS AWD 19; 911 Carrera 4 GTS Cabriolet AWD 19; 911 Carrera 4S AWD 20; 911 Carrera 4S Cabriolet AWD 20; 911 Carrera Cabriolet RWD 21; 911 Carrera GTS Cabriolet RWD 19; 911 Carrera GTS RWD 20; 911 Carrera RWD 21; 911 Carrera S Cabriolet RWD 20; 911 Carrera S RWD 20; 911 Carrera T Cabriolet RWD 19; 911 Carrera T RWD 20; 911 GT3 RWD 15; 911 GT3 RWD 15; 911 GT3 S/C RWD 15; 911 GT3 Touring RWD 15; 911 Targa 4 GTS AWD 19; 911 Targa 4S AWD 20; 911 Turbo S AWD 18; 911 Turbo S Cabriolet AWD 18; 911 GT3 Touring RWD 15
+porsche-cayenne (0 configurations with one exact rating): Cayenne AWD 19; Cayenne Coupe AWD 19; Cayenne GTS AWD 18; Cayenne GTS Coupe AWD 18; Cayenne S AWD 18; Cayenne S Coupe AWD 18; Cayenne Turbo GT AWD 17
+porsche-macan (0 configurations with one exact rating): Macan AWD 21; Macan GTS AWD 19; Macan S AWD 19; Macan T AWD 21
+porsche-macan-electric (0 configurations with one exact rating): Macan 4 Electric 20in Wheels AWD 324; Macan 4 Electric AWD 304; Macan 4S Electric AWD 290; Macan Electric 20in Wheels RWD 332; Macan Electric RWD 309; Macan GTS Electric AWD 294; Macan Turbo Electric AWD 293
+porsche-panamera (3 configurations with one exact rating): Panamera 4 AWD 21; Panamera RWD 21
+porsche-taycan (0 configurations with one exact rating): Taycan 4 Perf Battery Plus 19in All Season AWD 315; Taycan 4 Perf Battery Plus AWD 294; Taycan 4S Cross Turismo AWD 272; Taycan 4S Perf Battery Plus 19in All Season AWD 315; Taycan 4S Perf Battery Plus AWD 295; Taycan GTS AWD 293; Taycan Turbo AWD 292; Taycan Turbo GT AWD 276; Taycan Turbo S AWD 266
 ram-ram-1500 (2 configurations with one exact rating): 1500 2WD RWD 20; 1500 2WD RWD 17; 1500 4WD 12; 1500 4WD 19; 1500 4WD 17; 1500 HO 4WD 17; 1500 RHO 4WD 15; 1500 2WD RWD 21; 1500 4WD 20; 1500 2WD RWD 22; 1500 2WD RWD 19; 1500 4WD 21; 1500 4WD 18; 1500 Warlock 4WD 17
 subaru-ascent (14 configurations with one exact rating): Ascent AWD 22; Ascent Limited/Touring/Onyx AWD 21
 subaru-brz (0 configurations with one exact rating): BRZ RWD 22; BRZ RWD 25
@@ -275,4 +293,4 @@ toyota-rav4-plug-in-hybrid (from Toyota, not the EPA file): SE; XSE; Woodland; G
 toyota-prius-plug-in-hybrid (from Toyota, not the EPA file): 2026 SE; 2026 XSE, XSE Premium; 2027 SE; 2027 XSE, XSE Premium, Nightshade
 nissan-rogue-plug-in-hybrid (from Nissan, not the EPA file): Rogue Plug-in Hybrid
 
-No EPA record found (no MPG shown): buick-encore-gx-limited, cadillac-escalade-esv, cadillac-escalade-iq, cadillac-escalade-iql, genesis-gv80-coupe, gmc-hummer-ev-pickup, gmc-hummer-ev-suv, gmc-savana-cargo, gmc-savana-passenger, gmc-sierra-2500-hd, gmc-sierra-3500-hd, mercedes-benz-cla-coupe, mercedes-benz-cla-sedan, mercedes-benz-mercedes-amg-gt-4-door-coupe, mercedes-benz-mercedes-maybach-gls-suv, nissan-rogue-hybrid, ram-ram-2500, ram-ram-3500, toyota-mirai
+No EPA record found (no MPG shown): buick-encore-gx-limited, cadillac-escalade-esv, cadillac-escalade-iq, cadillac-escalade-iql, genesis-gv80-coupe, gmc-hummer-ev-pickup, gmc-hummer-ev-suv, gmc-savana-cargo, gmc-savana-passenger, gmc-sierra-2500-hd, gmc-sierra-3500-hd, land-rover-defender-octa, mercedes-benz-cla-coupe, mercedes-benz-cla-sedan, mercedes-benz-mercedes-amg-gt-4-door-coupe, mercedes-benz-mercedes-maybach-gls-suv, nissan-rogue-hybrid, porsche-cayenne-electric, ram-ram-2500, ram-ram-3500, toyota-mirai

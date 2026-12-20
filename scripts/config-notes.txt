@@ -139,3 +139,85 @@ f6fa684e-0809-59dc-a726-a42019749700|CrewMax, 5.5-ft bed|cab and bed: CrewMax wi
 f7ae9ea6-c822-46eb-aff0-9b8f75255d44|CrewMax, 5.5-ft bed|configuration text: 5.5-ft. bed CrewMax
 fa87e2b0-ee1f-562e-bd48-b726d8eea386|6-speed manual|transmission: 6-Speed Manual Transmission
 fed896e6-a968-514b-af6b-94b36b2cbed3|Double Cab, 8.1-ft bed|cab and bed: Double Cab with 8.1-Ft.
+# Land Rover (2026-12-20): engine and power from the catalog attributes (engine; the source description's hp, or PS where it gives PS).
+140a4d69-3cbd-52f6-9eb0-033c205abddb|2.0L 4-cylinder, 296 hp|engine: 2.0L 4 Cylinder; power from the source description: 296 hp
+6a112948-ef65-5b96-ada4-2c331bf319e3|3.0L 6-cylinder, 395 hp|engine: 3.0L 6 Cylinder; power from the source description: 395 hp
+a0e34a04-84dc-59bd-9fbf-e911a6731604|3.0L 6-cylinder, 395 hp|engine: 3.0L 6 Cylinder; power from the source description: 395 hp
+da9c54cb-01ef-592f-859e-c6cf20294db7|5.0L supercharged V8, 493 hp|engine: 5.0L Supercharged V8; power from the source description: 493 hp
+3ae49f16-c690-5902-8ee3-71421b7d0652|3.0L 6-cylinder, 395 hp|engine: 3.0L 6 Cylinder; power from the source description: 395 hp
+f031c4b6-6437-5f46-b10d-a6ceb3aff374|3.0L 6-cylinder, 296 hp|engine: 3.0L 6 Cylinder; power from the source description: 296 hp
+73b0c678-5329-5b3b-93d4-b14436abcdb1|3.0L 6-cylinder, 360 hp|engine: 3.0L 6 Cylinder; power from the source description: 360 hp
+f707146c-ec8c-51c9-9e29-73e8ae3de18b|2.0L 4-cylinder, 300 hp|engine: 2.0L 4 Cylinder; power from the source description: 300 hp
+abfc6a31-61b8-5cb8-964f-384e37dfa6dc|3.0L 6-cylinder, 360 hp|engine: 3.0L 6 Cylinder; power from the source description: 360 hp
+ace0d78f-93a2-5b3d-b9ca-6063cbdca2d3|2.0L 4-cylinder, 300 hp|engine: 2.0L 4 Cylinder; power from the source description: 300 hp
+688109d9-4449-5380-9c75-1046686dc22a|4.4L twin-turbo V8, 530 PS|engine: 4.4 Liter Twin-turbo V8; power from the source description: 530 PS
+ffb0971a-3d08-53fb-a7c2-e0b6b56319b4|3.0L 6-cylinder plug-in hybrid, 542 hp|engine: 3.0 Liter 6-Cylinder Plug-in Hybrid; power from the source description: 542 hp
+042bff27-2dcf-58a8-a578-a92df56c4a04|P360 gas mild hybrid, 355 hp|engine: P360 Gas Mild Hybrid; power from the source description: 355 hp
+8b09835f-bcbf-51cc-8d75-bee1117a750b|3.0L 6-cylinder, 400 PS|engine: 3.0 Liter 6-Cylinder; power from the source description: 400 PS
+05fd3348-b046-52d1-a6b7-0b07d69b54c5|3.0L 6-cylinder, 395 hp|engine: 3.0 Liter 6-Cylinder; power from the source description: 395 hp
+13d0483e-019d-55fa-8d89-47742c2830e1|P460e gas plug-in hybrid, 454 hp|engine: P460e Gas Plug-in Hybrid; power from the source description: 454 hp
+35d0cd4e-5825-5fa5-9d51-6dd10d2453f1|3.0L 6-cylinder plug-in hybrid, 550 PS|engine: 3.0 Liter 6-Cylinder Plug-in Hybrid; power from the source description: 550 PS
+51e969e0-dd6a-5711-926b-d39f590ada43|4.4L twin-turbo V8, 530 PS|engine: 4.4 Liter Twin-turbo V8; power from the source description: 530 PS
+88c83a8c-7f61-5024-a170-514eca8c965c|3.0L 6-cylinder, 395 hp|engine: 3.0 Liter 6-Cylinder; power from the source description: 395 hp
+f3bc8f7a-b021-598f-92b5-c6970f1ccb4b|P460e gas plug-in hybrid, 454 hp|engine: P460e Gas Plug-in Hybrid; power from the source description: 454 hp
+a4aae44f-291f-5c35-b136-9c2586ac721a|3.0L 6-cylinder, 395 hp|engine: 3.0 Liter 6-Cylinder; power from the source description: 395 hp
+d8b49a24-8950-51a3-86bd-92b06429000c|4.4L twin-turbo V8, 530 PS|engine: 4.4 Liter Twin-turbo V8; power from the source description: 530 PS
+5ae25476-0585-56b2-a5f8-1a6097533f8b|4.4L twin-turbo V8, 530 PS|engine: 4.4 Liter Twin-turbo V8; power from the source description: 530 PS
+f17a2ea3-f997-5087-aefa-3f1f009c83aa|3.0L 6-cylinder plug-in hybrid, 550 hp|engine: 3.0 Liter 6-Cylinder Plug-in Hybrid; power from the source description: 550 hp
+fde3e736-a2a0-51a2-95a5-fbb4a055a87c|EV550 118.5kWh electric, 550 PS|engine: EV550 118.5kWh Electric; power from the source description: 550 PS
+533c51e4-5647-503e-a46c-6a5e231885dd|EV550 118.5kWh electric, 550 PS|engine: EV550 118.5kWh Electric; power from the source description: 550 PS
+d38ecf8f-4892-5da9-bda5-b5237df2d193|4.4L twin-turbo V8, 530 PS|engine: 4.4 Liter Twin-turbo V8; power from the source description: 530 PS
+1c60c0cc-36f4-5543-8f4e-169e265afd30|3.0L 6-cylinder, 400 PS|engine: 3.0 Liter 6-Cylinder; power from the source description: 400 PS
+8af8a14a-7b21-5faa-b559-16913913e28f|P360 gas mild hybrid, 360 PS|engine: P360 Gas Mild Hybrid; power from the source description: 360 PS
+049a72b1-0ecc-50e1-9217-eeda52c49151|4.4L twin-turbo V8, 530 PS|engine: 4.4 Liter Twin-turbo V8; power from the source description: 530 PS
+1160d80d-7470-5ef1-9a5b-63726e7f6a67|3.0L 6-cylinder plug-in hybrid, 550 hp|engine: 3.0 Liter 6-Cylinder Plug-in Hybrid; power from the source description: 550 hp
+4594844e-e368-518b-921d-0f75bac6eaf2|EV550 118.5kWh electric, 550 PS|engine: EV550 118.5kWh Electric; power from the source description: 550 PS
+d805ec0e-a8e3-52b9-8498-f0d8d7740377|EV450 118.5kWh electric, 450 PS|engine: EV450 118.5kWh Electric; power from the source description: 450 PS
+e4d7c9ed-e74f-5b59-90f2-a9e39dbdb2ec|P460e gas plug-in hybrid, 460 PS|engine: P460e Gas Plug-in Hybrid; power from the source description: 460 PS
+fe12d320-31b8-5cd7-9a67-e72790f952ad|3.0L 6-cylinder, 400 PS|engine: 3.0 Liter 6-Cylinder; power from the source description: 400 PS
+1d458814-2788-5134-a577-0f55ff28c6c2|3.0L 6-cylinder, 400 PS|engine: 3.0 Liter 6-Cylinder; power from the source description: 400 PS
+f8fc663f-bf4a-5bb5-940d-e48782337b84|4.4L twin-turbo V8, 530 PS|engine: 4.4 Liter Twin-turbo V8; power from the source description: 530 PS
+a9b29540-d8d7-5433-9699-0ece28a13a3d|3.0L 6-cylinder, 360 PS|engine: 3.0 Liter 6-Cylinder; power from the source description: 360 PS
+f1afb65b-39f3-575b-8a65-3e538436ee0d|4.4L twin-turbo V8, 530 PS|engine: 4.4 Liter Twin-turbo V8; power from the source description: 530 PS
+129505dd-06d7-5329-8e75-46dffaab77ce|4.4L twin-turbo V8, 615 PS|engine: 4.4 Liter Twin-turbo V8; power from the source description: 615 PS
+5efff022-8805-513a-91f7-0c7572967b9c|EV550 118.5kWh electric, 550 PS|engine: EV550 118.5kWh Electric; power from the source description: 550 PS
+0cc97f19-3b20-59a1-b44a-9cd8ff391541|EV550 118.5kWh electric, 550 PS|engine: EV550 118.5kWh Electric; power from the source description: 550 PS
+9aa76d01-5748-531c-9030-3bb87b1e2b3c|4.4L twin-turbo V8, 615 PS|engine: 4.4 Liter Twin-turbo V8; power from the source description: 615 PS
+30fa32d3-b71f-5df1-a4d2-c133c797eaa7|4.4L twin-turbo V8, 615 PS|engine: 4.4 Liter Twin-turbo V8; power from the source description: 615 PS
+7575ddb0-19bf-5e48-8a09-082c6d99f67d|EV550 118.5kWh electric, 550 PS|engine: EV550 118.5kWh Electric; power from the source description: 550 PS
+aaa08458-95b3-5582-a81e-f27db273d88f|4.4L twin-turbo V8, 615 PS|engine: 4.4 Liter Twin-turbo V8; power from the source description: 615 PS
+c1af66db-e2b5-562a-8dcf-a616d666d983|EV550 118.5kWh electric, 550 PS|engine: EV550 118.5kWh Electric; power from the source description: 550 PS
+7f57b2f0-fa3c-52e4-b4f0-59a89404c4fa|4.4L twin-turbo V8, 615 PS|engine: 4.4 Liter Twin-turbo V8; power from the source description: 615 PS
+c2728fe4-d399-5bc3-a2ef-3d34d8e62a56|EV550 118.5kWh electric, 550 PS|engine: EV550 118.5kWh Electric; power from the source description: 550 PS
+871b3644-ac8d-560b-b9b5-19331d021add|4.4L twin-turbo V8, 615 PS|engine: 4.4 Liter Twin-turbo V8; power from the source description: 615 PS
+cfb51636-322e-5d38-93a2-d3aa359a76a8|EV550 118.5kWh electric, 550 PS|engine: EV550 118.5kWh Electric; power from the source description: 550 PS
+56cf5731-2f65-520f-81e7-22140ef7eafa|3.0L 6-cylinder plug-in hybrid, 550 hp|engine: 3.0 Liter 6-Cylinder Plug-in Hybrid; power from the source description: 550 hp
+5847c702-5392-5765-9226-0024d4ef0e9e|4.4L twin-turbo V8, 530 PS|engine: 4.4 Liter Twin-turbo V8; power from the source description: 530 PS
+62994a1b-2010-5d84-b08d-15edcecf40a6|3.0L 6-cylinder, 400 PS|engine: 3.0 Liter 6-Cylinder; power from the source description: 400 PS
+6993a368-2330-595a-8e0c-7b06834d6bd2|P460e gas plug-in hybrid, 460 PS|engine: P460e Gas Plug-in Hybrid; power from the source description: 460 PS
+1e9453f4-3d15-5b56-9b6c-830fda3747ef|4.4L twin-turbo V8, 530 PS|engine: 4.4 Liter Twin-turbo V8; power from the source description: 530 PS
+512dcd0e-f9ae-5f2b-8201-35acecaabcf4|3.0L 6-cylinder, 400 PS|engine: 3.0 Liter 6-Cylinder; power from the source description: 400 PS
+59d1a965-5f69-5d22-bdae-1a65602706a0|3.0L 6-cylinder, 360 PS|engine: 3.0 Liter 6-Cylinder; power from the source description: 360 PS
+8c21c9ea-c273-5104-b578-4e1bd4354146|4.4L twin-turbo V8, 530 PS|engine: 4.4 Liter Twin-turbo V8; power from the source description: 530 PS
+7178a2a4-614b-5202-b8f3-4537af425c6f|3.0L 6-cylinder plug-in hybrid, 544 hp|engine: 3.0Liter 6-Cylinder Plug-In Hybrid; power from the source description: 544 hp
+b2f572b5-0d51-5818-8a18-4b773cd632a9|4.4L V8, 523 hp|engine: 4.4 Liter V8; power from the source description: 523 hp
+bb5c7218-47d4-5117-977f-6ebed8ab1332|3.0L 6-cylinder plug-in hybrid, 454 hp|engine: 3.0Liter 6-Cylinder Plug-In Hybrid; power from the source description: 454 hp
+5cc98d81-266d-586e-a5ee-23339708df89|4.4L V8, 523 hp|engine: 4.4 Liter V8; power from the source description: 523 hp
+69c62e82-d9a5-540e-8399-971da2754bf5|3.0L 6-cylinder plug-in hybrid, 544 hp|engine: 3.0Liter 6-Cylinder Plug-In Hybrid; power from the source description: 544 hp
+95acc461-8ff4-5bf3-93b7-960f05076a1f|3.0L 6-cylinder, 395 hp|engine: 3.0 Liter 6-Cylinder; power from the source description: 395 hp
+ab526c84-acb7-55fa-b13d-8b99972a2cee|3.0L 6-cylinder plug-in hybrid, 454 hp|engine: 3.0Liter 6-Cylinder Plug-In Hybrid; power from the source description: 454 hp
+6f2c81f8-44c5-59be-8eb0-14d3b03e5db0|4.4L twin-turbo V8, 523 hp|engine: 4.4 Liter Twin-Turbo V8; power from the source description: 523 hp
+b7132d34-3fba-5c4b-9fa4-6af8ceb7b3aa|3.0L 6-cylinder plug-in hybrid, 543 hp|engine: 3.0 Liter 6-Cylinder Plug-In Hybrid; power from the source description: 543 hp
+d8bca145-f4d7-5660-b562-8733c6d3f44c|3.0L 6-cylinder plug-in hybrid, 454 hp|engine: 3.0 Liter 6-Cylinder Plug-In Hybrid; power from the source description: 454 hp
+06ddbd4e-5837-51f9-a3af-843854c2f7e6|4.4L twin-turbo V8, 523 hp|engine: 4.4 Liter Twin-Turbo V8; power from the source description: 523 hp
+6812f278-4621-5e2d-8de4-250e29e304bb|3.0L 6-cylinder plug-in hybrid, 454 hp|engine: 3.0 Liter 6-Cylinder Plug-In Hybrid; power from the source description: 454 hp
+a83e5a8c-eda1-55ae-b457-a01cd67fa5ce|3.0L 6-cylinder, 395 hp|engine: 3.0 Liter 6-Cylinder; power from the source description: 395 hp
+b482b8b9-02f8-5f35-b572-e214811ac838|3.0L 6-cylinder plug-in hybrid, 544 hp|engine: 3.0 Liter 6-Cylinder Plug-In Hybrid; power from the source description: 544 hp
+141ecdc4-1a1b-55c2-9867-60f72e7a1862|3.0L 6-cylinder, 395 hp|engine: 3.0 Liter 6-Cylinder; power from the source description: 395 hp
+18da37ce-1df8-55db-899b-fd0c0483e420|4.4L twin-turbo V8, 523 hp|engine: 4.4 Liter Twin-Turbo V8; power from the source description: 523 hp
+3c823e30-b693-5c1e-bd0d-fc79906eb062|3.0L 6-cylinder plug-in hybrid, 543 hp|engine: 3.0 Liter 6-Cylinder Plug-In Hybrid; power from the source description: 543 hp
+f7760d46-74eb-5eea-b6df-b57f43722042|3.0L 6-cylinder plug-in hybrid, 454 hp|engine: 3.0 Liter 6-Cylinder Plug-In Hybrid; power from the source description: 454 hp
+24311c3b-09d2-5fc6-85ac-9b75e033b3bd|3.0L 6-cylinder plug-in hybrid, 544 hp|engine: 3.0 Liter 6-Cylinder Plug-In Hybrid; power from the source description: 544 hp
+723f732f-343f-5061-ac00-8b5450c2511d|4.4L twin-turbo V8, 523 hp|engine: 4.4 Liter Twin-Turbo V8; power from the source description: 523 hp
+2b4c7105-31b9-526e-a0ca-9ab34afca239|2.0L 4-cylinder, 250 PS|engine: 2.0L 4 Cylinder; power from the source description: 250 PS
+92f3d6e1-cef2-5aa0-8930-559ae8461908|3.0L 6-cylinder, 400 PS|engine: 3.0L 6 Cylinder; power from the source description: 400 PS

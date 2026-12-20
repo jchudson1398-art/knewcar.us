@@ -60,6 +60,9 @@
 "kind": "gas",
 "name": "Encore GX FWD"
 },
+"0cc97f19-3b20-59a1-b44a-9cd8ff391541": {
+"none": true
+},
 "0e6d7ddf-45dd-88b8-727f-cd2095fae24b": {
 "estimate": "owner",
 "text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
@@ -72,6 +75,9 @@
 "estimate": "owner",
 "text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
 },
+"1160d80d-7470-5ef1-9a5b-63726e7f6a67": {
+"none": true
+},
 "11ea8022-f728-522e-93bb-c97c004fbef2": {
 "estimate": "leastEfficient",
 "kind": "electric",
@@ -82,6 +88,9 @@
 "11fb66ef-f712-fb1f-983f-8728f21273b1": {
 "estimate": "owner",
 "text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"13d0483e-019d-55fa-8d89-47742c2830e1": {
+"none": true
 },
 "1e761a01-8161-26e8-c876-61ec8c0c63d5": {
 "estimate": "owner",
@@ -104,6 +113,9 @@
 "highway": 26,
 "kind": "gas",
 "name": "GR Supra, Manual 6-spd"
+},
+"24311c3b-09d2-5fc6-85ac-9b75e033b3bd": {
+"none": true
 },
 "2b68babb-00ea-5687-9bd9-26b9b6d85893": {
 "city": 22,
@@ -206,6 +218,9 @@
 "kind": "gas",
 "name": "GR 86, Manual 6-spd"
 },
+"35d0cd4e-5825-5fa5-9d51-6dd10d2453f1": {
+"none": true
+},
 "37e3a422-e6cb-5ba7-8bf7-55cc609d7e04": {
 "estimate": "leastEfficient",
 "kind": "electric",
@@ -219,6 +234,9 @@
 "highway": 27,
 "kind": "gas",
 "name": "BRZ, Manual 6-spd"
+},
+"3c823e30-b693-5c1e-bd0d-fc79906eb062": {
+"none": true
 },
 "3d9a366c-9705-b4d3-6828-e81e15e3f065": {
 "estimate": "owner",
@@ -244,6 +262,9 @@
 "estimate": "owner",
 "text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
 },
+"4594844e-e368-518b-921d-0f75bac6eaf2": {
+"none": true
+},
 "484d99b3-5f0b-553e-ab7b-4e06a6fb0582": {
 "estimate": "leastEfficient",
 "kind": "electric",
@@ -266,6 +287,9 @@
 "kind": "plugIn",
 "mpge": 70
 },
+"533c51e4-5647-503e-a46c-6a5e231885dd": {
+"none": true
+},
 "53412998-3430-4bf3-20e8-0ea3d27d9719": {
 "estimate": "owner",
 "text": "Est. 13\u201315 MPG combined (Unloaded)"
@@ -276,6 +300,9 @@
 "highway": 30,
 "kind": "gas",
 "name": "GR 86, Automatic (S6)"
+},
+"56cf5731-2f65-520f-81e7-22140ef7eafa": {
+"none": true
 },
 "582d737b-58c7-29cb-4b89-b1bf035e6234": {
 "estimate": "owner",
@@ -302,6 +329,9 @@
 "mpge": 75,
 "name": "Charger Daytona Scat Pack AWD 325/35ZR20 Rear",
 "rangeMiles": 231
+},
+"5efff022-8805-513a-91f7-0c7572967b9c": {
+"none": true
 },
 "6269dfa7-4985-a99e-d0e5-c6b5a39cbbb0": {
 "estimate": "owner",
@@ -332,6 +362,15 @@
 "highway": 36,
 "kind": "hybrid",
 "name": "CLA250"
+},
+"6812f278-4621-5e2d-8de4-250e29e304bb": {
+"none": true
+},
+"6993a368-2330-595a-8e0c-7b06834d6bd2": {
+"none": true
+},
+"69c62e82-d9a5-540e-8399-971da2754bf5": {
+"none": true
 },
 "69cb889b-59c9-579c-8686-7791b755c36e": {
 "city": 14,
@@ -372,9 +411,15 @@
 "estimate": "owner",
 "text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
 },
+"7178a2a4-614b-5202-b8f3-4537af425c6f": {
+"none": true
+},
 "73bcb206-d661-e2a9-05b2-fba41c8ff3d0": {
 "estimate": "owner",
 "text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"7575ddb0-19bf-5e48-8a09-082c6d99f67d": {
+"none": true
 },
 "75762546-98fa-be09-1c91-c1b5ba0f8328": {
 "estimate": "owner",
@@ -581,6 +626,9 @@
 "kind": "gas",
 "name": "Encore GX FWD"
 },
+"ab526c84-acb7-55fa-b13d-8b99972a2cee": {
+"none": true
+},
 "ae0ffa3f-f61e-5566-98b6-aef99576bfc8": {
 "city": 14,
 "combined": 16,
@@ -608,11 +656,17 @@
 "kind": "gas",
 "name": "GR Supra, Automatic (S8)"
 },
+"b482b8b9-02f8-5f35-b572-e214811ac838": {
+"none": true
+},
 "b5c55dc4-e716-55f8-a8f6-9128448c0008": {
 "kind": "electric",
 "mpge": 71,
 "name": "G 580 with EQ Technology",
 "rangeMiles": 249
+},
+"b7132d34-3fba-5c4b-9fa4-6af8ceb7b3aa": {
+"none": true
 },
 "b79cd68d-0eb7-21f2-c3b1-85c34eb3b46f": {
 "estimate": "owner",
@@ -644,6 +698,9 @@
 "highway": 27,
 "kind": "gas",
 "name": "GR Corolla, Automatic (S8)"
+},
+"bb5c7218-47d4-5117-977f-6ebed8ab1332": {
+"none": true
 },
 "bc79c26a-50b7-4cde-88da-9fea13ec7aa2": {
 "city": 21,
@@ -683,6 +740,12 @@
 "c1aaf77f-8a7b-f1f6-9b76-047ca46a6f04": {
 "estimate": "owner",
 "text": "Est. 13\u201315 MPG combined (Unloaded)"
+},
+"c1af66db-e2b5-562a-8dcf-a616d666d983": {
+"none": true
+},
+"c2728fe4-d399-5bc3-a2ef-3d34d8e62a56": {
+"none": true
 },
 "c2d5c3b8-1620-49aa-9ce0-fa872b5df78c": {
 "city": 20,
@@ -748,6 +811,9 @@
 "estimate": "owner",
 "text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
 },
+"cfb51636-322e-5d38-93a2-d3aa359a76a8": {
+"none": true
+},
 "d29df558-ff96-5bad-a2f4-1959b4efd623": {
 "estimate": "leastEfficient",
 "kind": "electric",
@@ -785,6 +851,12 @@
 "highway": 21,
 "kind": "gas",
 "name": "AMG GT 63 4matic Plus"
+},
+"d805ec0e-a8e3-52b9-8498-f0d8d7740377": {
+"none": true
+},
+"d8bca145-f4d7-5660-b562-8733c6d3f44c": {
+"none": true
 },
 "dbce7073-4948-587f-b177-e1ee93bd2417": {
 "city": 21,
@@ -833,6 +905,9 @@
 "highway": 17,
 "kind": "gas",
 "name": "Escalade V AWD"
+},
+"e4d7c9ed-e74f-5b59-90f2-a9e39dbdb2ec": {
+"none": true
 },
 "e68af16a-3b80-567f-fa60-2c26b0a7539e": {
 "estimate": "owner",
@@ -893,9 +968,15 @@
 "name": "CLA250 Plus with EQ Tech",
 "rangeMiles": 317
 },
+"f17a2ea3-f997-5087-aefa-3f1f009c83aa": {
+"none": true
+},
 "f37dc039-111d-6ac0-40ec-fc4394b16f28": {
 "estimate": "owner",
 "text": "Est. 11\u201313 MPG combined (6.4L HEMI gas V8, unloaded)"
+},
+"f3bc8f7a-b021-598f-92b5-c6970f1ccb4b": {
+"none": true
 },
 "f54a255c-4521-52bc-a00c-1727bccb23c2": {
 "city": 14,
@@ -921,6 +1002,9 @@
 "kind": "gas",
 "name": "Encore GX AWD"
 },
+"f7760d46-74eb-5eea-b6df-b57f43722042": {
+"none": true
+},
 "fa87e2b0-ee1f-562e-bd48-b726d8eea386": {
 "city": 20,
 "combined": 22,
@@ -928,5 +1012,11 @@
 "highway": 26,
 "kind": "gas",
 "name": "GR 86, Manual 6-spd"
+},
+"fde3e736-a2a0-51a2-95a5-fbb4a055a87c": {
+"none": true
+},
+"ffb0971a-3d08-53fb-a7c2-e0b6b56319b4": {
+"none": true
 }
 }

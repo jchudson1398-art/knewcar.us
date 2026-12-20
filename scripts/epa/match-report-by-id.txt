@@ -146,8 +146,38 @@ Est.  2027 ram-ram-3500 | Limited | - <- app file: owner-reported, unloaded
 Est.  2027 ram-ram-3500 | Lone Star | - <- app file: owner-reported, unloaded
 Est.  2027 ram-ram-3500 | Longhorn | - <- app file: owner-reported, unloaded
 Est.  2027 ram-ram-3500 | Tradesman | - <- app file: owner-reported, unloaded
+land-rover-range-rover 2026 Autobiography (3.0L 6-cylinder plug-in hybrid, 542 hp): no figure, its note says it is not the gas version
+land-rover-range-rover 2026 SE (3.0L 6-cylinder plug-in hybrid, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2026 SE (P460e gas plug-in hybrid, 454 hp): no figure, its note says it is not the gas version
+land-rover-range-rover 2026 SE LWB (P460e gas plug-in hybrid, 454 hp): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 Autobiography (3.0L 6-cylinder plug-in hybrid, 550 hp): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 Autobiography (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 Autobiography LWB (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SE (3.0L 6-cylinder plug-in hybrid, 550 hp): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SE (EV450 118.5kWh electric, 450 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SE (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SE (P460e gas plug-in hybrid, 460 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SV (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SV Black (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SV Black LWB (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SV LWB (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SV Ultra (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SV Ultra LWB (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 Westminster Edition (3.0L 6-cylinder plug-in hybrid, 550 hp): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 Westminster Edition (P460e gas plug-in hybrid, 460 PS): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2026 Autobiography (3.0L 6-cylinder plug-in hybrid, 454 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2026 Autobiography (3.0L 6-cylinder plug-in hybrid, 544 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2026 Dynamic SE (3.0L 6-cylinder plug-in hybrid, 454 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2026 Dynamic SE (3.0L 6-cylinder plug-in hybrid, 544 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2027 Autobiography (3.0L 6-cylinder plug-in hybrid, 454 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2027 Autobiography (3.0L 6-cylinder plug-in hybrid, 543 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2027 Battersea Edition (3.0L 6-cylinder plug-in hybrid, 454 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2027 Battersea Edition (3.0L 6-cylinder plug-in hybrid, 544 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2027 Dynamic SE (3.0L 6-cylinder plug-in hybrid, 454 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2027 Dynamic SE (3.0L 6-cylinder plug-in hybrid, 543 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2027 Twenty Edition (3.0L 6-cylinder plug-in hybrid, 544 hp): no figure, its note says it is not the gas version
 
-No line: 19 configurations. Each shows "No EPA rating yet".
+No line: 39 configurations. Each shows "No EPA rating yet".
 2026 cadillac-escalade-iq | LUXURY | AWD
 2026 cadillac-escalade-iq | PREMIUM LUXURY | AWD
 2026 cadillac-escalade-iq | PREMIUM SPORT | AWD
@@ -156,10 +186,14 @@ No line: 19 configurations. Each shows "No EPA rating yet".
 2026 cadillac-escalade-iql | PREMIUM LUXURY | AWD
 2026 cadillac-escalade-iql | PREMIUM SPORT | AWD
 2026 cadillac-escalade-iql | SPORT | AWD
+2026 land-rover-defender-octa | OCTA Black | AWD
+2026 land-rover-defender-octa | OCTA | AWD
 2026 mercedes-benz-glc-suv | GLC 350e 4MATIC SUV | -
 2026 mercedes-benz-mercedes-amg-gt-4-door-coupe | AMG GT 63 S E PERFORMANCE 4-door Coupe | -
 2026 mercedes-benz-s-class-sedan | S 580e 4MATIC Sedan | -
 2026 toyota-prius-plug-in-hybrid | Nightshade Edition | FWD
+2027 land-rover-defender-octa | OCTA Black | AWD
+2027 land-rover-defender-octa | OCTA | AWD
 2027 mercedes-benz-glc-suv | GLC 350e 4MATIC SUV | -
 2027 mercedes-benz-gle-suv | GLE 500e 4MATIC SUV | -
 2027 mercedes-benz-mercedes-maybach-gls-suv | Mercedes-Maybach GLS 680 SUV | -
@@ -167,3 +201,19 @@ No line: 19 configurations. Each shows "No EPA rating yet".
 2027 nissan-rogue-hybrid | Platinum Dual Motor AWD | AWD
 2027 nissan-rogue-hybrid | SR Dual Motor AWD | AWD
 2027 nissan-rogue-hybrid | SV Dual Motor AWD | AWD
+2027 porsche-cayenne | Cayenne E-Hybrid Coupe | AWD
+2027 porsche-cayenne | Cayenne E-Hybrid | AWD
+2027 porsche-cayenne | Cayenne S E-Hybrid Coupe | AWD
+2027 porsche-cayenne | Cayenne S E-Hybrid | AWD
+2027 porsche-cayenne | Cayenne Turbo E-Hybrid Coupe | AWD
+2027 porsche-cayenne | Cayenne Turbo E-Hybrid | AWD
+2027 porsche-cayenne-electric | Cayenne Coupe Electric | AWD
+2027 porsche-cayenne-electric | Cayenne Electric | AWD
+2027 porsche-cayenne-electric | Cayenne S Coupe Electric | AWD
+2027 porsche-cayenne-electric | Cayenne S Electric | AWD
+2027 porsche-cayenne-electric | Cayenne Turbo Coupe Electric | AWD
+2027 porsche-cayenne-electric | Cayenne Turbo Electric | AWD
+2027 porsche-panamera | Panamera 4 E-Hybrid | AWD
+2027 porsche-panamera | Panamera 4S E-Hybrid | AWD
+2027 porsche-panamera | Panamera Turbo E-Hybrid | AWD
+2027 porsche-panamera | Panamera Turbo S E-Hybrid | AWD

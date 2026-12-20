@@ -3,6 +3,9 @@ Acura|ADX|6|2026|A-Spec~af;A-Spec with Advance~af;ADX~af
 Acura|Integra|5|2026|A-Spec~f;A-Spec with Technology~f;Integra~f;Type S~f
 Acura|MDX|8|2026|A-Spec~a;A-Spec Advance Packages~a;Advance~a;MDX~af;Technology~af;Type S Advance~a
 Acura|RDX|5|2026|A-Spec~a;A-Spec Advance~a;Advance~a;RDX~a;Technology~a
+Alfa Romeo|Giulia|2|2026|Base~a
+Alfa Romeo|Stelvio|1|2026|Base~a
+Alfa Romeo|Tonale|3|2026|Sport Speciale~a;Sprint~a;Veloce~a
 Audi|A3|2|2027,2026|TFSI quattro S tronic~
 Audi|A5|2|2027,2026|TFSI quattro S tronic~
 Audi|A6 Sedan|3|2027,2026|TFSI quattro Premium S tronic~
@@ -178,6 +181,16 @@ Kia|Sportage Hybrid|12|2027,2026|EX~af;LX~f;S~af;SX Prestige~a;X-Line~a
 Kia|Sportage Plug-in Hybrid|4|2027,2026|X-Line~a;X-Line Prestige~a
 Kia|Telluride|12|2027|EX~af;LX~f;S~af;SX~f;SX Prestige~a;X-Line EX~a;X-Line SX~a;X-Line SX Prestige~a;X-Pro SX~a;X-Pro SX Prestige~a
 Kia|Telluride Hybrid|6|2027|EX~af;SX~f;SX Prestige~a;X-Line SX~a;X-Line SX Prestige~a
+Land Rover|Defender 110|16|2027,2026|S~a;Trophy Edition in Deep Sandglow Yellow~a;Trophy Edition in Santorini Black~a;Vertex~a;X~a;X-Dynamic HSE~a;X-Dynamic SE~a
+Land Rover|Defender 130|11|2027,2026|Outbound~a;S~a;Vertex~a;X~a;X-Dynamic HSE~a;X-Dynamic SE~a
+Land Rover|Defender 90|8|2027,2026|S~a;Vertex~a;X~a;X-Dynamic HSE~a;X-Dynamic SE~a
+Land Rover|Defender OCTA|4|2027,2026|OCTA~a;OCTA Black~a
+Land Rover|Discovery|10|2027,2026|Landmark~a;S~a;Tempest~a
+Land Rover|Discovery Sport|1|2026|Landmark~a
+Land Rover|Range Rover|60|2027,2026|Autobiography~a;Autobiography LWB~a;Autobiography LWB Seven Seats~a;Base~a;Base LWB Seven Seats~a;First Edition~a;First Edition LWB~a;SE~a;SE LWB~a;SE LWB Seven Seats~a;SV~a;SV Black~a;SV Black LWB~a;SV LWB~a;SV Ultra~a;SV Ultra LWB~a;Westminster Edition~a;Westminster Edition LWB~a;Westminster Edition LWB Seven Seats~a
+Land Rover|Range Rover Evoque|2|2026|Hoxton Edition~a;S~a
+Land Rover|Range Rover Sport|29|2027,2026|Autobiography~a;Battersea Edition~a;Dynamic SE~a;S~a;SE~a;SV~a;SV Black~a;SV Carbon~a;Twenty Edition~a
+Land Rover|Range Rover Velar|5|2026|Autobiography~a;Belgravia Edition~a;Belgravia Edition Satin~a;S~a
 Lexus|ES|16|2027,2026|ES 350e LUXURY~f;ES 350e PREMIUM~f;ES 350h PREMIUM~f;ES 350h PREMIUM AWD~a;ES 350h PREMIUM+~f;ES 350h PREMIUM+ AWD~a;ES 500e LUXURY AWD~a;ES 500e PREMIUM AWD~a
 Lexus|GX|12|2027,2026|GX 550 LUXURY~4;GX 550 LUXURY+~4;GX 550 OVERTRAIL~4;GX 550 OVERTRAIL+~4;GX 550 PREMIUM~4;GX 550 PREMIUM+~4
 Lexus|IS|12|2027,2026|IS 350 F SPORT~r;IS 350 F SPORT AWD~a;IS 350 F SPORT DESIGN~r;IS 350 F SPORT DESIGN AWD~a;IS 350 F SPORT SPECIAL APPEARANCE PACKAGE~r;IS 350 F SPORT SPECIAL APPEARANCE PACKAGE AWD~a
@@ -245,6 +258,13 @@ Nissan|Rogue|16|2027,2026|Dark Armor FWD~f;Dark Armor Intelligent AWD~a;Platinum
 Nissan|Rogue Hybrid|3|2027|Platinum Dual Motor AWD~a;SR Dual Motor AWD~a;SV Dual Motor AWD~a
 Nissan|Rogue Plug-in Hybrid|2|2026|Platinum Intelligent AWD~a;SL Intelligent AWD~a
 Nissan|Sentra|9|2027,2026|S Xtronic CVT~f;SL Xtronic CVT~f;SR Midnight Edition Xtronic CVT~f;SR Xtronic CVT~f;SV Xtronic CVT~f
+Porsche|911|22|2027,2026|911 Carrera~r;911 Carrera 4 GTS~a;911 Carrera 4 GTS Cabriolet~a;911 Carrera 4S~a;911 Carrera 4S Cabriolet~a;911 Carrera Cabriolet~r;911 Carrera GTS~r;911 Carrera GTS Cabriolet~r;911 Carrera S~r;911 Carrera S Cabriolet~r;911 Carrera S Cabriolet with MT Package~r;911 Carrera S with MT Package~r;911 Carrera T~r;911 Carrera T Cabriolet~r;911 GT3~r;911 GT3 S/C~r;911 GT3 with Touring Package~r;911 Targa 4 GTS~a;911 Targa 4S~a;911 Turbo S~a;911 Turbo S Cabriolet~a
+Porsche|Cayenne|13|2027|Cayenne~a;Cayenne Coupe~a;Cayenne E-Hybrid~a;Cayenne E-Hybrid Coupe~a;Cayenne GTS~a;Cayenne GTS Coupe~a;Cayenne S~a;Cayenne S Coupe~a;Cayenne S E-Hybrid~a;Cayenne S E-Hybrid Coupe~a;Cayenne Turbo E-Hybrid~a;Cayenne Turbo E-Hybrid Coupe~a;Cayenne Turbo GT~a
+Porsche|Cayenne Electric|6|2027|Cayenne Coupe Electric~a;Cayenne Electric~a;Cayenne S Coupe Electric~a;Cayenne S Electric~a;Cayenne Turbo Coupe Electric~a;Cayenne Turbo Electric~a
+Porsche|Macan|4|2026|Macan~a;Macan GTS~a;Macan S~a;Macan T~a
+Porsche|Macan Electric|5|2027|Macan 4 Electric~a;Macan 4S Electric~a;Macan Electric~r;Macan GTS Electric~a;Macan Turbo Electric~a
+Porsche|Panamera|7|2027|Panamera~r;Panamera 4~a;Panamera 4 E-Hybrid~a;Panamera 4S E-Hybrid~a;Panamera GTS~a;Panamera Turbo E-Hybrid~a;Panamera Turbo S E-Hybrid~a
+Porsche|Taycan|8|2027|Taycan~r;Taycan 4~a;Taycan 4S~a;Taycan GTS~a;Taycan Turbo~a;Taycan Turbo GT~a;Taycan Turbo GT with Weissach Package~a;Taycan Turbo S~a
 Ram|Ram 1500|24|2027,2026|Big Horn~;Express~;Laramie~;Limited~;Lone Star~;Longhorn~;Rebel~;RHO~;Rumble Bee~;Tradesman~;TRX SRT~;Tungsten~;Warlock~
 Ram|Ram 2500|20|2027,2026|Big Horn~;Black Express~;Laramie~;Limited~;Lone Star~;Longhorn~;Power Wagon~;Rebel~;Tradesman~;Warlock~
 Ram|Ram 3500|12|2027,2026|Big Horn~;Laramie~;Limited~;Lone Star~;Longhorn~;Tradesman~

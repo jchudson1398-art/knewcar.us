@@ -213,6 +213,94 @@
   "msrpTo": 54850
  },
  {
+  "key": "alfa-romeo-giulia",
+  "make": "Alfa Romeo",
+  "model": "Giulia",
+  "year": 2026,
+  "type": "Sedan",
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Base",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 44995,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 44995,
+  "msrpTo": 44995
+ },
+ {
+  "key": "alfa-romeo-stelvio",
+  "make": "Alfa Romeo",
+  "model": "Stelvio",
+  "year": 2026,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 1,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Base",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 49995,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 49995,
+  "msrpTo": 49995
+ },
+ {
+  "key": "alfa-romeo-tonale",
+  "make": "Alfa Romeo",
+  "model": "Tonale",
+  "year": 2026,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 3,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Sport Speciale",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 41995,
+    "photo": true
+   },
+   {
+    "name": "Sprint",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 37495,
+    "photo": true
+   },
+   {
+    "name": "Veloce",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 41995,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 37495,
+  "msrpTo": 41995
+ },
+ {
   "key": "audi-a3",
   "make": "Audi",
   "model": "A3",
@@ -9465,6 +9553,637 @@
   "msrpTo": 57590
  },
  {
+  "key": "land-rover-defender-110",
+  "make": "Land Rover",
+  "model": "Defender 110",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 16,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "S",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 65000,
+    "photo": true
+   },
+   {
+    "name": "Trophy Edition in Deep Sandglow Yellow",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 87400,
+    "photo": true
+   },
+   {
+    "name": "Trophy Edition in Santorini Black",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 87400,
+    "photo": true
+   },
+   {
+    "name": "Vertex",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 96000,
+    "photo": true
+   },
+   {
+    "name": "X",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 96000,
+    "photo": true
+   },
+   {
+    "name": "X-Dynamic HSE",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 78400,
+    "photo": true
+   },
+   {
+    "name": "X-Dynamic SE",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 74400,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 65000,
+  "msrpTo": 96000
+ },
+ {
+  "key": "land-rover-defender-130",
+  "make": "Land Rover",
+  "model": "Defender 130",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 11,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Outbound",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 86400,
+    "photo": true
+   },
+   {
+    "name": "S",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 74000,
+    "photo": true
+   },
+   {
+    "name": "Vertex",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 105000,
+    "photo": true
+   },
+   {
+    "name": "X",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 105000,
+    "photo": true
+   },
+   {
+    "name": "X-Dynamic HSE",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 87600,
+    "photo": true
+   },
+   {
+    "name": "X-Dynamic SE",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 83600,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 74000,
+  "msrpTo": 105000
+ },
+ {
+  "key": "land-rover-defender-90",
+  "make": "Land Rover",
+  "model": "Defender 90",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 8,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "S",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 61000,
+    "photo": true
+   },
+   {
+    "name": "Vertex",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 88500,
+    "photo": true
+   },
+   {
+    "name": "X",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 88500,
+    "photo": true
+   },
+   {
+    "name": "X-Dynamic HSE",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 74700,
+    "photo": true
+   },
+   {
+    "name": "X-Dynamic SE",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 70400,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 61000,
+  "msrpTo": 88500
+ },
+ {
+  "key": "land-rover-defender-octa",
+  "make": "Land Rover",
+  "model": "Defender OCTA",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 4,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "OCTA",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 158800,
+    "photo": true
+   },
+   {
+    "name": "OCTA Black",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 169200,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 158800,
+  "msrpTo": 169200
+ },
+ {
+  "key": "land-rover-discovery",
+  "make": "Land Rover",
+  "model": "Discovery",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 10,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Landmark",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 70800,
+    "photo": true
+   },
+   {
+    "name": "S",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 64900,
+    "photo": true
+   },
+   {
+    "name": "Tempest",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 84300,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 64900,
+  "msrpTo": 84300
+ },
+ {
+  "key": "land-rover-discovery-sport",
+  "make": "Land Rover",
+  "model": "Discovery Sport",
+  "year": 2026,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 1,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Landmark",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 49900,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 49900,
+  "msrpTo": 49900
+ },
+ {
+  "key": "land-rover-range-rover",
+  "make": "Land Rover",
+  "model": "Range Rover",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 60,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Autobiography",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 160700,
+    "photo": true
+   },
+   {
+    "name": "Autobiography LWB",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 181200,
+    "photo": true
+   },
+   {
+    "name": "Autobiography LWB Seven Seats",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 179600,
+    "photo": true
+   },
+   {
+    "name": "Base",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 107300,
+    "photo": true
+   },
+   {
+    "name": "Base LWB Seven Seats",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 113400,
+    "photo": true
+   },
+   {
+    "name": "First Edition",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 178400,
+    "photo": true
+   },
+   {
+    "name": "First Edition LWB",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 183200,
+    "photo": true
+   },
+   {
+    "name": "SE",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 114400,
+    "photo": true
+   },
+   {
+    "name": "SE LWB",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 119000,
+    "photo": true
+   },
+   {
+    "name": "SE LWB Seven Seats",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 121900,
+    "photo": true
+   },
+   {
+    "name": "SV",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 221600,
+    "photo": true
+   },
+   {
+    "name": "SV Black",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 241200,
+    "photo": true
+   },
+   {
+    "name": "SV Black LWB",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 263500,
+    "photo": true
+   },
+   {
+    "name": "SV LWB",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 248100,
+    "photo": true
+   },
+   {
+    "name": "SV Ultra",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 255300,
+    "photo": true
+   },
+   {
+    "name": "SV Ultra LWB",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 277700,
+    "photo": true
+   },
+   {
+    "name": "Westminster Edition",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 120900,
+    "photo": true
+   },
+   {
+    "name": "Westminster Edition LWB",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 125600,
+    "photo": true
+   },
+   {
+    "name": "Westminster Edition LWB Seven Seats",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 128400,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 107300,
+  "msrpTo": 277700
+ },
+ {
+  "key": "land-rover-range-rover-evoque",
+  "make": "Land Rover",
+  "model": "Range Rover Evoque",
+  "year": 2026,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 2,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Hoxton Edition",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 55100,
+    "photo": true
+   },
+   {
+    "name": "S",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 49900,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 49900,
+  "msrpTo": 55100
+ },
+ {
+  "key": "land-rover-range-rover-sport",
+  "make": "Land Rover",
+  "model": "Range Rover Sport",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 29,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Autobiography",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 106500,
+    "photo": true
+   },
+   {
+    "name": "Battersea Edition",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 96400,
+    "photo": true
+   },
+   {
+    "name": "Dynamic SE",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 90800,
+    "photo": true
+   },
+   {
+    "name": "S",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 77600,
+    "photo": true
+   },
+   {
+    "name": "SE",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 83700,
+    "photo": true
+   },
+   {
+    "name": "SV",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 152000,
+    "photo": true
+   },
+   {
+    "name": "SV Black",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 161600,
+    "photo": true
+   },
+   {
+    "name": "SV Carbon",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 170200,
+    "photo": true
+   },
+   {
+    "name": "Twenty Edition",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 114800,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 77600,
+  "msrpTo": 170200
+ },
+ {
+  "key": "land-rover-range-rover-velar",
+  "make": "Land Rover",
+  "model": "Range Rover Velar",
+  "year": 2026,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 5,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Autobiography",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 78900,
+    "photo": true
+   },
+   {
+    "name": "Belgravia Edition",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 63800,
+    "photo": true
+   },
+   {
+    "name": "Belgravia Edition Satin",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 80900,
+    "photo": true
+   },
+   {
+    "name": "S",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 61600,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 61600,
+  "msrpTo": 80900
+ },
+ {
   "key": "lexus-es",
   "make": "Lexus",
   "model": "ES",
@@ -13049,6 +13768,631 @@
   ],
   "msrpFrom": 22990,
   "msrpTo": 27990
+ },
+ {
+  "key": "porsche-911",
+  "make": "Porsche",
+  "model": "911",
+  "year": 2027,
+  "type": "Coupe",
+  "fuel": null,
+  "configs": 22,
+  "years": [
+   2027,
+   2026
+  ],
+  "trims": [
+   {
+    "name": "911 Carrera",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 135500,
+    "photo": true
+   },
+   {
+    "name": "911 Carrera 4 GTS",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 189300,
+    "photo": true
+   },
+   {
+    "name": "911 Carrera 4 GTS Cabriolet",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 203300,
+    "photo": true
+   },
+   {
+    "name": "911 Carrera 4S",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 164500,
+    "photo": true
+   },
+   {
+    "name": "911 Carrera 4S Cabriolet",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 178400,
+    "photo": true
+   },
+   {
+    "name": "911 Carrera Cabriolet",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 149400,
+    "photo": true
+   },
+   {
+    "name": "911 Carrera GTS",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 181000,
+    "photo": true
+   },
+   {
+    "name": "911 Carrera GTS Cabriolet",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 194900,
+    "photo": true
+   },
+   {
+    "name": "911 Carrera S",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 156200,
+    "photo": true
+   },
+   {
+    "name": "911 Carrera S Cabriolet",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 170100,
+    "photo": true
+   },
+   {
+    "name": "911 Carrera S Cabriolet with MT Package",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 181000,
+    "photo": true
+   },
+   {
+    "name": "911 Carrera S with MT Package",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 167100,
+    "photo": true
+   },
+   {
+    "name": "911 Carrera T",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 148000,
+    "photo": true
+   },
+   {
+    "name": "911 Carrera T Cabriolet",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 161900,
+    "photo": true
+   },
+   {
+    "name": "911 GT3",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 237500,
+    "photo": true
+   },
+   {
+    "name": "911 GT3 S/C",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 274700,
+    "photo": true
+   },
+   {
+    "name": "911 GT3 with Touring Package",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 237500,
+    "photo": true
+   },
+   {
+    "name": "911 Targa 4 GTS",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 203300,
+    "photo": true
+   },
+   {
+    "name": "911 Targa 4S",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 180200,
+    "photo": true
+   },
+   {
+    "name": "911 Turbo S",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 270300,
+    "photo": true
+   },
+   {
+    "name": "911 Turbo S Cabriolet",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 284300,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 135500,
+  "msrpTo": 284300
+ },
+ {
+  "key": "porsche-cayenne",
+  "make": "Porsche",
+  "model": "Cayenne",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 13,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "Cayenne",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 89900,
+    "photo": true
+   },
+   {
+    "name": "Cayenne Coupe",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 95100,
+    "photo": true
+   },
+   {
+    "name": "Cayenne E-Hybrid",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 103100,
+    "photo": true
+   },
+   {
+    "name": "Cayenne E-Hybrid Coupe",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 107300,
+    "photo": true
+   },
+   {
+    "name": "Cayenne GTS",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 132400,
+    "photo": true
+   },
+   {
+    "name": "Cayenne GTS Coupe",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 137100,
+    "photo": true
+   },
+   {
+    "name": "Cayenne S",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 108300,
+    "photo": true
+   },
+   {
+    "name": "Cayenne S Coupe",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 114900,
+    "photo": true
+   },
+   {
+    "name": "Cayenne S E-Hybrid",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 111600,
+    "photo": true
+   },
+   {
+    "name": "Cayenne S E-Hybrid Coupe",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 117100,
+    "photo": true
+   },
+   {
+    "name": "Cayenne Turbo E-Hybrid",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 164500,
+    "photo": true
+   },
+   {
+    "name": "Cayenne Turbo E-Hybrid Coupe",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 169100,
+    "photo": true
+   },
+   {
+    "name": "Cayenne Turbo GT",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 214800,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 89900,
+  "msrpTo": 214800
+ },
+ {
+  "key": "porsche-cayenne-electric",
+  "make": "Porsche",
+  "model": "Cayenne Electric",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": "Electric",
+  "configs": 6,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "Cayenne Coupe Electric",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 113800,
+    "photo": true
+   },
+   {
+    "name": "Cayenne Electric",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 109000,
+    "photo": true
+   },
+   {
+    "name": "Cayenne S Coupe Electric",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 131200,
+    "photo": true
+   },
+   {
+    "name": "Cayenne S Electric",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 126300,
+    "photo": true
+   },
+   {
+    "name": "Cayenne Turbo Coupe Electric",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 168000,
+    "photo": true
+   },
+   {
+    "name": "Cayenne Turbo Electric",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 163000,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 109000,
+  "msrpTo": 168000
+ },
+ {
+  "key": "porsche-macan",
+  "make": "Porsche",
+  "model": "Macan",
+  "year": 2026,
+  "type": "SUV",
+  "fuel": null,
+  "configs": 4,
+  "years": [
+   2026
+  ],
+  "trims": [
+   {
+    "name": "Macan",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 65400,
+    "photo": true
+   },
+   {
+    "name": "Macan GTS",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 94200,
+    "photo": true
+   },
+   {
+    "name": "Macan S",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 78900,
+    "photo": true
+   },
+   {
+    "name": "Macan T",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 71100,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 65400,
+  "msrpTo": 94200
+ },
+ {
+  "key": "porsche-macan-electric",
+  "make": "Porsche",
+  "model": "Macan Electric",
+  "year": 2027,
+  "type": "SUV",
+  "fuel": "Electric",
+  "configs": 5,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "Macan 4 Electric",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 84000,
+    "photo": true
+   },
+   {
+    "name": "Macan 4S Electric",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 89900,
+    "photo": true
+   },
+   {
+    "name": "Macan Electric",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 80300,
+    "photo": true
+   },
+   {
+    "name": "Macan GTS Electric",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 105300,
+    "photo": true
+   },
+   {
+    "name": "Macan Turbo Electric",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 112700,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 80300,
+  "msrpTo": 112700
+ },
+ {
+  "key": "porsche-panamera",
+  "make": "Porsche",
+  "model": "Panamera",
+  "year": 2027,
+  "type": "Sedan",
+  "fuel": null,
+  "configs": 7,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "Panamera",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 113000,
+    "photo": true
+   },
+   {
+    "name": "Panamera 4",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 120400,
+    "photo": true
+   },
+   {
+    "name": "Panamera 4 E-Hybrid",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 127200,
+    "photo": true
+   },
+   {
+    "name": "Panamera 4S E-Hybrid",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 139100,
+    "photo": true
+   },
+   {
+    "name": "Panamera GTS",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 166900,
+    "photo": true
+   },
+   {
+    "name": "Panamera Turbo E-Hybrid",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 207900,
+    "photo": true
+   },
+   {
+    "name": "Panamera Turbo S E-Hybrid",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 245200,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 113000,
+  "msrpTo": 245200
+ },
+ {
+  "key": "porsche-taycan",
+  "make": "Porsche",
+  "model": "Taycan",
+  "year": 2027,
+  "type": "Sedan",
+  "fuel": "Electric",
+  "configs": 8,
+  "years": [
+   2027
+  ],
+  "trims": [
+   {
+    "name": "Taycan",
+    "drive": [
+     "RWD"
+    ],
+    "msrp": 111900,
+    "photo": true
+   },
+   {
+    "name": "Taycan 4",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 116000,
+    "photo": true
+   },
+   {
+    "name": "Taycan 4S",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 131800,
+    "photo": true
+   },
+   {
+    "name": "Taycan GTS",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 157000,
+    "photo": true
+   },
+   {
+    "name": "Taycan Turbo",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 184600,
+    "photo": true
+   },
+   {
+    "name": "Taycan Turbo GT",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 243700,
+    "photo": true
+   },
+   {
+    "name": "Taycan Turbo GT with Weissach Package",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 243700,
+    "photo": true
+   },
+   {
+    "name": "Taycan Turbo S",
+    "drive": [
+     "AWD"
+    ],
+    "msrp": 221400,
+    "photo": true
+   }
+  ],
+  "msrpFrom": 111900,
+  "msrpTo": 243700
  },
  {
   "key": "ram-ram-1500",

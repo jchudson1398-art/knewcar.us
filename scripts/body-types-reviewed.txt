@@ -80,3 +80,25 @@ Mitsubishi|Eclipse Cross|SUV|Mitsubishi sells it as a compact crossover SUV
 Mitsubishi|Outlander|SUV|Mitsubishi sells it as a three-row midsize SUV
 Mitsubishi|Outlander PHEV|SUV|The plug-in hybrid version of the Outlander SUV
 Mitsubishi|Outlander Sport|SUV|Mitsubishi sells it as a subcompact crossover SUV
+# Added 2026-12-20 for Alfa Romeo, Land Rover and Porsche (no app rule, no catalog body style). General knowledge of how
+# each maker presents the model; FOR JACOB TO CHECK.
+Alfa Romeo|Giulia|Sedan|Alfa Romeo sells it as a sports sedan
+Alfa Romeo|Stelvio|SUV|Alfa Romeo sells it as a compact SUV
+Alfa Romeo|Tonale|SUV|Alfa Romeo sells it as a compact SUV
+Land Rover|Defender 90|SUV|Land Rover sells every model as an SUV
+Land Rover|Defender 110|SUV|Land Rover sells every model as an SUV
+Land Rover|Defender 130|SUV|Land Rover sells every model as an SUV
+Land Rover|Defender OCTA|SUV|Land Rover sells every model as an SUV
+Land Rover|Discovery|SUV|Land Rover sells every model as an SUV
+Land Rover|Discovery Sport|SUV|Land Rover sells every model as an SUV
+Land Rover|Range Rover|SUV|Land Rover sells every model as an SUV
+Land Rover|Range Rover Evoque|SUV|Land Rover sells every model as an SUV
+Land Rover|Range Rover Sport|SUV|Land Rover sells every model as an SUV
+Land Rover|Range Rover Velar|SUV|Land Rover sells every model as an SUV
+Porsche|911|Coupe|A sports coupe; the Cabriolet and Targa versions are in the same model
+Porsche|Cayenne|SUV|Porsche sells it as an SUV (with coupe-roofed versions)
+Porsche|Cayenne Electric|SUV|The electric Cayenne SUV
+Porsche|Macan|SUV|Porsche sells it as a compact SUV
+Porsche|Macan Electric|SUV|The electric Macan SUV
+Porsche|Panamera|Sedan|Porsche sells it as a four-door sports sedan
+Porsche|Taycan|Sedan|Porsche sells it as an electric four-door sports sedan

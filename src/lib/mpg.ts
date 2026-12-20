@@ -40,6 +40,8 @@ export const epaFor = (key: string, c: Config): Sticker | null => D.configs[`${k
  * powertrain, or, for models the EPA does not rate, the unloaded owner figure.
  */
 export function mpgLine(key: string, c: Config): { label: string; text: string; estimated: boolean } | null {
+  // An electric or plug-in look-alike of a gas version: no figure rather than the gas one (scripts/build-mpg-by-id.py).
+  if ((BY_ID[c.id] as { none?: boolean } | undefined)?.none) return null;
   const exact = epaFor(key, c);
   if (exact) return { label: exact.source ? `${exact.source} EPA est.` : "EPA", text: stickerLine(exact), estimated: false };
   // A line by configuration id comes first: it is for this exact configuration, where the other is model-wide.

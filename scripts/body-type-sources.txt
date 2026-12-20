@@ -3,6 +3,9 @@ Acura|ADX|SUV|reviewed
 Acura|Integra||none
 Acura|MDX|SUV|reviewed
 Acura|RDX|SUV|reviewed
+Alfa Romeo|Giulia|Sedan|reviewed
+Alfa Romeo|Stelvio|SUV|reviewed
+Alfa Romeo|Tonale|SUV|reviewed
 Audi|A3|Sedan|reviewed
 Audi|A5|Sedan|reviewed
 Audi|A6 Sedan|Sedan|catalog
@@ -178,6 +181,16 @@ Kia|Sportage Hybrid|SUV|app
 Kia|Sportage Plug-in Hybrid|SUV|app
 Kia|Telluride|SUV|app
 Kia|Telluride Hybrid|SUV|app
+Land Rover|Defender 110|SUV|reviewed
+Land Rover|Defender 130|SUV|reviewed
+Land Rover|Defender 90|SUV|reviewed
+Land Rover|Defender OCTA|SUV|reviewed
+Land Rover|Discovery|SUV|reviewed
+Land Rover|Discovery Sport|SUV|reviewed
+Land Rover|Range Rover|SUV|reviewed
+Land Rover|Range Rover Evoque|SUV|reviewed
+Land Rover|Range Rover Sport|SUV|reviewed
+Land Rover|Range Rover Velar|SUV|reviewed
 Lexus|ES|Sedan|catalog
 Lexus|GX|SUV|catalog
 Lexus|IS|Sedan|catalog
@@ -245,6 +258,13 @@ Nissan|Rogue|SUV|app
 Nissan|Rogue Hybrid|SUV|reviewed
 Nissan|Rogue Plug-in Hybrid|SUV|app
 Nissan|Sentra|Sedan|app
+Porsche|911|Coupe|reviewed
+Porsche|Cayenne|SUV|reviewed
+Porsche|Cayenne Electric|SUV|reviewed
+Porsche|Macan|SUV|reviewed
+Porsche|Macan Electric|SUV|reviewed
+Porsche|Panamera|Sedan|reviewed
+Porsche|Taycan|Sedan|reviewed
 Ram|Ram 1500|Truck|reviewed
 Ram|Ram 2500|Truck|reviewed
 Ram|Ram 3500|Truck|reviewed

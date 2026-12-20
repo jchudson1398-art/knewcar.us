@@ -55,7 +55,12 @@ BASE = {"mazda-mazda3": "3", "mazda-mx-5-miata": "MX-5", "toyota-gr86": "GR 86",
         "mercedes-benz-mercedes-amg-sl-roadster": "SL-Class", "mercedes-benz-mercedes-maybach-sl-roadster": "SL-Class",
         "mercedes-benz-s-class-sedan": "S-Class", "mercedes-benz-mercedes-maybach-s-class-sedan": "S-Class",
         # Mitsubishi (2026-12-20): the EPA files the Outlander Sport and the Outlander PHEV under "Outlander".
-        "mitsubishi-outlander-sport": "Outlander", "mitsubishi-outlander-phev": "Outlander"}
+        "mitsubishi-outlander-sport": "Outlander", "mitsubishi-outlander-phev": "Outlander",
+        # Land Rover and Porsche (2026-12-20): the EPA's base names.
+        "land-rover-defender-90": "Defender", "land-rover-defender-110": "Defender", "land-rover-defender-130": "Defender",
+        "land-rover-defender-octa": "Defender", "land-rover-discovery-sport": "Discovery",
+        "land-rover-range-rover-evoque": "Range Rover", "land-rover-range-rover-sport": "Range Rover",
+        "land-rover-range-rover-velar": "Range Rover", "porsche-cayenne-electric": "Cayenne", "porsche-macan-electric": "Macan"}
 # Not matched on purpose, because the EPA's names do not tell these apart from a sister model (no rating is shown):
 # Mercedes-Benz CLA Coupe and CLA Sedan, Mercedes-AMG GT 4-door Coupe, Buick Encore GX Limited, Cadillac Escalade ESV,
 # Genesis GV80 Coupe.
@@ -76,8 +81,14 @@ ONLY = {"chevrolet-corvette-stingray": r"^Corvette$", "chevrolet-corvette-grand-
         "mercedes-benz-mercedes-amg-gt": r"\(coupe\)", "mercedes-benz-mercedes-amg-gt-electric-4-door-coupe": r"4dr Coupe",
         "mercedes-benz-mercedes-amg-sl-roadster": r"^AMG SL", "mercedes-benz-mercedes-maybach-sl-roadster": r"Maybach",
         "mercedes-benz-mercedes-maybach-s-class-sedan": r"Maybach",
-        "mitsubishi-outlander-sport": r"^Outlander Sport", "mitsubishi-outlander-phev": r"PHEV"}
-NOT = {"mitsubishi-outlander": r"Sport|PHEV", "volkswagen-atlas": r"Cross Sport", "kia-k4": r"Hatchback", "hyundai-ioniq-5": r"\bN$|Robo taxi",
+        "mitsubishi-outlander-sport": r"^Outlander Sport", "mitsubishi-outlander-phev": r"PHEV",
+        "land-rover-defender-90": r"^Defender 90", "land-rover-defender-110": r"^Defender 110",
+        "land-rover-defender-130": r"^Defender 130", "land-rover-defender-octa": r"OCTA",
+        "land-rover-discovery-sport": r"^Discovery Sport", "land-rover-range-rover-evoque": r"Evoque",
+        "land-rover-range-rover-sport": r"^Range Rover Sport", "land-rover-range-rover-velar": r"Velar",
+        "porsche-cayenne-electric": r"Electric", "porsche-macan-electric": r"Electric"}
+NOT = {"mitsubishi-outlander": r"Sport|PHEV", "land-rover-discovery": r"Sport", "land-rover-range-rover": r"Evoque|Velar|Sport",
+       "porsche-cayenne": r"Electric", "porsche-macan": r"Electric", "volkswagen-atlas": r"Cross Sport", "kia-k4": r"Hatchback", "hyundai-ioniq-5": r"\bN$|Robo taxi",
        "toyota-corolla": r"Hatchback|^GR ", "toyota-bz": r"Woodland", "chevrolet-silverado-1500": r"Cab Chassis",
        "hyundai-elantra": r"^Elantra N$", "ford-f-150": r"RAPTOR R", "ford-mustang": r"GTD",
        "gmc-yukon": r"XL", "gmc-sierra-1500": r"Cab Chassis|Municipal", "bmw-x6": r"^X6 M Comp", "cadillac-ct5": r" V\b",
@@ -91,8 +102,8 @@ PLUG_IN_ONLY = {"bmw-xm", "bmw-m5", "mitsubishi-outlander-phev"}
 # to the EPA's gas and hybrid versions only, so a configuration whose own name says it is electric or a plug-in
 # (Charger Daytona, ES 350e, CLA 250+ with EQ Technology, 550e ...) gets no figure rather than a gas one.
 ADDED_BRANDS = {"Acura", "Audi", "BMW", "Buick", "Cadillac", "Chrysler", "Dodge", "GMC", "Genesis", "Lexus", "Lincoln",
-                "Mercedes-Benz", "Ram", "Tesla"}
-OWN_POWER = re.compile(r"\belectric\b|EQ Technology|\bDaytona\b|\b[A-Za-z]*\d{2,3}e\b|PHEV|plug-in|e-tron|Electrified", re.I)
+                "Mercedes-Benz", "Ram", "Tesla", "Alfa Romeo", "Land Rover", "Porsche"}
+OWN_POWER = re.compile(r"\belectric\b|E-Hybrid|EQ Technology|\bDaytona\b|\b[A-Za-z]*\d{2,3}e\b|PHEV|plug-in|e-tron|Electrified", re.I)
 def other_power(car, x):
     return car["make"] in ADDED_BRANDS and kind_of(car) not in ("EV", "Plug-in Hybrid") and bool(OWN_POWER.search(x["trim"]))
 

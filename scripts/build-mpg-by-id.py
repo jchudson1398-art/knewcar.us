@@ -120,6 +120,15 @@ for c in configs:
                   + ("; the EPA has no row for this model year yet" if other_year else f"; of {len(fits)} rows, the least efficient" if len(fits) > 1 else ""))
 print(swapped, "look-alikes now use the EPA row for their own transmission")
 
+# Look-alikes told apart only by their engine note (scripts/config-notes.txt): an electric or plug-in Land Rover or
+# Porsche shares its name line with a gas one, so the model-wide figure would be the gas engine's. Those show no
+# figure ("No EPA rating yet") rather than a gas one (2026-12-20).
+ELECTRIFIED_NOTE = re.compile(r"electric|plug-in|e-hybrid|PHEV", re.I)
+for x in configs:
+    if x["key"].startswith(("land-rover-", "porsche-", "alfa-romeo-")) and ELECTRIFIED_NOTE.search(x.get("note") or "") \
+            and x["id"] not in out:
+        out[x["id"]] = {"none": True}
+        report.append(f'{x["key"]} {x["year"]} {x["trim"]} ({x["note"]}): no figure, its note says it is not the gas version')
 json.dump(out, open("src/data/mpg-by-id.json", "w"), indent=0, sort_keys=True)
 open("scripts/epa/match-report-by-id.txt", "w").write(
     "Fuel economy lines added by configuration id (scripts/build-mpg-by-id.py). EPA file dated 2026-11-20.\n\n"
