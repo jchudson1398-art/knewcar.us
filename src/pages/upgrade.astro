@@ -36,7 +36,7 @@ const app = ["Manufacturer offers and incentives", "Special rates and rebates", 
       )}
       {CHECKOUT_KEY ? (PREVIEW_BUILD && (
         <div class="buy">
-          <p class="note">Preview: checkout uses test cards (4242 4242 4242 4242, any future date, any code). Nothing is charged.</p>
+          <p class="note">{CHECKOUT_KEY.startsWith("rcb_sb_") ? "Preview: checkout uses test cards (4242 4242 4242 4242, any future date, any code). Nothing is charged." : "Preview: checkout uses the live key. A purchase charges a real card; refund it in Stripe after testing."}</p>
           <button type="button" class="btn btn-ghost" data-test-unlock>Turn on test access without paying</button>
           <button type="button" class="btn btn-ghost" data-test-lock hidden>Turn off test access</button>
         </div>

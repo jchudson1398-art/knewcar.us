@@ -32,12 +32,13 @@ export const PAYMENTS_LIVE = false;
 /**
  * RevenueCat web checkout (Jacob, 2026-12-19: "go ahead and build those now"). The website sells its own plan under
  * its own entitlement, knewcar_web, never the app's knewcar_pro: a $2.99 website plan must not unlock the $19.99
- * app. The app's monthly and yearly plans are attached to knewcar_web in RevenueCat, so app subscribers who sign in
- * here get Premium too. Both keys are RevenueCat's public keys, made to sit in a web page. The sandbox key takes
- * Stripe test cards, so it is used on preview builds only and is read from the build's environment (RC_SANDBOX_KEY),
- * not kept in this public repository. Empty: checkout is not connected yet.
+ * app. Only the two website plans (knewcar_web_monthly, knewcar_web_yearly) are attached to knewcar_web, in the
+ * offering "web" (set up by Jacob 2026-12-21). Both keys are RevenueCat's public keys, made to sit in a web page.
+ * RC_WEB_KEY is the live key: it charges real cards. Jacob 2026-12-21: "i want today to be launch day so can i use
+ * the other?" A preview build uses the sandbox key from its environment (RC_SANDBOX_KEY) when one is set, else the
+ * live key, so the first purchase can be tested on a preview with a real card and refunded in Stripe.
  */
-export const RC_WEB_KEY = "";
+export const RC_WEB_KEY = "rcb_pkxDqcxoGWRBAHadwJXSHbHXYfHT";
 export const RC_ENTITLEMENT = "knewcar_web";
 export const RC_OFFERING = "web";
 const RC_SANDBOX_KEY = (typeof process !== "undefined" ? process.env.RC_SANDBOX_KEY : "") ?? "";
@@ -56,8 +57,8 @@ export const PREVIEW_BUILD = buildEnv.VERCEL_ENV === "preview" || buildEnv.KC_PR
 export const ACCOUNTS_LIVE = false;
 /** Sign-in is offered on preview builds, and on production once ACCOUNTS_LIVE is true. */
 export const SHOW_ACCOUNTS = ACCOUNTS_LIVE || PREVIEW_BUILD;
-/** The key the checkout uses on this build: the sandbox key on a preview, the live key once payments are live, else none. */
-export const CHECKOUT_KEY = PREVIEW_BUILD ? RC_SANDBOX_KEY : PAYMENTS_LIVE ? RC_WEB_KEY : "";
+/** The key the checkout uses on this build: on a preview the sandbox key if set, else the live key; on production the live key once payments are live, else none. */
+export const CHECKOUT_KEY = PREVIEW_BUILD ? RC_SANDBOX_KEY || RC_WEB_KEY : PAYMENTS_LIVE ? RC_WEB_KEY : "";
 
 export const NAV = [
   { href: "/explore", label: "Explore" },
