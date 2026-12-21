@@ -1,6 +1,6 @@
 # KnewCar collections: 40 to choose from
 
-Worksheet for Jacob, 2026-12-20. Nothing here is on the website yet.
+Worksheet for Jacob, 2026-12-21. Nothing here is on the website yet.
 
 **Where it stands.** Jacob approved every collection and every "maybe" on 2026-12-16. A car can sit in more than one collection, and a shopper can pick more than one collection at a time. "By rule" means the data decides and the list updates itself when the catalog changes. "Picked" means the cars were chosen by hand, because our data does not hold that fact (seats, transmission, cargo room, horsepower, styling). "To check" is a short list of cars held back until a fact is confirmed.
 
@@ -88,11 +88,11 @@ Budget · By rule · 211 in
 
 ### 11. Save the Manuals
 *Three pedals, still on sale.*  
-Unconventional · Picked · 17 in, 8 to check
+Unconventional · Picked · 24 in, 8 to check
 
-**Decided by Jacob.** **How:** Transmission is not in our data. These are the models I know are sold with a manual; each one needs a check for this model year before it is public.
+**Decided by Jacob.** **How:** Models sold with a manual, plus every version the catalog records with a manual gearbox.
 
-**In:** Mazda MX-5 Miata · Toyota GR86 · Subaru BRZ · Toyota GR Corolla · Hyundai ELANTRA N · Subaru WRX · Nissan Z · Toyota GR Supra · Ford Mustang · BMW M2 · Jeep Wrangler · Toyota Tacoma · Ford Bronco · Honda Civic (Si, Type R) · Acura Integra (Type S) · Cadillac CT5 V-SERIES (V-SERIES BLACKWING)
+**In:** Mazda MX-5 Miata · Toyota GR86 · Subaru BRZ · Toyota GR Corolla · Hyundai ELANTRA N · Subaru WRX · Nissan Z · Toyota GR Supra · Ford Mustang · BMW M2 · Jeep Wrangler · Toyota Tacoma · Ford Bronco · Honda Civic (Si, Type R) · Acura Integra (Type S) · Cadillac CT5 V-SERIES (V-SERIES BLACKWING) · Porsche 911 (911 Carrera S with MT Package, 911 Carrera S Cabriolet with MT Package, 911 Carrera T, 911 Carrera T Cabriolet, 911 GT3, 911 GT3 S/C, 911 GT3 with Touring Package)
 
 **To check:** BMW M3 · BMW M4 · Volkswagen Jetta GLI · Jeep Gladiator · Mazda Mazda3 · Acura Integra · Volkswagen Golf GTI · Volkswagen Golf R
 

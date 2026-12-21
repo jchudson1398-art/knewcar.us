@@ -711,7 +711,7 @@
   "name": "Save the Manuals",
   "line": "Three pedals, still on sale.",
   "how": "picked",
-  "rule": "Transmission is not in our data. These are the models I know are sold with a manual; each one needs a check for this model year before it is public.",
+  "rule": "Models sold with a manual, plus every version the catalog records with a manual gearbox.",
   "in": [
    "mazda-mx-5-miata",
    "toyota-gr86",
@@ -729,7 +729,14 @@
    "honda-civic: Si",
    "honda-civic: Type R",
    "acura-integra: Type S",
-   "cadillac-ct5-v-series: V-SERIES BLACKWING"
+   "cadillac-ct5-v-series: V-SERIES BLACKWING",
+   "porsche-911: 911 Carrera S with MT Package",
+   "porsche-911: 911 Carrera S Cabriolet with MT Package",
+   "porsche-911: 911 Carrera T",
+   "porsche-911: 911 Carrera T Cabriolet",
+   "porsche-911: 911 GT3",
+   "porsche-911: 911 GT3 S/C",
+   "porsche-911: 911 GT3 with Touring Package"
   ],
   "maybe": [
    "bmw-m3",
