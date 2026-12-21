@@ -208,7 +208,9 @@ const facts: [string, string][] = config
   /* A little over the payment goal, up to $50 (Jacob, 2026-12-18: "have them in yellow"). */
   .pay.stretch { color: #ffd84d; }
   /* The photo of a car that fits the payment has a mint outline; a car a little over keeps only its yellow payment line (Jacob, 2026-12-20). */
-  .tile.fits .frame { outline: 2px solid var(--mint); outline-offset: -2px; }
+  /* Drawn as its own layer above the photo: an outline on .frame could be painted under the photo while scrolling on
+     iPad Safari, so it came and went (Jacob, 2026-12-21). */
+  .tile.fits .frame::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 2px solid var(--mint); border-radius: inherit; pointer-events: none; }
   /* "Lease info not available" (Jacob, 2026-12-18): small and quiet. */
   .pay.none { font-size: var(--fs-12); font-weight: var(--fw-body); color: var(--faint); }
   /* The lease on the back (Jacob, 2026-12-18): as large as the out-the-door price and straight above it, with a bar
