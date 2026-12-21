@@ -175,6 +175,134 @@
    "url": "https://www.nissanusa.com/vehicles/crossovers-suvs/rogue-hybrid/specs-trims.html",
    "quote": "Fuel Economy City 41 MPG, Highway 35 MPG, Combined 37 MPG",
    "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "eaa5abf3-f5ab-5de5-8a1f-d72e79b5104c",
+    "f5b6cf76-6ee3-58f9-b1e0-61a3c6c5d3d4",
+    "4a6fba59-5b74-5c8c-9b40-b17c05d1921b",
+    "bd261fbe-1d79-5603-999f-72cde361148a"
+   ],
+   "source": "Dodge",
+   "sticker": {
+    "kind": "gas",
+    "city": 17,
+    "highway": 26,
+    "combined": 20
+   },
+   "url": "https://www.cars.com/research/dodge-charger-2027/specs/486707/",
+   "quote": "R/T and R/T Plus, 2-Door and 4-Door AWD: \"17 City / 26 Hwy\", \"20 combined MPG\" (Twin Turbo Regular Gasoline I-6, 420 hp)",
+   "via": "cars.com (EPA figures as listed there; EPA site down 2026-12-20/21)",
+   "note": "Same as the EPA file row 2026 Dodge Charger R/T AWD 17/26/20.",
+   "read": "2026-12-21"
+  },
+  {
+   "ids": [
+    "58238c6a-8640-5d84-ad1e-2bbcdc1e3a64",
+    "e7efb871-09f6-51df-b342-881f6f147f14",
+    "297f3076-c095-5a56-9678-8c85b5e4d2ab",
+    "4651526f-7b90-5729-8c57-3a0b622c9577"
+   ],
+   "source": "Dodge",
+   "sticker": {
+    "kind": "gas",
+    "city": 16,
+    "highway": 23,
+    "combined": 19
+   },
+   "url": "https://www.cars.com/research/dodge-charger-2027/specs/486712/",
+   "quote": "Scat Pack and Scat Pack Plus, 2-Door and 4-Door AWD: \"16 City / 23 Hwy\", \"19 combined MPG\" (Twin Turbo Premium Gasoline I-6, 550 hp)",
+   "via": "cars.com (EPA figures as listed there; EPA site down 2026-12-20/21)",
+   "note": "Same as the EPA file row 2026 Dodge Charger Scat Pack AWD 16/23/19.",
+   "read": "2026-12-21"
+  },
+  {
+   "ids": [
+    "b85279af-d247-530a-9f00-15dbb6c1e243"
+   ],
+   "source": "Genesis",
+   "sticker": {
+    "kind": "gas",
+    "city": 16,
+    "highway": 22,
+    "combined": 19
+   },
+   "url": "https://www.cars.com/research/genesis-gv80_coupe-2026/specs/",
+   "quote": "2026 GV80 Coupe 3.5T AWD: \"16 City / 22 Hwy\", \"19 combined MPG\"",
+   "via": "cars.com (EPA figures as listed there; EPA site down 2026-12-20/21)",
+   "note": "Same as the EPA file row 2026 Genesis GV80 AWD 3.5L 16/22/19.",
+   "read": "2026-12-21"
+  },
+  {
+   "ids": [
+    "6bf5b008-d35a-5dbc-ad4b-707e8700345b",
+    "34cd0639-3889-5a7b-a2c2-aa770672d390"
+   ],
+   "source": "Genesis",
+   "sticker": {
+    "kind": "hybrid",
+    "city": 17,
+    "highway": 22,
+    "combined": 19
+   },
+   "url": "https://www.cars.com/research/genesis-gv80_coupe-2026/specs/477119/",
+   "quote": "2026 GV80 Coupe 3.5T e-SC AWD and e-SC Prestige Black AWD: \"17 City / 22 Hwy\", \"19 combined MPG\" (Gasoline/Mild Electric Hybrid)",
+   "via": "cars.com (EPA figures as listed there; EPA site down 2026-12-20/21)",
+   "note": "Same as the EPA file row 2026 Genesis GV80 MHEV 17/22/19.",
+   "read": "2026-12-21"
+  },
+  {
+   "ids": [
+    "f668fd78-fd2e-5d76-84d2-5013791b6245"
+   ],
+   "source": "Genesis",
+   "sticker": {
+    "kind": "gas",
+    "city": 17,
+    "highway": 22,
+    "combined": 19
+   },
+   "url": "https://www.cars.com/research/genesis-gv80_coupe-2027/specs/",
+   "quote": "2027 GV80 Coupe 3.5T Advanced AWD: \"17 City / 22 Hwy\", \"19 combined MPG\"",
+   "via": "cars.com (EPA figures as listed there; EPA site down 2026-12-20/21)",
+   "note": "Same as the EPA file row 2027 Genesis GV80 AWD 3.5L 17/22/19.",
+   "read": "2026-12-21"
+  },
+  {
+   "ids": [
+    "7cd9e9b7-b9b8-5dfd-be8a-d373a48de025",
+    "c0b6c204-914d-5e61-9b77-5f1dcac0fbaf"
+   ],
+   "source": "Genesis",
+   "sticker": {
+    "kind": "hybrid",
+    "city": 17,
+    "highway": 22,
+    "combined": 19
+   },
+   "url": "https://www.cars.com/research/genesis-gv80_coupe-2027/specs/487227/",
+   "quote": "2027 GV80 Coupe 3.5T e-SC Prestige AWD and Prestige Black AWD: \"17 City / 22 Hwy\", \"19 combined MPG\" (Gasoline/Mild Electric Hybrid)",
+   "via": "cars.com (EPA figures as listed there; EPA site down 2026-12-20/21)",
+   "note": "Same as the EPA file row 2027 Genesis GV80 MHEV 17/22/19.",
+   "read": "2026-12-21"
+  },
+  {
+   "ids": [
+    "141ecdc4-1a1b-55c2-9867-60f72e7a1862",
+    "a83e5a8c-eda1-55ae-b457-a01cd67fa5ce"
+   ],
+   "source": "Land Rover",
+   "sticker": {
+    "kind": "hybrid",
+    "city": 20,
+    "highway": 25,
+    "combined": 22
+   },
+   "url": "https://www.cars.com/research/land_rover-range_rover_sport-2027/specs/485838/",
+   "quote": "2027 Range Rover Sport P400 Dynamic SE: \"20 City / 25 Hwy\", \"22 combined MPG\" (3.0-liter mild hybrid)",
+   "via": "cars.com (EPA figures as listed there; EPA site down 2026-12-20/21)",
+   "note": "Same as the EPA file row 2026 Range Rover Sport P400 MHEV 20/25/22. Battersea Edition with the same 395 hp engine takes the same figure.",
+   "read": "2026-12-21"
   }
  ]
 }

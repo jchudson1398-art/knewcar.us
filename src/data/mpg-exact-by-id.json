@@ -273,6 +273,14 @@
 "highway": 22,
 "kind": "gas"
 },
+"141ecdc4-1a1b-55c2-9867-60f72e7a1862": {
+"city": 20,
+"combined": 22,
+"highway": 25,
+"kind": "hybrid",
+"source": "Land Rover",
+"sourceUrl": "https://www.cars.com/research/land_rover-range_rover_sport-2027/specs/485838/"
+},
 "14aa2e1f-5285-5e61-8c70-b052f5da8d05": {
 "city": 19,
 "combined": 21,
@@ -553,6 +561,14 @@
 "mpge": 92,
 "rangeMiles": 326
 },
+"297f3076-c095-5a56-9678-8c85b5e4d2ab": {
+"city": 16,
+"combined": 19,
+"highway": 23,
+"kind": "gas",
+"source": "Dodge",
+"sourceUrl": "https://www.cars.com/research/dodge-charger-2027/specs/486712/"
+},
 "29c8b7f4-adf2-5222-bea8-5ed4a5eb7969": {
 "city": 16,
 "combined": 18,
@@ -697,6 +713,14 @@
 "combined": 28,
 "highway": 31,
 "kind": "hybrid"
+},
+"34cd0639-3889-5a7b-a2c2-aa770672d390": {
+"city": 17,
+"combined": 19,
+"highway": 22,
+"kind": "hybrid",
+"source": "Genesis",
+"sourceUrl": "https://www.cars.com/research/genesis-gv80_coupe-2026/specs/477119/"
 },
 "3807426f-ecf2-50dc-a59b-70725ff0d9a2": {
 "city": 26,
@@ -892,6 +916,14 @@
 "highway": 30,
 "kind": "gas"
 },
+"4651526f-7b90-5729-8c57-3a0b622c9577": {
+"city": 16,
+"combined": 19,
+"highway": 23,
+"kind": "gas",
+"source": "Dodge",
+"sourceUrl": "https://www.cars.com/research/dodge-charger-2027/specs/486712/"
+},
 "466f3178-78bf-51b8-af72-0e1512a87095": {
 "kind": "electric",
 "mpge": 79,
@@ -926,6 +958,14 @@
 "combined": 21,
 "highway": 24,
 "kind": "gas"
+},
+"4a6fba59-5b74-5c8c-9b40-b17c05d1921b": {
+"city": 17,
+"combined": 20,
+"highway": 26,
+"kind": "gas",
+"source": "Dodge",
+"sourceUrl": "https://www.cars.com/research/dodge-charger-2027/specs/486707/"
 },
 "4add829d-5ad9-5e7e-8f89-e5b86ce806c8": {
 "city": 21,
@@ -1044,6 +1084,14 @@
 "combined": 25,
 "highway": 31,
 "kind": "hybrid"
+},
+"58238c6a-8640-5d84-ad1e-2bbcdc1e3a64": {
+"city": 16,
+"combined": 19,
+"highway": 23,
+"kind": "gas",
+"source": "Dodge",
+"sourceUrl": "https://www.cars.com/research/dodge-charger-2027/specs/486712/"
 },
 "5847c702-5392-5765-9226-0024d4ef0e9e": {
 "city": 16,
@@ -1242,6 +1290,14 @@
 "highway": 29,
 "kind": "gas"
 },
+"6bf5b008-d35a-5dbc-ad4b-707e8700345b": {
+"city": 17,
+"combined": 19,
+"highway": 22,
+"kind": "hybrid",
+"source": "Genesis",
+"sourceUrl": "https://www.cars.com/research/genesis-gv80_coupe-2026/specs/477119/"
+},
 "6c389651-ff23-56f1-996f-d99a031f2288": {
 "kind": "electric",
 "mpge": 112,
@@ -1416,6 +1472,14 @@
 "combined": 18,
 "highway": 23,
 "kind": "gas"
+},
+"7cd9e9b7-b9b8-5dfd-be8a-d373a48de025": {
+"city": 17,
+"combined": 19,
+"highway": 22,
+"kind": "hybrid",
+"source": "Genesis",
+"sourceUrl": "https://www.cars.com/research/genesis-gv80_coupe-2027/specs/487227/"
 },
 "7d60a5d1-9a50-5084-a4c6-6452ddb55c82": {
 "city": 23,
@@ -1856,6 +1920,14 @@
 "mpge": 86,
 "rangeMiles": 305
 },
+"a83e5a8c-eda1-55ae-b457-a01cd67fa5ce": {
+"city": 20,
+"combined": 22,
+"highway": 25,
+"kind": "hybrid",
+"source": "Land Rover",
+"sourceUrl": "https://www.cars.com/research/land_rover-range_rover_sport-2027/specs/485838/"
+},
 "a84e0111-5285-560d-8307-8e694ce6650a": {
 "kind": "electric",
 "mpge": 92,
@@ -2037,6 +2109,14 @@
 "mpge": 92,
 "rangeMiles": 326
 },
+"b85279af-d247-530a-9f00-15dbb6c1e243": {
+"city": 16,
+"combined": 19,
+"highway": 22,
+"kind": "gas",
+"source": "Genesis",
+"sourceUrl": "https://www.cars.com/research/genesis-gv80_coupe-2026/specs/"
+},
 "b863b470-74bf-555b-b815-0bd1b0d89c5a": {
 "city": 15,
 "combined": 17,
@@ -2094,6 +2174,14 @@
 "mpge": 116,
 "rangeMiles": 261
 },
+"bd261fbe-1d79-5603-999f-72cde361148a": {
+"city": 17,
+"combined": 20,
+"highway": 26,
+"kind": "gas",
+"source": "Dodge",
+"sourceUrl": "https://www.cars.com/research/dodge-charger-2027/specs/486707/"
+},
 "bd29ea19-d66c-54d4-9d23-3b3f6d69000f": {
 "city": 22,
 "combined": 24,
@@ -2126,6 +2214,14 @@
 "rangeMiles": 460,
 "source": "Cadillac",
 "sourceUrl": "https://www.cadillac.com/electric/escalade-iql"
+},
+"c0b6c204-914d-5e61-9b77-5f1dcac0fbaf": {
+"city": 17,
+"combined": 19,
+"highway": 22,
+"kind": "hybrid",
+"source": "Genesis",
+"sourceUrl": "https://www.cars.com/research/genesis-gv80_coupe-2027/specs/487227/"
 },
 "c1af66db-e2b5-562a-8dcf-a616d666d983": {
 "kind": "electric",
@@ -2573,6 +2669,14 @@
 "highway": 18,
 "kind": "gas"
 },
+"e7efb871-09f6-51df-b342-881f6f147f14": {
+"city": 16,
+"combined": 19,
+"highway": 23,
+"kind": "gas",
+"source": "Dodge",
+"sourceUrl": "https://www.cars.com/research/dodge-charger-2027/specs/486712/"
+},
 "ea9da64a-5599-53a0-94cc-720375f0b4fb": {
 "city": 26,
 "combined": 27,
@@ -2580,6 +2684,14 @@
 "highway": 27,
 "kind": "plugIn",
 "mpge": 58
+},
+"eaa5abf3-f5ab-5de5-8a1f-d72e79b5104c": {
+"city": 17,
+"combined": 20,
+"highway": 26,
+"kind": "gas",
+"source": "Dodge",
+"sourceUrl": "https://www.cars.com/research/dodge-charger-2027/specs/486707/"
 },
 "eac8791a-7a18-5491-a6e5-44d1c422d7cd": {
 "city": 29,
@@ -2715,11 +2827,27 @@
 "highway": 18,
 "kind": "gas"
 },
+"f5b6cf76-6ee3-58f9-b1e0-61a3c6c5d3d4": {
+"city": 17,
+"combined": 20,
+"highway": 26,
+"kind": "gas",
+"source": "Dodge",
+"sourceUrl": "https://www.cars.com/research/dodge-charger-2027/specs/486707/"
+},
 "f5edc821-fd89-5309-8498-8c5fe0a2d333": {
 "city": 17,
 "combined": 19,
 "highway": 23,
 "kind": "gas"
+},
+"f668fd78-fd2e-5d76-84d2-5013791b6245": {
+"city": 17,
+"combined": 19,
+"highway": 22,
+"kind": "gas",
+"source": "Genesis",
+"sourceUrl": "https://www.cars.com/research/genesis-gv80_coupe-2027/specs/"
 },
 "f66c1771-2402-5c05-8ea0-3424fda77f65": {
 "city": 16,
