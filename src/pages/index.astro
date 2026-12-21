@@ -95,7 +95,7 @@ const steps = [
       <div>
         <p class="eyebrow">New cars</p>
         <h2>Available <span class="mint">now</span></h2>
-        <p class="lead">{CONFIGS.length.toLocaleString("en-US")} configurations across {CATALOG.length} models. MSRP excludes destination, taxes and fees.</p>
+        <p class="lead">{CONFIGS.length.toLocaleString("en-US")} configurations across {CATALOG.length} models. <a class="up-line" href="/upgrade" data-free-only>Upgrade to see taxes, fees and destination charges.</a></p>
       </div>
       <div class="seg" role="group" aria-label="Show"><button type="button" data-view="config" aria-pressed="true">Configurations</button><button type="button" data-view="model" aria-pressed="false">Models</button></div>
     </div>
@@ -241,6 +241,7 @@ const steps = [
   @media (max-width: 700px) { .kinds-grid { grid-template-columns: 1fr; gap: var(--sp-16); } }
   .list-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-16); margin-top: var(--sp-24); }
   .list-head .lead { max-width: none; }
+  .up-line { color: var(--mint); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .brands { display: flex; flex-wrap: wrap; gap: var(--sp-8); }
   @media (max-width: 720px) { .brands { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--sp-16) * -1); padding: 0 var(--sp-16) var(--sp-4); scrollbar-width: none; } .brands::-webkit-scrollbar { display: none; } .brands .chip { flex: none; } }
   .more { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-12); }

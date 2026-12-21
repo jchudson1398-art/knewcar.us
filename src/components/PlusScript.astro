@@ -7,6 +7,8 @@
   import { combinedMpg } from "../lib/numbers";
 
   const paint = () => {
+    const member = isPlus();
+    document.querySelectorAll<HTMLElement>("[data-free-only]").forEach((e) => { e.hidden = member; });
     const s = isPlus() ? saved() : [];
     const c = isPlus() ? compared() : [];
     document.querySelectorAll<HTMLElement>("[data-save]").forEach((b) => {
