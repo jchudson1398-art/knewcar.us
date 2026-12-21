@@ -137,9 +137,10 @@ def floor():
 FLOOR, FLOOR_GLOW = floor()
 
 # ---- timing: each trim holds, then melts into the next. The last one holds longest.
-HOLD, MELT = 1.25, 0.4
+# Jacob 2026-12-21: "just have them sit there for ... more like 5 seconds", and the change "a little bit slower".
+HOLD, MELT = 5.0, 0.8
 CHANGES = [HOLD + k * (HOLD + MELT) for k in range(len(TRIMS) - 1)]      # when each change starts
-LENGTH = CHANGES[-1] + MELT + 1.6
+LENGTH = CHANGES[-1] + MELT + HOLD
 N = int(round(LENGTH * FPS))
 
 def compose(i):

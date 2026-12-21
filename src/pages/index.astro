@@ -52,10 +52,12 @@ const steps = [
       <div class={s.clip ? "slide clip" : "slide"} data-slide aria-hidden={i === 0 ? "false" : "true"}>
         {s.clip
           ? <div class="intro-stage">
-              {/* Wide clip for computers and tablets, tall clip for phones. Each has its last frame underneath. */}
-              <img class="end wide" src={`/video/${s.clip}-end.jpg`} alt={s.alt} width="1920" height="1080" loading={i === 0 ? "eager" : "lazy"} />
+              {/* Wide clip for computers and tablets, tall clip for phones. Underneath each is its first frame, so the slide
+                  opens on what the clip starts with (Jacob, 2026-12-21: the pink Jeep, the clip's last frame, flashed up
+                  first); with reduced motion, where the clip does not play, its last frame. */}
+              <picture><source media="(prefers-reduced-motion: reduce)" srcset={`/video/${s.clip}-end.jpg`} /><img class="end wide" src={`/video/${s.clip}-start.jpg`} alt={s.alt} width="1920" height="1080" loading={i < 2 ? "eager" : "lazy"} /></picture>
               <video class="wide" data-clip muted playsinline preload={i === 0 ? "metadata" : "none"} poster={`/video/${s.clip}-start.jpg`} aria-hidden="true"><source src={`/video/${s.clip}.mp4`} type="video/mp4" /></video>
-              <img class="end phone" src={`/video/${s.clip}-phone-end.jpg`} alt={s.alt} width="1080" height="1890" loading={i === 0 ? "eager" : "lazy"} />
+              <picture><source media="(prefers-reduced-motion: reduce)" srcset={`/video/${s.clip}-phone-end.jpg`} /><img class="end phone" src={`/video/${s.clip}-phone-start.jpg`} alt={s.alt} width="1080" height="1890" loading={i < 2 ? "eager" : "lazy"} /></picture>
               <video class="phone" data-clip muted playsinline preload={i === 0 ? "metadata" : "none"} poster={`/video/${s.clip}-phone-start.jpg`} aria-hidden="true"><source src={`/video/${s.clip}-phone.mp4`} type="video/mp4" /></video>
             </div>
           : <img class="bg" src={`/img/hero/${s.img}.webp`} alt={s.car} width="1448" height="1086" loading="lazy" />}
@@ -197,8 +199,9 @@ const steps = [
 <style>
   /* Hero: a full-width photo slideshow with the message over each photo */
   .hero { position: relative; margin-top: var(--header-h); height: min(calc(100vw / 2.16 + 92px), 86vh); min-height: 300px; overflow: hidden; background: var(--ground); }
-  .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s .7s; }
-  .slide[aria-hidden="false"] { opacity: 1; visibility: visible; transition: opacity .7s ease; }
+  /* A slower cross-fade between slides (Jacob, 2026-12-21: "a little bit slower ... it's just like extremely fast"). */
+  .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 0s 1.2s; }
+  .slide[aria-hidden="false"] { opacity: 1; visibility: visible; transition: opacity 1.2s ease; }
   /* The photo fills the right two thirds and fades into the dark ground on the left, so the whole car stays in view. */
   .bg { position: absolute; top: 0; right: 0; width: 68%; height: 100%; object-fit: cover; object-position: center 60%; }
   /* First slide: the video fills the slide, with a strip under it for the one-line pitch and the button. It is
@@ -338,7 +341,12 @@ const steps = [
     let started = false;
     const go = (n: number) => {
       i = (n + slides.length) % slides.length;
+      const was = slides.findIndex((s) => s.getAttribute("aria-hidden") === "false");
       slides.forEach((s, k) => { s.setAttribute("aria-hidden", String(k !== i)); s.toggleAttribute("inert", k !== i); });
+      // The slide that just left rewinds its clips once it has faded out, so next time it opens on the first frame,
+      // not the last one it stopped on. The next slide's clips start loading now, so they are ready when it comes up.
+      if (was >= 0 && was !== i) setTimeout(() => slides[was].querySelectorAll<HTMLVideoElement>("[data-clip]").forEach((v) => { if (slides[was].getAttribute("aria-hidden") === "true") { v.pause(); v.currentTime = 0; } }), 1300);
+      slides[(i + 1) % slides.length].querySelectorAll<HTMLVideoElement>("[data-clip]").forEach((v) => { if (v.preload === "none") v.preload = "auto"; });
       pips.forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
       shown = 0;
       if (started) playClip();

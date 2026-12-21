@@ -177,7 +177,8 @@ def state_text(s):
 PER_STATE = [state_text(s) for s in STATES]
 
 # ---- timing: the receipt writes itself for the first state, then the state changes twice
-FIRST, HOLD, MELT, LAST = 2.7, 1.6, 0.4, 2.0
+# Jacob 2026-12-21: each state holds about 5 seconds, with a slower change ("Same with the next slide too").
+FIRST, HOLD, MELT, LAST = 5.0, 5.0, 0.8, 5.0
 CHANGES = [FIRST, FIRST + MELT + HOLD]
 LENGTH = CHANGES[-1] + MELT + LAST
 N = int(round(LENGTH * FPS))
