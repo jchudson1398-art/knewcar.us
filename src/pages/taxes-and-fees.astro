@@ -1,0 +1,160 @@
+---
+// Taxes and fees by state: the standard figures the estimator uses, one section per state and DC, as a public
+// reference page. Texas, California, Virginia, New York and Florida are read from the estimator's own code and
+// county file; every other state from its researched record in src/data/state-rules.json. Everything here is an
+// estimate and says so; items research could not confirm are listed as not confirmed, never filled in.
+import Base from "../layouts/Base.astro";
+import stateRates from "../data/state-rates.json";
+import rulesJson from "../data/state-rules.json";
+import { STATE_NAMES, CORE_STATES, DOC_FEE, estimate, feesFor, type Rules, type EstimateInput } from "../lib/estimate";
+
+const rules = rulesJson as unknown as Rules;
+const money = (n: number) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+type Row = { label: string; value: string; note?: string };
+type State = { code: string; name: string; tax: Row[]; fees: Row[]; open: Row[] };
+
+// The five hand-built states: fixed facts written here match src/lib/estimate.ts; the fee lines come from running it.
+const CORE: Record<string, { tax: string; rate: string; local: string; trade: string; doc: string; dest: string }> = {
+  TX: { tax: "Motor vehicle tax", rate: "6.25%", local: "None on vehicles.", trade: "Comes off the taxed price.", doc: "Not taxed.", dest: "Taxed." },
+  CA: { tax: "Sales tax", rate: "7.25% statewide", local: "Counties and cities add district tax, up to 11.75% in total.", trade: "Does not reduce the tax.", doc: "Taxed.", dest: "Taxed." },
+  VA: { tax: "Motor vehicle sales and use tax", rate: "4.15%, $75 at least", local: "None on the purchase. Counties and cities charge a yearly personal property tax on vehicles.", trade: "Does not reduce the tax.", doc: "Taxed.", dest: "Taxed." },
+  NY: { tax: "Sales tax", rate: "4% state", local: "Counties and cities add their own, up to 8.875% in total.", trade: "Comes off the taxed price.", doc: "Not taxed.", dest: "Taxed." },
+  FL: { tax: "Sales tax", rate: "6%", local: "County surtax of up to 2% on the first $5,000, so no more than $100.", trade: "Comes off the taxed price.", doc: "Taxed.", dest: "Taxed." },
+};
+const sample = (state: string): EstimateInput => ({
+  state, price: 4000000, destination: 0, tradeValue: 0, tradePayoff: 0, localCombinedRate: null, localRate: null, flSurtaxRate: null,
+  electric: false, hasPlateToTransfer: false, nyMctd: false, weightLb: null, weightBasis: "approximate", truck: false, passengerCar: false,
+});
+const yn = (v: boolean | null | undefined, unknown: string) => (v === true ? "Taxed." : v === false ? "Not taxed." : unknown);
+
+const states: State[] = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1])).map(([code, name]) => {
+  if (CORE_STATES.includes(code)) {
+    const c = CORE[code];
+    const est = estimate(sample(code), feesFor(sample(code), stateRates as never, null));
+    return {
+      code, name,
+      tax: [
+        { label: c.tax, value: c.rate }, { label: "Local tax", value: c.local }, { label: "Trade-in", value: c.trade },
+        { label: "Dealer fee", value: c.doc }, { label: "Destination charge", value: c.dest },
+      ],
+      fees: [
+        ...est.fees.filter((l) => l.label !== "Dealer documentary fee").map((l) => ({ label: l.label, value: money((l.amount ?? 0) / 100), note: l.note })),
+        { label: "Dealer documentary fee", value: money(DOC_FEE[code as keyof typeof DOC_FEE] / 100), note: code === "CA" ? "The legal limit in California." : "A planning figure. Dealers set their own." },
+      ],
+      open: est.notIncluded.filter((l) => !/local|district|surtax|sales tax/i.test(l.label)).map((l) => ({ label: l.label, value: "Not included", note: l.note })),
+    };
+  }
+  const r = rules[code]; const t = r.tax; const loc = t.local;
+  const rate = `${t.stateRate}%` + (t.evStateRate != null ? ` (electric: ${t.evStateRate}%)` : "") + (t.minTaxDollars ? `, ${money(t.minTaxDollars)} at least` : "") + (t.maxTaxDollars ? `, ${money(t.maxTaxDollars)} at most` : "");
+  const tax: Row[] = [{ label: t.label.replace(new RegExp(`^${name} `), "").replace(/^./, (ch) => ch.toUpperCase()), value: rate, note: t.note }];
+  for (const x of t.priceTiers ?? []) tax.push({ label: "Higher-priced vehicles", value: `${x.rate}% ${x.appliesTo === "whole" ? "when the taxed amount is" : "on the part"} over ${money(x.priceOverDollars)}` });
+  for (const x of t.surcharges ?? []) tax.push({ label: x.label, value: x.flatDollars != null ? money(x.flatDollars) : `${x.percent}%` + (x.priceOverDollars ? ` over ${money(x.priceOverDollars)}` : ""), note: x.note });
+  tax.push({
+    label: "Local tax",
+    value: !loc?.applies ? "None on vehicles." : loc.minPercent != null && loc.maxPercent != null ? `Counties and cities add ${loc.minPercent}% to ${loc.maxPercent}%.` : "Counties and cities add their own.",
+    note: [loc?.applies && loc.typicalPercent != null ? `Typical: about ${loc.typicalPercent}%.` : "", loc?.capNote ?? "", loc?.note ?? ""].filter(Boolean).join(" "),
+  });
+  tax.push({ label: "Trade-in", value: t.tradeIn === "full" ? "Comes off the taxed price." : t.tradeIn === "none" ? "Does not reduce the tax." : `Comes off the taxed price, up to ${money(t.tradeInCapDollars ?? 0)}.`, note: t.tradeInNote });
+  tax.push({ label: "Dealer fee", value: yn(t.docFeeTaxed, "Not confirmed. We leave it untaxed.") });
+  tax.push({ label: "Destination charge", value: yn(t.destinationTaxed, "Not confirmed. We tax it.") });
+  const fees: Row[] = []; const open: Row[] = [];
+  for (const f of r.fees) {
+    const who = f.evOnly ? " (electric only)" : f.hybridOnly ? " (hybrid only)" : f.truckOnly ? " (trucks only)" : f.carOnly ? " (cars only)" : f.gasOnly ? " (gas only)" : "";
+    if (f.kind === "notIncluded" || (f.kind !== "percentOfMsrp" && f.amount == null)) { open.push({ label: f.label + who, value: "Not included", note: f.note }); continue; }
+    const value = f.kind === "percentOfMsrp" ? `${f.percent}% of MSRP` + (f.amount ? ` plus ${money(f.amount)}` : "")
+      : f.kind === "typical" ? `About ${money(f.amount!)}` + (f.low != null && f.high != null && f.low !== f.high ? ` (${money(f.low)} to ${money(f.high)})` : "")
+      : money(f.amount!);
+    fees.push({ label: f.label + who, value, note: f.note });
+  }
+  const d = r.docFee;
+  if (d?.typicalDollars != null) fees.push({ label: "Dealer documentary fee", value: `About ${money(d.typicalDollars)}` + (d.capDollars != null ? `; legal limit ${money(d.capDollars)}` : ""), note: "A typical figure. Dealers set their own." });
+  else open.push({ label: "Dealer documentary fee", value: "Not included", note: d?.capDollars != null ? `Legal limit ${money(d.capDollars)}.` : "No typical figure found yet." });
+  return { code, name, tax, fees, open };
+});
+---
+
+<Base title="Taxes and fees by state" description="Estimated new-car sales tax, title and registration fees and typical dealer fees for all 50 states and DC.">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Estimates</p>
+      <h1>Taxes and fees, <span class="mint">state by state.</span></h1>
+      <p class="lead">The standard tax and fees we have found for buying a new car from a dealer in each state. These are strictly estimates. We are still working to verify more of this information, and it will change as we do.</p>
+    </div>
+  </section>
+
+  <section class="wrap tf">
+    <div class="card warn">
+      <h2>Read this first</h2>
+      <ul>
+        <li><strong>Every figure on this page is an estimate.</strong> It is not tax or legal advice, and it is not a quote.</li>
+        <li>We are working to verify more of it. Where we could not confirm something, we say so and leave it out of our totals.</li>
+        <li>County and city taxes and fees vary by address and are mostly not listed here.</li>
+        <li>States change rates and fees, often on January 1 or July 1. Your dealer and your state's motor vehicle office set the final numbers.</li>
+      </ul>
+    </div>
+
+    <label class="jump">Jump to a state
+      <select data-jump>
+        <option value="">Choose a state</option>
+        {states.map((s) => <option value={s.code}>{s.name}</option>)}
+      </select>
+    </label>
+
+    {states.map((s) => (
+      <details class="card st" id={s.code}>
+        <summary><h2>{s.name}</h2><span class="tag">Estimate</span></summary>
+        <h3>Tax</h3>
+        <dl>{s.tax.map((r) => <div><dt>{r.label}</dt><dd>{r.value}{r.note && <small>{r.note}</small>}</dd></div>)}</dl>
+        <h3>Standard fees</h3>
+        <dl>{s.fees.map((r) => <div><dt>{r.label}</dt><dd>{r.value}{r.note && <small>{r.note}</small>}</dd></div>)}</dl>
+        {s.open.length > 0 && <Fragment>
+          <h3>Not included yet</h3>
+          <dl>{s.open.map((r) => <div><dt>{r.label}</dt><dd>{r.note ? <small class="solo">{r.note}</small> : r.value}</dd></div>)}</dl>
+        </Fragment>}
+        <p class="fine">Estimates only. We are still verifying {s.name}'s figures. <a href={`/estimate?state=${s.code}`}>Estimate a car in {s.name}</a></p>
+      </details>
+    ))}
+
+    <p class="fine end">Texas, California, Virginia, New York and Florida were read from each state's official pages in November 2026. The other states and DC were researched in December 2026. Typical dealer fees are averages of what dealers charge and are not set by the state unless a legal limit is shown.</p>
+  </section>
+</Base>
+
+<script>
+  // Open the state named in the address (#TX) or picked from the list, and bring it into view.
+  const show = (code: string) => {
+    const el = code ? document.getElementById(code) : null;
+    if (!(el instanceof HTMLDetailsElement)) return;
+    el.open = true;
+    el.scrollIntoView({ block: "start" });
+  };
+  const jump = document.querySelector<HTMLSelectElement>("[data-jump]");
+  jump?.addEventListener("change", () => { if (jump.value) { history.replaceState(null, "", "#" + jump.value); show(jump.value); } });
+  show(location.hash.slice(1));
+  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+</script>
+
+<style>
+  .tf { display: grid; gap: var(--sp-16); padding-bottom: var(--sp-48, 48px); }
+  .warn ul { margin: var(--sp-12) 0 0; padding-left: 1.2em; color: var(--sub); line-height: 1.5; display: grid; gap: var(--sp-8); }
+  .warn strong { color: var(--text, inherit); }
+  .jump { display: grid; gap: var(--sp-8); font-weight: var(--fw-label); max-width: 360px; }
+  .jump select { font: inherit; padding: var(--sp-12); border-radius: var(--r-12, 12px); background: var(--card); color: inherit; border: 1px solid var(--line, rgba(255,255,255,.14)); }
+  .st { scroll-margin-top: calc(var(--header-h) + var(--sp-12)); }
+  .st summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); cursor: pointer; list-style: none; }
+  .st summary::-webkit-details-marker { display: none; }
+  .st summary h2 { font-size: var(--fs-20, 20px); }
+  .st summary h2::after { content: " +"; color: var(--mint); }
+  .st[open] summary h2::after { content: " \2212"; }
+  .tag { flex: none; font-size: var(--fs-12, 12px); font-weight: var(--fw-label); letter-spacing: .06em; text-transform: uppercase; color: var(--mint); border: 1px solid currentColor; border-radius: 999px; padding: 2px 10px; }
+  .st h3 { font-size: var(--fs-14); color: var(--mint); letter-spacing: .08em; text-transform: uppercase; margin: var(--sp-24) 0 var(--sp-8); }
+  dl { margin: 0; display: grid; }
+  dl > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--sp-16); padding: var(--sp-12) 0; border-top: 1px solid var(--line, rgba(255,255,255,.1)); }
+  dt { color: var(--sub); overflow-wrap: anywhere; }
+  dd { margin: 0; font-weight: var(--fw-label); overflow-wrap: anywhere; }
+  dd small { display: block; font-weight: 400; color: var(--faint); font-size: var(--fs-14); line-height: 1.45; margin-top: 4px; }
+  dd small.solo { margin-top: 0; color: var(--sub); }
+  .st .fine { margin-top: var(--sp-16); }
+  .fine a { color: var(--mint); }
+  .end { max-width: var(--w-text); }
+  @media (max-width: 560px) { dl > div { grid-template-columns: 1fr; gap: 4px; } }
+</style>

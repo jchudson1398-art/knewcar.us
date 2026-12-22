@@ -1,0 +1,308 @@
+{
+ "_about": "Fuel economy figures read from each manufacturer's own US site for builds the EPA file (fueleconomy.gov, 2026-11-20) does not list. One entry per page read; quote is the page's wording.",
+ "figures": [
+  {
+   "ids": [
+    "0cc97f19-3b20-59a1-b44a-9cd8ff391541",
+    "4594844e-e368-518b-921d-0f75bac6eaf2",
+    "533c51e4-5647-503e-a46c-6a5e231885dd",
+    "5efff022-8805-513a-91f7-0c7572967b9c",
+    "7575ddb0-19bf-5e48-8a09-082c6d99f67d",
+    "858934b7-2f91-5c38-8de0-ca5868a1e377",
+    "c1af66db-e2b5-562a-8dcf-a616d666d983",
+    "c2728fe4-d399-5bc3-a2ef-3d34d8e62a56",
+    "cfb51636-322e-5d38-93a2-d3aa359a76a8",
+    "d805ec0e-a8e3-52b9-8498-f0d8d7740377",
+    "f0198aa8-a015-56ec-8027-755265a709d7",
+    "fde3e736-a2a0-51a2-95a5-fbb4a055a87c"
+   ],
+   "source": "Land Rover",
+   "sticker": {
+    "kind": "electric",
+    "rangeMiles": 329,
+    "upTo": true
+   },
+   "url": "https://www.rangerover.com/en-us/range-rover/electric.html",
+   "quote": "EPA certified range up to 329 miles.",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "69c62e82-d9a5-540e-8399-971da2754bf5",
+    "7178a2a4-614b-5202-b8f3-4537af425c6f",
+    "ab526c84-acb7-55fa-b13d-8b99972a2cee",
+    "bb5c7218-47d4-5117-977f-6ebed8ab1332"
+   ],
+   "source": "Land Rover",
+   "sticker": {
+    "kind": "plugIn",
+    "electricRangeMiles": 51
+   },
+   "url": "https://www.rangerover.com/en-us/range-rover-sport.html",
+   "quote": "2026 Range Rover Sport. All-electric range is 51 miles with fully charged battery in full EV mode. Figure is EPA estimate.",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "00ec3547-37b4-5bb7-bf70-f3155c9e89f6"
+   ],
+   "source": "Porsche",
+   "sticker": {
+    "kind": "electric",
+    "rangeMiles": 318,
+    "upTo": true
+   },
+   "url": "https://www.porsche.com/usa/models/taycan/taycan-models/taycan/",
+   "quote": "Driving Range (EPA Estimate) (up to) 318 mi",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "3da726e4-e6a3-55b6-88d4-7671b5375084"
+   ],
+   "source": "Porsche",
+   "sticker": {
+    "kind": "electric",
+    "rangeMiles": 315,
+    "upTo": true
+   },
+   "url": "https://www.porsche.com/usa/models/taycan/taycan-models/taycan-4/",
+   "quote": "Driving Range (EPA Estimate) (up to) 315 mi",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "e271db18-2c34-59d3-afeb-3a16275738a3"
+   ],
+   "source": "Porsche",
+   "sticker": {
+    "kind": "electric",
+    "rangeMiles": 315,
+    "upTo": true
+   },
+   "url": "https://www.porsche.com/usa/models/taycan/taycan-models/taycan-4s/",
+   "quote": "Driving Range (EPA Estimate) (up to) 315 mi",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "22368511-f69c-54f7-8771-79f1760ec628"
+   ],
+   "source": "Mercedes-Benz",
+   "sticker": {
+    "kind": "plugIn",
+    "electricRangeMiles": 54
+   },
+   "url": "https://www.mbusa.com/en/vehicles/model/glc/suv/glc350e4",
+   "quote": "2027 GLC 350e 4MATIC SUV: Electric range 54 miles (EPA estimated driving range with a fully charged battery); fuel economy (city/highway) 60/70 MPGe",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "0334e2dd-0bb1-5d54-a60e-6aac8a0a0553",
+    "34b85e5e-37e3-5ea6-ad35-cfb82c797b90",
+    "4104ebca-33fd-5c93-80ff-7709fdab00d7",
+    "7d8878bd-314f-50d0-83dc-239adecfb918"
+   ],
+   "source": "Cadillac",
+   "sticker": {
+    "kind": "electric",
+    "rangeMiles": 465,
+    "makerEstimate": true
+   },
+   "url": "https://www.cadillac.com/electric/escalade-iq",
+   "quote": "465 MILES RANGE, Cadillac estimated",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "00ee6e35-93c5-5f11-9020-64c9a19254c1",
+    "c074267c-dd3c-5f8b-8df3-02aa14ae52c5",
+    "ce97474d-170a-585f-ad3c-35edfa671a14",
+    "d25b062c-5bf8-5890-85a2-b2ba8f41d231"
+   ],
+   "source": "Cadillac",
+   "sticker": {
+    "kind": "electric",
+    "rangeMiles": 460,
+    "makerEstimate": true
+   },
+   "url": "https://www.cadillac.com/electric/escalade-iql",
+   "quote": "460 MILES RANGE, Cadillac estimated",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "ec83465f-640e-5772-b22c-42ddc501e69a"
+   ],
+   "source": "Nissan",
+   "sticker": {
+    "kind": "hybrid",
+    "city": 41,
+    "highway": 35,
+    "combined": 37
+   },
+   "url": "https://www.nissanusa.com/vehicles/crossovers-suvs/rogue-hybrid/specs-trims.html",
+   "quote": "Fuel Economy City 41 MPG, Highway 35 MPG, Combined 37 MPG",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "1e4e76d2-5276-5fa5-9326-4f3d451cafc1"
+   ],
+   "source": "Nissan",
+   "sticker": {
+    "kind": "hybrid",
+    "city": 41,
+    "highway": 36,
+    "combined": 38
+   },
+   "url": "https://www.nissanusa.com/vehicles/crossovers-suvs/rogue-hybrid/specs-trims.html",
+   "quote": "Fuel Economy City 41 MPG, Highway 36 MPG, Combined 38 MPG",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "26530d0b-e933-5730-895a-88734320e597"
+   ],
+   "source": "Nissan",
+   "sticker": {
+    "kind": "hybrid",
+    "city": 41,
+    "highway": 35,
+    "combined": 37
+   },
+   "url": "https://www.nissanusa.com/vehicles/crossovers-suvs/rogue-hybrid/specs-trims.html",
+   "quote": "Fuel Economy City 41 MPG, Highway 35 MPG, Combined 37 MPG",
+   "read": "2026-12-20"
+  },
+  {
+   "ids": [
+    "eaa5abf3-f5ab-5de5-8a1f-d72e79b5104c",
+    "f5b6cf76-6ee3-58f9-b1e0-61a3c6c5d3d4",
+    "4a6fba59-5b74-5c8c-9b40-b17c05d1921b",
+    "bd261fbe-1d79-5603-999f-72cde361148a"
+   ],
+   "source": "Dodge",
+   "sticker": {
+    "kind": "gas",
+    "city": 17,
+    "highway": 26,
+    "combined": 20
+   },
+   "url": "https://www.cars.com/research/dodge-charger-2027/specs/486707/",
+   "quote": "R/T and R/T Plus, 2-Door and 4-Door AWD: \"17 City / 26 Hwy\", \"20 combined MPG\" (Twin Turbo Regular Gasoline I-6, 420 hp)",
+   "via": "cars.com (EPA figures as listed there; EPA site down 2026-12-20/21)",
+   "note": "Same as the EPA file row 2026 Dodge Charger R/T AWD 17/26/20.",
+   "read": "2026-12-21"
+  },
+  {
+   "ids": [
+    "58238c6a-8640-5d84-ad1e-2bbcdc1e3a64",
+    "e7efb871-09f6-51df-b342-881f6f147f14",
+    "297f3076-c095-5a56-9678-8c85b5e4d2ab",
+    "4651526f-7b90-5729-8c57-3a0b622c9577"
+   ],
+   "source": "Dodge",
+   "sticker": {
+    "kind": "gas",
+    "city": 16,
+    "highway": 23,
+    "combined": 19
+   },
+   "url": "https://www.cars.com/research/dodge-charger-2027/specs/486712/",
+   "quote": "Scat Pack and Scat Pack Plus, 2-Door and 4-Door AWD: \"16 City / 23 Hwy\", \"19 combined MPG\" (Twin Turbo Premium Gasoline I-6, 550 hp)",
+   "via": "cars.com (EPA figures as listed there; EPA site down 2026-12-20/21)",
+   "note": "Same as the EPA file row 2026 Dodge Charger Scat Pack AWD 16/23/19.",
+   "read": "2026-12-21"
+  },
+  {
+   "ids": [
+    "b85279af-d247-530a-9f00-15dbb6c1e243"
+   ],
+   "source": "Genesis",
+   "sticker": {
+    "kind": "gas",
+    "city": 16,
+    "highway": 22,
+    "combined": 19
+   },
+   "url": "https://www.cars.com/research/genesis-gv80_coupe-2026/specs/",
+   "quote": "2026 GV80 Coupe 3.5T AWD: \"16 City / 22 Hwy\", \"19 combined MPG\"",
+   "via": "cars.com (EPA figures as listed there; EPA site down 2026-12-20/21)",
+   "note": "Same as the EPA file row 2026 Genesis GV80 AWD 3.5L 16/22/19.",
+   "read": "2026-12-21"
+  },
+  {
+   "ids": [
+    "6bf5b008-d35a-5dbc-ad4b-707e8700345b",
+    "34cd0639-3889-5a7b-a2c2-aa770672d390"
+   ],
+   "source": "Genesis",
+   "sticker": {
+    "kind": "hybrid",
+    "city": 17,
+    "highway": 22,
+    "combined": 19
+   },
+   "url": "https://www.cars.com/research/genesis-gv80_coupe-2026/specs/477119/",
+   "quote": "2026 GV80 Coupe 3.5T e-SC AWD and e-SC Prestige Black AWD: \"17 City / 22 Hwy\", \"19 combined MPG\" (Gasoline/Mild Electric Hybrid)",
+   "via": "cars.com (EPA figures as listed there; EPA site down 2026-12-20/21)",
+   "note": "Same as the EPA file row 2026 Genesis GV80 MHEV 17/22/19.",
+   "read": "2026-12-21"
+  },
+  {
+   "ids": [
+    "f668fd78-fd2e-5d76-84d2-5013791b6245"
+   ],
+   "source": "Genesis",
+   "sticker": {
+    "kind": "gas",
+    "city": 17,
+    "highway": 22,
+    "combined": 19
+   },
+   "url": "https://www.cars.com/research/genesis-gv80_coupe-2027/specs/",
+   "quote": "2027 GV80 Coupe 3.5T Advanced AWD: \"17 City / 22 Hwy\", \"19 combined MPG\"",
+   "via": "cars.com (EPA figures as listed there; EPA site down 2026-12-20/21)",
+   "note": "Same as the EPA file row 2027 Genesis GV80 AWD 3.5L 17/22/19.",
+   "read": "2026-12-21"
+  },
+  {
+   "ids": [
+    "7cd9e9b7-b9b8-5dfd-be8a-d373a48de025",
+    "c0b6c204-914d-5e61-9b77-5f1dcac0fbaf"
+   ],
+   "source": "Genesis",
+   "sticker": {
+    "kind": "hybrid",
+    "city": 17,
+    "highway": 22,
+    "combined": 19
+   },
+   "url": "https://www.cars.com/research/genesis-gv80_coupe-2027/specs/487227/",
+   "quote": "2027 GV80 Coupe 3.5T e-SC Prestige AWD and Prestige Black AWD: \"17 City / 22 Hwy\", \"19 combined MPG\" (Gasoline/Mild Electric Hybrid)",
+   "via": "cars.com (EPA figures as listed there; EPA site down 2026-12-20/21)",
+   "note": "Same as the EPA file row 2027 Genesis GV80 MHEV 17/22/19.",
+   "read": "2026-12-21"
+  },
+  {
+   "ids": [
+    "141ecdc4-1a1b-55c2-9867-60f72e7a1862",
+    "a83e5a8c-eda1-55ae-b457-a01cd67fa5ce"
+   ],
+   "source": "Land Rover",
+   "sticker": {
+    "kind": "hybrid",
+    "city": 20,
+    "highway": 25,
+    "combined": 22
+   },
+   "url": "https://www.cars.com/research/land_rover-range_rover_sport-2027/specs/485838/",
+   "quote": "2027 Range Rover Sport P400 Dynamic SE: \"20 City / 25 Hwy\", \"22 combined MPG\" (3.0-liter mild hybrid)",
+   "via": "cars.com (EPA figures as listed there; EPA site down 2026-12-20/21)",
+   "note": "Same as the EPA file row 2026 Range Rover Sport P400 MHEV 20/25/22. Battersea Edition with the same 395 hp engine takes the same figure.",
+   "read": "2026-12-21"
+  }
+ ]
+}

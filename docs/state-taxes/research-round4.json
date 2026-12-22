@@ -1,0 +1,157 @@
+{
+ "DE": {
+  "docFeeTaxed": null,
+  "docSource": "Not confirmed. Delaware DMV dealer manual: the state charge must be itemized as 'document fee' and the dealer's own administrative fee or service charge shown separately; the document fee is computed on the price less one trade-in: https://dmv.de.gov/forms/veh_serv_forms/pdfs/ve_frm_dlrmanual.pdf ; 30 Del. C. ch. 30: https://delcode.delaware.gov/title30/c030/index.html",
+  "destinationTaxed": null,
+  "destSource": "Not confirmed. 30 Del. C. ch. 30 purchase price = value given to the seller less trade-in; freight not named: https://delcode.delaware.gov/title30/c030/index.html",
+  "note": "No Delaware source says whether the dealer administrative fee or the factory freight charge is inside the purchase price for the 5.25% document fee (rate confirmed 5.25% from Oct 1 2025: https://news.delaware.gov/2025/09/30/dmv-fees-increase-in-october-2025/). Statute wording (gross value given to seller) leans toward freight being included.",
+  "official": false
+ },
+ "KY": {
+  "docFeeTaxed": null,
+  "docSource": "Not confirmed. KRS 138.450 'total consideration given' = amount given valued in money incl. all equipment and accessories; Form 71A100 says it leaves out service contracts, extended warranties and finance charges; dealer fees not named: https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53526 ; https://revenue.ky.gov/Forms/71A100%20(4-16).pdf",
+  "destinationTaxed": null,
+  "destSource": "Not confirmed for the affidavit route. KRS 138.450 / 103 KAR 44:060: when no affidavit, value is 90% of MSRP 'with all equipment and accessories ... and transportation charges': https://apps.legislature.ky.gov/law/kar/103/044/060.pdf",
+  "note": "Transportation charges are explicitly in the MSRP fallback base, which leans toward freight being taxed; a 2018 DOR FAQ treats dealer add-on charges sold with the vehicle as part of total consideration. Neither names doc fees. 2025 clerk guide: https://revenue.ky.gov/ClerkNetwork/Documents/Motor%20Vehicle%20Usage%20Tax%20(2025).pdf",
+  "official": false
+ },
+ "LA": {
+  "docFeeTaxed": null,
+  "docSource": "Not confirmed. OMV Policy 47.00: tax is assessed on the sale price plus 'applicable, taxable items listed on the dealer invoice'; documentary fee not named: https://public.powerdms.com/ladpsc/documents/380920 . Third-party calculators mostly say the doc fee is taxed.",
+  "note": "No LDR or OMV text found naming the R.S. 6:969.18 documentation and compliance fee as taxable or not. Third-party consensus leans taxable.",
+  "official": false
+ },
+ "MS": {
+  "docFeeTaxed": null,
+  "docSource": "Not confirmed by name. Miss. Admin. Code Title 35 Part IV Subpart 11 Ch. 02 (automobile dealers; text seen in a DOR rule filing) and sibling 35.IV.10.02.104: sales price = full amount received incl. delivery charges, manufacturers excise tax 'and any other additions to the selling price' unless excluded by statute: https://www.sos.ms.gov/adminsearch/ACProposed/00027816b.pdf ; https://www.law.cornell.edu/regulations/mississippi/35-Miss-Code-R-SS-4-10-02-104",
+  "destinationTaxed": true,
+  "destSource": "Same rule: sales price includes delivery charges. DOR Part IV Ch. 03 rule: delivery charges are part of gross proceeds even if separately stated: https://dor.ms.gov/sites/default/files/Business/Part%20IV%20Sales%20and%20Use%20Tax.pdf ; DOR FAQ (shipping, handling, delivery taxable): https://www.dor.ms.gov/business/business-tax-frequently-asked-questions",
+  "note": "Freight confirmed from DOR rules. Doc fee not named anywhere official; the 'any other additions to the selling price' wording leans taxable, and third-party sites say taxable.",
+  "official": true
+ },
+ "NM": {
+  "docFeeTaxed": null,
+  "docSource": "Not confirmed. 3.11.4.7 NMAC: 'price paid' includes charges to the buyer for accessories, transportation, delivery and dealer preparation; documentary/dealer service fee not named: https://www.law.cornell.edu/regulations/new-mexico/N-M-Admin-Code-SS-3.11.4.7 ; https://www.srca.nm.gov/parts/title03/03.011.0004.html",
+  "note": "Side finding: the regulation confirms transportation/delivery and dealer prep are in the excise tax base. One unreliable third-party site claims dealer document fees fall under gross receipts tax instead of the excise tax; not verified.",
+  "official": false
+ },
+ "ND": {
+  "docFeeTaxed": false,
+  "docSource": "ND Tax Commissioner Motor Vehicle Excise Tax guideline: title, registration, license and document fees are not part of the taxable purchase price; dealer preparation and freight are: https://www.tax.nd.gov/sites/www/files/documents/guidelines/business/sales-use/gl-21963.pdf",
+  "note": "From search-result reading of the guideline (page not opened). Same guideline says freight and dealer prep are in the base.",
+  "official": true
+ },
+ "SC": {
+  "docFeeTaxed": null,
+  "docSource": "Not confirmed. IMF = 5% of gross proceeds (as defined in Title 12 ch. 36), max $500 (RR 18-1): https://dor.sc.gov/resources-site/lawandpolicy/Advisory%20Opinions/RR18-1.pdf ; 2026 dealer guide (fee passage not retrieved): https://dor.sc.gov/sites/dor/files/Documents/Policy%20Manuals/sales-and-use-tax-auto-and-truck-dealers-guide.pdf",
+  "destinationTaxed": null,
+  "destSource": "Not confirmed for vehicles. RR 19-9: a seller's delivery charge is generally part of gross proceeds: https://dor.sc.gov/sites/dor/files/policies/RR19-9.pdf",
+  "note": "General SCDOR position: a fee whose value comes from the taxable sale is in gross proceeds, and transportation costs are not deductible; this leans true for both but no text names the dealer closing fee or factory freight. With the $500 maximum reached at $10,000 the answer does not change the amount on a new car.",
+  "official": false
+ },
+ "WA": {
+  "docFeeTaxed": false,
+  "docSource": "WA DOR auto dealers industry guide, Miscellaneous: 'Document service fees are not subject to sales tax' (B&O under Service and Other Activities); fee must be separately designated: https://dor.wa.gov/education/industry-guides/auto-dealers/miscellaneous",
+  "note": "Same guide: freight/delivery charges are part of the selling price and taxed. Fee limit: RCW 46.70.180 (up to $200 per the statute text seen).",
+  "official": true
+ },
+ "WV": {
+  "docFeeTaxed": null,
+  "docSource": "Not confirmed by name. W. Va. Code 11-15B-2 'sales price' (the measure for the article 15 tax that 11-15-3c applies to vehicles) includes 'charges by the seller for any services necessary to complete the sale': https://code.wvlegislature.gov/11-15B-2/ ; 91 CSR 9-3: 6% of actual purchase price or consideration certified by dealer: https://law.cornell.edu/regulations/west-virginia/W-Va-C-S-R-SS-91-9-3",
+  "destinationTaxed": true,
+  "destSource": "W. Va. Code 11-15B-2 'sales price' = total consideration with no deduction for the seller's cost or expenses, and delivery charges are included: https://code.wvlegislature.gov/11-15B-2/ ; vehicles taxed under 11-15-3c: https://code.wvlegislature.gov/11-15-3C/",
+  "note": "Both answers are statutory readings; no WV DMV or Tax page names the doc fee or freight. Doc fee leans taxable under the 'services necessary to complete the sale' wording, but third-party sites conflict, so left null.",
+  "official": true
+ },
+ "AL": {
+  "destinationTaxed": null,
+  "destSource": "Not confirmed for a factory freight charge. Ala. Admin. Code r. 810-6-1-.178: transportation in the seller's own equipment is part of the selling price; common-carrier freight billed separately and paid by the purchaser is not: https://www.law.cornell.edu/regulations/alabama/Ala-Admin-Code-r-810-6-1-.178 ; ALDOR automotive guide (freight not seen): https://www.revenue.alabama.gov/wp-content/uploads/2022/06/Automotive_Sales_Use_Lease_Tax_Guide.pdf",
+  "note": "The rule covers delivery from seller to buyer, not inbound freight passed through on the window sticker. A Tax Tribunal order (Mike Kilgo & Associates) held supplier freight re-billed to customers taxable, which leans true.",
+  "official": false
+ },
+ "AZ": {
+  "destinationTaxed": true,
+  "destSource": "ADOR ruling LR10-005: freight cost incurred any time before the retail sale is part of the gross sale and subject to tax: https://azdor.gov/sites/default/files/2023-03/RULINGS_TPT_2010_10-005-d.pdf",
+  "note": "General retail TPT rule from a 2010 letter ruling, not vehicle-specific; a factory destination charge is freight incurred before the retail sale.",
+  "official": true
+ },
+ "ME": {
+  "destinationTaxed": true,
+  "destSource": "Maine Revenue Services vehicle bulletin: sale price includes processing/documentation fees, dealer prep charges and 'incoming freight (shipping charges to the location of the dealer)': https://www.maine.gov/REVENUE/salesuse/Bull47070112.pdf ; IB 24: https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/IB24VehicleDealers10042019.pdf",
+  "note": "Wording seen in an older MRS bulletin; the Dec 22 2025 edition of IB 24 was not retrieved but nothing suggests a change.",
+  "official": true
+ },
+ "MN": {
+  "destinationTaxed": true,
+  "destSource": "Minnesota Revenue, Motor Vehicle Sales guide: vehicle sales price includes charges for labor (rustproofing, undercoating, dealer preparation) and transportation, plus accessories: https://www.revenue.state.mn.us/guide/motor-vehicle-sales",
+  "note": "CONFLICT TO CHECK on the doc fee: this round's reading of the same Revenue guide lists registration, license and document fees among items NOT taxed, the opposite of last round's reading. Re-verify MN docFeeTaxed before using it.",
+  "official": true
+ },
+ "MO": {
+  "destinationTaxed": null,
+  "destSource": "Not confirmed. RSMo 144.070: purchase price = total contract price agreed between seller and applicant: https://law.justia.com/codes/missouri/title-x/chapter-144/section-144-070/ ; DOR dealership matrix (no freight line seen): https://dor.mo.gov/taxation/business/documents/New-and-Used-Motor-Vehicle-Dearlerships.pdf",
+  "note": "Statute wording leans true (freight is part of the contract price) but no DOR text names it. Side finding: 2026 maximum dealer administrative fee is $620.79 (DOR dealer newsletter April 2026).",
+  "official": false
+ },
+ "OR": {
+  "destinationTaxed": true,
+  "destSource": "OAR 150-320-0400: retail sales price includes charges for transportation of the vehicle before its sale; excludes separately stated document-preparation charges and government fees: https://oregon.public.law/rules/oar_150-320-0400 ; DOR page lists transportation charges and/or delivery fees in the price: https://www.oregon.gov/dor/programs/businesses/Pages/vehicle-privilege-and-use-taxes.aspx",
+  "note": "Rule text read through search snippets; confirms last round's doc fee = not taxed.",
+  "official": true
+ },
+ "RI": {
+  "destinationTaxed": true,
+  "destSource": "280-RICR-20-70-15 (Delivery Charges): delivery charges are part of the sales price of taxable property: https://rules.sos.ri.gov/regulations/part/280-20-70-15 ; 280-RICR-20-70-28 (motor vehicles): dealer fees are part of the total sales price: https://rules.sos.ri.gov/Regulations/Part/280-20-70-28",
+  "note": "General delivery-charge regulation plus the vehicle regulation; neither names the factory destination charge specifically.",
+  "official": true
+ },
+ "SD": {
+  "destinationTaxed": true,
+  "destSource": "SDCL 32-5B-4: purchase price = total consideration whether received in money or otherwise; the only items left out are title fees, registration fees, the excise tax, federal excise taxes, insurance and refundable deposits: https://sdlegislature.gov/Statutes/32-5B-4 ; DOR procedures manual: https://dor.sd.gov/media/3ejfnthn/2023-mv-procedures-manual.pdf",
+  "note": "Statutory reading: freight is not on the closed exclusion list, so it is in the base; no DOR text names a destination charge for cars. 2026 bills would reword the section; enactment not checked.",
+  "official": true
+ },
+ "VT": {
+  "destinationTaxed": null,
+  "destSource": "Not confirmed. 32 V.S.A. 8902: purchase price is gross consideration; DMV page says the purchase price is the amount taxed: https://dmv.vermont.gov/tax-title/vehicle-taxation ; https://legislature.vermont.gov/statutes/fullchapter/32/219",
+  "note": "Vermont's general sales tax regulation includes delivery charges in sales price, but purchase and use tax is a separate chapter; leans true, not named.",
+  "official": false
+ },
+ "extra": {
+  "CO": {
+   "confirmedOfficial": false,
+   "licenseFeeByWeight": "Third-party reading of C.R.S. 42-3-306(2)(b): $6.00 up to 2,000 lb plus $0.20 per additional 100 lb up to 4,500 lb (about $10 for a 4,000 lb car). Official schedule text not retrieved.",
+   "bridgeSafetySurcharge_2001_5000lb": 18,
+   "bridgeNote": "Third-party figure; statutory tiers reported as $13/$18/$23/$29/$32 maximums (C.R.S. 43-4-805). Boulder County (official) confirms $13 for 2,000 lb or less, consistent with $18 for the next tier.",
+   "roadSafetySurcharge_2001_5000lb": 19.3,
+   "roadNote": "Third-party: $23.00 less a temporary $3.70 cut (SB25-258) for registration periods beginning before Sep 1 2027. A Nov 2026 ballot question (HB26-1430) could lower some fees from Jan 1 2027; outcome not checked.",
+   "countyRoadAndBridgeFee": 1.5,
+   "typicalTotalNote": "About $10 + $18 + $19.30 + $1.50 = roughly $49 before specific ownership tax, clerk and other small fees; treat as unconfirmed.",
+   "sources": [
+    "https://dmv.colorado.gov/sites/dmv/files/Motor%20Vehicle%20Registration%20Fees.pdf",
+    "https://bouldercounty.gov/records/motor-vehicle/additional-motor-vehicle-resources/fees-and-taxes/",
+    "https://www.larimer.gov/clerk/vehiclelicensing/fees",
+    "https://colorado.public.law/statutes/crs_42-3-306",
+    "https://dmvfeecalc.com/colorado/ (third-party)"
+   ]
+  },
+  "HI": {
+   "firstTitleFeeNewCarHonolulu": null,
+   "ownershipTransferFee": 10,
+   "note": "City and County of Honolulu lists Motor Vehicle Ownership Title Transfer (Certificate of Title) $10 (plus $50 penalty after 30 days) and duplicate title $10; no official line found for the first title on a brand-new car. A third-party guide says $5 for a new certificate of title; not confirmed.",
+   "sources": [
+    "https://www.honolulu.gov/csd/vehicle-ownership-transfer/",
+    "https://www8.honolulu.gov/csd/?p=3723",
+    "https://carregistrationfee.com/articles/hawaii-car-registration-complete-guide (third-party)"
+   ]
+  },
+  "DC": {
+   "firstStandardTagsFee": null,
+   "note": "No DC DMV line for first standard tags found. Seen on dmv.dc.gov: tag transfer $12; title (new and replacement) $30 (may predate the Mar 30 2026 fee change); Class I passenger registration $72 on the Oct 2023 schedule and $70 on the schedule effective Mar 30 2026.",
+   "sources": [
+    "https://dmv.dc.gov/book/dmv-fees/vehicle-registration-fees",
+    "https://www.dmv.dc.gov/node/155452"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1728 @@
+[
+ {
+  "code": "AL",
+  "name": "Alabama",
+  "lease": {
+   "method": "monthly",
+   "rate": 1.5,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": false,
+   "note": "Leases are not charged the 2% auto sales tax; a 1.5% state automotive rental/lease tax applies to lease payments, and counties and cities add their own lease tax."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "State auto sales tax is 2% of the net trade difference; a trade-in worth more than the purchase price gives no extra deduction."
+  },
+  "basis": "search",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "lease tax and trade-in guide",
+    "url": "https://revenue.alabama.gov/wp-content/uploads/2022/06/Automotive_Sales_Use_Lease_Tax_Guide.pdf"
+   },
+   {
+    "what": "rental/lease tax",
+    "url": "https://www.revenue.alabama.gov/sales-use/rental-or-leasing-tax/"
+   },
+   {
+    "what": "third-party lease summary",
+    "url": "https://leaseworth.pages.dev/lease-tax/al"
+   }
+  ],
+  "unconfirmed": [
+   "Down payment taxed and no trade-in relief on a lease rest on a third-party site plus an ALDOR guide sentence that may only cover trading in a leased car"
+  ]
+ },
+ {
+  "code": "AK",
+  "name": "Alaska",
+  "lease": {
+   "method": "none",
+   "rate": 0,
+   "localApplies": true,
+   "downPaymentTaxed": null,
+   "tradeInReducesLeaseTax": null,
+   "note": "Alaska has no state sales tax; some cities and boroughs charge local sales tax that can apply to lease payments, often with a per-transaction cap."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "No state tax, so the rule only matters for local sales taxes, which vary by municipality."
+  },
+  "basis": "memory",
+  "confidence": "low",
+  "sources": [],
+  "unconfirmed": [
+   "No search result covered Alaska; local lease and trade-in treatment not verified"
+  ]
+ },
+ {
+  "code": "AZ",
+  "name": "Arizona",
+  "lease": {
+   "method": "monthly",
+   "rate": 5.6,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "Transaction privilege tax is charged on each lease payment and on cash down payments and rebates used as a cap cost reduction; city and county rates are added."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Trade-in must be accepted by the dealer as part payment in the same sale."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "lease base and trade-in exclusion (ADOR ruling)",
+    "url": "https://azdor.gov/legal/rulings/tpr-03-7"
+   },
+   {
+    "what": "ADOR ruling LR10-001",
+    "url": "https://azdor.gov/sites/default/files/2023-03/RULINGS_TPT_2010_10-001.pdf"
+   }
+  ],
+  "unconfirmed": [
+   "5.6% state rate is from general knowledge",
+   "A third-party site says trade equity is taxed on a lease, contradicting the ADOR ruling"
+  ]
+ },
+ {
+  "code": "AR",
+  "name": "Arkansas",
+  "lease": {
+   "method": "monthly",
+   "rate": 6.5,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": false,
+   "note": "The leasing company chooses: pay sales tax on the vehicle price at registration, or collect sales tax plus a 1.5% long-term rental vehicle tax on the down payment and every payment (leases of 30 days or more)."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Trade-in must be a motor vehicle, trailer or semitrailer; a private sale of your old car within 45 days before or after the purchase also earns a credit."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "lease options and trade-in on lease (GR-20)",
+    "url": "https://www.law.cornell.edu/regulations/arkansas/006-05-06-Ark-Code-R-005-GR-20"
+   },
+   {
+    "what": "purchase trade-in (GR-12)",
+    "url": "https://www.law.cornell.edu/regulations/arkansas/006-05-06-Ark-Code-R-005-GR-12"
+   },
+   {
+    "what": "45-day private sale credit",
+    "url": "https://www.dfa.arkansas.gov/office/taxes/tax-credits-special-refunds/sales-tax-credit-for-sale-of-a-used-vehicle/"
+   }
+  ],
+  "unconfirmed": [
+   "6.5% state rate is from general knowledge",
+   "Rule text found is an older version; current 1.5% long-term rental tax rate not re-verified",
+   "Which option a given lessor uses is not knowable in advance"
+  ]
+ },
+ {
+  "code": "CA",
+  "name": "California",
+  "lease": {
+   "method": "monthly",
+   "rate": 7.25,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": false,
+   "note": "Use tax is charged on each lease payment and on any cap cost reduction paid at signing, at the full local (district) rate where the car is registered."
+  },
+  "tradeIn": {
+   "rule": "none",
+   "capDollars": null,
+   "conditions": "California taxes the full selling price; a trade-in does not reduce the taxed amount."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "cap cost reduction taxable (CDTFA annotation)",
+    "url": "https://cdtfa.ca.gov/lawguides/vol2/suta/330-2010.html"
+   },
+   {
+    "what": "no trade-in credit (2026 guide)",
+    "url": "https://riviantrackr.com/news/vehicle-trade-in-sales-tax-by-state-2026-guide/"
+   }
+  ],
+  "unconfirmed": [
+   "7.25% base rate and district-tax application are from general knowledge",
+   "Trade-in equity being taxed as a cap cost reduction on a lease is from general knowledge"
+  ]
+ },
+ {
+  "code": "CO",
+  "name": "Colorado",
+  "lease": {
+   "method": "monthly",
+   "rate": 2.9,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "State and local sales tax is collected on each lease payment and on up-front payments; on leases of 36 months or less the lessor may instead pay tax on the vehicle when it buys it."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "The buyer must own the vehicle traded in; a loan payoff by the dealer does not change the deduction."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "motor vehicle leases (CDOR, Jul 2026)",
+    "url": "https://tax.colorado.gov/sites/default/files/documents/SUTT_Motor_Vehicle_Leases_Jul_2026.pdf"
+   },
+   {
+    "what": "motor vehicle sales",
+    "url": "https://tax.colorado.gov/sales-use-tax-topics-motor-vehicle-sales"
+   },
+   {
+    "what": "up-front payment ruling",
+    "url": "https://tax.colorado.gov/sites/default/files/documents/PLR-26-001.pdf"
+   }
+  ],
+  "unconfirmed": [
+   "2.9% state rate is from general knowledge",
+   "Conditions attached to the lease trade-in exclusion were cut off in the result"
+  ]
+ },
+ {
+  "code": "CT",
+  "name": "Connecticut",
+  "lease": {
+   "method": "monthly",
+   "rate": 6.35,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "Sales tax is charged on each lease payment and on down payments; the rate is 7.75% instead of 6.35% when the vehicle's agreed value is over $50,000."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "The $50,000 luxury-rate test is applied before the trade-in is subtracted. On a lease the trade-in must be titled in the lessee's name and its VIN listed on the lease; turning in a leased car is not a trade-in."
+  },
+  "basis": "search",
+  "confidence": "high",
+  "sources": [
+   {
+    "what": "lease trade-in policy PS 96(10)",
+    "url": "https://portal.ct.gov/DRS/Publications/Policy-Statements/1996/PS-9610-Sales-and-Use-Tax-TradeIn-Allowance-and-Other-Procedures-in-Connection-with-Leases-of-Motor"
+   },
+   {
+    "what": "rates and trade-in SN 2011(10)",
+    "url": "https://portal.ct.gov/DRS/Publications/Special-Notices/2011/SN-2011-10"
+   }
+  ],
+  "unconfirmed": [
+   "DRS guidance is from 1996 and 2011; a CT DMV page words down payments differently"
+  ]
+ },
+ {
+  "code": "DE",
+  "name": "Delaware",
+  "lease": {
+   "method": "monthly",
+   "rate": 1.9914,
+   "localApplies": false,
+   "downPaymentTaxed": null,
+   "tradeInReducesLeaseTax": null,
+   "note": "Delaware has no sales tax, but the lessee owes a 1.9914% use tax on lease payments, and a one-time motor vehicle document fee is charged when the car is titled."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Applies to the motor vehicle document fee charged at titling instead of sales tax."
+  },
+  "basis": "mixed",
+  "confidence": "low",
+  "sources": [
+   {
+    "what": "lessee use tax on lease rents, 30 Del. C. 4302",
+    "url": "https://law.justia.com/codes/delaware/title-30/chapter-43/section-4302/"
+   },
+   {
+    "what": "third-party lease summary",
+    "url": "https://leaseworth.pages.dev/lease-tax/de"
+   }
+  ],
+  "unconfirmed": [
+   "Document fee rate not confirmed (general knowledge says 5.25% since Oct 2025; a third-party site says about 4.25%)",
+   "Whether the document fee is passed to the lessee, and that it is figured net of trade-in, are from general knowledge"
+  ]
+ },
+ {
+  "code": "DC",
+  "name": "District of Columbia",
+  "lease": {
+   "method": "upfrontFullPrice",
+   "rate": null,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": false,
+   "note": "DC does not tax lease payments like a sales-tax state; an excise tax based on the vehicle's value, weight and fuel economy is charged when the leased car is titled, and EVs are no longer exempt."
+  },
+  "tradeIn": {
+   "rule": "none",
+   "capDollars": null,
+   "conditions": "Excise tax is figured on fair market value with no trade-in credit."
+  },
+  "basis": "mixed",
+  "confidence": "low",
+  "sources": [
+   {
+    "what": "excise tax formula (DC DMV)",
+    "url": "https://dmv.dc.gov/book/dmv-fees/vehicle-title-and-excise-tax-fees"
+   },
+   {
+    "what": "no trade-in credit (2026 guide)",
+    "url": "https://riviantrackr.com/news/vehicle-trade-in-sales-tax-by-state-2026-guide/"
+   }
+  ],
+  "unconfirmed": [
+   "Two searches found no DC source on how a lease is taxed; the up-front excise treatment is from general knowledge",
+   "Excise percentage varies by weight and MPG, so no single rate"
+  ]
+ },
+ {
+  "code": "FL",
+  "name": "Florida",
+  "lease": {
+   "method": "monthly",
+   "rate": 6.0,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "6% state tax plus the county surtax is charged on each lease payment and on cash paid as a cap cost reduction."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Trade-in must be taken by the dealer in the same transaction."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "lease tax summary",
+    "url": "https://leaseworth.pages.dev/lease-tax/fl"
+   },
+   {
+    "what": "FL DOR motor vehicle guide",
+    "url": "https://floridarevenue.com/forms_library/current/gt800030.pdf"
+   },
+   {
+    "what": "trade-in on lease (forum)",
+    "url": "https://forum.leasehackr.com/t/sales-tax-credit-towards-lease/179424"
+   }
+  ],
+  "unconfirmed": [
+   "Whether the $5,000 surtax cap limits surtax on lease payments",
+   "Trade-in reducing lease tax rests on forum posts and general knowledge, not an official page"
+  ]
+ },
+ {
+  "code": "GA",
+  "name": "Georgia",
+  "lease": {
+   "method": "upfrontTotalPayments",
+   "rate": 7.0,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "Instead of sales tax, Georgia charges a one-time 7% Title Ad Valorem Tax; on a lease it is figured on the total of the lease payments plus any cash down payment."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Trade-in reduces the value TAVT is charged on for a dealer purchase."
+  },
+  "basis": "search",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "lease TAVT base (GA DOR)",
+    "url": "https://dor.georgia.gov/tavt-calculation-new-leased-vehicles-hb-340-2017"
+   },
+   {
+    "what": "TAVT FAQ",
+    "url": "https://dor.georgia.gov/title-ad-valorem-tax-tavt-faq"
+   },
+   {
+    "what": "lease TAVT form MV-7L",
+    "url": "https://dor.georgia.gov/document/document/form-mv-7l-state-and-local-title-ad-valorem-tax-tavt-fees-leases/download"
+   }
+  ],
+  "unconfirmed": [
+   "Sources conflict on trade-ins for leases: DOR says net trade allowances are not 'down payments', a third-party site says trade equity is taxed",
+   "Purchase trade-in rule supported only by a forum example"
+  ]
+ },
+ {
+  "code": "HI",
+  "name": "Hawaii",
+  "lease": {
+   "method": "monthly",
+   "rate": 4.0,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": false,
+   "note": "General excise tax (4% plus a 0.5% county surcharge in most counties) is passed on with each lease payment and on the down payment."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": ""
+  },
+  "basis": "search",
+  "confidence": "low",
+  "sources": [
+   {
+    "what": "lease tax summary (third party)",
+    "url": "https://leaseworth.pages.dev/lease-tax/hi"
+   },
+   {
+    "what": "county surcharge",
+    "url": "https://hawaiicounty.gov/departments/finance/budget/general-excise-tax-surcharge"
+   },
+   {
+    "what": "trade-in: says no deduction",
+    "url": "https://riviantrackr.com/news/vehicle-trade-in-sales-tax-by-state-2026-guide/"
+   },
+   {
+    "what": "trade-in: Florida DOR chart says credit allowed",
+    "url": "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   }
+  ],
+  "unconfirmed": [
+   "Purchase trade-in rule is contested: a 2026 guide says no deduction, Florida DOR's state chart says tax is on price less trade-in; no Hawaii source found",
+   "Lease details come only from a third-party site",
+   "Which counties currently levy the surcharge"
+  ]
+ },
+ {
+  "code": "ID",
+  "name": "Idaho",
+  "lease": {
+   "method": "monthly",
+   "rate": 6.0,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "Sales tax is charged on each lease payment; a cash down payment does not reduce the taxed amount, but a trade-in does."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": ""
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "trade-in on a lease (Idaho Tax Commission)",
+    "url": "https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/rent-or-lease/trading-in/"
+   },
+   {
+    "what": "vehicle sales tax guide",
+    "url": "https://tax.idaho.gov/document-mngr/sales-and-use-tax-guide-for-vehicle-transactions"
+   }
+  ],
+  "unconfirmed": [
+   "6% rate and the purchase trade-in rule are from general knowledge"
+  ]
+ },
+ {
+  "code": "IL",
+  "name": "Illinois",
+  "lease": {
+   "method": "monthly",
+   "rate": 6.25,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": false,
+   "note": "Since 2015 tax is charged only on the amount due at signing and on each monthly payment; a trade-in does not lower it, and Chicago adds its own lease tax."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": ""
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "2015 lease tax change",
+    "url": "https://www.autoremarketing.com/subprime/4-parts-illinois-tax-law-change-boost-leasing"
+   },
+   {
+    "what": "Chicago lease tax bulletin",
+    "url": "https://www.chicago.gov/content/dam/city/depts/rev/supp_info/TaxSupportingInformation/April%202025%20Informational%20Bulletin%20PPLT%20CCRs.pdf"
+   },
+   {
+    "what": "IDOR lease form instructions",
+    "url": "https://tax.illinois.gov/forms/sales/vehicleusetax/rut-25-lse-instr.html"
+   }
+  ],
+  "unconfirmed": [
+   "6.25% state rate and full purchase trade-in credit (the $10,000 cap ended 1 Jan 2022) are from general knowledge; the search could not confirm the repeal",
+   "Chicago lease tax rate not captured"
+  ]
+ },
+ {
+  "code": "IN",
+  "name": "Indiana",
+  "lease": {
+   "method": "monthly",
+   "rate": 7.0,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "7% sales tax is charged on each lease payment and on down payments and rebates."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Like-kind only: a vehicle traded for a vehicle. On a lease, credit appears to require the trade-in to be owned by the lessee."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "lease bulletin 28L",
+    "url": "https://www.in.gov/dor/files/sib28l.pdf"
+   },
+   {
+    "what": "sales bulletin 28S",
+    "url": "https://www.in.gov/dor/files/reference/sib28s.pdf"
+   }
+  ],
+  "unconfirmed": [
+   "Result snippets were fragmentary; owner trade-in credit on a lease is inferred from the bulletin taxing 'equity in non-owner trades'"
+  ]
+ },
+ {
+  "code": "IA",
+  "name": "Iowa",
+  "lease": {
+   "method": "upfrontTotalPayments",
+   "rate": 5.0,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": false,
+   "note": "Instead of sales tax, a one-time 5% fee for new registration is charged on the lease price (essentially all payments), usually paid at signing or rolled into the payment."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Names on the trade-in's title must match the names on the new vehicle's title (close family exceptions)."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "Iowa Code 321.105A",
+    "url": "https://www.legis.iowa.gov/docs/code/2026/321.105A.pdf"
+   },
+   {
+    "what": "lease worksheet (Iowa DOR)",
+    "url": "https://revenue.iowa.gov/media/2407/download"
+   },
+   {
+    "what": "leased vehicles rule",
+    "url": "https://www.law.cornell.edu/regulations/iowa/Iowa-Admin-Code-r-701-250.14"
+   }
+  ],
+  "unconfirmed": [
+   "Down payment and trade-in treatment on a lease not shown in results (from general knowledge)",
+   "Lease term threshold reported as both 6 and 12 months"
+  ]
+ },
+ {
+  "code": "KS",
+  "name": "Kansas",
+  "lease": {
+   "method": "monthly",
+   "rate": 6.5,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "State and local sales tax is charged on each lease payment and on any down payment."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Trade-in must be titled in the customer's name; surrendering a leased vehicle is not a trade-in."
+  },
+  "basis": "mixed",
+  "confidence": "high",
+  "sources": [
+   {
+    "what": "lease opinion letter",
+    "url": "https://www.ksrevenue.gov/pildocs/opinions/O-2009-001.docx"
+   },
+   {
+    "what": "Pub KS-1526 motor vehicle transactions",
+    "url": "https://www.ksrevenue.gov/pub1526.html"
+   }
+  ],
+  "unconfirmed": [
+   "6.5% state rate is from general knowledge"
+  ]
+ },
+ {
+  "code": "KY",
+  "name": "Kentucky",
+  "lease": {
+   "method": "monthly",
+   "rate": 6.0,
+   "localApplies": false,
+   "downPaymentTaxed": null,
+   "tradeInReducesLeaseTax": null,
+   "note": "Kentucky's 6% motor vehicle usage tax is normally collected on each lease payment through the lessor's U-Drive-It permit; a lessor may instead pay 6% on the vehicle price up front."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Trade-in must be presented at the time of purchase; no credit after the sale."
+  },
+  "basis": "mixed",
+  "confidence": "low",
+  "sources": [
+   {
+    "what": "usage tax (KY DOR)",
+    "url": "https://revenue.ky.gov/Property/Motor-Vehicles/Pages/Motor-Vehicle-Usage-Tax.aspx"
+   },
+   {
+    "what": "U-Drive-It manual 2026",
+    "url": "https://transportation.ky.gov/Audits/Documents/UDI%20Assistance%20Manual-Revised%202026%20JM.pdf"
+   },
+   {
+    "what": "KRS 138.463",
+    "url": "https://law.justia.com/codes/kentucky/2021/chapter-138/section-138-463/"
+   }
+  ],
+  "unconfirmed": [
+   "Sources conflict on whether trade-in credit covers new-vehicle purchases (a county clerk page says used only)",
+   "Down payment and trade-in treatment on a lease not found"
+  ]
+ },
+ {
+  "code": "LA",
+  "name": "Louisiana",
+  "lease": {
+   "method": "monthly",
+   "rate": 5.0,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": null,
+   "note": "State (5%) and parish sales tax is charged on each lease payment and on the down payment."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": ""
+  },
+  "basis": "mixed",
+  "confidence": "low",
+  "sources": [
+   {
+    "what": "lease tax summary (third party)",
+    "url": "https://leaseworth.pages.dev/lease-tax/la"
+   },
+   {
+    "what": "LDR lease tax base FAQ",
+    "url": "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/sales-tax-reform/what-is-the-tax-base-for-the-calculation-of-sales-tax-on-leases-or-rentals/"
+   }
+  ],
+  "unconfirmed": [
+   "Purchase trade-in credit is from general knowledge; no result covered it",
+   "Trade-in on a lease not found"
+  ]
+ },
+ {
+  "code": "ME",
+  "name": "Maine",
+  "lease": {
+   "method": "upfrontTotalPayments",
+   "rate": 5.5,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": false,
+   "note": "5.5% tax is figured on all the lease payments plus any cash down payment and trade-in equity, and is due when the lease begins."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": ""
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "lease and rental bulletin (Maine Revenue)",
+    "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/IB20%20FINAL%20Lease%20and%20Rental%20Transactions%202022_11_15.pdf"
+   },
+   {
+    "what": "2025 lease change notice",
+    "url": "https://www11.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/LeaseRentalNotice012025.pdf"
+   },
+   {
+    "what": "vehicle dealers bulletin",
+    "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/IB24%20FINAL%20Vehicle%20Dealers_2025_12_22.pdf"
+   }
+  ],
+  "unconfirmed": [
+   "A 2025 law moved leases generally to tax on each payment; results suggest long-term auto leases are still taxed in full at the start, but this needs checking",
+   "Purchase trade-in credit is from general knowledge"
+  ]
+ },
+ {
+  "code": "MD",
+  "name": "Maryland",
+  "lease": {
+   "method": "upfrontFullPrice",
+   "rate": 6.5,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "Maryland charges its 6.5% vehicle excise tax on the leased car's full value when it is titled, not on the payments."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "A 2026 law (Chapter 118, effective 1 Oct 2026) revised the trade-in provisions for leased vehicles."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "statute 13-809",
+    "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtr/13-809.pdf"
+   },
+   {
+    "what": "2026 Chapter 118 (HB 251)",
+    "url": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_118_hb0251t.pdf"
+   },
+   {
+    "what": "MVA excise tax",
+    "url": "https://mva.maryland.gov/title-registration/fees-payment-options/excise-tax"
+   }
+  ],
+  "unconfirmed": [
+   "What Chapter 118 changed about trade-ins into and out of leases",
+   "6.5% rate (from 1 Jul 2025) confirmed only by MVA usage and a third-party site"
+  ]
+ },
+ {
+  "code": "MA",
+  "name": "Massachusetts",
+  "lease": {
+   "method": "monthly",
+   "rate": 6.25,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "6.25% sales tax is charged on each lease payment and on a cash down payment."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "On a lease the trade-in credit is untaxed only if DOR's criteria are met."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "Directive 97-4",
+    "url": "https://www.mass.gov/directive/directive-97-4-sales-and-use-tax-on-motor-vehicle-leases"
+   },
+   {
+    "what": "Directive 04-3",
+    "url": "https://www.mass.gov/directive/directive-04-3-motor-vehicle-leases"
+   }
+  ],
+  "unconfirmed": [
+   "The criteria for the lease trade-in exclusion were not shown",
+   "Purchase trade-in rule (dealer sales) is from general knowledge"
+  ]
+ },
+ {
+  "code": "MI",
+  "name": "Michigan",
+  "lease": {
+   "method": "monthly",
+   "rate": 6.0,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": false,
+   "note": "6% use tax is charged on each lease payment (the lessor may instead pay 6% up front at titling); trade-ins never reduce tax on a lease."
+  },
+  "tradeIn": {
+   "rule": "cap",
+   "capDollars": 12000,
+   "conditions": "Dealer sales only. Cap is $12,000 in 2026, $13,000 in 2027, $14,000 in 2028, unlimited from 2029."
+  },
+  "basis": "mixed",
+  "confidence": "high",
+  "sources": [
+   {
+    "what": "trade-in cap RAB 2026-11",
+    "url": "https://www.michigan.gov/taxes/rep-legal/rab/2026-revenue-administrative-bulletins/revenue-administrative-bulletin-2026-11"
+   },
+   {
+    "what": "no trade-in credit on leases (FAQ)",
+    "url": "https://www.michigan.gov/documents/sos/PA_159_160_FAQ_Trade_in_Credit_711207_7.pdf"
+   }
+  ],
+  "unconfirmed": [
+   "Down payment being taxed is from general knowledge"
+  ]
+ },
+ {
+  "code": "MN",
+  "name": "Minnesota",
+  "lease": {
+   "method": "upfrontTotalPayments",
+   "rate": 6.875,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "Tax is charged up front on the total lease price; cash down payments do not reduce it, and local sales taxes can apply where the car is kept."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Trade-in must be a registered motor vehicle. On a lease you must own the trade-in and trade it to the lessor named on the lease; a loan payoff does not reduce the allowance."
+  },
+  "basis": "search",
+  "confidence": "high",
+  "sources": [
+   {
+    "what": "motor vehicle leases (MN Revenue)",
+    "url": "https://www.revenue.state.mn.us/guide/motor-vehicle-leases"
+   },
+   {
+    "what": "motor vehicle sales tax (DVS)",
+    "url": "https://dps.mn.gov/divisions/dvs/vehicle/vehicle-fees/vehicle-sales-tax"
+   }
+  ],
+  "unconfirmed": []
+ },
+ {
+  "code": "MS",
+  "name": "Mississippi",
+  "lease": {
+   "method": "monthly",
+   "rate": 5.0,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": null,
+   "note": "5% tax is charged on each lease payment and on the down payment."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Manufacturer rebates do not reduce the taxed price."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "MS DOR motor vehicle FAQ",
+    "url": "https://www.dor.ms.gov/motor-vehicle/motor-vehicle-frequently-asked-questions"
+   },
+   {
+    "what": "lease tax summary (third party)",
+    "url": "https://leaseworth.pages.dev/lease-tax/ms"
+   }
+  ],
+  "unconfirmed": [
+   "Lease method and down payment rest on a third-party site; no official lease rule found",
+   "Trade-in on a lease not found"
+  ]
+ },
+ {
+  "code": "MO",
+  "name": "Missouri",
+  "lease": {
+   "method": "monthly",
+   "rate": 4.225,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": null,
+   "note": "Most lessors collect state and local tax on the down payment and each lease payment; a leasing company may instead elect to pay tax on the vehicle when it titles it."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": ""
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "12 CSR 10-103.350",
+    "url": "https://law.cornell.edu/regulations/missouri/12-CSR-10-103-350"
+   },
+   {
+    "what": "buying a vehicle (MO DOR)",
+    "url": "https://dor.mo.gov/motor-vehicle/titling-registration/buying-vehicle.html"
+   },
+   {
+    "what": "lessor ruling",
+    "url": "https://dor.mo.gov/rulings/show/8312"
+   }
+  ],
+  "unconfirmed": [
+   "Trade-in on a lease not addressed",
+   "Which election a given lessor made is not knowable in advance"
+  ]
+ },
+ {
+  "code": "MT",
+  "name": "Montana",
+  "lease": {
+   "method": "none",
+   "rate": 0,
+   "localApplies": false,
+   "downPaymentTaxed": false,
+   "tradeInReducesLeaseTax": null,
+   "note": "Montana has no sales tax, so a lease is not taxed; registration fees (including a luxury fee on expensive vehicles) still apply."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "No sales tax, so the rule has no effect."
+  },
+  "basis": "memory",
+  "confidence": "low",
+  "sources": [],
+  "unconfirmed": [
+   "The search returned nothing on Montana; no-sales-tax status is general knowledge"
+  ]
+ },
+ {
+  "code": "NE",
+  "name": "Nebraska",
+  "lease": {
+   "method": "monthly",
+   "rate": 5.5,
+   "localApplies": true,
+   "downPaymentTaxed": null,
+   "tradeInReducesLeaseTax": null,
+   "note": "State and local sales tax is collected on each lease payment unless the lessor has elected (Form 15) to pay tax on the vehicle's cost up front for leases of a year or more."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "A leased vehicle turned in to the lessor does not count as a trade-in."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "lessor option Form 15",
+    "url": "https://revenue.nebraska.gov/files/doc/tax-forms/f_15.pdf"
+   },
+   {
+    "what": "vehicle lease regulation",
+    "url": "https://law.cornell.edu/regulations/nebraska/316-Neb-Admin-Code-ch-1-SS-019"
+   }
+  ],
+  "unconfirmed": [
+   "5.5% rate and the purchase trade-in rule are from general knowledge",
+   "Down payment and owned-vehicle trade-in on a lease not found"
+  ]
+ },
+ {
+  "code": "NV",
+  "name": "Nevada",
+  "lease": {
+   "method": "monthly",
+   "rate": 6.85,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": null,
+   "note": "Sales tax at the county rate is charged on each lease payment and on the cap cost reduction."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Credit is at the full county rate and applies wherever the trade-in was bought; trading in a leased vehicle gives no credit."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "leases (NV Dept of Taxation)",
+    "url": "https://tax.nv.gov/wp-content/uploads/2024/03/Leases.pdf"
+   },
+   {
+    "what": "automotive guidance",
+    "url": "https://tax.nv.gov/wp-content/uploads/2024/03/Automotive.pdf"
+   }
+  ],
+  "unconfirmed": [
+   "6.85% minimum statewide rate is from general knowledge (a third-party site quotes 4.6% as the state-only piece)",
+   "Whether an owned trade-in reduces tax on a lease"
+  ]
+ },
+ {
+  "code": "NH",
+  "name": "New Hampshire",
+  "lease": {
+   "method": "none",
+   "rate": 0,
+   "localApplies": false,
+   "downPaymentTaxed": false,
+   "tradeInReducesLeaseTax": null,
+   "note": "New Hampshire has no sales tax, so a lease is not taxed; title and town/state registration fees still apply."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "No sales tax, so the rule has no effect."
+  },
+  "basis": "memory",
+  "confidence": "low",
+  "sources": [],
+  "unconfirmed": [
+   "The search returned nothing on New Hampshire; no-sales-tax status is general knowledge"
+  ]
+ },
+ {
+  "code": "NJ",
+  "name": "New Jersey",
+  "lease": {
+   "method": "upfrontTotalPayments",
+   "rate": 6.625,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "On leases longer than six months the 6.625% tax is due up front, on either the total of the lease payments or the vehicle's original purchase price (lessor's choice)."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Trade-in must be a motor vehicle accepted by the dealer as part payment."
+  },
+  "basis": "search",
+  "confidence": "high",
+  "sources": [
+   {
+    "what": "lease transactions (NJ Taxation)",
+    "url": "https://www.nj.gov/treasury/taxation/mvleasetrans.shtml"
+   },
+   {
+    "what": "consumer automotive tax guide",
+    "url": "https://nj.gov/treasury/taxation/documents/pdf/guides/New-Jersey-Consumer-Automotive-Tax-Guide.pdf"
+   }
+  ],
+  "unconfirmed": [
+   "Whether the lease credit is the full trade value or only the equity"
+  ]
+ },
+ {
+  "code": "NM",
+  "name": "New Mexico",
+  "lease": {
+   "method": "monthly",
+   "rate": 4.875,
+   "localApplies": true,
+   "downPaymentTaxed": null,
+   "tradeInReducesLeaseTax": null,
+   "note": "Long-term lease payments are subject to gross receipts tax (state plus local) rather than the 4% motor vehicle excise tax paid on a purchase."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Applies to the motor vehicle excise tax paid at titling."
+  },
+  "basis": "mixed",
+  "confidence": "low",
+  "sources": [
+   {
+    "what": "leased vehicle taxes (NM TRD)",
+    "url": "https://www.tax.newmexico.gov/businesses/2020/10/23/leased-vehicle-gross-receipts-tax/"
+   },
+   {
+    "what": "FYI-225",
+    "url": "https://www.tax.newmexico.gov/businesses/wp-content/uploads/sites/4/2021/11/FYI-225.pdf"
+   }
+  ],
+  "unconfirmed": [
+   "State gross receipts rate, the 4% excise rate and the purchase trade-in rule are from general knowledge",
+   "Down payment and trade-in on a lease not found"
+  ]
+ },
+ {
+  "code": "NY",
+  "name": "New York",
+  "lease": {
+   "method": "upfrontTotalPayments",
+   "rate": 4.0,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "For leases of a year or more, state and local sales tax on all the payments is due at signing."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Trade-in must be accepted by the dealer; if the dealer takes the car subject to its loan, the credit is limited to the net equity."
+  },
+  "basis": "mixed",
+  "confidence": "high",
+  "sources": [
+   {
+    "what": "Publication 839",
+    "url": "https://www.tax.ny.gov/pdf/publications/sales/pub839.pdf"
+   },
+   {
+    "what": "advisory opinion on lease trade-in",
+    "url": "https://tax.ny.gov/pdf/advisory_opinions/sales/a10_53s.pdf"
+   },
+   {
+    "what": "advisory opinion on up-front tax",
+    "url": "https://tax.ny.gov/pdf/advisory_opinions/sales/a15_50s.pdf"
+   }
+  ],
+  "unconfirmed": [
+   "4% state rate, local rates applying, and cash down being taxed are from general knowledge"
+  ]
+ },
+ {
+  "code": "NC",
+  "name": "North Carolina",
+  "lease": {
+   "method": "monthly",
+   "rate": 3.0,
+   "localApplies": false,
+   "downPaymentTaxed": false,
+   "tradeInReducesLeaseTax": true,
+   "note": "A 3% alternate highway use tax is charged on each payment of a long-term lease (365 days or more); the lessor may instead pay 3% on the vehicle at titling."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": ""
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "lease and subscription tax (NCDOR)",
+    "url": "https://www.ncdor.gov/taxes-forms/other-taxes-and-fees/motor-vehicle-lease-rental-and-subscription-tax"
+   },
+   {
+    "what": "alternate highway use tax bulletin",
+    "url": "https://ncdor.gov/documents/files/alternate-highway-use-tax-bulletin/open"
+   }
+  ],
+  "unconfirmed": [
+   "The search summary says the bulletin excludes cap cost reductions and down payments from the base; this is unusual and should be read in the bulletin",
+   "Purchase trade-in rule (3% on price less trade-in) is from general knowledge"
+  ]
+ },
+ {
+  "code": "ND",
+  "name": "North Dakota",
+  "lease": {
+   "method": "upfrontTotalPayments",
+   "rate": 5.0,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": null,
+   "note": "A 5% motor vehicle excise tax on the whole lease (payments, down payment, up-front fees and rebates) is due at the start of leases of a year or more."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": ""
+  },
+  "basis": "search",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "lease guideline (ND Tax)",
+    "url": "https://www.tax.nd.gov/sites/www/files/documents/guidelines/business/sales-use/lease-or-rental-of-motor-vehicles.pdf"
+   },
+   {
+    "what": "lease tax worksheet SFN 60399",
+    "url": "https://www.dot.nd.gov/forms/sfn60399.pdf"
+   }
+  ],
+  "unconfirmed": [
+   "Whether a trade-in reduces the lease base",
+   "Lease guideline dates from 2009"
+  ]
+ },
+ {
+  "code": "OH",
+  "name": "Ohio",
+  "lease": {
+   "method": "upfrontTotalPayments",
+   "rate": 5.75,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "State and county sales tax on all the lease payments is collected up front and is not refunded if the lease ends early."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Credit applies when a vehicle is traded on a NEW vehicle from a dealer; used-car purchases generally get none."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "lease tax summary",
+    "url": "https://www.leaseguide.com/?p=2988"
+   },
+   {
+    "what": "negative equity rule 5703-9-36",
+    "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5703-9-36"
+   },
+   {
+    "what": "third-party summary",
+    "url": "https://leaseworth.pages.dev/lease-tax/oh"
+   }
+  ],
+  "unconfirmed": [
+   "New-vehicle-only limit on the purchase trade-in credit is from general knowledge",
+   "Down payment being taxed is from general knowledge"
+  ]
+ },
+ {
+  "code": "OK",
+  "name": "Oklahoma",
+  "lease": {
+   "method": "upfrontFullPrice",
+   "rate": 3.25,
+   "localApplies": false,
+   "downPaymentTaxed": null,
+   "tradeInReducesLeaseTax": false,
+   "note": "Leases of 12 months or more are exempt from sales tax on the payments if the 3.25% vehicle excise tax was paid on the car at titling; that cost is normally built into the lease."
+  },
+  "tradeIn": {
+   "rule": "none",
+   "capDollars": null,
+   "conditions": "The 3.25% excise tax is on the sales price before any trade-in credit; only the separate 1.25% vehicle sales tax is figured net of trade-in."
+  },
+  "basis": "search",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "lease exemption rule",
+    "url": "https://regulations.justia.com/states/oklahoma/title-710/chapter-65/subchapter-13/part-5/section-710-65-13-30"
+   },
+   {
+    "what": "excise value statute 68 O.S. 2104",
+    "url": "https://law.justia.com/codes/oklahoma/title-68/section-68-2104/"
+   },
+   {
+    "what": "Service Oklahoma bulletin on July 2026 change",
+    "url": "https://content.govdelivery.com/accounts/OKSERVICE/bulletins/41cd9ff"
+   }
+  ],
+  "unconfirmed": [
+   "Whether the 1.25% sales tax also applies to a leased vehicle and who bears it",
+   "From 1 Jul 2026 excise is based on actual sales price rather than book value"
+  ]
+ },
+ {
+  "code": "OR",
+  "name": "Oregon",
+  "lease": {
+   "method": "other",
+   "rate": 0.5,
+   "localApplies": false,
+   "downPaymentTaxed": false,
+   "tradeInReducesLeaseTax": null,
+   "note": "Oregon has no sales tax; the dealer owes a vehicle privilege tax (0.5% in the sources found) on the price of a new car sold to the leasing company, which is usually passed along."
+  },
+  "tradeIn": {
+   "rule": "none",
+   "capDollars": null,
+   "conditions": "No sales tax; the privilege tax is on the retail price."
+  },
+  "basis": "mixed",
+  "confidence": "low",
+  "sources": [
+   {
+    "what": "vehicle privilege and use taxes (Oregon DOR)",
+    "url": "https://www.oregon.gov/dor/programs/businesses/Pages/vehicle-privilege-and-use-taxes.aspx"
+   }
+  ],
+  "unconfirmed": [
+   "A 2025 bill proposed raising the privilege tax to 1%; current rate not confirmed",
+   "Whether a trade-in reduces the privilege tax base"
+  ]
+ },
+ {
+  "code": "PA",
+  "name": "Pennsylvania",
+  "lease": {
+   "method": "monthly",
+   "rate": 9.0,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": null,
+   "note": "Each lease payment is charged 6% sales tax plus a 3% motor vehicle lease tax (9%); Allegheny County adds 1% and Philadelphia 2%."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": ""
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "tax rates (PA Revenue)",
+    "url": "https://www.pa.gov/agencies/revenue/resources/tax-rates.html"
+   },
+   {
+    "what": "lease regulation 61 Pa. Code 47.17",
+    "url": "https://law.cornell.edu/regulations/pennsylvania/61-Pa-Code-SS-47-17"
+   },
+   {
+    "what": "third-party summary",
+    "url": "https://leaseworth.pages.dev/lease-tax/pa"
+   }
+  ],
+  "unconfirmed": [
+   "Sources conflict on whether trade equity is taxed on a lease",
+   "Down payment being taxed is from third-party sources"
+  ]
+ },
+ {
+  "code": "RI",
+  "name": "Rhode Island",
+  "lease": {
+   "method": "monthly",
+   "rate": 7.0,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "7% sales tax is charged on each lease payment and on cap cost reductions such as a cash down payment."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Private passenger automobiles only (the DMV page also lists motorcycles and motor homes); trucks and other vehicles get no trade-in deduction."
+  },
+  "basis": "search",
+  "confidence": "high",
+  "sources": [
+   {
+    "what": "lease regulation 280-RICR-20-70-21",
+    "url": "https://rules.sos.ri.gov/Regulations/Part/280-20-70-21"
+   },
+   {
+    "what": "DMV sales tax",
+    "url": "https://dmv.ri.gov/registrations-plates-titles/sales-tax"
+   }
+  ],
+  "unconfirmed": []
+ },
+ {
+  "code": "SC",
+  "name": "South Carolina",
+  "lease": {
+   "method": "other",
+   "rate": 5.0,
+   "localApplies": false,
+   "downPaymentTaxed": null,
+   "tradeInReducesLeaseTax": null,
+   "note": "Lease payments are exempt from sales tax; instead a one-time infrastructure maintenance fee of 5%, capped at $500, is paid when the car is registered."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "The fee is capped at $500, so a trade-in only matters on low-priced vehicles."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "auto and truck dealers guide (SCDOR)",
+    "url": "https://dor.sc.gov/resources-site/lawandpolicy/Documents/sales-and-use-tax-auto-and-truck-dealers-guide.pdf"
+   },
+   {
+    "what": "maximum tax items",
+    "url": "https://dor.sc.gov/resources-site/lawandpolicy/Documents/Chapter%2010%20-%20Maximum%20Tax%20Items.pdf"
+   }
+  ],
+  "unconfirmed": [
+   "What amount the 5% is applied to on a lease",
+   "Trade-in reducing the fee base is from general knowledge"
+  ]
+ },
+ {
+  "code": "SD",
+  "name": "South Dakota",
+  "lease": {
+   "method": "upfrontTotalPayments",
+   "rate": 4.0,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": false,
+   "note": "A 4% motor vehicle excise tax is due up front on the total of all lease payments plus cash, rebates and net trade-in applied (closed-end lease)."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": ""
+  },
+  "basis": "search",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "motor vehicle leases tax fact (SD DOR)",
+    "url": "https://dor.sd.gov/media/1kulxyt0/tax-fact-mv-lease.pdf"
+   },
+   {
+    "what": "SDCL 32-5B",
+    "url": "https://sdlegislature.gov/Statutes/32-5B"
+   }
+  ],
+  "unconfirmed": [
+   "Lease fact sheet is dated July 2022; trade-in being added to the lease base should be re-read there"
+  ]
+ },
+ {
+  "code": "TN",
+  "name": "Tennessee",
+  "lease": {
+   "method": "monthly",
+   "rate": 7.0,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": null,
+   "note": "7% state tax is charged on each lease payment; local tax applies only to the first $1,600 and a 2.75% state single-article tax to the next $1,600, so most of that falls in the first payments."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Trade-in must be a like item taken by the dealer."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "lease tax calculation SUT-43",
+    "url": "https://revenue.support.tn.gov/hc/en-us/articles/360058639091-SUT-43-Calculating-Sales-Tax-on-a-Lease-of-Tangible-Personal-Property"
+   },
+   {
+    "what": "motor vehicle sales and use tax",
+    "url": "https://tn.gov/content/dam/tn/revenue/documents/countyclerks/SalesUseTaxMotorVehicles.pdf"
+   }
+  ],
+  "unconfirmed": [
+   "Trade-in and down payment treatment on a lease not found",
+   "TN sources differ on whether single-article tax falls on the first payment or cumulatively"
+  ]
+ },
+ {
+  "code": "TX",
+  "name": "Texas",
+  "lease": {
+   "method": "upfrontFullPrice",
+   "rate": 6.25,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "Texas does not tax lease payments; 6.25% motor vehicle tax is due on the car's full price when the leasing company buys it, and that cost is normally passed to you."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Trade-in must be taken by the seller in the same transaction."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "leases (Texas Comptroller)",
+    "url": "https://comptroller.texas.gov/taxes/publications/96-254/leases.php"
+   },
+   {
+    "what": "motor vehicle sales and use tax",
+    "url": "https://comptroller.texas.gov/taxes/motor-vehicle/sales-use.php"
+   },
+   {
+    "what": "FAQ",
+    "url": "https://comptroller.texas.gov/taxes/motor-vehicle/faq.php"
+   }
+  ],
+  "unconfirmed": [
+   "That a lessee's trade-in reduces the lessor's tax on a lease is from general knowledge; no result addressed it",
+   "Some lessors pass through tax credits that lower what the lessee is charged"
+  ]
+ },
+ {
+  "code": "UT",
+  "name": "Utah",
+  "lease": {
+   "method": "monthly",
+   "rate": 4.85,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "State and local sales tax is charged on each lease payment; a cash down payment does not lower the tax, but trade-in equity does."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "On a lease the reduction is limited to your equity in the trade-in; a leased car must be bought out before it can be traded."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "Publication 5",
+    "url": "https://tax.utah.gov/forms/form-pubs/pub-05"
+   },
+   {
+    "what": "ruling 97-073",
+    "url": "https://files.tax.utah.gov/tax/commission/ruling/97-073.htm"
+   },
+   {
+    "what": "ruling 98-020",
+    "url": "https://files.tax.utah.gov/tax/commission/ruling/98-020.htm"
+   }
+  ],
+  "unconfirmed": [
+   "4.85% state rate is from general knowledge; combined rates vary by location"
+  ]
+ },
+ {
+  "code": "VT",
+  "name": "Vermont",
+  "lease": {
+   "method": "other",
+   "rate": 6.0,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "Vermont's 6% purchase and use tax is paid up front on the leased car's acquisition cost minus its lease-end (residual) value."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Credit cannot exceed the trade-in's clean trade-in book value."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "purchase and use tax (VT DMV)",
+    "url": "https://dmv.vermont.gov/tax-title/vehicle-taxation"
+   },
+   {
+    "what": "32 V.S.A. 8902",
+    "url": "https://legislature.vermont.gov/statutes/section/32/219/08902"
+   }
+  ],
+  "unconfirmed": [
+   "6% rate seen only in a DMV FAQ about buyouts",
+   "Trade-in credit applying to a lease is inferred from the general rule"
+  ]
+ },
+ {
+  "code": "VA",
+  "name": "Virginia",
+  "lease": {
+   "method": "upfrontFullPrice",
+   "rate": 4.15,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": false,
+   "note": "Virginia charges its 4.15% motor vehicle sales and use tax on the leased car's full price at titling, and yearly local personal property tax is usually billed to the lessee."
+  },
+  "tradeIn": {
+   "rule": "none",
+   "capDollars": null,
+   "conditions": "Statute allows no credit for a trade-in; the dealer processing fee is taxed."
+  },
+  "basis": "mixed",
+  "confidence": "high",
+  "sources": [
+   {
+    "what": "sales and use tax (VA DMV)",
+    "url": "https://www.dmv.virginia.gov/vehicles/taxes-fees/sut"
+   },
+   {
+    "what": "Va. Code 58.1-2402",
+    "url": "https://law.lis.virginia.gov/vacode/58.1-2402/"
+   },
+   {
+    "what": "leased vehicles (DMV)",
+    "url": "https://www.dmv.virginia.gov/vehicles/general/leased"
+   }
+  ],
+  "unconfirmed": [
+   "No result stated outright that the lease tax base is the full price; that is from general knowledge"
+  ]
+ },
+ {
+  "code": "WA",
+  "name": "Washington",
+  "lease": {
+   "method": "monthly",
+   "rate": 6.8,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "Each lease payment and any cash paid at signing is taxed at 6.5% state plus 0.3% motor vehicle tax plus the local rate; an 8% luxury tax applies to value above $100,000."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Cash back to the customer is not a trade-in. A trade-in does not reduce the luxury tax base."
+  },
+  "basis": "search",
+  "confidence": "high",
+  "sources": [
+   {
+    "what": "leases (WA DOR)",
+    "url": "https://dor.wa.gov/education/industry-guides/auto-dealers/leasesrental"
+   },
+   {
+    "what": "trade-ins",
+    "url": "https://dor.wa.gov/education/industry-guides/auto-dealers/trade-ins"
+   },
+   {
+    "what": "0.3% motor vehicle tax",
+    "url": "https://dor.wa.gov/taxes-rates/other-taxes/motor-vehicle-salesuse-tax"
+   },
+   {
+    "what": "luxury tax",
+    "url": "https://dor.wa.gov/taxes-rates/other-taxes/luxury-motor-vehicle-tax"
+   }
+  ],
+  "unconfirmed": []
+ },
+ {
+  "code": "WV",
+  "name": "West Virginia",
+  "lease": {
+   "method": "monthly",
+   "rate": 5.0,
+   "localApplies": false,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": true,
+   "note": "5% tax is charged on each monthly lease payment, and DMV materials show 6% charged on the cap cost reduction at titling."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Trade-in must be titled in West Virginia in the applicant's name; rebates are taxable."
+  },
+  "basis": "search",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "W. Va. Code 17A-3-4",
+    "url": "https://code.wvlegislature.gov/17A-3-4/"
+   },
+   {
+    "what": "titles (WV DMV)",
+    "url": "https://transportation.wv.gov/DMV/Vehicle-Services/Titles"
+   },
+   {
+    "what": "titling manual",
+    "url": "https://transportation.wv.gov/DMV/DMVFormSearch/Motor-Vehicles-Titling-Seminar-Manual.pdf"
+   }
+  ],
+  "unconfirmed": [
+   "The 6% charge on the cap cost reduction (less a WV-titled trade-in) comes from DMV training material; a third-party site says 5%"
+  ]
+ },
+ {
+  "code": "WI",
+  "name": "Wisconsin",
+  "lease": {
+   "method": "monthly",
+   "rate": 5.0,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": null,
+   "note": "5% state sales tax plus county tax is charged on each lease payment."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "The sale and trade-in must be one transaction; a separate sale of your old car does not count."
+  },
+  "basis": "mixed",
+  "confidence": "medium",
+  "sources": [
+   {
+    "what": "Tax 11.83 motor vehicles",
+    "url": "https://law.cornell.edu/regulations/wisconsin/Wis-Admin-Code-SS-Tax-11-83"
+   },
+   {
+    "what": "Publication 202",
+    "url": "https://revenue.wi.gov/DOR Publications/pb202.pdf"
+   }
+  ],
+  "unconfirmed": [
+   "Down payment being taxed is from general knowledge",
+   "Trade-in on a lease not found"
+  ]
+ },
+ {
+  "code": "WY",
+  "name": "Wyoming",
+  "lease": {
+   "method": "monthly",
+   "rate": 4.0,
+   "localApplies": true,
+   "downPaymentTaxed": true,
+   "tradeInReducesLeaseTax": null,
+   "note": "4% state sales tax plus county tax applies; sources disagree on whether a lease is taxed on each payment or at registration."
+  },
+  "tradeIn": {
+   "rule": "full",
+   "capDollars": null,
+   "conditions": "Trade-in's title must already be in the purchaser's name; cash down payments do not reduce the taxed price."
+  },
+  "basis": "mixed",
+  "confidence": "low",
+  "sources": [
+   {
+    "what": "lease summary (third party)",
+    "url": "https://leaseworth.pages.dev/lease-tax/wy"
+   },
+   {
+    "what": "vehicle sales and use tax (Laramie County)",
+    "url": "https://www.laramiecountywy.gov/County-Government/Elected-Officials/County-Treasurer/Vehicle-Sales-and-Use-Tax"
+   },
+   {
+    "what": "state sales/use tax statement form",
+    "url": "https://www.dot.state.wy.us/files/live/sites/wydot/files/shared/Motor%20Vehicle%20Services/WYSalesUseTaxStatementForMotorVehicleSales_08.01.22.pdf"
+   }
+  ],
+  "unconfirmed": [
+   "Lease method (monthly vs at registration) is unresolved; no official state source found",
+   "Trade-in on a lease not found"
+  ]
+ }
+]

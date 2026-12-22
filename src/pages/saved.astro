@@ -1,0 +1,96 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+---
+
+<Base title="Saved cars" description="Your saved KnewCar shortlist.">
+  <section class="page-head"><div class="wrap"><p class="eyebrow">Premium</p><h1>Saved <span class="mint">cars</span></h1><p class="lead">The exact configurations you saved, kept in this browser.</p></div></section>
+  <section class="wrap list">
+    <div class="rows" data-rows></div>
+    <div class="empty-state" data-empty hidden>
+      <span class="ico"><Icon name="heart" size={32} /></span>
+      <h2>Nothing saved yet</h2>
+      <p>Tap Save or the heart on the exact configuration you want to keep it here.</p>
+      <a class="btn btn-primary" href="/explore">Explore all your options</a>
+    </div>
+    <div class="bar" data-bar hidden>
+      <a class="btn btn-primary" href="/compare">Compare selected</a>
+      <span data-count></span>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list { display: grid; gap: var(--sp-24); }
+  .rows { display: grid; gap: var(--sp-12); }
+  [hidden] { display: none !important; }
+  .rows :global(.row) { display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; gap: var(--sp-16); align-items: center; padding: var(--sp-12); border-radius: var(--r-18); background: var(--card); }
+  .rows :global(.row img) { width: 160px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-8); }
+  .rows :global(.row h2) { font-size: var(--fs-20); line-height: 1.25; }
+  .rows :global(.row h2 a) { color: inherit; }
+  .rows :global(.row p) { margin: var(--sp-4) 0 0; color: var(--sub); font-size: var(--fs-14); }
+  .rows :global(.row p strong) { color: var(--text); font-weight: var(--fw-head); }
+  .rows :global(.row p .none) { color: var(--faint); }
+  .rows :global(.acts) { display: flex; flex-wrap: wrap; gap: var(--sp-8); justify-content: flex-end; }
+  .rows :global(.acts button) { height: 44px; padding: 0 var(--sp-16); border-radius: var(--r-12); border: 1px solid var(--line); background: transparent; color: var(--text); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; }
+  .rows :global(.acts button[aria-pressed="true"]) { background: var(--mint-soft); color: var(--mint); border-color: var(--mint); }
+  .bar { display: flex; align-items: center; gap: var(--sp-16); color: var(--sub); }
+  @media (max-width: 640px) {
+    .rows :global(.row) { grid-template-columns: 96px minmax(0, 1fr); }
+    .rows :global(.row img) { width: 96px; }
+    .rows :global(.acts) { grid-column: 1 / -1; justify-content: flex-start; }
+  }
+</style>
+
+<script>
+  // Saved holds exact configurations (lib/plus.ts). Each row is one of them, read from /explore-data.json
+  // through lib/explore-data.ts, and opens the model page on its card.
+  import { compared, requirePlus, saved, toggleCompared, toggleSaved } from "../lib/plus";
+  import { exploreData } from "../lib/explore-data";
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
+  const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+  async function start() {
+    const rows = document.querySelector<HTMLElement>("[data-rows]")!;
+    const empty = document.querySelector<HTMLElement>("[data-empty]")!;
+    const bar = document.querySelector<HTMLElement>("[data-bar]")!;
+    const count = document.querySelector<HTMLElement>("[data-count]")!;
+    const { raw, cars } = await exploreData();
+    const pick = (list: string[], i: number) => (i >= 0 ? list[i] : "");
+    const draw = () => {
+      const cmp = compared();
+      const mine = saved().map((id) => cars.find((c) => c.id8 === id)).filter((c) => !!c);
+      rows.innerHTML = mine.map((c) => {
+        const [key, mk, model] = raw.m[c!.model] as [string, number, string];
+        const name = esc(`${c!.year} ${pick(raw.makes, mk)} ${model} ${c!.trim}`);
+        const sub = [pick(raw.drives, c!.drive), pick(raw.bodies, c!.body), raw.n?.["i" + c!.id8]].filter(Boolean).join(" · ");
+        // The configuration's own verified MSRP; without one, what its card shows: the range of the model's other versions.
+        const alt = raw.r?.[`${c!.model}|${c!.year}`] as number[] | undefined;
+        const price = c!.msrp ? `<strong>${raw.f?.["i" + c!.id8] ? "From " : ""}${usd(c!.msrp)}</strong> MSRP`
+          : alt ? `<strong>${alt[0] === alt[1] ? usd(alt[0]) : `${usd(alt[0])} to ${usd(alt[1])}`}</strong> MSRP of other versions${alt[2] ? ` (${alt[2]})` : ""}`
+          : `<span class="none">MSRP not yet verified</span>`;
+        const mpg = !pick(raw.s, c!.mpgText) ? "No EPA rating yet" : c!.mpgKind === 1 ? `${pick(raw.s, c!.mpgLabel)} ${pick(raw.s, c!.mpgText)}` : pick(raw.s, c!.mpgText);
+        const url = `/cars/${key}/#${c!.id8}`;
+        const inCmp = cmp.includes(key);
+        return `<article class="row">
+          <a href="${url}"><img src="/img/cfg/${c!.photo}.webp" alt="${name}" width="560" height="420" loading="lazy"></a>
+          <div><h2><a href="${url}">${name}</a></h2>${sub ? `<p>${esc(sub)}</p>` : ""}<p>${price}</p><p>${esc(mpg)}</p></div>
+          <div class="acts"><button type="button" data-cmp="${key}" aria-pressed="${inCmp}">${inCmp ? "Model in compare" : "Compare this model"}</button><button type="button" data-remove="${c!.id8}">Remove</button></div>
+        </article>`;
+      }).join("");
+      empty.hidden = mine.length > 0;
+      bar.hidden = cmp.length < 2;
+      count.textContent = `${cmp.length} selected`;
+    };
+    rows.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>("button");
+      if (!b) return;
+      if (b.dataset.remove) toggleSaved(b.dataset.remove);
+      if (b.dataset.cmp) toggleCompared(b.dataset.cmp);
+      draw();
+    });
+    draw();
+  }
+  if (requirePlus("save")) start();
+</script>

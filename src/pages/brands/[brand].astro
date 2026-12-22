@@ -1,0 +1,130 @@
+---
+// One page per brand: its models, a few facts the site holds, and its line-up by type. No offers.
+import Base from "../../layouts/Base.astro";
+import CarTile from "../../components/CarTile.astro";
+import { CATALOG, CONFIGS, brandSlug, money, type Car } from "../../lib/catalog";
+import { APP_STORE_URL } from "../../site";
+
+export function getStaticPaths() {
+  return [...new Set(CATALOG.map((c) => c.make))].map((make) => ({ params: { brand: brandSlug(make) }, props: { make } }));
+}
+interface Props { make: string }
+const { make } = Astro.props;
+const cars: Car[] = CATALOG.filter((c) => c.make === make).sort((a, b) => a.model.localeCompare(b.model));
+const configs = CONFIGS.filter((c) => c.car.make === make);
+const prices = cars.flatMap((c) => [c.msrpFrom, c.msrpTo]).filter((p): p is number => !!p);
+const low = prices.length ? Math.min(...prices) : null, high = prices.length ? Math.max(...prices) : null;
+const years = [...new Set(configs.map((c) => c.config.year))].sort();
+const count = (list: (string | null | undefined)[]) => [...list.reduce((m, v) => (v ? m.set(v, (m.get(v) ?? 0) + 1) : m), new Map<string, number>())].sort((a, b) => b[1] - a[1]);
+const types = count(cars.map((c) => c.type));
+const electric = cars.filter((c) => c.fuel === "Electric").length;
+const hybrid = cars.filter((c) => c.fuel === "Hybrid" || c.fuel === "Hybrid available").length;
+// The filters offered are the ones this brand has more than one answer for.
+const fuels = [electric && "Electric", hybrid && "Hybrid", cars.length - electric - hybrid > 0 && "Gas"].filter(Boolean) as string[];
+const drives = ["AWD", "4WD", "FWD", "RWD"].filter((d) => configs.some((c) => c.config.drive === d));
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const facts: [string, string][] = [
+  ["Models", String(cars.length)],
+  ["Configurations", configs.length.toLocaleString("en-US")],
+  ["Model years", years.join(" and ")],
+  ["MSRP", low && high ? `${money(low)} to ${money(high)}` : "Not yet verified"],
+  ...(electric ? [["Electric models", String(electric)] as [string, string]] : []),
+  ...(hybrid ? [["Models with a hybrid", String(hybrid)] as [string, string]] : []),
+];
+---
+
+<Base title={`${make} models`} description={`Every new ${make} on KnewCar: ${plural(cars.length, "model")} and ${configs.length} configurations${low ? `, from ${money(low)} MSRP` : ""}, with fuel economy.`}>
+  <section class="page-head compact">
+    <div class="wrap wide">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/brands/">Brands</a> / {make}</nav>
+      <h1>{make}</h1>
+      <p class="lead">{plural(cars.length, "model")}{low ? <> from <strong>{money(low)}</strong> MSRP</> : ""}</p>
+    </div>
+  </section>
+
+  <section class="wrap wide">
+    <div class="filters" data-filters>
+      {types.length > 1 && <div class="set" role="group" aria-label="Body type"><button type="button" class="chip" data-f="type" data-v="" aria-pressed="true">All types</button>{types.map(([t]) => <button type="button" class="chip" data-f="type" data-v={t} aria-pressed="false">{t}</button>)}</div>}
+      {fuels.length > 1 && <div class="set" role="group" aria-label="Fuel"><button type="button" class="chip" data-f="fuel" data-v="" aria-pressed="true">Any fuel</button>{fuels.map((f) => <button type="button" class="chip" data-f="fuel" data-v={f} aria-pressed="false">{f}</button>)}</div>}
+      {drives.length > 1 && <div class="set" role="group" aria-label="Drivetrain"><button type="button" class="chip" data-f="drive" data-v="" aria-pressed="true">Any drivetrain</button>{drives.map((d) => <button type="button" class="chip" data-f="drive" data-v={d} aria-pressed="false">{d}</button>)}</div>}
+    </div>
+    <p class="shown" aria-live="polite"><span data-shown>{cars.length}</span> of {plural(cars.length, "model")}</p>
+    <div class="car-grid" data-grid>
+      {cars.map((car, i) => <CarTile car={car} eager={i < 4} />)}
+    </div>
+    <p class="none" data-none hidden>No {make} model matches all of those. Clear one to see more.</p>
+  </section>
+
+  <section class="wrap wide two">
+    <div class="glance">
+      <h2>{make} <span class="mint">at a glance</span></h2>
+      <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <p class="fine">Counted from what is on this website today. MSRP excludes destination, taxes and fees.</p>
+    </div>
+    <div class="lineup">
+      <h2>The line-up <span class="mint">by type</span></h2>
+      <ul>
+        {types.map(([t, n]) => <li><a href={`/explore?make=${encodeURIComponent(make)}&type=${encodeURIComponent(t)}&view=models`}>{t} <span>{plural(n, "model")} →</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap wide">
+    <div class="texas">
+      <p>In Texas? This month's manufacturer offers are in the KnewCar app.</p>
+      <a class="btn btn-ghost" href={APP_STORE_URL}>Get the app</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .crumbs { margin-bottom: var(--sp-12); font-size: var(--fs-14); color: var(--sub); }
+  .lead strong { color: var(--text); font-weight: var(--fw-head); }
+  .filters { display: grid; gap: var(--sp-8); margin-bottom: var(--sp-16); }
+  .set { display: flex; flex-wrap: wrap; gap: var(--sp-8); }
+  .shown { margin: 0 0 var(--sp-16); font-size: var(--fs-14); color: var(--sub); }
+  .none { color: var(--sub); }
+  [hidden] { display: none !important; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-24); margin-top: var(--section-gap); }
+  .glance, .lineup { padding: var(--sp-24); border-radius: var(--r-18); background: var(--card); }
+  .two h2 { margin-bottom: var(--sp-16); font-size: var(--fs-24); }
+  dl { margin: 0; display: grid; }
+  dl div { display: flex; justify-content: space-between; gap: var(--sp-16); padding: var(--sp-8) 0; border-top: 1px solid var(--rule); font-size: var(--fs-16); }
+  dt { color: var(--sub); }
+  dd { margin: 0; font-weight: var(--fw-label); text-align: right; }
+  .fine { margin: var(--sp-12) 0 0; }
+  .lineup ul { list-style: none; margin: 0; padding: 0; display: grid; }
+  .lineup a { display: flex; justify-content: space-between; gap: var(--sp-16); padding: var(--sp-12) 0; border-top: 1px solid var(--rule); color: var(--text); font-weight: var(--fw-label); }
+  .lineup a span { color: var(--mint); font-weight: var(--fw-body); }
+  .texas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-16); margin-top: var(--sp-32); padding: var(--sp-24); border-radius: var(--r-18); background: var(--card); }
+  .texas p { margin: 0; font-size: var(--fs-18); }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) { .set { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--sp-16) * -1); padding: 0 var(--sp-16) var(--sp-4); scrollbar-width: none; } .set::-webkit-scrollbar { display: none; } .set .chip { flex: none; } }
+</style>
+
+<script>
+  // The three filters hide the model cards that do not match. Each card says what it is in its data attributes.
+  const grid = document.querySelector<HTMLElement>("[data-grid]");
+  if (grid) {
+    const pick: Record<string, string> = { type: "", fuel: "", drive: "" };
+    const tiles = [...grid.querySelectorAll<HTMLElement>("[data-tile]")];
+    const fuelOf = (t: HTMLElement) => (t.dataset.fuel === "Electric" ? "Electric" : t.dataset.fuel ? "Hybrid" : "Gas");
+    const apply = () => {
+      let n = 0;
+      for (const t of tiles) {
+        const ok = (!pick.type || t.dataset.type === pick.type) && (!pick.fuel || fuelOf(t) === pick.fuel) && (!pick.drive || (t.dataset.drive ?? "").split(" ").includes(pick.drive));
+        t.hidden = !ok;
+        if (ok) n++;
+      }
+      document.querySelector("[data-shown]")!.textContent = String(n);
+      document.querySelector<HTMLElement>("[data-none]")!.hidden = n > 0;
+    };
+    document.querySelector("[data-filters]")?.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>("[data-f]");
+      if (!b) return;
+      pick[b.dataset.f!] = b.dataset.v ?? "";
+      b.parentElement!.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      apply();
+    });
+  }
+</script>

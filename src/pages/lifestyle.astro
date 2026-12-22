@@ -1,0 +1,62 @@
+---
+// Collections: cars grouped by the way people live (Jacob, 2026-12-16). A card opens Explore on that collection;
+// the + button gathers several, and the bar at the bottom opens Explore on all of them together.
+import Base from "../layouts/Base.astro";
+import CollectionCard from "../components/CollectionCard.astro";
+import { COLLECTIONS, GROUPS } from "../lib/collections";
+---
+<Base title="Lifestyle | KnewCar" description={`Find your kind of car. ${COLLECTIONS.length} lifestyle groups of new cars built around the way you live.`}>
+  <section class="wrap wide page">
+    <p class="eyebrow">Lifestyle</p>
+    <h1>Find your <span class="mint">kind of car.</span></h1>
+    <p class="lead">Cars grouped around the way you live. Tap one to see its cars, or tap + on a few to see them together.</p>
+    {GROUPS.map((g) => (
+      <div class="group">
+        <h2>{g.name} <small>{g.list.length}</small></h2>
+        <div class="cgrid">{g.list.map((c) => <CollectionCard c={c} pick />)}</div>
+      </div>
+    ))}
+    <p class="fine">A car can be in more than one lifestyle. Some follow a rule, such as MSRP or EPA fuel economy, and some are our own picks. We are still checking a few of the picks.</p>
+  </section>
+  <div class="tray" data-ctray hidden>
+    <span data-ctray-n></span>
+    <span class="acts"><button type="button" data-ctray-clear>Clear</button><a class="btn btn-primary" data-ctray-go href="/explore">See the cars <span aria-hidden="true">→</span></a></span>
+  </div>
+</Base>
+<style>
+  .page { padding-top: var(--sp-32); padding-bottom: 120px; }
+  .group { margin-top: var(--sp-32); }
+  .group h2 { display: flex; align-items: center; gap: var(--sp-12); font-size: var(--fs-24, 24px); margin: 0 0 var(--sp-16); }
+  .group h2 small { font-size: var(--fs-12); font-weight: var(--fw-label); color: var(--sub); padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; }
+  .group h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+  .cgrid { gap: var(--sp-24) !important; }
+  .cgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-16); }
+  .cgrid :global(.over strong) { font-size: clamp(20px, 1.8vw, 26px); }
+  .fine { margin-top: var(--sp-32); color: var(--faint); font-size: var(--fs-12); }
+  .tray { position: fixed; left: 50%; bottom: var(--sp-16); transform: translateX(-50%); z-index: 30; width: min(560px, calc(100vw - 24px)); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); padding: var(--sp-12) var(--sp-16); border-radius: var(--r-12); border: 1px solid var(--mint); background: var(--card); box-shadow: 0 12px 40px rgba(0, 0, 0, .5); }
+  .tray[hidden] { display: none; }
+  .tray > span:first-child { font-size: var(--fs-14); }
+  .tray .btn { white-space: nowrap; padding-inline: var(--sp-16); }
+  .tray .acts { display: flex; align-items: center; gap: var(--sp-12); }
+  .tray button { border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
+  @media (max-width: 1000px) { .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .cgrid { grid-template-columns: 1fr; gap: var(--sp-16); } }
+</style>
+<script>
+  const picks = new Set<string>();
+  const tray = document.querySelector<HTMLElement>("[data-ctray]")!;
+  const paint = () => {
+    document.querySelectorAll<HTMLButtonElement>("[data-cpick]").forEach((b) => {
+      const on = picks.has(b.dataset.cpick!);
+      b.setAttribute("aria-pressed", String(on)); b.closest(".ccard")!.classList.toggle("on", on);
+    });
+    tray.hidden = picks.size === 0;
+    tray.querySelector("[data-ctray-n]")!.textContent = `${picks.size} ${picks.size === 1 ? "lifestyle" : "lifestyles"} picked`;
+    tray.querySelector<HTMLAnchorElement>("[data-ctray-go]")!.href = `/explore?collection=${[...picks].join(",")}`;
+  };
+  document.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-cpick]");
+    if (b) { const s = b.dataset.cpick!; if (picks.has(s)) picks.delete(s); else picks.add(s); paint(); }
+    if ((e.target as HTMLElement).closest("[data-ctray-clear]")) { picks.clear(); paint(); }
+  });
+</script>

@@ -1,0 +1,838 @@
+[
+ {
+  "code": "MT",
+  "name": "Montana",
+  "tax": {
+   "label": "No sales tax (Montana has no sales or use tax on vehicles)",
+   "stateRate": 0,
+   "evStateRate": null,
+   "tradeIn": "none",
+   "tradeInCapDollars": null,
+   "tradeInNote": "No purchase tax, so a trade-in has no tax effect.",
+   "docFeeTaxed": false,
+   "destinationTaxed": false,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "No local sales tax. Most counties charge a yearly county option tax at registration instead (listed under fees)."
+   },
+   "note": "Nothing is charged on the purchase price. The cost is in registration: a flat fee by vehicle age plus a county option tax on depreciated MSRP."
+  },
+  "fees": [
+   {
+    "label": "Registration fee (light vehicle, 0-4 years old)",
+    "kind": "flat",
+    "amount": 217,
+    "period": "1 year",
+    "annual": true,
+    "note": "$217 for vehicles 4 years old or less, $87 for 5-10 years, $28 for 11 years and older (Yellowstone County treasurer schedule)."
+   },
+   {
+    "label": "County option tax",
+    "kind": "percentOfMsrp",
+    "percent": 0.5,
+    "amount": 0,
+    "annual": true,
+    "note": "Set by each county, up to 0.7% of the vehicle's depreciated value based on MSRP; Yellowstone and Missoula counties charge 0.5%. A few counties charge none (in 2021: Big Horn, Deer Lodge, Flathead, Granite, Phillips, Richland). 0.5% of full MSRP is an upper estimate for a new car: the state's depreciation table may value a new vehicle a little below MSRP."
+   },
+   {
+    "label": "Montana Highway Patrol salary and retention fee",
+    "kind": "flat",
+    "amount": 10,
+    "annual": true,
+    "note": "MCA 61-3-321(19), per Yellowstone County schedule."
+   },
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 12,
+    "note": "$12 for a light vehicle under MCA 61-3-203(1)(b) per the Yellowstone County schedule. The statute text found says the fee drops to $7 beginning July 1, 2026; which amount is charged today was not confirmed."
+   },
+   {
+    "label": "New license plate fee",
+    "kind": "flat",
+    "amount": 12,
+    "note": "Yellowstone County schedule lists a $12 new-issue plate fee; a third-party site says $10.30."
+   },
+   {
+    "label": "Luxury vehicle fee (MSRP over $150,000)",
+    "kind": "notIncluded",
+    "annual": true,
+    "note": "$825 a year, on top of registration, for a light vehicle 10 years old or less with MSRP over $150,000. Not charged on other vehicles. A 2025 bill (SB 324) proposed raising the threshold to $200,000; passage not confirmed."
+   },
+   {
+    "label": "Electric vehicle fee",
+    "kind": "typical",
+    "amount": 130,
+    "low": 130,
+    "high": 190,
+    "evOnly": true,
+    "annual": true,
+    "note": "MCA 61-3-572: $130 for class 1 vehicles, $190 for class 2 (heavier light trucks). Scheduled to fall 30% for private residents from July 1, 2028."
+   },
+   {
+    "label": "Plug-in hybrid fee",
+    "kind": "typical",
+    "amount": 70,
+    "low": 70,
+    "high": 100,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Plug-in hybrids only: $70 class 1, $100 class 2 (third-party copy of MCA 61-3-572(2))."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "No legal cap found. One third-party guide gives a range of $399 to $899; no reliable average found."
+  },
+  "notes": [
+   "Montana charges no sales tax on a vehicle. Expect about $217 registration plus a county option tax of roughly 0.5% of MSRP in most counties, every year while the car is under 5 years old.",
+   "Vehicles with an MSRP above $150,000 pay an extra $825 luxury fee each year for their first 10 years."
+  ],
+  "sources": [
+   {
+    "what": "registration by age, luxury fee, MHP fee, title and plate fees, county option tax 0.5%",
+    "url": "https://www.yellowstonecountymt.gov/Treasurer/MotorV/schedules.asp"
+   },
+   {
+    "what": "county option tax 0.5% in Missoula County",
+    "url": "https://www.missoulacounty.gov/departments/clerk-treasurer/motor-vehicles/motor-vehicle-questions/"
+   },
+   {
+    "what": "county option tax cap 0.7%, counties without it (2021)",
+    "url": "https://archive.legmt.gov/content/publications/fiscal/2023-Interim/Aug-2021/Vehicle-Fee-Brochure.pdf"
+   },
+   {
+    "what": "title fee statute and July 1, 2026 change",
+    "url": "https://archive.legmt.gov/bills/MCA/title_0610/chapter_0030/part_0020/section_0030/0610-0030-0020-0030.html"
+   },
+   {
+    "what": "EV fee",
+    "url": "https://archive.legmt.gov/bills/MCA/title_0610/chapter_0030/part_0050/section_0720/0610-0030-0050-0720.html"
+   },
+   {
+    "what": "EV fee 2026 confirmation",
+    "url": "https://archive.legmt.gov/content/Committees/Interim/2025-2026/TIC/March_13_2026/Alt_fuels_TIC.pdf"
+   },
+   {
+    "what": "EV fee 30% cut in 2028",
+    "url": "https://afdc.energy.gov/laws/13251"
+   },
+   {
+    "what": "luxury fee statute amendment (2023 HB 764)",
+    "url": "https://leg.mt.gov/bills/2023/HB0799/HB0764_3.pdf"
+   },
+   {
+    "what": "doc fee (third-party)",
+    "url": "https://otdcheck.com/guides/montana-dealer-fees"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Title fee today: $12, or $7 after the July 1, 2026 date in the statute text found.",
+   "New plate fee: $12 (county schedule) vs $10.30 (third-party).",
+   "Depreciation percentage applied to MSRP for a brand-new vehicle in the county option tax.",
+   "Current list of counties with no county option tax (list is from 2021).",
+   "Whether the luxury fee threshold is still $150,000 (SB 324 of 2025 proposed $200,000).",
+   "Dealer doc fee: no cap and typical amount come from a third-party site only.",
+   "Optional permanent registration applies only to vehicles 11 years or older, so not relevant to a new car (not rechecked)."
+  ]
+ },
+ {
+  "code": "NE",
+  "name": "Nebraska",
+  "tax": {
+   "label": "Nebraska sales tax on motor vehicles",
+   "stateRate": 5.5,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Tax is computed on the sales price less the trade-in allowance (Neb. Rev. Stat. 77-2703).",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": true,
+    "typicalPercent": 1.5,
+    "minPercent": 0,
+    "maxPercent": 2.5,
+    "capNote": "",
+    "note": "City and county sales tax applies by where the vehicle is registered. DMV summary says local tax is up to 2.5%; the 1.5% typical figure is a common city rate and was not confirmed as an average."
+   },
+   "note": "The dealer does not collect the tax. It gives the buyer Form 6 and the buyer pays state and local tax to the county treasurer when registering, within 30 days."
+  },
+  "fees": [
+   {
+    "label": "Motor vehicle tax",
+    "kind": "typical",
+    "amount": 700,
+    "low": 25,
+    "high": 1900,
+    "annual": true,
+    "period": "1 year",
+    "note": "A yearly tax set by a statutory table on the original MSRP (Neb. Rev. Stat. 60-3,187), paid in full in year one and stepped down with age (90% in year two, 80% in year three). Roughly $20 per $1,000 of MSRP: about $500 near $30,000 and $1,860 at $98,000-$99,999. $700 is an estimate for an MSRP near $40,000; the full current table was not read."
+   },
+   {
+    "label": "Motor vehicle fee",
+    "kind": "typical",
+    "amount": 20,
+    "low": 5,
+    "high": 30,
+    "annual": true,
+    "note": "By value when new (Neb. Rev. Stat. 60-3,190): $5 under $20,000; the higher tiers ($20 and $30) are from memory and not confirmed. Full fee for years 1-5."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "flat",
+    "amount": 15,
+    "period": "1 year",
+    "annual": true,
+    "note": "Passenger and leased vehicles."
+   },
+   {
+    "label": "Registration add-ons (county general fund, recreation road, DMV cash fund, emergency medical)",
+    "kind": "flat",
+    "amount": 5.5,
+    "annual": true,
+    "note": "$1.50 + $1.50 + $2.00 + $0.50."
+   },
+   {
+    "label": "License plates",
+    "kind": "flat",
+    "amount": 6.6,
+    "note": "$3.30 per plate, two plates (third-party figure)."
+   },
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 10,
+    "note": ""
+   },
+   {
+    "label": "Lien notation fee",
+    "kind": "flat",
+    "amount": 7,
+    "note": "Only when the vehicle is financed."
+   },
+   {
+    "label": "Alternative fuel fee (electric)",
+    "kind": "flat",
+    "amount": 150,
+    "evOnly": true,
+    "annual": true,
+    "note": "Confirmed unchanged by LB207 (signed February 9, 2026)."
+   },
+   {
+    "label": "Alternative fuel fee (plug-in hybrid)",
+    "kind": "flat",
+    "amount": 75,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Plug-in hybrids only."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "No legal cap (third-party sources). No reliable average found."
+  },
+  "notes": [
+   "In Nebraska you pay the sales tax yourself at the county treasurer when you register, not at the dealer.",
+   "On top of sales tax, registration includes a motor vehicle tax based on MSRP (several hundred dollars on a new car) that recurs every year and shrinks as the car ages."
+  ],
+  "sources": [
+   {
+    "what": "state rate 5.5%, local up to 2.5%",
+    "url": "https://dmv.nebraska.gov/sites/default/files/doc/data/MV-Revenue/2025_MV_Taxes%26Fees.pdf"
+   },
+   {
+    "what": "trade-in rule",
+    "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=77-2703"
+   },
+   {
+    "what": "Form 6, tax paid to county treasurer",
+    "url": "https://law.cornell.edu/regulations/nebraska/316-Neb-Admin-Code-ch-1-SS-020"
+   },
+   {
+    "what": "motor vehicle tax",
+    "url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C187"
+   },
+   {
+    "what": "motor vehicle fee",
+    "url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C190"
+   },
+   {
+    "what": "base tax example ($30,000 MSRP)",
+    "url": "https://regulations.justia.com/states/nebraska/motor-vehicles-department-of/title-252/chapter-2/section-252-2-005"
+   },
+   {
+    "what": "registration fee and add-ons (third-party)",
+    "url": "https://www.dmv.org/ne-nebraska/car-registration.php"
+   },
+   {
+    "what": "emergency medical 50 cents",
+    "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C156"
+   },
+   {
+    "what": "title fee",
+    "url": "https://dmv.nebraska.gov/node/432"
+   },
+   {
+    "what": "alternative fuel fee, LB207",
+    "url": "https://www.nebraskalegislature.gov/FloorDocs/109/PDF/FN/LB207_20260114-100716.pdf"
+   },
+   {
+    "what": "doc fee (third-party)",
+    "url": "https://salestaxhandbook.com/nebraska/sales-tax-vehicles"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Whether the dealer doc fee and destination charge are in the taxed sales price (very likely yes, but no state source found).",
+   "Exact current motor vehicle tax table by MSRP bracket; amounts given are approximations.",
+   "Motor vehicle fee tiers above $20,000.",
+   "Plate fee of $3.30 per plate and the small add-on fees come from third-party pages.",
+   "Typical local sales tax rate (1.5%) and whether 2.5% is still the maximum in 2026.",
+   "LB1260 (2026) would change the motor vehicle tax distribution; passage not confirmed.",
+   "Dealer doc fee typical amount."
+  ]
+ },
+ {
+  "code": "NV",
+  "name": "Nevada",
+  "tax": {
+   "label": "Nevada sales tax",
+   "stateRate": 6.85,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Department of Taxation dealer packet treats the trade-in allowance as a deduction; an old regulation (NAC 374.005) reads the other way.",
+   "docFeeTaxed": true,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": true,
+    "typicalPercent": 1.525,
+    "minPercent": 0,
+    "maxPercent": 1.525,
+    "capNote": "",
+    "note": "6.85% is the statewide minimum; counties add to it. Combined: Clark 8.375%, Washoe 8.265%, Carson City 7.6%, some rural counties 6.85%. Typical figure is Clark County's add-on."
+   },
+   "note": "Sales tax applies to dealer sales, at the rate of the county where the buyer lives and registers (county basis not rechecked)."
+  },
+  "fees": [
+   {
+    "label": "Governmental services tax",
+    "kind": "percentOfMsrp",
+    "percent": 1.33,
+    "amount": 0,
+    "annual": true,
+    "period": "1 year",
+    "note": "4 cents per $1 of DMV valuation. Valuation is 35% of original MSRP, less 5% in the first year: MSRP x 0.35 x 0.95 x 0.04 = 1.33% of MSRP. The 35% and 5% figures come from a third-party description of NRS 371; the 4-cent rate is from the DMV."
+   },
+   {
+    "label": "Supplemental governmental services tax (Clark and Churchill counties)",
+    "kind": "notIncluded",
+    "annual": true,
+    "note": "1 cent per $1 of the same valuation, about 0.33% of MSRP on a new car, in Clark and Churchill counties only."
+   },
+   {
+    "label": "Registration fee",
+    "kind": "flat",
+    "amount": 33,
+    "period": "1 year",
+    "annual": true,
+    "note": ""
+   },
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 28.25,
+    "note": "First Nevada title."
+   },
+   {
+    "label": "License plates and small fees",
+    "kind": "typical",
+    "amount": 8,
+    "low": 2,
+    "high": 9,
+    "note": "Sources conflict: $1 prison industry fee and $1 technology fee per some, $8.50 for plates plus prison fee per another."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": 499,
+   "capDollars": null,
+   "note": "Sources conflict on a cap: one guide says $499 maximum, another says no cap; no statute found. CarEdge reports a $578 average from dealer quotes."
+  },
+  "notes": [
+   "Nevada sales tax depends on your county: 8.375% in Clark County (Las Vegas) and 8.265% in Washoe (Reno).",
+   "Registration includes a governmental services tax of about 1.33% of MSRP in year one (about 1.66% in Clark and Churchill), charged again each year on a falling value."
+  ],
+  "sources": [
+   {
+    "what": "registration fee, GST 4 cents, supplemental GST counties",
+    "url": "https://dmv.nv.gov/regfees.htm"
+   },
+   {
+    "what": "title fee $28.25, dealer sales",
+    "url": "https://dmv.nv.gov/regdealer.htm"
+   },
+   {
+    "what": "doc fees taxable",
+    "url": "https://tax.nv.gov/wp-content/uploads/2024/03/Automotive.pdf"
+   },
+   {
+    "what": "trade-in allowance treatment",
+    "url": "https://tax.nv.gov/wp-content/uploads/2025/09/Motor-Vehicle-and-Vessel-Dealers-Packet.pdf"
+   },
+   {
+    "what": "conflicting old trade-in regulation",
+    "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NAC/NAC-374.html"
+   },
+   {
+    "what": "supplemental GST statute",
+    "url": "https://nevada.public.law/statutes/nrs_371.043"
+   },
+   {
+    "what": "county combined rates (third-party)",
+    "url": "https://www.carwhere.com/articles/out-the-door-price-calculator/nv"
+   },
+   {
+    "what": "county rates (third-party)",
+    "url": "https://stripe.com/ae/resources/more/nevada-sales-tax-rate"
+   },
+   {
+    "what": "GST valuation 35% and depreciation (third-party)",
+    "url": "https://vehicletaxcalculator.com/nevada-car-loan-calculator/"
+   },
+   {
+    "what": "doc fee average",
+    "url": "https://caredge.com/fees/in/nevada"
+   },
+   {
+    "what": "doc fee cap claim",
+    "url": "https://otdcheck.com/guides/nevada-dealer-fees"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Whether Nevada caps the dealer doc fee (one site says $499, another says no cap).",
+   "Whether the destination charge is taxed (likely yes; no source found).",
+   "Statewide EV registration fee: two sources say none, two say $100 a year. Left out.",
+   "Plate, prison industry and technology fee amounts.",
+   "GST valuation of 35% of MSRP and 5% first-year depreciation are from a third-party page.",
+   "County rate table for 2026 comes from third-party pages."
+  ]
+ },
+ {
+  "code": "NH",
+  "name": "New Hampshire",
+  "tax": {
+   "label": "No sales tax (New Hampshire has no sales tax on vehicles)",
+   "stateRate": 0,
+   "evStateRate": null,
+   "tradeIn": "none",
+   "tradeInCapDollars": null,
+   "tradeInNote": "No purchase tax, so a trade-in has no tax effect.",
+   "docFeeTaxed": false,
+   "destinationTaxed": false,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "No local sales tax. Towns charge a yearly registration permit fee on list price instead (listed under fees)."
+   },
+   "note": "Nothing is charged on the purchase price. The main cost is the town or city permit fee, based on the manufacturer's list price."
+  },
+  "fees": [
+   {
+    "label": "Town/city registration permit fee",
+    "kind": "percentOfMsrp",
+    "percent": 1.8,
+    "amount": 0,
+    "annual": true,
+    "period": "1 year",
+    "note": "RSA 261:153: 18 mills ($18 per $1,000) of the manufacturer's list price for a current model year vehicle, then 15, 12, 9, 6 and 3 mills as it ages. List price is rounded to the nearest $100 and the fee to the nearest dollar."
+   },
+   {
+    "label": "State registration fee",
+    "kind": "typical",
+    "amount": 46,
+    "low": 33,
+    "high": 61,
+    "annual": true,
+    "period": "1 year",
+    "note": "By weight. State fees rose about 10% on January 1, 2026 (one town notice shows the 5,001-8,000 lb base fee going from $36 to $39.60). Before the increase the totals were $31.20 up to 3,000 lb, $43.20 for 3,001-5,000 lb and $55.20 for 5,001-8,000 lb; the 2026 totals shown are estimates."
+   },
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 35,
+    "note": "Raised from $25 on January 1, 2026 (town notices)."
+   },
+   {
+    "label": "License plate fee",
+    "kind": "flat",
+    "amount": 8,
+    "note": "First-time plates; third-party figure, and may have changed with the 2026 increases."
+   },
+   {
+    "label": "Town clerk / municipal agent fees",
+    "kind": "notIncluded",
+    "note": "A few dollars per registration; municipal agent fees rose on January 1, 2026 and the new amount was not found."
+   },
+   {
+    "label": "Electric vehicle fee",
+    "kind": "flat",
+    "amount": 100,
+    "evOnly": true,
+    "annual": true,
+    "note": "RSA 261:141-c per the federal AFDC summary. From January 1, 2027 a signed 2026 law (HB 1594, ch. 235) makes it weight-based: $50 for 1,001-3,000 lb and $100 for 3,001-8,000 lb. Whether the fee is already collected in 2026 was not confirmed."
+   },
+   {
+    "label": "Plug-in hybrid fee",
+    "kind": "flat",
+    "amount": 50,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Plug-in hybrids only; unchanged in 2027."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "Not researched: search budget ran out. No cap is known to the researcher; treat as unconfirmed."
+  },
+  "notes": [
+   "New Hampshire has no sales tax, but the first-year town permit fee is 1.8% of list price (about $720 on a $40,000 car) and is charged every year at a falling rate.",
+   "State DMV fees went up on January 1, 2026."
+  ],
+  "sources": [
+   {
+    "what": "permit fee statute",
+    "url": "https://gc.nh.gov/rsa/html/XXI/261/261-153.htm"
+   },
+   {
+    "what": "permit fee mill rates by model year",
+    "url": "https://www.fremont.nh.gov/node/1573"
+   },
+   {
+    "what": "state registration fee statute",
+    "url": "https://www.gc.nh.gov/rsa/html/XXI/261/261-141.htm"
+   },
+   {
+    "what": "2026 fee increases, title $35",
+    "url": "https://townoffreedomnh.gov/wp-content/uploads/2025/12/2026-DMV-Rate-Changes.pdf"
+   },
+   {
+    "what": "2026 registration increases by weight",
+    "url": "https://hanovernh.org/DocumentCenter/View/8577/Jan2026-Increase-in-State-MV-Fees"
+   },
+   {
+    "what": "2026 fee increases overview",
+    "url": "https://nhfpi.org/blog/2026fees/"
+   },
+   {
+    "what": "EV and plug-in hybrid fee",
+    "url": "https://afdc.energy.gov/laws/13348"
+   },
+   {
+    "what": "EV fee statute",
+    "url": "https://gc.nh.gov/rsa/html/XXI/261/261-141-c.htm"
+   },
+   {
+    "what": "HB 1594 (2026) weight-based EV fee",
+    "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=2150"
+   },
+   {
+    "what": "HB 1479 (2026) permit fee repeal failed",
+    "url": "https://www.citizenscount.org/bills/hb-1479-2026"
+   },
+   {
+    "what": "plate fee (third-party)",
+    "url": "https://carregistrationfee.com/states/new-hampshire.html"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Exact 2026 state registration fee for each weight class.",
+   "Plate fee ($8) and municipal agent/clerk fee after the 2026 increases.",
+   "Whether the $100 EV / $50 plug-in hybrid fee is collected in 2026 or only starts January 1, 2027.",
+   "Dealer doc fee cap and typical amount (not researched).",
+   "Status of the annual safety inspection requirement in 2026 (not researched)."
+  ]
+ },
+ {
+  "code": "NJ",
+  "name": "New Jersey",
+  "tax": {
+   "label": "New Jersey sales tax",
+   "stateRate": 6.625,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in credit comes off the taxed amount; this is the researcher's background knowledge, the search for a state source did not run.",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [
+    {
+     "label": "Luxury and fuel-inefficient vehicle surcharge",
+     "percent": 0.4,
+     "priceOverDollars": 45000,
+     "note": "One-time 0.4% on a new passenger automobile priced at $45,000 or more, or rated under 19 mpg at any price. Zero-emission vehicles are exempt per the federal AFDC summary. A 2026 bill (A923) would raise the threshold to $70,000; status not confirmed."
+    }
+   ],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "No local sales tax on vehicles (background knowledge)."
+   },
+   "note": "Electric vehicles have paid the full 6.625% since July 1, 2025; the half rate of 3.3125% ran from October 1, 2024 to June 30, 2025."
+  },
+  "fees": [
+   {
+    "label": "Registration fee (new vehicle, 4 years paid up front)",
+    "kind": "typical",
+    "amount": 336,
+    "low": 236,
+    "high": 336,
+    "period": "4 years",
+    "note": "MVC requires full payment of a four-year registration for a new passenger automobile. Yearly fee for a vehicle within two model years: $59 at 3,500 lb or less, $84 above (third-party guides), so $236 or $336 for four years. Whether the yearly amount steps down inside the four-year bill was not confirmed."
+   },
+   {
+    "label": "Title fee",
+    "kind": "flat",
+    "amount": 60,
+    "note": "$60 per a third-party guide; a financed vehicle costs more (believed $85 with one lien, not confirmed)."
+   },
+   {
+    "label": "Tire fee",
+    "kind": "notIncluded",
+    "note": "Not checked this session; believed $1.50 per new tire including the spare."
+   },
+   {
+    "label": "Zero-emission vehicle fee (4 years paid up front)",
+    "kind": "typical",
+    "amount": 1130,
+    "low": 1080,
+    "high": 1130,
+    "evOnly": true,
+    "period": "4 years",
+    "note": "Annual fee began at $250 on July 1, 2024 and rises $10 each July: $270 for July 1, 2026 to June 30, 2027, then $280 and a $290 cap. A new EV prepays four years at registration: $270 + $280 + $290 + $290 = $1,130 if the steps are applied, or $1,080 if four times $270 (one third-party source). Rises again for purchases from July 1, 2027. Plug-in hybrids do not pay it."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "Not researched: search budget ran out. Believed to have no legal cap."
+  },
+  "notes": [
+   "New Jersey adds a one-time 0.4% surcharge on new cars priced at $45,000 or more, or rated under 19 mpg.",
+   "Electric vehicles are no longer exempt from sales tax: the full 6.625% applies.",
+   "A new car is registered for four years at once, and a new electric car also prepays four years of the EV fee (over $1,000)."
+  ],
+  "sources": [
+   {
+    "what": "luxury and fuel-inefficient surcharge",
+    "url": "https://www.nj.gov/treasury/taxation/luxury.shtml"
+   },
+   {
+    "what": "surcharge dealer notice",
+    "url": "https://www.nj.gov/mvc/pdf/business/luxtaxletter.pdf"
+   },
+   {
+    "what": "surcharge exemption for ZEVs and 40+ mpg",
+    "url": "https://afdc.energy.gov/laws/11061"
+   },
+   {
+    "what": "A923 (2026) threshold bill",
+    "url": "https://pub.njleg.gov/bills/2026/A1000/923_I1.HTM"
+   },
+   {
+    "what": "zero-emission vehicle sales tax phase-in",
+    "url": "https://www.nj.gov/treasury/taxation/zevnotice.shtml"
+   },
+   {
+    "what": "P.L. 2024, c. 19",
+    "url": "https://pub.njleg.gov/Bills/2024/PL24/19_.PDF"
+   },
+   {
+    "what": "four-year registration for new passenger vehicles",
+    "url": "https://www.nj.gov/mvc/regfee/"
+   },
+   {
+    "what": "registration and title fees page (found, not fully read)",
+    "url": "https://www.nj.gov/mvc/vehicles/regfees.htm"
+   },
+   {
+    "what": "ZEV fee schedule",
+    "url": "https://afdc.energy.gov/laws/13421"
+   },
+   {
+    "what": "ZEV fee, dealer association",
+    "url": "https://www.njcar.org/njmvc-electric-vehicle-fee-update"
+   },
+   {
+    "what": "registration $59/$84 and title $60 (third-party)",
+    "url": "https://carregistrationfee.com/articles/new-jersey-car-registration-complete-guide.html"
+   },
+   {
+    "what": "registration and ZEV figures (third-party)",
+    "url": "https://platealmanac.com/new-jersey/"
+   }
+  ],
+  "confidence": "low",
+  "unconfirmed": [
+   "Search budget ran out partway: trade-in credit and absence of local tax are background knowledge, not from a source read this session.",
+   "Whether the dealer doc fee and destination charge are taxed (believed yes; not checked).",
+   "Registration $59/$84 a year and title $60 are third-party figures; title fee with a lien not confirmed.",
+   "ZEV four-year prepayment for a purchase today: $1,130 (stepped) vs $1,080 (flat).",
+   "Whether zero-emission vehicles are exempt from the 0.4% surcharge (AFDC says yes; the state page found describes only the $45,000 / 19 mpg tests).",
+   "Tire fee amount.",
+   "Status of bill A923 raising the surcharge threshold to $70,000.",
+   "Dealer doc fee cap and typical amount."
+  ]
+ },
+ {
+  "code": "NM",
+  "name": "New Mexico",
+  "tax": {
+   "label": "New Mexico motor vehicle excise tax",
+   "stateRate": 4.0,
+   "evStateRate": null,
+   "tradeIn": "full",
+   "tradeInCapDollars": null,
+   "tradeInNote": "Trade-in value comes off the price taxed, per third-party calculators; the MVD chapter that states the rule was found but its text was not read.",
+   "docFeeTaxed": null,
+   "destinationTaxed": null,
+   "minTaxDollars": null,
+   "maxTaxDollars": null,
+   "priceTiers": [],
+   "surcharges": [],
+   "local": {
+    "applies": false,
+    "typicalPercent": null,
+    "minPercent": null,
+    "maxPercent": null,
+    "capNote": "",
+    "note": "The excise tax is a single statewide 4%; absence of a local add-on is background knowledge, not confirmed this session."
+   },
+   "note": "NMSA 7-14-4: four percent of the price paid for the vehicle, paid when the vehicle is titled. It applies in place of gross receipts tax on the vehicle itself."
+  },
+  "fees": [
+   {
+    "label": "Registration fee",
+    "kind": "typical",
+    "amount": 77.5,
+    "low": 33.75,
+    "high": 77.5,
+    "period": "1 year",
+    "annual": true,
+    "note": "By weight and age; one- or two-year registration (two years costs double). Fees rose 25% on July 1, 2026 (SB 2). Confirmed: up to 2,000 lb went from $27 to $33.75. Computed from the old schedule plus 25%, not read directly: $48.75 for 2,001-3,000 lb and $77.50 over 3,000 lb, which covers most new vehicles."
+   },
+   {
+    "label": "Title fee",
+    "kind": "notIncluded",
+    "note": "Not confirmed. One third-party calculator says $7; the MVD fee manual (revised August 2026) was found but not read."
+   },
+   {
+    "label": "Electric vehicle fee",
+    "kind": "flat",
+    "amount": 70,
+    "evOnly": true,
+    "annual": true,
+    "note": "New under SB 2 (2026): starts January 1, 2027 at $70 a year, rising to $90 by 2029. Not charged in 2026."
+   },
+   {
+    "label": "Plug-in hybrid fee",
+    "kind": "flat",
+    "amount": 35,
+    "hybridOnly": true,
+    "annual": true,
+    "note": "Plug-in hybrids only. Starts January 1, 2027 at $35 a year, rising to $45 by 2029. Not charged in 2026."
+   }
+  ],
+  "docFee": {
+   "typicalDollars": null,
+   "capDollars": null,
+   "note": "Not researched: search budget ran out. One third-party calculator uses $499 as typical."
+  },
+  "notes": [
+   "New Mexico charges a 4% motor vehicle excise tax on the price paid instead of sales (gross receipts) tax on the car.",
+   "Registration fees rose 25% on July 1, 2026, and a yearly electric vehicle fee ($70, plug-in hybrids $35) begins January 1, 2027."
+  ],
+  "sources": [
+   {
+    "what": "excise tax rate 4% of price paid",
+    "url": "https://law.justia.com/codes/new-mexico/chapter-7/article-14/section-7-14-4"
+   },
+   {
+    "what": "MVD fees and excise tax chapter (found, not read)",
+    "url": "https://www.mvd.newmexico.gov/chapter-6-fees-penalties-and-excise-tax/"
+   },
+   {
+    "what": "registration fee increase July 1, 2026",
+    "url": "https://www.tax.newmexico.gov/wp-content/uploads/2026/06/20260629_Increased-vehicle-registration-fees-to-take-effect-July-1.pdf"
+   },
+   {
+    "what": "SB 2 (2026) final text",
+    "url": "https://www.nmlegis.gov/Sessions/26%20Regular/final/SB0002.PDF"
+   },
+   {
+    "what": "SB 2 agency analysis, $27 to $33.75 example",
+    "url": "https://www.nmlegis.gov/Sessions/26%20Regular/AgencyAnalysis/SB0002_805.pdf"
+   },
+   {
+    "what": "EV and plug-in hybrid fees from 2027",
+    "url": "https://www.riograndesun.com/?p=98751"
+   },
+   {
+    "what": "25% increase, news",
+    "url": "https://www.kob.com/new-mexico/new-mexico-vehicle-registration-fees-to-rise-25-for-passenger-cars/"
+   },
+   {
+    "what": "MVD fee manual (found, not read)",
+    "url": "https://www.mvd.newmexico.gov/wp-content/uploads/2020/12/MVD-Fee-Manual-Revised-08_24_26Vehicles1.pdf"
+   },
+   {
+    "what": "trade-in example, title and doc fee (third-party)",
+    "url": "https://www.carwhere.com/articles/out-the-door-price-calculator/nm"
+   }
+  ],
+  "confidence": "medium",
+  "unconfirmed": [
+   "Search budget ran out before the last checks could run.",
+   "Trade-in deduction is from third-party calculators only.",
+   "Whether the dealer doc fee and destination charge are part of the 'price paid' for excise tax, or the doc fee is instead subject to gross receipts tax.",
+   "Registration amounts above 2,000 lb are computed (old fee x 1.25), and sources disagree on the new range ($27-$62 in one news report, $26-$70 in another).",
+   "Title fee amount and any small add-ons (tire recycling, administrative fee).",
+   "Dealer doc fee cap and typical amount."
+  ]
+ }
+]

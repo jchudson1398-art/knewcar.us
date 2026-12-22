@@ -1,0 +1,236 @@
+Fuel economy lines added by configuration id (scripts/build-mpg-by-id.py). EPA file dated 2026-11-20.
+
+EPA   2026 acura-integra | A-Spec with Technology | 6-speed manual <- EPA 2026 Acura Integra A-Spec, Manual 6-spd (id 49307)
+EPA   2026 acura-integra | A-Spec with Technology | CVT <- EPA 2026 Acura Integra A-Spec, Automatic (AV-S7) (id 49306)
+EPA   2026 bmw-7-series | 750e xDrive Sedan | AWD <- app file, EPA row matched by id
+EPA   2026 bmw-x5 | X5 xDrive50e | AWD <- app file, EPA row matched by id
+EPA   2026 cadillac-ct5-v-series | V-SERIES BLACKWING | 6-speed manual <- EPA 2026 Cadillac CT5 V, Manual 6-spd (id 49283)
+EPA   2026 hyundai-elantra-n | N | automatic <- EPA 2026 Hyundai Elantra N, Automatic (AM-S8) (id 49818)
+EPA   2026 hyundai-elantra-n | N | manual <- EPA 2026 Hyundai Elantra N, Manual 6-spd (id 49819)
+EPA   2026 subaru-brz | Limited | 6-speed automatic <- EPA 2026 Subaru BRZ, Automatic (S6) (id 49788)
+EPA   2026 subaru-brz | Limited | 6-speed manual <- EPA 2026 Subaru BRZ, Manual 6-spd (id 49787)
+EPA   2026 subaru-wrx | Limited | 6-speed manual <- EPA 2026 Subaru WRX, Manual 6-spd (id 50066)
+EPA   2026 toyota-gr-corolla | GR Corolla Premium Plus | 6-speed manual <- EPA 2026 Toyota GR Corolla, Manual 6-spd (id 50047)
+EPA   2026 toyota-gr-corolla | GR Corolla Premium Plus | 8-speed automatic <- EPA 2026 Toyota GR Corolla, Automatic (S8) (id 50280)
+EPA   2026 toyota-gr-corolla | GR Corolla | 6-speed manual <- EPA 2026 Toyota GR Corolla, Manual 6-spd (id 50047)
+EPA   2026 toyota-gr-corolla | GR Corolla | 8-speed automatic <- EPA 2026 Toyota GR Corolla, Automatic (S8) (id 50280)
+EPA   2026 toyota-gr-supra | 3.0 Premium | 6-speed manual <- EPA 2026 Toyota GR Supra, Manual 6-spd (id 49179)
+EPA   2026 toyota-gr-supra | 3.0 | 6-speed manual <- EPA 2026 Toyota GR Supra, Manual 6-spd (id 49179)
+EPA   2026 toyota-gr-supra | MkV Final Edition | 6-speed manual <- EPA 2026 Toyota GR Supra, Manual 6-spd (id 49179)
+EPA   2026 toyota-mirai | Mirai | - <- EPA 2026 Toyota Mirai (id 50311)
+EPA   2027 bmw-5-series | 550e xDrive Sedan | - <- app file, EPA row matched by id
+EPA   2027 mercedes-benz-g-class-suv | G 580 Electric SUV | - <- EPA 2027 Mercedes-Benz G 580 with EQ Technology (id 50854)
+EPA   2027 subaru-brz | Limited | 6-speed automatic <- EPA 2027 Subaru BRZ, Automatic (S6) (id 50474)
+EPA   2027 subaru-brz | Limited | 6-speed manual <- EPA 2027 Subaru BRZ, Manual 6-spd (id 50473)
+EPA   2027 toyota-gr86 | GR86 Premium | 6-speed automatic <- EPA 2027 Toyota GR 86, Automatic (S6) (id 50714)
+EPA   2027 toyota-gr86 | GR86 Premium | 6-speed manual <- EPA 2027 Toyota GR 86, Manual 6-spd (id 50715)
+EPA   2027 toyota-gr86 | GR86 | 6-speed automatic <- EPA 2027 Toyota GR 86, Automatic (S6) (id 50714)
+EPA   2027 toyota-gr86 | GR86 | 6-speed manual <- EPA 2027 Toyota GR 86, Manual 6-spd (id 50715)
+Est.  2026 cadillac-ct5-v-series | V-SERIES BLACKWING | 10-speed automatic <- EPA 2026 Cadillac CT5 V, Automatic (S10) (id 49282); of 2 rows, the least efficient
+Est.  2026 cadillac-escalade-esv | 1SA | 4WD <- EPA 2026 Cadillac Escalade 4WD (id 49899); the EPA rates the Escalade and does not list the ESV separately
+Est.  2026 cadillac-escalade-esv | 1SA | RWD <- EPA 2026 Cadillac Escalade 2WD (id 50138); the EPA rates the Escalade and does not list the ESV separately
+Est.  2026 cadillac-escalade-esv | LUXURY | 4WD <- EPA 2026 Cadillac Escalade 4WD (id 49899); the EPA rates the Escalade and does not list the ESV separately
+Est.  2026 cadillac-escalade-esv | LUXURY | RWD <- EPA 2026 Cadillac Escalade 2WD (id 50138); the EPA rates the Escalade and does not list the ESV separately
+Est.  2026 cadillac-escalade-esv | PLATINUM LUXURY | 4WD <- EPA 2026 Cadillac Escalade 4WD (id 49899); the EPA rates the Escalade and does not list the ESV separately
+Est.  2026 cadillac-escalade-esv | PLATINUM LUXURY | RWD <- EPA 2026 Cadillac Escalade 2WD (id 50138); the EPA rates the Escalade and does not list the ESV separately
+Est.  2026 cadillac-escalade-esv | PLATINUM SPORT | 4WD <- EPA 2026 Cadillac Escalade 4WD (id 49899); the EPA rates the Escalade and does not list the ESV separately
+Est.  2026 cadillac-escalade-esv | PLATINUM SPORT | RWD <- EPA 2026 Cadillac Escalade 2WD (id 50138); the EPA rates the Escalade and does not list the ESV separately
+Est.  2026 cadillac-escalade-esv | SPORT | 4WD <- EPA 2026 Cadillac Escalade 4WD (id 49899); the EPA rates the Escalade and does not list the ESV separately
+Est.  2026 cadillac-escalade-esv | SPORT | RWD <- EPA 2026 Cadillac Escalade 2WD (id 50138); the EPA rates the Escalade and does not list the ESV separately
+Est.  2026 cadillac-escalade-esv | V-SERIES | AWD <- EPA 2026 Cadillac Escalade V AWD (id 49898); the EPA rates the Escalade and does not list the ESV separately
+Est.  2026 dodge-charger | Daytona Scat Pack Plus | AWD <- EPA 2026 Dodge Charger Daytona Scat Pack AWD 325/35ZR20 Rear (id 49649); of 3 rows, the least efficient; the EPA rates this version with several tire sizes
+Est.  2026 dodge-charger | Daytona Scat Pack Plus | AWD <- EPA 2026 Dodge Charger Daytona Scat Pack AWD 325/35ZR20 Rear (id 49649); of 3 rows, the least efficient; the EPA rates this version with several tire sizes
+Est.  2026 dodge-charger | Daytona Scat Pack | AWD <- EPA 2026 Dodge Charger Daytona Scat Pack AWD 325/35ZR20 Rear (id 49649); of 3 rows, the least efficient; the EPA rates this version with several tire sizes
+Est.  2026 dodge-charger | Daytona Scat Pack | AWD <- EPA 2026 Dodge Charger Daytona Scat Pack AWD 325/35ZR20 Rear (id 49649); of 3 rows, the least efficient; the EPA rates this version with several tire sizes
+Est.  2026 genesis-gv80-coupe | 3.5T AWD | AWD <- EPA 2026 Genesis GV80 AWD (id 49578); of 2 rows, the least efficient; the EPA rates the GV80 and does not list the Coupe separately
+Est.  2026 genesis-gv80-coupe | 3.5T E-SC AWD | AWD <- EPA 2026 Genesis GV80 MHEV (id 49579); the EPA rates the GV80 and does not list the Coupe separately
+Est.  2026 genesis-gv80-coupe | 3.5T E-SC PRESTIGE BLACK AWD | AWD <- EPA 2026 Genesis GV80 MHEV (id 49579); the EPA rates the GV80 and does not list the Coupe separately
+Est.  2026 gmc-hummer-ev-pickup | 2X | 4WD <- app file: least efficient EPA version: Hummer EV Pickup 3X AWD (2025)
+Est.  2026 gmc-hummer-ev-pickup | 3X | 4WD <- app file: least efficient EPA version: Hummer EV Pickup 3X AWD (2025)
+Est.  2026 gmc-hummer-ev-suv | 2X | 4WD <- app file: least efficient EPA version: Hummer EV SUV 3X AWD (2025)
+Est.  2026 gmc-hummer-ev-suv | 3X | 4WD <- app file: least efficient EPA version: Hummer EV SUV 3X AWD (2025)
+Est.  2026 gmc-savana-cargo | Work Van | - <- app file: owner-reported, unloaded
+Est.  2026 gmc-savana-passenger | LS | - <- app file: owner-reported, unloaded
+Est.  2026 gmc-savana-passenger | LT | - <- app file: owner-reported, unloaded
+Est.  2026 gmc-sierra-2500-hd | AT4 | - <- app file: owner-reported, unloaded
+Est.  2026 gmc-sierra-2500-hd | AT4X | - <- app file: owner-reported, unloaded
+Est.  2026 gmc-sierra-2500-hd | Denali Ultimate | - <- app file: owner-reported, unloaded
+Est.  2026 gmc-sierra-2500-hd | Denali | - <- app file: owner-reported, unloaded
+Est.  2026 gmc-sierra-2500-hd | Pro | - <- app file: owner-reported, unloaded
+Est.  2026 gmc-sierra-2500-hd | SLE | - <- app file: owner-reported, unloaded
+Est.  2026 gmc-sierra-2500-hd | SLT | - <- app file: owner-reported, unloaded
+Est.  2026 gmc-sierra-3500-hd | AT4 | - <- app file: owner-reported, unloaded
+Est.  2026 gmc-sierra-3500-hd | Denali Ultimate | - <- app file: owner-reported, unloaded
+Est.  2026 gmc-sierra-3500-hd | Denali | - <- app file: owner-reported, unloaded
+Est.  2026 gmc-sierra-3500-hd | Pro | - <- app file: owner-reported, unloaded
+Est.  2026 gmc-sierra-3500-hd | SLE | - <- app file: owner-reported, unloaded
+Est.  2026 gmc-sierra-3500-hd | SLT | - <- app file: owner-reported, unloaded
+Est.  2026 lexus-es | ES 350e LUXURY | FWD <- EPA 2026 Lexus ES 350e (21 inch Wheels) (id 50451); of 2 rows, the least efficient; the EPA rates this version with two wheel sizes
+Est.  2026 lexus-es | ES 350e PREMIUM | FWD <- EPA 2026 Lexus ES 350e (21 inch Wheels) (id 50451); of 2 rows, the least efficient; the EPA rates this version with two wheel sizes
+Est.  2026 lexus-es | ES 500e LUXURY AWD | AWD <- EPA 2026 Lexus ES 500e AWD (21 inch Wheels) (id 50453); of 2 rows, the least efficient; the EPA rates this version with two wheel sizes
+Est.  2026 lexus-es | ES 500e PREMIUM AWD | AWD <- EPA 2026 Lexus ES 500e AWD (21 inch Wheels) (id 50453); of 2 rows, the least efficient; the EPA rates this version with two wheel sizes
+Est.  2026 mercedes-benz-cla-coupe | AMG CLA 35 Coupe | - <- EPA 2026 Mercedes-Benz AMG CLA35 4matic (id 49802); the EPA lists the CLA by version name, not by body
+Est.  2026 mercedes-benz-cla-coupe | CLA 250 4MATIC Coupe | - <- EPA 2026 Mercedes-Benz CLA250 4matic (id 49262); the EPA lists the CLA by version name, not by body
+Est.  2026 mercedes-benz-cla-coupe | CLA 250 Coupe | - <- EPA 2026 Mercedes-Benz CLA250 (id 49263); the EPA lists the CLA by version name, not by body
+Est.  2026 mercedes-benz-cla-sedan | CLA 250+ with EQ Technology | - <- EPA 2026 Mercedes-Benz CLA250 Plus with EQ Tech (id 50030); of 2 rows, the least efficient; the EPA lists the CLA by version name, not by body
+Est.  2026 mercedes-benz-cla-sedan | CLA 350 4MATIC with EQ Technology | - <- EPA 2026 Mercedes-Benz CLA350 4matic with EQ Tech (id 50032); the EPA lists the CLA by version name, not by body
+Est.  2026 mercedes-benz-mercedes-amg-gt-4-door-coupe | AMG GT 43 4-door Coupe | - <- EPA 2026 Mercedes-Benz AMG GT 43 4matic Plus (id 49345); the EPA's AMG GT row that is not marked (coupe)
+Est.  2026 mercedes-benz-mercedes-amg-gt-4-door-coupe | AMG GT 53 4-door Coupe | - <- EPA 2026 Mercedes-Benz AMG GT 53 4matic Plus (id 49347); the EPA's AMG GT row that is not marked (coupe)
+Est.  2026 mercedes-benz-mercedes-amg-gt-4-door-coupe | AMG GT 63 4-door Coupe | - <- EPA 2026 Mercedes-Benz AMG GT 63 4matic Plus (id 49346); the EPA's AMG GT row that is not marked (coupe)
+Est.  2026 ram-ram-2500 | Big Horn | - <- app file: owner-reported, unloaded
+Est.  2026 ram-ram-2500 | Black Express | - <- app file: owner-reported, unloaded
+Est.  2026 ram-ram-2500 | Laramie | - <- app file: owner-reported, unloaded
+Est.  2026 ram-ram-2500 | Limited | - <- app file: owner-reported, unloaded
+Est.  2026 ram-ram-2500 | Lone Star | - <- app file: owner-reported, unloaded
+Est.  2026 ram-ram-2500 | Longhorn | - <- app file: owner-reported, unloaded
+Est.  2026 ram-ram-2500 | Power Wagon | - <- app file: owner-reported, unloaded
+Est.  2026 ram-ram-2500 | Rebel | - <- app file: owner-reported, unloaded
+Est.  2026 ram-ram-2500 | Tradesman | - <- app file: owner-reported, unloaded
+Est.  2026 ram-ram-2500 | Warlock | - <- app file: owner-reported, unloaded
+Est.  2026 ram-ram-3500 | Big Horn | - <- app file: owner-reported, unloaded
+Est.  2026 ram-ram-3500 | Laramie | - <- app file: owner-reported, unloaded
+Est.  2026 ram-ram-3500 | Limited | - <- app file: owner-reported, unloaded
+Est.  2026 ram-ram-3500 | Lone Star | - <- app file: owner-reported, unloaded
+Est.  2026 ram-ram-3500 | Longhorn | - <- app file: owner-reported, unloaded
+Est.  2026 ram-ram-3500 | Tradesman | - <- app file: owner-reported, unloaded
+Est.  2026 toyota-gr-supra | 3.0 Premium | 8-speed automatic <- EPA 2026 Toyota GR Supra, Automatic (S8) (id 49178); of 2 rows, the least efficient
+Est.  2026 toyota-gr-supra | 3.0 | 8-speed automatic <- EPA 2026 Toyota GR Supra, Automatic (S8) (id 49178); of 2 rows, the least efficient
+Est.  2026 toyota-gr-supra | MkV Final Edition | 8-speed automatic <- EPA 2026 Toyota GR Supra, Automatic (S8) (id 49178); of 2 rows, the least efficient
+Est.  2026 toyota-gr86 | GR86 Premium | 6-speed automatic <- EPA 2027 Toyota GR 86, Automatic (S6) (id 50714); the EPA has no row for this model year yet
+Est.  2026 toyota-gr86 | GR86 Premium | 6-speed manual <- EPA 2027 Toyota GR 86, Manual 6-spd (id 50715); the EPA has no row for this model year yet
+Est.  2026 toyota-gr86 | GR86 Yuzu Edition | 6-speed automatic <- EPA 2027 Toyota GR 86, Automatic (S6) (id 50714); the EPA has no row for this model year yet
+Est.  2026 toyota-gr86 | GR86 Yuzu Edition | 6-speed manual <- EPA 2027 Toyota GR 86, Manual 6-spd (id 50715); the EPA has no row for this model year yet
+Est.  2026 toyota-gr86 | GR86 | 6-speed automatic <- EPA 2027 Toyota GR 86, Automatic (S6) (id 50714); the EPA has no row for this model year yet
+Est.  2026 toyota-gr86 | GR86 | 6-speed manual <- EPA 2027 Toyota GR 86, Manual 6-spd (id 50715); the EPA has no row for this model year yet
+Est.  2027 buick-encore-gx-limited | Avenir | AWD <- EPA 2027 Buick Encore GX AWD (id 50963); the EPA's Encore GX row for this drivetrain
+Est.  2027 buick-encore-gx-limited | Avenir | FWD <- EPA 2027 Buick Encore GX FWD (id 50956); the EPA's Encore GX row for this drivetrain
+Est.  2027 buick-encore-gx-limited | Preferred | AWD <- EPA 2027 Buick Encore GX AWD (id 50963); the EPA's Encore GX row for this drivetrain
+Est.  2027 buick-encore-gx-limited | Preferred | FWD <- EPA 2027 Buick Encore GX FWD (id 50956); the EPA's Encore GX row for this drivetrain
+Est.  2027 buick-encore-gx-limited | Sport Touring | AWD <- EPA 2027 Buick Encore GX AWD (id 50963); the EPA's Encore GX row for this drivetrain
+Est.  2027 buick-encore-gx-limited | Sport Touring | FWD <- EPA 2027 Buick Encore GX FWD (id 50956); the EPA's Encore GX row for this drivetrain
+Est.  2027 cadillac-escalade-esv | LUXURY | - <- EPA 2027 Cadillac Escalade 4WD (id 50809); of 2 rows, the least efficient; the EPA rates the Escalade and does not list the ESV separately
+Est.  2027 cadillac-escalade-esv | LUXURY | 4WD <- EPA 2027 Cadillac Escalade 4WD (id 50809); the EPA rates the Escalade and does not list the ESV separately
+Est.  2027 cadillac-escalade-esv | PLATINUM LUXURY | 4WD <- EPA 2027 Cadillac Escalade 4WD (id 50809); the EPA rates the Escalade and does not list the ESV separately
+Est.  2027 cadillac-escalade-esv | PLATINUM SPORT | 4WD <- EPA 2027 Cadillac Escalade 4WD (id 50809); the EPA rates the Escalade and does not list the ESV separately
+Est.  2027 cadillac-escalade-esv | SPORT | - <- EPA 2027 Cadillac Escalade 4WD (id 50809); of 2 rows, the least efficient; the EPA rates the Escalade and does not list the ESV separately
+Est.  2027 cadillac-escalade-esv | SPORT | 4WD <- EPA 2027 Cadillac Escalade 4WD (id 50809); the EPA rates the Escalade and does not list the ESV separately
+Est.  2027 cadillac-escalade-esv | V-SERIES | AWD <- EPA 2027 Cadillac Escalade V AWD (id 50810); the EPA rates the Escalade and does not list the ESV separately
+Est.  2027 dodge-charger | Daytona Scat Pack Plus | AWD <- EPA 2027 Dodge Charger Daytona Scat Pack AWD 325/35ZR20 Rear (id 50632); of 3 rows, the least efficient; the EPA rates this version with several tire sizes
+Est.  2027 dodge-charger | Daytona Scat Pack Plus | AWD <- EPA 2027 Dodge Charger Daytona Scat Pack AWD 325/35ZR20 Rear (id 50632); of 3 rows, the least efficient; the EPA rates this version with several tire sizes
+Est.  2027 genesis-gv80-coupe | 3.5T ADVANCED AWD | AWD <- EPA 2027 Genesis GV80 AWD (id 50431); of 2 rows, the least efficient; the EPA rates the GV80 and does not list the Coupe separately
+Est.  2027 genesis-gv80-coupe | 3.5T E-SC PRESTIGE AWD | AWD <- EPA 2027 Genesis GV80 MHEV (id 50432); the EPA rates the GV80 and does not list the Coupe separately
+Est.  2027 genesis-gv80-coupe | 3.5T E-SC PRESTIGE BLACK AWD | AWD <- EPA 2027 Genesis GV80 MHEV (id 50432); the EPA rates the GV80 and does not list the Coupe separately
+Est.  2027 gmc-savana-cargo | Work Van | - <- app file: owner-reported, unloaded
+Est.  2027 gmc-savana-passenger | LS | - <- app file: owner-reported, unloaded
+Est.  2027 gmc-savana-passenger | LT | - <- app file: owner-reported, unloaded
+Est.  2027 lexus-es | ES 350e LUXURY | FWD <- EPA 2027 Lexus ES 350e (21 inch Wheels) (id 51038); of 2 rows, the least efficient; the EPA rates this version with two wheel sizes
+Est.  2027 lexus-es | ES 350e PREMIUM | FWD <- EPA 2027 Lexus ES 350e (21 inch Wheels) (id 51038); of 2 rows, the least efficient; the EPA rates this version with two wheel sizes
+Est.  2027 lexus-es | ES 500e LUXURY AWD | AWD <- EPA 2027 Lexus ES 500e AWD (21 inch Wheels) (id 51040); of 2 rows, the least efficient; the EPA rates this version with two wheel sizes
+Est.  2027 lexus-es | ES 500e PREMIUM AWD | AWD <- EPA 2027 Lexus ES 500e AWD (21 inch Wheels) (id 51040); of 2 rows, the least efficient; the EPA rates this version with two wheel sizes
+Est.  2027 mercedes-benz-cla-sedan | CLA 220 Hybrid Sedan | - <- EPA 2027 Mercedes-Benz CLA 220 (id 50490); the EPA lists the CLA by version name, not by body
+Est.  2027 mercedes-benz-cla-sedan | CLA 250+ ELECTRIC Sedan | - <- EPA 2027 Mercedes-Benz CLA250 Plus with EQ Tech (id 50659); of 2 rows, the least efficient; the EPA lists the CLA by version name, not by body
+Est.  2027 mercedes-benz-cla-sedan | CLA 350 4MATIC ELECTRIC Sedan | - <- EPA 2027 Mercedes-Benz CLA350 4matic with EQ Tech (id 50660); the EPA lists the CLA by version name, not by body
+Est.  2027 ram-ram-2500 | Big Horn | - <- app file: owner-reported, unloaded
+Est.  2027 ram-ram-2500 | Black Express | - <- app file: owner-reported, unloaded
+Est.  2027 ram-ram-2500 | Laramie | - <- app file: owner-reported, unloaded
+Est.  2027 ram-ram-2500 | Limited | - <- app file: owner-reported, unloaded
+Est.  2027 ram-ram-2500 | Lone Star | - <- app file: owner-reported, unloaded
+Est.  2027 ram-ram-2500 | Longhorn | - <- app file: owner-reported, unloaded
+Est.  2027 ram-ram-2500 | Power Wagon | - <- app file: owner-reported, unloaded
+Est.  2027 ram-ram-2500 | Rebel | - <- app file: owner-reported, unloaded
+Est.  2027 ram-ram-2500 | Tradesman | - <- app file: owner-reported, unloaded
+Est.  2027 ram-ram-2500 | Warlock | - <- app file: owner-reported, unloaded
+Est.  2027 ram-ram-3500 | Big Horn | - <- app file: owner-reported, unloaded
+Est.  2027 ram-ram-3500 | Laramie | - <- app file: owner-reported, unloaded
+Est.  2027 ram-ram-3500 | Limited | - <- app file: owner-reported, unloaded
+Est.  2027 ram-ram-3500 | Lone Star | - <- app file: owner-reported, unloaded
+Est.  2027 ram-ram-3500 | Longhorn | - <- app file: owner-reported, unloaded
+Est.  2027 ram-ram-3500 | Tradesman | - <- app file: owner-reported, unloaded
+land-rover-range-rover 2026 Autobiography (3.0L 6-cylinder plug-in hybrid, 542 hp): no figure, its note says it is not the gas version
+land-rover-range-rover 2026 SE (3.0L 6-cylinder plug-in hybrid, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2026 SE (P460e gas plug-in hybrid, 454 hp): no figure, its note says it is not the gas version
+land-rover-range-rover 2026 SE LWB (P460e gas plug-in hybrid, 454 hp): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 Autobiography (3.0L 6-cylinder plug-in hybrid, 550 hp): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 Autobiography (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 Autobiography LWB (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SE (3.0L 6-cylinder plug-in hybrid, 550 hp): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SE (EV450 118.5kWh electric, 450 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SE (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SE (P460e gas plug-in hybrid, 460 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SV (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SV Black (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SV Black LWB (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SV LWB (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SV Ultra (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 SV Ultra LWB (EV550 118.5kWh electric, 550 PS): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 Westminster Edition (3.0L 6-cylinder plug-in hybrid, 550 hp): no figure, its note says it is not the gas version
+land-rover-range-rover 2027 Westminster Edition (P460e gas plug-in hybrid, 460 PS): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2026 Autobiography (3.0L 6-cylinder plug-in hybrid, 454 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2026 Autobiography (3.0L 6-cylinder plug-in hybrid, 544 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2026 Dynamic SE (3.0L 6-cylinder plug-in hybrid, 454 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2026 Dynamic SE (3.0L 6-cylinder plug-in hybrid, 544 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2027 Autobiography (3.0L 6-cylinder plug-in hybrid, 454 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2027 Autobiography (3.0L 6-cylinder plug-in hybrid, 543 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2027 Battersea Edition (3.0L 6-cylinder plug-in hybrid, 454 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2027 Battersea Edition (3.0L 6-cylinder plug-in hybrid, 544 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2027 Dynamic SE (3.0L 6-cylinder plug-in hybrid, 454 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2027 Dynamic SE (3.0L 6-cylinder plug-in hybrid, 543 hp): no figure, its note says it is not the gas version
+land-rover-range-rover-sport 2027 Twenty Edition (3.0L 6-cylinder plug-in hybrid, 544 hp): no figure, its note says it is not the gas version
+
+No line: 56 configurations. Each shows "No EPA rating yet".
+2026 cadillac-escalade-iq | LUXURY | AWD
+2026 cadillac-escalade-iq | PREMIUM LUXURY | AWD
+2026 cadillac-escalade-iq | PREMIUM SPORT | AWD
+2026 cadillac-escalade-iq | SPORT | AWD
+2026 cadillac-escalade-iql | LUXURY | AWD
+2026 cadillac-escalade-iql | PREMIUM LUXURY | AWD
+2026 cadillac-escalade-iql | PREMIUM SPORT | AWD
+2026 cadillac-escalade-iql | SPORT | AWD
+2026 land-rover-defender-octa | OCTA Black | AWD
+2026 land-rover-defender-octa | OCTA | AWD
+2026 mercedes-benz-glc-suv | GLC 350e 4MATIC SUV | -
+2026 mercedes-benz-mercedes-amg-gt-4-door-coupe | AMG GT 63 S E PERFORMANCE 4-door Coupe | -
+2026 mercedes-benz-s-class-sedan | S 580e 4MATIC Sedan | -
+2026 toyota-prius-plug-in-hybrid | Nightshade Edition | FWD
+2026 volvo-v60-cross-country | B5 AWD Plus | AWD
+2026 volvo-v60-cross-country | B5 AWD Ultra | AWD
+2026 volvo-xc60 | T8 AWD Core | AWD
+2026 volvo-xc60 | T8 AWD Plus | AWD
+2026 volvo-xc60 | T8 AWD Polestar Engineered | AWD
+2026 volvo-xc60 | T8 AWD Ultra Black Edition | AWD
+2026 volvo-xc60 | T8 AWD Ultra | AWD
+2026 volvo-xc90 | T8 AWD Core | AWD
+2026 volvo-xc90 | T8 AWD Plus | AWD
+2026 volvo-xc90 | T8 AWD Plus | AWD
+2026 volvo-xc90 | T8 AWD Ultra | AWD
+2026 volvo-xc90 | T8 AWD Ultra | AWD
+2026 volvo-xc90 | T8 AWD Ultra | AWD
+2026 volvo-xc90 | T8 AWD Ultra | AWD
+2027 land-rover-defender-octa | OCTA Black | AWD
+2027 land-rover-defender-octa | OCTA | AWD
+2027 mercedes-benz-glc-suv | GLC 350e 4MATIC SUV | -
+2027 mercedes-benz-gle-suv | GLE 500e 4MATIC SUV | -
+2027 mercedes-benz-mercedes-maybach-gls-suv | Mercedes-Maybach GLS 680 SUV | -
+2027 mercedes-benz-s-class-sedan | S 580e 4MATIC Sedan | -
+2027 nissan-rogue-hybrid | Platinum Dual Motor AWD | AWD
+2027 nissan-rogue-hybrid | SR Dual Motor AWD | AWD
+2027 nissan-rogue-hybrid | SV Dual Motor AWD | AWD
+2027 porsche-cayenne | Cayenne E-Hybrid Coupe | AWD
+2027 porsche-cayenne | Cayenne E-Hybrid | AWD
+2027 porsche-cayenne | Cayenne S E-Hybrid Coupe | AWD
+2027 porsche-cayenne | Cayenne S E-Hybrid | AWD
+2027 porsche-cayenne | Cayenne Turbo E-Hybrid Coupe | AWD
+2027 porsche-cayenne | Cayenne Turbo E-Hybrid | AWD
+2027 porsche-cayenne-electric | Cayenne Coupe Electric | AWD
+2027 porsche-cayenne-electric | Cayenne Electric | AWD
+2027 porsche-cayenne-electric | Cayenne S Coupe Electric | AWD
+2027 porsche-cayenne-electric | Cayenne S Electric | AWD
+2027 porsche-cayenne-electric | Cayenne Turbo Coupe Electric | AWD
+2027 porsche-cayenne-electric | Cayenne Turbo Electric | AWD
+2027 porsche-panamera | Panamera 4 E-Hybrid | AWD
+2027 porsche-panamera | Panamera 4S E-Hybrid | AWD
+2027 porsche-panamera | Panamera Turbo E-Hybrid | AWD
+2027 porsche-panamera | Panamera Turbo S E-Hybrid | AWD
+2027 volvo-xc60 | T8 AWD Plus | AWD
+2027 volvo-xc60 | T8 AWD Ultra Black Edition | AWD
+2027 volvo-xc60 | T8 AWD Ultra | AWD

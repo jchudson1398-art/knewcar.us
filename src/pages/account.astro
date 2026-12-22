@@ -1,0 +1,77 @@
+---
+// The signed-in person's account: who they are, whether they have Premium and until when, a way to manage or cancel
+// the plan, and sign out (Jacob, 2026-12-19). The plan comes from RevenueCat (src/lib/member.ts).
+import Base from "../layouts/Base.astro";
+import { WEB_PLAN } from "../site";
+---
+
+<Base title="Your account" description="Your KnewCar account and Premium plan.">
+  <section class="page-head"><div class="wrap"><p class="eyebrow">Account</p><h1>Your <span class="mint">account</span></h1><p class="lead" data-email></p></div></section>
+  <section class="wrap box">
+    <div class="card">
+      <h2>Premium</h2>
+      <p class="state" data-state>Checking…</p>
+      <p class="sub" data-detail hidden></p>
+      <div class="acts">
+        <a class="btn btn-primary" href="/upgrade" data-get hidden>Get Premium · {WEB_PLAN.monthly}/mo or {WEB_PLAN.yearly}/yr</a>
+        <a class="btn btn-ghost" data-manage target="_blank" rel="noopener" hidden>Manage or cancel my plan</a>
+      </div>
+      <p class="fine" data-sandbox hidden>Test purchase: this plan was bought with a test card on a preview. No money was charged.</p>
+    </div>
+    <div class="card">
+      <h2>Sign-in</h2>
+      <p class="sub">The same email and password work in the KnewCar app.</p>
+      <div class="acts"><button type="button" class="btn btn-ghost" data-out>Sign out</button></div>
+      <p class="fine">To delete your account, use Profile, then Delete account in the app, or email us from this address.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .box { display: grid; gap: var(--sp-24); max-width: 620px; }
+  .card { display: grid; gap: var(--sp-12); }
+  .card h2 { margin: 0; font-size: var(--fs-24); }
+  .state { margin: 0 !important; font-size: var(--fs-18); font-weight: var(--fw-label); color: var(--text) !important; }
+  .state.on { color: var(--mint) !important; }
+  .sub { margin: 0 !important; color: var(--sub); }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-12); }
+  [hidden] { display: none !important; }
+  .fine { margin: 0 !important; }
+</style>
+
+<script>
+  import { signOut, who } from "../lib/account";
+  import { checkoutReady, refresh } from "../lib/member";
+  import { isPlus } from "../lib/plus";
+  const me = who();
+  if (!me) location.replace("/sign-in?back=/account");
+  else {
+    const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+    $("[data-email]").textContent = `Signed in as ${me.email}`;
+    const day = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    const paint = async () => {
+      const m = await refresh(true);
+      const state = $("[data-state]"), detail = $("[data-detail]");
+      const on = !!m?.active;
+      state.classList.toggle("on", on || isPlus());
+      if (on && m) {
+        state.textContent = "Premium is on.";
+        const app = ["app_store", "mac_app_store", "play_store"].includes(m.store);
+        detail.textContent = app ? "Included with your KnewCar app plan." + (m.until ? ` Renews or ends on ${day(m.until)}.` : "")
+          : m.until ? (m.renews ? `Renews on ${day(m.until)}.` : `Cancelled. Premium stays on until ${day(m.until)}.`) : "";
+        detail.hidden = !detail.textContent;
+        const manage = $<HTMLAnchorElement>("[data-manage]");
+        manage.hidden = !m.manage; if (m.manage) manage.href = m.manage;
+        if (app) manage.textContent = "Manage my app plan";
+        $("[data-sandbox]").hidden = !m.sandbox;
+      } else if (isPlus()) {
+        state.textContent = "Premium is on in this browser for testing.";
+      } else {
+        state.textContent = checkoutReady() ? "You don't have Premium yet." : "You don't have Premium. Checkout isn't connected yet.";
+        $("[data-get]").hidden = !checkoutReady();
+      }
+    };
+    paint();
+    $("[data-out]").addEventListener("click", async () => { await signOut(); location.href = "/"; });
+  }
+</script>

@@ -55,20 +55,19 @@ const { id = "waitlist-form", compact = false } = Astro.props;
 </script>
 
 <style>
-  .waitlist { width: 100%; max-width: 620px; }
-  .fields { display: flex; gap: 10px; padding: 8px; border-radius: 18px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--edge); }
+  .waitlist { width: 100%; max-width: var(--w-text); }
+  .fields { display: flex; gap: var(--sp-8); padding: var(--sp-8); border-radius: var(--r-18); background: var(--card); }
   input {
-    flex: 1; min-width: 0; height: 54px; border-radius: 12px; border: 0; padding: 0 18px;
-    background: #fff; color: #0b1a14; font: 500 17px var(--font);
+    flex: 1; min-width: 0; height: 48px; border-radius: var(--r-12); border: 1px solid var(--line); padding: 0 var(--sp-16);
+    background: var(--ground-2); color: var(--text); font: var(--fw-body) var(--fs-16) var(--font);
   }
   input.zip { flex: 0 0 150px; }
-  input::placeholder { color: #7d8a85; }
-  .msg { min-height: 1.4em; margin: 10px 4px 0; font-size: 15px; font-weight: 600; }
-  .msg.good { color: var(--mint); }
-  .msg.bad { color: #ffb4a8; }
-  .fine { margin: 2px 4px 0; color: var(--faint); font-size: 13px; }
+  input::placeholder { color: var(--faint); }
+  .msg { min-height: 1.4em; margin: var(--sp-8) var(--sp-4) 0; font-size: var(--fs-14); font-weight: var(--fw-label); }
+  .msg.good { color: var(--text); }
+  .msg.bad { color: var(--bad); }
+  .fine { margin: var(--sp-4) var(--sp-4) 0; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   @media (max-width: 640px) {
     .fields { flex-wrap: wrap; }
     input { flex: 1 1 100%; }

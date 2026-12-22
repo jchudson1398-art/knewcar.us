@@ -2,24 +2,30 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import PlusScript from "../components/PlusScript.astro";
+import MyNumbers from "../components/MyNumbers.astro";
+import PremiumNudge from "../components/PremiumNudge.astro";
+import AccountScript from "../components/AccountScript.astro";
+import { CHECKOUT_KEY, PAYMENTS_LIVE, PREVIEW_BUILD, SHOW_ACCOUNTS } from "../site";
 
 interface Props {
   title: string;
   description: string;
 }
 const { title, description } = Astro.props;
-const fullTitle = title === "KnewCar" ? "KnewCar — Your payment-first new car shopping tool" : `${title} · KnewCar`;
+const fullTitle = title === "KnewCar" ? "KnewCar: your payment-first new car shopping tool" : `${title} · KnewCar`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-preview={PREVIEW_BUILD ? "1" : undefined} data-rc={CHECKOUT_KEY || undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {PREVIEW_BUILD && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="theme-color" content="#04140f" />
     <meta property="og:type" content="website" />
@@ -30,7 +36,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
   </head>
   <body>
     <Header />
@@ -38,5 +44,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
+    <PlusScript />
+    <MyNumbers />
+    {(PAYMENTS_LIVE || PREVIEW_BUILD) && <PremiumNudge />}
+    {SHOW_ACCOUNTS && <AccountScript />}
   </body>
 </html>

@@ -1,19 +1,19 @@
 ---
 import Base from "../layouts/Base.astro";
 import { CONTACT_EMAIL } from "../site";
-const updated = "October 16, 2026";
+const updated = "December 22, 2026";
 ---
 
 <Base title="Privacy Policy" description="What KnewCar collects, why, and the choices you have.">
   <section class="page-head">
     <div class="wrap">
       <p class="eyebrow">Legal</p>
-      <h1>Privacy Policy</h1>
+      <h1>Privacy <span class="mint">Policy</span></h1>
       <p class="lead">Last updated {updated}</p>
     </div>
   </section>
 
-  <section class="section tight">
+  <section class="section">
     <div class="wrap prose">
       <p>
         KnewCar ("KnewCar", "we", "us") helps people understand new-car manufacturer programs and estimated payments
@@ -24,9 +24,9 @@ const updated = "October 16, 2026";
       <h2>The short version</h2>
       <ul>
         <li>We collect what we need to show you cars and payment estimates that fit your budget.</li>
-        <li>We don't run a credit check. Your estimated credit score is saved only on your phone. It is sent to our pricing service only to calculate your estimates, and is never stored or logged there.</li>
+        <li>We don't run a credit check. In the app, your estimated credit score is saved only on your phone; on the website you choose a credit range, not a score. It is sent to our pricing service only to calculate your estimates, and is never stored or logged there.</li>
         <li>We don't sell your personal information or share it with dealers or lenders without your permission.</li>
-        <li>You can delete your account and saved data at any time in the app.</li>
+        <li>You can delete your account and saved data at any time, in the app or by emailing us.</li>
       </ul>
 
       <h2>Information we collect</h2>
@@ -36,7 +36,9 @@ const updated = "October 16, 2026";
         <li><strong>Shopping preferences:</strong> payment range, down payment, trade-in details and any amount still owed, finance or lease preference, yearly mileage, and ZIP code.</li>
         <li><strong>Saved vehicles:</strong> cars you save and the payment setup shown when you saved them, including whether a pre-approval rate or military status was used.</li>
         <li><strong>Military status:</strong> only if you tell us you are or were in the military, so we can show military offers.</li>
-        <li><strong>Purchases:</strong> which KnewCar plan you have and when it started or ends. Payment itself is handled by Apple; we never see your card details.</li>
+        <li><strong>Website numbers ("My Numbers"):</strong> on the website a Premium member can enter their state, how they plan to pay (cash, finance or lease), trade-in value and amount owed, monthly payment goal, down payment, credit range, loan or lease length, miles driven a year and, optionally, a fuel price. These are stored only in your browser on your device and are not sent to us.</li>
+        <li><strong>Saved and compared cars on the website:</strong> also stored only in your browser on your device, not sent to us.</li>
+        <li><strong>Purchases:</strong> which KnewCar plan you have and when it started or ends. App purchases are handled by Apple. Website purchases are handled by Stripe. We never see your full card details.</li>
         <li><strong>Free-preview time:</strong> how much of the free preview your account has used, so the preview works across your devices.</li>
         <li><strong>Waitlist sign-ups:</strong> your email address and, if you choose, your ZIP code.</li>
         <li><strong>Messages:</strong> anything you send when you contact us.</li>
@@ -51,6 +53,11 @@ const updated = "October 16, 2026";
         Like most online services, our servers receive basic technical information when the app or website connects to
         them, such as IP address, device and browser type, and request logs. We use this to run, secure, and fix the
         service.
+      </p>
+      <p>
+        The website stores a small amount of information in your browser so it works: whether you are signed in, your My
+        Numbers answers, your saved and compared cars, a promotional code if you arrived with one, and a few display
+        choices. We do not use advertising cookies or analytics scripts, and we do not sell data to advertisers.
       </p>
 
       <h2>How we use information</h2>
@@ -67,7 +74,8 @@ const updated = "October 16, 2026";
       <ul>
         <li><strong>Supabase</strong> (hosting, database, and sign-in).</li>
         <li><strong>Expo</strong> (delivering app updates).</li>
-        <li><strong>Apple</strong> (App Store purchases and payment) and <strong>RevenueCat</strong> (keeping track of which plan your account has; it receives your KnewCar account ID and your purchase history, not your card details).</li>
+        <li><strong>Apple</strong> (App Store purchases), <strong>Stripe</strong> (card payments for website purchases; it receives your email address, payment details and the plan you bought) and <strong>RevenueCat</strong> (keeping track of which plan your account has; it receives your KnewCar account ID, your email address for website purchases, and your purchase history, not your card details).</li>
+        <li><strong>Vercel</strong> (hosting the website; it receives the technical information any website host receives, such as IP address and browser type).</li>
         <li>Email delivery services, for account and waitlist emails.</li>
       </ul>
       <p>
@@ -83,8 +91,9 @@ const updated = "October 16, 2026";
       <h2>Your choices</h2>
       <ul>
         <li><strong>Update your preferences</strong> at any time in the app.</li>
-        <li><strong>Delete your account</strong> in the app at any time (Profile, then Delete account). This permanently removes your account, preferences, saved vehicles, and free-preview record.</li>
-        <li><strong>Withdraw your consent</strong> at any time by deleting your account or emailing us. Deleting the app alone doesn't delete your account. Canceling a subscription is done in your Apple ID settings, not by deleting your account.</li>
+        <li><strong>Delete your account</strong> in the app at any time (Profile, then Delete account), or by emailing us from the address on the account. This permanently removes your account, preferences, saved vehicles, and free-preview record.</li>
+        <li><strong>Withdraw your consent</strong> at any time by deleting your account or emailing us. Deleting the app alone doesn't delete your account. Cancelling a plan bought in the app is done in your Apple ID settings. Cancelling Premium bought on the website is done from your account on the website or by emailing us. Deleting your account does not by itself cancel a plan.</li>
+        <li><strong>Clear website data</strong> kept in your browser by clearing your browser's site data for knewcar.us.</li>
         <li><strong>Unsubscribe</strong> from waitlist and product emails using the link in any email.</li>
         <li><strong>Ask us</strong> to access, correct, or delete your information by emailing <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Depending on where you live, you may have additional rights under state privacy laws.</li>
       </ul>
@@ -93,7 +102,7 @@ const updated = "October 16, 2026";
       <p>
         We keep your information while your account is active and delete it when you delete your account, except where
         we need to keep limited records for legal, security, or accounting reasons. Purchase records are also kept by
-        Apple and RevenueCat under their own policies; email us if you want RevenueCat's copy deleted too. We use industry-standard safeguards,
+        Apple, Stripe and RevenueCat under their own policies; email us if you want RevenueCat's copy deleted too. We use industry-standard safeguards,
         including encryption in transit and access controls, but no system is perfectly secure.
       </p>
 

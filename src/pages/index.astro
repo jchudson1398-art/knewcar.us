@@ -1,317 +1,471 @@
 ---
 import Base from "../layouts/Base.astro";
-import Phone from "../components/Phone.astro";
-import Icon from "../components/Icon.astro";
-import { APP_STORE_URL, BRANDS, PRICES } from "../site";
+import CarTile from "../components/CarTile.astro";
+import SearchBar from "../components/SearchBar.astro";
+import { CATALOG, CONFIGS, brandUrl } from "../lib/catalog";
+import { APP_STORE_URL, WEB_PLAN } from "../site";
+import CollectionCard from "../components/CollectionCard.astro";
+import { FEATURED, COLLECTIONS } from "../lib/collections";
+
+// The home grid shows every configuration by default: five rows, with "Show more" for five more rows at a time.
+// A toggle switches it to one card per model. The order is reshuffled in the browser on every visit.
+const SHOW = 20;
+const rank = (k: string) => [...k].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 9973, 7);
+const mixed = [...CATALOG].sort((a, b) => rank(a.key) - rank(b.key));
+const configPool = [...CONFIGS].sort((a, b) => rank(a.config.img + a.config.year) - rank(b.config.img + b.config.year)).slice(0, 96);
+const modelPool = mixed.slice(0, 72);
+const makes = [...new Set(CATALOG.map((c) => c.make))].sort();
+// Hero slides: one large photo each, with the message over it.
+// The first slide is a short video of a car, a truck and an SUV pulling in (Jacob's clip, 2026-11-27). The headline
+// is part of the picture: "Looking for a new" and the words CAR? TRUCK? SUV? building into one line on the back wall
+// as each one pulls in, and "All your
+// options. One easy place." on the floor in front. The same words are in the page as a hidden heading for screen
+// readers and search engines.
+// A slide with `clip` is a short video with its headline drawn into the picture (a wide file and a phone file in
+// public/video); `alt` describes its last frame. The other slides are a photo with the headline beside it.
+const slides = [
+  { clip: "intro", alt: "A sedan, a pickup truck and an SUV parked side by side under the words: Looking for a new car? truck? SUV? All your options. One easy place.", img: "rav4", car: "2026 Toyota RAV4 Limited", h: ["All your new car options,", "One easy place."], lead: `${CONFIGS.length.toLocaleString("en-US")} configurations from ${new Set(CATALOG.map((c) => c.make)).size} brands. Free to browse.`, cta: "Explore your options", href: "/explore" },
+  { clip: "trims", alt: "A Jeep Wrangler on a display stage under the words Every model, every trim, changing through four trims with each one's MSRP. Real MSRP.", img: "telluride", car: "2027 Kia Telluride SX Prestige", h: ["Every model, every trim.", "Real MSRP."], lead: "Every trim of every model, with its manufacturer price.", cta: "Search by price", href: "/explore?sort=low" },
+  { clip: "cost", alt: "A Toyota RAV4 in a studio under the words Know the real cost in your state, with an example estimate of price, sales tax, fees and total that changes for Texas, Florida and California.", img: "cx-50", car: "2026 Mazda CX-50 2.5 Turbo", h: ["Know the real cost", "in your state."], lead: `Estimate your tax, fees and payment. From ${WEB_PLAN.monthly} a month.`, cta: "See Premium", href: "/upgrade" },
+  { clip: "app", alt: "A phone standing in a warm amber studio under the words Live in Texas? Get the app, showing the KnewCar app: setting a budget, browsing cars with current offers, the numbers behind a payment, swiping through matches and saved cars.", img: "rav4", car: "2026 Toyota RAV4 Limited", h: ["Live in Texas?", "Get the app."], lead: "This month's manufacturer offers are in the KnewCar app.", cta: "Download on the App Store", href: APP_STORE_URL },
+];
+// Three priced models of different types for the MSRP slide.
+const spotlight = ["Truck", "SUV", "Sedan"].map((t) => mixed.find((c) => c.type === t && c.msrpFrom)!).filter(Boolean);
+const brands = new Set(CATALOG.map((c) => c.make)).size;
+
+const steps = [
+  { img: "signup", text: "Create a free account" },
+  { img: "budget", text: "Tell us what you want to spend" },
+  { img: "credit", text: "No credit check, ever" },
+  { img: "browse", text: "See the cars that fit you" },
+  { img: "swipe", text: "Swipe through your matches" },
+  { img: "saved", text: "Save the ones you like" },
+  { img: "compare", text: "Compare side by side" },
+  { img: "detail", text: "See every offer and rate" },
+];
 ---
 
-<Base title="KnewCar" description="Shop new cars by the monthly payment that fits your budget. See realistic estimated payments for your credit range, with current manufacturer offers and every assumption shown, before you go to the dealership.">
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Shop by budget, not by sticker</p>
-        <h1>Your <span class="mint">payment-first</span> new car shopping tool.</h1>
-        <p class="lead">
-          Your budget. Your credit range. Your next car. KnewCar brings them together with realistic payment estimates
-          and the details behind every number.
-        </p>
-        <div id="download" class="hero-form">
-          <a class="btn btn-primary" href={APP_STORE_URL}>Download now on the App Store</a>
+<Base title="KnewCar" description={`All your new car options in one easy place. Browse ${CATALOG.length} new models from ${brands} brands, with MSRP and fuel economy. In Texas? This month's manufacturer offers are in the KnewCar app.`}>
+  <!-- Hero: a slideshow. The shopping tool starts a short scroll below it. -->
+  <section class="hero" aria-roledescription="carousel" aria-label="What KnewCar does" data-hero>
+    {slides.map((s, i) => (
+      <div class={s.clip ? "slide clip" : "slide"} data-slide aria-hidden={i === 0 ? "false" : "true"}>
+        {s.clip
+          ? <div class="intro-stage">
+              {/* Wide clip for computers and tablets, tall clip for phones. Underneath each is its first frame, so the slide
+                  opens on what the clip starts with (Jacob, 2026-12-21: the pink Jeep, the clip's last frame, flashed up
+                  first); with reduced motion, where the clip does not play, its last frame. */}
+              <picture><source media="(prefers-reduced-motion: reduce)" srcset={`/video/${s.clip}-end.jpg`} /><img class="end wide" src={`/video/${s.clip}-start.jpg`} alt={s.alt} width="1920" height="1080" loading={i < 2 ? "eager" : "lazy"} /></picture>
+              <video class="wide" data-clip muted playsinline preload={i === 0 ? "metadata" : "none"} poster={`/video/${s.clip}-start.jpg`} aria-hidden="true"><source src={`/video/${s.clip}.mp4`} type="video/mp4" /></video>
+              <picture><source media="(prefers-reduced-motion: reduce)" srcset={`/video/${s.clip}-phone-end.jpg`} /><img class="end phone" src={`/video/${s.clip}-phone-start.jpg`} alt={s.alt} width="1080" height="1890" loading={i < 2 ? "eager" : "lazy"} /></picture>
+              <video class="phone" data-clip muted playsinline preload={i === 0 ? "metadata" : "none"} poster={`/video/${s.clip}-phone-start.jpg`} aria-hidden="true"><source src={`/video/${s.clip}-phone.mp4`} type="video/mp4" /></video>
+            </div>
+          : <img class="bg" src={`/img/hero/${s.img}.webp`} alt={s.car} width="1448" height="1086" loading="lazy" />}
+        <div class="shade" aria-hidden="true"></div>
+        <div class="wrap wide copy">
+          {i === 0
+            ? <h1 class="sr">Looking for a new car, truck or SUV? All your options, one easy place.</h1>
+            : s.clip
+              ? <h2 class="sr">{s.h[0]} {s.h[1]}</h2>
+              : <h2 class="h">{s.h[0]} <span class="mint">{s.h[1]}</span></h2>}
+          <p class="lead">{s.lead}</p>
+          <a class="btn btn-ghost" href={s.href}>{s.cta} <span aria-hidden="true">→</span></a>
         </div>
-        <ul class="ticks">
-          <li><Icon name="check" size={18} /> No credit check</li>
-          <li><Icon name="check" size={18} /> Not a dealer or a lender</li>
-          <li><Icon name="check" size={18} /> Free preview</li>
-        </ul>
       </div>
-      <div class="hero-phones">
-        <Phone src="/img/screen-swipe.jpg" alt="KnewCar Swipe screen showing a vehicle with its estimated monthly payment" width={250} tilt={-6} class="back" />
-        <Phone src="/img/screen-browse.jpg" alt="KnewCar Browse screen listing new cars that fit a monthly payment" width={290} tilt={4} class="front" />
+    ))}
+    <button type="button" class="arrow prev" aria-label="Previous slide" data-hprev>‹</button>
+    <button type="button" class="arrow next" aria-label="Next slide" data-hnext>›</button>
+    <div class="hero-nav">
+      <div class="pips" role="group" aria-label="Choose a slide">
+        {slides.map((_, i) => <button type="button" data-pip={i} aria-label={`Slide ${i + 1} of ${slides.length}`} aria-current={i === 0 ? "true" : "false"}></button>)}
       </div>
+      <button type="button" class="pause" data-hpause aria-pressed="false" aria-label="Pause the slideshow"><span aria-hidden="true"></span></button>
     </div>
+    <!-- A wide, shallow V showing there is more below; tapping it goes to the cars -->
+    <a class="scroll-hint" href="#cars" aria-label="Scroll down to the cars"><svg viewBox="0 0 48 14" width="48" height="14" aria-hidden="true"><path d="M3 3l21 8 21-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
   </section>
 
-  <!-- Problem -->
-  <section class="section tight problem">
-    <div class="wrap center">
-      <h2>Most people fall in love with the car <span class="mint">before they know what it actually costs.</span></h2>
-      <p class="lead">
-        By the time the real monthly number shows up, you're already attached to a car that may not fit your budget.
-        KnewCar flips that around: your budget comes first, and the cars come second.
-      </p>
-    </div>
-  </section>
-
-  <!-- Know your payment -->
-  <section class="section" id="budget">
-    <div class="wrap budget-grid">
+  <!-- Search sits right on top of the listings, the same layout search results use on /explore -->
+  <section class="wrap wide listings" id="cars">
+    <SearchBar />
+    <nav class="brands" aria-label="Browse by brand">
+      {makes.map((mk) => <a class="chip" href={brandUrl(mk)}>{mk}</a>)}
+    </nav>
+    <div class="list-head">
       <div>
-        <p class="eyebrow">Know your payment</p>
-        <h2>Your credit range <span class="mint">changes the payment.</span></h2>
-        <p class="lead">
-          Two people can buy the same car at the same price and pay very different amounts each month. The biggest
-          reason is the interest rate, and the rate depends heavily on credit.
-        </p>
-        <p class="body">
-          KnewCar estimates payments using the credit range you choose, so the numbers you see are closer to what a
-          lender may actually offer you, not a best-case rate most shoppers won't get. No credit check, and your exact
-          score never leaves your phone.
-        </p>
+        <p class="eyebrow">New cars</p>
+        <h2>Available <span class="mint">now</span></h2>
+        <p class="lead">{CONFIGS.length.toLocaleString("en-US")} configurations across {CATALOG.length} models. <a class="up-line" href="/upgrade" data-free-only>Upgrade to see taxes, fees and destination charges.</a></p>
       </div>
-      <div class="card rate-card">
-        <p class="rate-title">Same car. Same price. Different credit.</p>
-        <p class="rate-sub">$30,000 financed for 60 months</p>
-        <table>
-          <thead><tr><th scope="col">Credit range</th><th scope="col">Example APR</th><th scope="col">Monthly</th></tr></thead>
-          <tbody>
-            <tr><td>Excellent</td><td>5.9%</td><td>$579</td></tr>
-            <tr><td>Good</td><td>7.9%</td><td>$607</td></tr>
-            <tr><td>Fair</td><td>11.9%</td><td>$666</td></tr>
-            <tr><td>Rebuilding</td><td>16.9%</td><td>$744</td></tr>
-          </tbody>
-        </table>
-        <p class="rate-diff">That's a <strong>$165/month</strong> difference, or nearly <strong>$10,000</strong> over the loan.</p>
-        <p class="rate-fine">Example for illustration only. Actual rates are set by lenders and vary.</p>
-      </div>
+      <div class="seg" role="group" aria-label="Show"><button type="button" data-view="config" aria-pressed="true">Configurations</button><button type="button" data-view="model" aria-pressed="false">Models</button></div>
     </div>
-    <div class="wrap">
-      <h3 class="drivers-title">What actually sets your monthly payment</h3>
-      <div class="grid grid-3 drivers">
-        <div class="driver"><Icon name="shield" /><div><strong>Credit range</strong><span>Sets the rate a lender is likely to offer.</span></div></div>
-        <div class="driver"><Icon name="wallet" /><div><strong>Down payment and trade-in</strong><span>Lower the amount you finance, including what you still owe on a trade.</span></div></div>
-        <div class="driver"><Icon name="list" /><div><strong>Term, taxes, and fees</strong><span>A longer term lowers the payment but raises the total you pay.</span></div></div>
-        <div class="driver"><Icon name="car" /><div><strong>Finance or lease</strong><span>Leases and loans work differently, and so do their payments.</span></div></div>
-        <div class="driver"><Icon name="tag" /><div><strong>Manufacturer incentives</strong><span>Cash offers and special rates can help, when you qualify.</span></div></div>
-        <div class="driver"><Icon name="check" /><div><strong>Your budget range</strong><span>We only show cars whose estimated payment fits it.</span></div></div>
-      </div>
+    <p class="fine pay-about" data-pay-about hidden><span></span> <button type="button" data-my-numbers>Change my numbers</button></p>
+    <div class="car-grid" data-home-grid>
+      {configPool.map(({ car, config }, i) => <CarTile car={car} config={config} eager={i < 4} hide={i >= SHOW} />)}
+      {modelPool.map((car) => <CarTile car={car} hide />)}
+    </div>
+    <div class="more">
+      <button type="button" class="btn btn-ghost" data-more>Show more</button>
+      <a class="btn btn-primary" href="/explore">Explore all your options <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
-  <!-- Incentives -->
-  <section class="section incentives">
-    <div class="wrap budget-grid">
-      <div class="card offer-card" aria-label="Example of manufacturer offers shown for a vehicle">
-        <div class="offer-head">
-          <div>
-            <p class="offer-car">2026 compact SUV</p>
-            <p class="offer-zip">Offers for ZIP 85001</p>
+  <!-- The app: a slider that walks through the real screens -->
+  <!-- Collections (Jacob, 2026-12-16): four on the home page, the rest on /collections. -->
+  <section class="wrap wide kinds">
+    <p class="eyebrow">Lifestyle</p>
+    <h2>Find your <span class="mint">kind of car.</span></h2>
+    <p class="lead">Explore cars grouped around the way you live.</p>
+    <div class="kinds-grid">{FEATURED.map((c) => <CollectionCard c={c} />)}</div>
+    <div class="more"><a class="btn btn-ghost" href="/lifestyle">Explore all {COLLECTIONS.length} lifestyles <span aria-hidden="true">→</span></a></div>
+  </section>
+
+  <section class="section app" id="app">
+    <div class="wrap app-grid" data-slider>
+      <div class="app-copy">
+        <!-- Both headlines sit in the same spot, so the section is always as tall as the longer one and nothing
+             below them moves when the slider passes step 4. -->
+        <div class="copies">
+        <div class="copy-a" data-copy="a">
+          <p class="eyebrow">The KnewCar app</p>
+          <h2>Live in Texas? <span class="mint">Get the app</span> and explore all your options based on your situation.</h2>
+          <p class="lead">Set a budget and see the cars that fit it.</p>
+        </div>
+        <div class="copy-b" data-copy="b" hidden>
+          <p class="eyebrow">The KnewCar app</p>
+          <h2>In the app, see <span class="mint">this month's manufacturer offers</span> before making your final decision.</h2>
+          <p class="lead">Find options you may not have thought you could afford.</p>
+        </div>
+        </div>
+        <ol class="steps">
+          {steps.map((s, i) => (
+            <li><button type="button" data-step={i} aria-current={i === 0 ? "true" : "false"}><span class="step-n">{i + 1}</span>{s.text}</button></li>
+          ))}
+        </ol>
+        <a class="btn btn-primary" href={APP_STORE_URL}>Download on the App Store</a>
+        <p class="fine">The KnewCar app is on iPhone, with offers for Texas shoppers. Payments in the app are estimates.</p>
+      </div>
+      <div class="window stage">
+        <div class="chrome">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="url" data-label>KnewCar app · {steps[0].text}</span>
+        </div>
+        <div class="viewport tall">
+          <div class="track" data-track>
+            {steps.map((s, i) => (
+              <figure class="shot" data-shot={i} aria-hidden={i === 0 ? "false" : "true"}>
+                <img src={`/img/app/${s.img}.webp`} alt={`KnewCar app: ${s.text}`} width="540" height="1105" loading="lazy" />
+              </figure>
+            ))}
           </div>
-          <span class="fresh"><span class="dot" aria-hidden="true"></span>Checked today</span>
+          <div class="controls">
+            <button type="button" aria-label="Previous screen" data-prev>‹</button>
+            <button type="button" class="next" aria-label="Next screen" data-next>›</button>
+          </div>
         </div>
-        <ul class="offers">
-          <li>
-            <span class="pill">Cash</span>
-            <div><strong>$1,000 Customer Cash</strong><span>Manufacturer lists it through Oct 31.</span></div>
-          </li>
-          <li>
-            <span class="pill">Special APR</span>
-            <div><strong>3.9% APR for 60 months</strong><span>May apply with stronger credit. Lender approval required.</span></div>
-          </li>
-          <li>
-            <span class="pill">Lease</span>
-            <div><strong>Lease special available</strong><span>Due at signing and mileage limits shown in the app.</span></div>
-          </li>
-        </ul>
-        <p class="rate-fine">Example for illustration only.</p>
-      </div>
-      <div>
-        <p class="eyebrow">Manufacturer incentives, up front</p>
-        <h2>Know the deals <span class="mint">before you walk in.</span></h2>
-        <p class="lead">
-          KnewCar gathers current manufacturer cash offers, promotional rates, and lease specials, and shows which
-          ones may apply to you, right next to the payment.
-        </p>
-        <ul class="bullets">
-          <li><Icon name="tag" /><span>See cash back, special APRs, and lease deals for each car in your area.</span></li>
-          <li><Icon name="shield" /><span>Know which offers depend on credit or other requirements, so there are no surprises.</span></li>
-          <li><Icon name="list" /><span>Offers are re-checked regularly and updated as manufacturers change them, so you're not looking at last month's deals.</span></li>
-        </ul>
       </div>
     </div>
   </section>
 
-  <!-- Brands -->
-  <section class="section brands" id="brands">
-    <div class="wrap">
-      <p class="eyebrow center">Brands in the app</p>
-      <h2 class="center">{BRANDS.length} brands, <span class="mint">and counting.</span></h2>
-      <ul class="brand-list">
-        {BRANDS.map((b) => <li>{b}</li>)}
-      </ul>
-      <p class="center brand-note">More brands are added as we confirm their programs.</p>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section class="section" id="how">
-    <div class="wrap">
-      <p class="eyebrow center">How it works</p>
-      <h2 class="center">Three steps to cars that fit your budget.</h2>
-      <div class="grid grid-3 steps">
-        <article class="card">
-          <div class="icon-badge"><Icon name="wallet" /></div>
-          <span class="num">1</span>
-          <h3>Set your budget</h3>
-          <p>Tell us the monthly range you're comfortable with, your estimated credit range, down payment, any trade-in, and your ZIP code.</p>
-        </article>
-        <article class="card">
-          <div class="icon-badge"><Icon name="car" /></div>
-          <span class="num">2</span>
-          <h3>See cars that fit</h3>
-          <p>Browse or swipe through only the new vehicles whose estimated payment fits your range, based on your credit and current offers in your area.</p>
-        </article>
-        <article class="card">
-          <div class="icon-badge"><Icon name="list" /></div>
-          <span class="num">3</span>
-          <h3>Know what to confirm</h3>
-          <p>Every estimate shows how it was calculated and what the dealer and lender still need to confirm.</p>
-        </article>
-      </div>
-      <p class="center more"><a href="/how-it-works">See how estimates work →</a></p>
-    </div>
-  </section>
-
-  <!-- Feature: Browse -->
-  <section class="section feature">
-    <div class="wrap feature-grid">
-      <div class="feature-phone"><Phone src="/img/screen-browse.jpg" alt="KnewCar Browse screen" width={300} /></div>
-      <div>
-        <p class="eyebrow">Browse</p>
-        <h2>Find cars that fit <span class="mint">your payment.</span></h2>
-        <ul class="bullets">
-          <li><Icon name="wallet" /><span>Every car shows an estimated monthly payment for your budget and credit range.</span></li>
-          <li><Icon name="car" /><span>Filter by the vehicles you actually want, within what fits.</span></li>
-          <li><Icon name="tag" /><span>Manufacturer cash and special rates are included when they may apply to you.</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Feature: Swipe -->
-  <section class="section feature alt">
-    <div class="wrap feature-grid reverse">
-      <div>
-        <p class="eyebrow">Swipe</p>
-        <h2>Swipe your way <span class="mint">to the right car.</span></h2>
-        <ul class="bullets">
-          <li><Icon name="heart" /><span>Like, pass, or save vehicles as you go.</span></li>
-          <li><Icon name="bookmark" /><span>Saved cars keep the exact payment setup you saw, with every assumption.</span></li>
-          <li><Icon name="phone" /><span>Pick up right where you left off whenever you open the app.</span></li>
-        </ul>
-      </div>
-      <div class="feature-phone"><Phone src="/img/screen-swipe.jpg" alt="KnewCar Swipe screen" width={300} /></div>
-    </div>
-  </section>
-
-  <!-- Trust -->
+  <!-- Launch video -->
   <section class="section">
     <div class="wrap">
-      <p class="eyebrow center">Independent</p>
-      <h2 class="center">On your side of the table.</h2>
-      <div class="grid grid-2 trust">
-        <div class="card"><div class="icon-badge"><Icon name="shield" /></div><h3>No credit check</h3><p>You choose an estimated credit range. Your exact score stays on your phone and is never sent to our servers.</p></div>
-        <div class="card"><div class="icon-badge"><Icon name="tag" /></div><h3>Manufacturer programs, not ads</h3><p>Offers come from manufacturers' own published programs, and anything sponsored will always be clearly labeled.</p></div>
-        <div class="card"><div class="icon-badge"><Icon name="question" /></div><h3>Honest about what's unknown</h3><p>If we can't confirm a discount or rate, we say so instead of guessing, so the estimate isn't better than reality.</p></div>
-        <div class="card"><div class="icon-badge"><Icon name="list" /></div><h3>Prepared, not pressured</h3><p>Walk in knowing the programs and the questions to ask. The final deal is still yours to make with the dealer.</p></div>
+      <p class="eyebrow">Watch</p>
+      <h2>See it in <span class="mint">40 seconds.</span></h2>
+      <p class="lead">A short video of how KnewCar works.</p>
+      <div class="video" data-video>
+        <video src="/video/knewcar-launch.mp4" poster="/video/knewcar-launch-poster.jpg" muted loop playsinline preload="none" aria-label="KnewCar launch video"></video>
+        <button type="button" class="sound" data-sound aria-pressed="false">Turn sound on</button>
       </div>
     </div>
   </section>
 
   <!-- CTA -->
-  <section class="section cta">
-    <div class="wrap center">
-      <h2>KnewCar is on the App Store.</h2>
-      <p class="lead">Download it for iPhone and start shopping by payment today.</p>
-      <div class="cta-form"><a class="btn btn-primary" href={APP_STORE_URL}>Download now</a></div>
-      <p class="price-line">Start with a free preview, then from {PRICES.monthly}/month, or a {PRICES.pass} 3-Month Shopper Pass with no recurring fees. <a href="/pricing">See pricing</a></p>
+  <section class="section">
+    <div class="wrap">
+      <div class="card cta">
+        <p class="eyebrow">Start here</p>
+        <h2>All your new car options. <span class="mint">One easy place.</span></h2>
+        <p class="lead">{CONFIGS.length.toLocaleString("en-US")} configurations from {brands} brands. Free to browse.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/explore">Explore all your options</a>
+          <a class="btn btn-ghost" href={APP_STORE_URL}>Download on the App Store</a>
+        </div>
+      </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .hero { position: relative; padding: 150px 0 110px; overflow: hidden; }
-  .hero-bg {
-    position: absolute; inset: 0; z-index: -1;
-    background:
-      linear-gradient(180deg, rgba(4, 20, 15, 0.92) 0%, rgba(4, 20, 15, 0.55) 45%, rgba(4, 20, 15, 0.92) 85%, var(--ground) 100%),
-      url("/img/mountains.jpg") center 30% / cover no-repeat;
+  /* Hero: a full-width photo slideshow with the message over each photo */
+  .hero { position: relative; margin-top: var(--header-h); height: min(calc(100vw / 2.16 + 92px), 86vh); min-height: 300px; overflow: hidden; background: var(--ground); }
+  /* A slower cross-fade between slides (Jacob, 2026-12-21: "a little bit slower ... it's just like extremely fast"). */
+  .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 0s 1.2s; }
+  .slide[aria-hidden="false"] { opacity: 1; visibility: visible; transition: opacity 1.2s ease; }
+  /* The photo fills the right two thirds and fades into the dark ground on the left, so the whole car stays in view. */
+  .bg { position: absolute; top: 0; right: 0; width: 68%; height: 100%; object-fit: cover; object-position: center 60%; }
+  /* First slide: the video fills the slide, with a strip under it for the one-line pitch and the button. It is
+     cropped a little at the top and bottom on wide screens; the lettering in the video is placed inside that. */
+  .intro-stage { position: absolute; top: 0; left: 50%; transform: translateX(-50%); height: calc(100% - 92px); aspect-ratio: 2.16; max-width: 100%; overflow: hidden; background: #000; }
+  .intro-stage img, .intro-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .intro-stage .phone { display: none; }
+  .slide.clip .shade { display: none; }
+  .slide.clip .copy { justify-content: flex-end; flex-direction: row; align-items: flex-end; gap: var(--sp-24); padding-bottom: var(--sp-24); height: 100%; }
+  .slide.clip .lead { max-width: none; margin-right: auto; padding-bottom: var(--sp-12); }
+  .slide.clip .btn { margin: 0; }
+  @media (prefers-reduced-motion: reduce) { .intro-stage video { display: none !important; } }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #04140f 0%, #04140f 32%, rgba(4, 20, 15, 0.55) 46%, rgba(4, 20, 15, 0) 62%), linear-gradient(0deg, rgba(4, 20, 15, 0.75) 0%, rgba(4, 20, 15, 0) 24%); }
+  .copy { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--sp-16); padding: 0 var(--sp-96) var(--sp-32); }
+  .hero .h { max-width: var(--w-text); text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5); }
+  .hero .h .mint { display: block; }
+  .hero .lead { margin: 0; font-size: clamp(var(--fs-16), 1.5vw, var(--fs-18)); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6); }
+  .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: var(--r-pill); border: 1px solid var(--line); background: rgba(4, 20, 15, 0.7); color: var(--text); font-size: var(--fs-24); line-height: 1; cursor: pointer; z-index: 2; }
+  .arrow:hover { border-color: var(--text); }
+  .arrow.prev { left: 16px; }
+  .arrow.next { right: 16px; }
+  .hero-nav { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; align-items: center; justify-content: center; gap: var(--sp-8); z-index: 2; }
+  .scroll-hint { display: block; position: absolute; left: 50%; bottom: 0; z-index: 2; padding: var(--sp-8) var(--sp-16); color: var(--text); line-height: 0; transform: translateX(-50%); opacity: 0.8; animation: hint 2.2s ease-in-out infinite; }
+  @keyframes hint { 0%, 100% { transform: translate(-50%, 0); opacity: 0.65; } 50% { transform: translate(-50%, 5px); opacity: 1; } }
+  .pips { display: flex; }
+  .pips button { width: 30px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .pips button::before { content: ""; width: 9px; height: 9px; border-radius: var(--r-pill); background: var(--faint); transition: background .3s ease, transform .3s ease; }
+  .pips button[aria-current="true"]::before { background: var(--text); transform: scale(1.25); }
+  .pause { width: 44px; height: 44px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .pause span { width: 12px; height: 14px; border-left: 4px solid #fff; border-right: 4px solid #fff; }
+  .pause[aria-pressed="true"] span { width: 0; height: 0; border: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 13px solid #fff; }
+
+  /* Listings */
+  .listings { display: flex; flex-direction: column; gap: var(--sp-24); padding-top: var(--sp-24); scroll-margin-top: 90px; }
+  .kinds { margin-top: var(--sp-48, 48px); }
+  .kinds-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-24); margin: var(--sp-24) 0; }
+  @media (max-width: 700px) { .kinds-grid { grid-template-columns: 1fr; gap: var(--sp-16); } }
+  .list-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-16); margin-top: var(--sp-24); }
+  .list-head .lead { max-width: none; }
+  .up-line { color: var(--mint); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .brands { display: flex; flex-wrap: wrap; gap: var(--sp-8); }
+  @media (max-width: 720px) { .brands { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--sp-16) * -1); padding: 0 var(--sp-16) var(--sp-4); scrollbar-width: none; } .brands::-webkit-scrollbar { display: none; } .brands .chip { flex: none; } }
+  .more { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-12); }
+  .more [hidden] { display: none; }
+  .pay-about { margin: 0 0 var(--sp-16); }
+  .pay-about[hidden] { display: none; }
+  .pay-about button { padding: 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
+
+  /* App slider: a window that walks through the app's screens. No outline or glow: a lighter green and a shadow. */
+  .window { border-radius: var(--r-18); overflow: hidden; background: var(--card); box-shadow: var(--shadow); }
+  .chrome { display: flex; align-items: center; gap: var(--sp-12); padding: var(--sp-12) var(--sp-16); }
+  .dots { display: flex; gap: var(--sp-8); }
+  .dots i { width: 11px; height: 11px; border-radius: var(--r-pill); background: #ff6159; }
+  .dots i:nth-child(2) { background: #ffbd2e; }
+  .dots i:nth-child(3) { background: #28c940; }
+  .url { flex: 1; text-align: center; font-size: var(--fs-12); color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: var(--sp-48); }
+  .viewport { position: relative; height: 600px; overflow: hidden; background: var(--ground-2); }
+  .app-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--sp-48); align-items: center; }
+  .copies { display: grid; }
+  .copy-a, .copy-b { grid-area: 1 / 1; }
+  .app-copy .copies > [hidden] { display: block; visibility: hidden; }
+  /* The steps: the numbered-step style, as a list of buttons. The step on screen has the soft mint tint. */
+  .steps { list-style: none; margin: var(--sp-24) 0; padding: 0; display: grid; gap: var(--sp-4); }
+  .steps button {
+    width: 100%; min-height: 48px; display: flex; align-items: center; gap: var(--sp-12); padding: var(--sp-8) var(--sp-12); border-radius: var(--r-12);
+    border: 1px solid transparent; background: transparent; color: var(--sub); font: var(--fw-body) var(--fs-16) var(--font); text-align: left; cursor: pointer;
   }
-  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
-  .hero-form { margin-top: 34px; }
-  .ticks { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 10px 24px; color: var(--sub); font-size: 15px; }
-  .ticks li { display: flex; align-items: center; gap: 8px; }
-  .ticks :global(svg) { color: var(--mint); }
-  .hero-phones { position: relative; height: 620px; }
-  .hero-phones :global(.phone) { position: absolute; }
-  .hero-phones :global(.back) { left: 0; top: 40px; opacity: 0.9; }
-  .hero-phones :global(.front) { right: 0; top: 0; }
+  .steps button:hover { color: var(--text); }
+  .steps button[aria-current="true"] { border-color: var(--mint); background: var(--mint-soft); color: var(--text); font-weight: var(--fw-label); }
+  .steps button[aria-current="true"] .step-n { border-color: var(--mint); color: var(--mint); }
+  .app-copy .fine { margin: var(--sp-16) 0 0; max-width: var(--w-text); }
+  .track { position: absolute; top: 32px; left: calc(50% - 125px); display: flex; gap: var(--sp-32); transition: transform .9s cubic-bezier(.65, 0, .35, 1); }
+  /* A phone outline around each screen: the one place with device-shaped corners. */
+  .shot { flex: 0 0 250px; margin: 0; padding: var(--sp-8); border-radius: calc(var(--r-18) * 2); background: #070d0b; border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .9s cubic-bezier(.65, 0, .35, 1), opacity .9s ease; transform: scale(.86); opacity: .35; }
+  .shot[aria-hidden="false"] { transform: none; opacity: 1; }
+  .shot img { width: 100%; height: auto; border-radius: calc(var(--r-18) * 2 - var(--sp-8)); }
+  .controls { position: absolute; right: 16px; bottom: 16px; display: flex; gap: var(--sp-8); }
+  .controls button { width: 44px; height: 44px; border-radius: var(--r-pill); border: 1px solid var(--line); background: rgba(4, 20, 15, 0.7); color: var(--text); font-size: var(--fs-24); line-height: 1; cursor: pointer; }
+  .controls button:hover { border-color: var(--text); }
 
-  .problem { border-top: 1px solid rgba(160, 230, 205, 0.08); border-bottom: 1px solid rgba(160, 230, 205, 0.08); background: var(--ground-2); }
+  /* Video */
+  .video { position: relative; margin-top: var(--sp-32); border-radius: var(--r-18); overflow: hidden; box-shadow: var(--shadow); background: #000; }
+  .video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .sound { position: absolute; right: 16px; bottom: 16px; height: 44px; padding: 0 var(--sp-16); border-radius: var(--r-pill); border: 1px solid var(--line); background: rgba(4, 20, 15, 0.8); color: var(--text); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; }
+  .sound[aria-pressed="true"] { background: linear-gradient(var(--mint-soft), var(--mint-soft)), rgba(4, 20, 15, 0.9); color: var(--mint); border-color: var(--mint); }
 
-  .steps { margin-top: 48px; }
-  .steps .card { position: relative; }
-  .num { position: absolute; top: 24px; right: 28px; font-size: 44px; font-weight: 800; color: rgba(92, 235, 196, 0.16); line-height: 1; }
-  .more { margin-top: 32px; font-weight: 600; }
-
-  .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-  .feature-phone { display: flex; justify-content: center; }
-  .feature.alt { background: var(--ground-2); }
-  .bullets { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 18px; }
-  .bullets li { display: flex; gap: 14px; align-items: flex-start; color: var(--sub); font-size: 18px; }
-  .bullets :global(svg) { color: var(--mint); flex: none; margin-top: 2px; }
-
-  .trust { margin-top: 48px; }
-
-  .incentives { background: var(--ground-2); border-top: 1px solid rgba(160, 230, 205, 0.08); border-bottom: 1px solid rgba(160, 230, 205, 0.08); }
-  .offer-card { padding: 30px; }
-  .offer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-  .offer-car { margin: 0 !important; color: var(--text) !important; font-size: 20px; font-weight: 700; }
-  .offer-zip { margin: 2px 0 0 !important; font-size: 14px; }
-  .fresh { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--mint); background: var(--mint-soft); border: 1px solid rgba(92, 235, 196, 0.3); padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px var(--mint); }
-  .offers { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
-  .offers li { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: 14px; background: rgba(4, 20, 15, 0.55); border: 1px solid var(--edge); }
-  .offers strong { display: block; font-size: 17px; }
-  .offers span:not(.pill) { display: block; color: var(--sub); font-size: 14px; margin-top: 2px; }
-  .pill { flex: none; width: 104px; text-align: center; font-size: 12px; font-weight: 800; letter-spacing: .03em; color: var(--mint-ink); background: var(--mint); padding: 5px 10px; border-radius: 8px; margin-top: 2px; }
-  .budget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .body { color: var(--sub); margin: 18px 0 0; max-width: 560px; }
-  .rate-card { padding: 32px; }
-  .rate-title { font-size: 21px; font-weight: 700; margin: 0 !important; color: var(--text) !important; }
-  .rate-sub { margin: 4px 0 0 !important; font-size: 15px; }
-  table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 17px; }
-  th { text-align: left; color: var(--faint); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 0 0 10px; }
-  th:last-child, td:last-child { text-align: right; }
-  td { padding: 14px 0; border-top: 1px solid var(--edge); color: var(--sub); }
-  td:last-child { color: var(--text); font-weight: 800; font-size: 20px; }
-  tbody tr:first-child td:last-child { color: var(--mint); }
-  .rate-diff { margin-top: 18px !important; color: var(--text) !important; }
-  .rate-diff strong { color: var(--mint); }
-  .rate-fine { font-size: 13px; color: var(--faint) !important; }
-  .drivers-title { margin: 72px 0 0; font-size: 26px; text-align: center; }
-  .drivers { margin-top: 32px; }
-  .driver { display: flex; gap: 14px; align-items: flex-start; padding: 22px; border-radius: 16px; border: 1px solid var(--edge); background: rgba(14, 40, 33, 0.45); }
-  .driver :global(svg) { color: var(--mint); flex: none; margin-top: 2px; }
-  .driver strong { display: block; font-size: 17px; }
-  .driver span { display: block; color: var(--sub); font-size: 15px; margin-top: 4px; }
-
-  .brand-list { list-style: none; padding: 0; margin: 40px auto 0; max-width: 940px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-  .brand-list li { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--edge); background: rgba(14, 40, 33, 0.45); font-weight: 600; font-size: 16px; }
-  .brand-note { color: var(--faint); font-size: 15px; margin-top: 28px; }
-
-  .cta { background: radial-gradient(800px 360px at 50% 100%, rgba(92, 235, 196, 0.14), transparent 70%); }
-  .cta-form { display: flex; justify-content: center; margin-top: 32px; text-align: left; }
-  .price-line { color: var(--faint); font-size: 15px; margin-top: 18px; }
+  .cta { display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--sp-48) var(--sp-24); }
+  .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-12); margin-top: var(--sp-24); }
 
   @media (max-width: 900px) {
-    .hero { padding: 120px 0 64px; }
-    .hero-grid, .feature-grid, .budget-grid { grid-template-columns: 1fr; gap: 40px; }
-    .hero-phones { height: 480px; max-width: 420px; margin: 0 auto; width: 100%; }
-    .hero-phones :global(.back) { --w: 200px !important; }
-    .hero-phones :global(.front) { --w: 230px !important; }
-    .feature-grid.reverse > :first-child { order: 2; }
-    .incentives .budget-grid > :first-child { order: 2; }
+    .app-grid { grid-template-columns: 1fr; gap: var(--sp-32); }
   }
+  @media (max-width: 640px) {
+    /* On a phone the eight steps are one small bar that shows only the step on screen and rolls to the next like a
+       wheel (Jacob, 2026-12-19), instead of the whole list. Tapping it moves on a step. */
+    .steps { height: 48px; overflow: hidden; gap: 0; margin: var(--sp-16) 0; border: 1px solid var(--mint); border-radius: var(--r-12); background: var(--mint-soft); }
+    .steps li { height: 48px; transform: translateY(calc(var(--at, 0) * -48px)); transition: transform .6s cubic-bezier(.65, 0, .35, 1); }
+    .steps button, .steps button[aria-current="true"] { height: 48px; min-height: 0; border: 0; border-radius: 0; background: none; color: var(--text); font-weight: var(--fw-label); }
+    .steps button .step-n { border-color: var(--mint); color: var(--mint); }
+    /* On a phone the first screen is the slideshow, filling everything under the top bar. */
+    .hero { height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); min-height: 480px; }
+    .shade { background: linear-gradient(0deg, rgba(4, 20, 15, 0.95) 0%, rgba(4, 20, 15, 0.82) 46%, rgba(4, 20, 15, 0.1) 78%); }
+    .bg { width: 100%; height: 54%; object-position: center 55%; }
+    .intro-stage { inset: 0; left: 0; transform: none; width: 100%; height: 100%; aspect-ratio: auto; }
+    .intro-stage img, .intro-stage video { object-position: center 45%; }
+    .intro-stage .wide { display: none; }
+    .intro-stage .phone { display: block; }
+    .slide.clip .copy { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: var(--sp-8); padding: 0 var(--sp-16) var(--sp-64); background: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.55) 18%, rgba(0, 0, 0, 0) 32%); }
+    .slide.clip .lead { margin: 0; padding: 0; font-size: var(--fs-14); text-align: center; }
+    .slide.clip .btn { justify-content: center; }
+    .copy { justify-content: flex-end; padding: 0 var(--sp-16) var(--sp-64); gap: var(--sp-8); }
+    .hero-nav { bottom: 12px; }
+    .scroll-hint { bottom: 0; padding: var(--sp-4) var(--sp-16); }
+    /* On phones the slide arrows sit down beside the dots, clear of the lettering in the clip. */
+    .arrow { top: auto; bottom: 14px; transform: none; width: 40px; height: 40px; }
+    .arrow.prev { left: 8px; }
+    .arrow.next { right: 8px; }
+  }
+  /* Short phones: drop the one-line pitch so it never sits on top of the lettering in the clip. */
+  @media (max-width: 640px) and (max-height: 700px) {
+    .slide.clip .lead { display: none; }
+  }
+  @media (max-width: 420px) { .viewport { height: 560px; } }
+  @media (prefers-reduced-motion: reduce) { .track, .shot, .slide { transition: none; } .scroll-hint { animation: none; } }
 </style>
+
+<script>
+  // 0) Hero slideshow: each slide shows for 8 seconds, then the next comes up (Jacob, 2026-11-29). A slide whose clip
+  //    runs longer than that stays until its clip has finished. Picking a slide (arrows, dots, swipe) starts that
+  //    slide's 8 seconds again; only the pause button stops it. It does not pause under the mouse.
+  const heroEl = document.querySelector<HTMLElement>("[data-hero]");
+  if (heroEl) {
+    const slides = [...heroEl.querySelectorAll<HTMLElement>("[data-slide]")];
+    const pips = [...heroEl.querySelectorAll<HTMLButtonElement>("[data-pip]")];
+    let i = 0;
+    let stopped = false;
+    let shown = 0;                        // milliseconds the current slide has been on screen
+    let started = false;
+    const go = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      const was = slides.findIndex((s) => s.getAttribute("aria-hidden") === "false");
+      slides.forEach((s, k) => { s.setAttribute("aria-hidden", String(k !== i)); s.toggleAttribute("inert", k !== i); });
+      // The slide that just left rewinds its clips once it has faded out, so next time it opens on the first frame,
+      // not the last one it stopped on. The next slide's clips start loading now, so they are ready when it comes up.
+      if (was >= 0 && was !== i) setTimeout(() => slides[was].querySelectorAll<HTMLVideoElement>("[data-clip]").forEach((v) => { if (slides[was].getAttribute("aria-hidden") === "true") { v.pause(); v.currentTime = 0; } }), 1300);
+      slides[(i + 1) % slides.length].querySelectorAll<HTMLVideoElement>("[data-clip]").forEach((v) => { if (v.preload === "none") v.preload = "auto"; });
+      pips.forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
+      shown = 0;
+      if (started) playClip();
+    };
+    pips.forEach((b, k) => b.addEventListener("click", () => go(k)));
+    heroEl.querySelector("[data-hprev]")!.addEventListener("click", () => go(i - 1));
+    heroEl.querySelector("[data-hnext]")!.addEventListener("click", () => go(i + 1));
+    let x0 = 0;
+    heroEl.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+    heroEl.addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); }, { passive: true });
+    // Slides that are clips: the video plays once each time its slide comes up, and holds on its last frame.
+    // Two clips are in each such slide (wide and phone); only the one the screen shows is played.
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const clipOf = (n: number) => [...slides[n].querySelectorAll<HTMLVideoElement>("[data-clip]")].find((v) => v.offsetParent !== null) ?? null;
+    const playClip = () => {
+      const v = clipOf(i);
+      if (still || !v) return;
+      v.currentTime = 0;
+      v.play().catch(() => {});
+    };
+    const pause = heroEl.querySelector<HTMLButtonElement>("[data-hpause]")!;
+    const setStopped = (v: boolean) => { stopped = v; pause.setAttribute("aria-pressed", String(v)); pause.setAttribute("aria-label", v ? "Play the slideshow" : "Pause the slideshow"); };
+    pause.addEventListener("click", () => setStopped(!stopped));
+    go(0);
+    started = true;
+    playClip();
+    if (!still) {
+      const SLIDE_MS = 8000, TICK = 250;
+      setInterval(() => {
+        if (stopped || document.hidden) return;
+        shown += TICK;
+        const v = clipOf(i);
+        const clipRunning = !!v && !v.ended && !v.error && !v.paused;
+        if (shown < SLIDE_MS || clipRunning) return;
+        go(i + 1);
+      }, TICK);
+    }
+  }
+
+  // 1) Home grid: every configuration by default, or one card per model with the toggle. Shuffled on every visit; four rows
+  //    at a time.
+  const grid = document.querySelector<HTMLElement>("[data-home-grid]");
+  if (grid) {
+    // Five rows at a time, however many cards fit across the screen.
+    const perPage = () => getComputedStyle(grid).gridTemplateColumns.split(" ").length * 5;
+    let rows = 1;
+    const more = document.querySelector<HTMLButtonElement>("[data-more]")!;
+    const views = [...document.querySelectorAll<HTMLButtonElement>("[data-view]")];
+    let kind = "config";
+    const pools: Record<string, HTMLElement[]> = { config: [], model: [] };
+    grid.querySelectorAll<HTMLElement>("[data-tile]").forEach((t) => pools[t.dataset.kind!].push(t));
+    for (const list of Object.values(pools)) {
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      list.forEach((t) => grid.appendChild(t));
+    }
+    const draw = () => {
+      const shown = perPage() * rows;
+      // A card marked data-nolease (a member who is leasing, a car with no lease estimate) is left out and not counted.
+      for (const [k, list] of Object.entries(pools)) { let n = 0; list.forEach((t) => { const out = t.dataset.nolease === "1"; t.hidden = k !== kind || out || n >= shown; if (!out) n++; }); }
+      more.hidden = shown >= pools[kind].filter((t) => t.dataset.nolease !== "1").length;
+    };
+    more.addEventListener("click", () => { rows++; draw(); });
+    window.addEventListener("resize", draw);
+    document.addEventListener("kc:lease", draw);
+    views.forEach((v) => v.addEventListener("click", () => { kind = v.dataset.view!; views.forEach((o) => o.setAttribute("aria-pressed", String(o === v))); rows = 1; draw(); }));
+    draw();
+  }
+
+  // 2) App slider: steps through the app screens; pauses while hovered.
+  const slider = document.querySelector<HTMLElement>("[data-slider]");
+  if (slider) {
+    const shots = [...slider.querySelectorAll<HTMLElement>("[data-shot]")];
+    const steps = [...slider.querySelectorAll<HTMLButtonElement>("[data-step]")];
+    const track = slider.querySelector<HTMLElement>("[data-track]")!;
+    const label = slider.querySelector<HTMLElement>("[data-label]")!;
+    const copyA = slider.querySelector<HTMLElement>('[data-copy="a"]')!;
+    const copyB = slider.querySelector<HTMLElement>('[data-copy="b"]')!;
+    const n = shots.length;
+    const list = slider.querySelector<HTMLElement>(".steps")!;
+    let at = 0;
+    let paused = false;
+    const show = (i: number) => {
+      at = (i + n) % n;
+      track.style.transform = `translateX(-${at * (250 + 32)}px)`;   // a screen is 250px wide with a 32px gap
+      shots.forEach((s, k) => s.setAttribute("aria-hidden", String(k !== at)));
+      steps.forEach((s, k) => s.setAttribute("aria-current", String(k === at)));
+      list.style.setProperty("--at", String(at));      // the phone's one-line wheel rolls to this step
+      label.textContent = `KnewCar app · ${steps[at].lastChild?.textContent ?? ""}`;
+      copyA.hidden = at >= n / 2;
+      copyB.hidden = at < n / 2;
+    };
+    // On a phone only the current step shows, so a tap on it moves on to the next one.
+    const oneLine = matchMedia("(max-width: 640px)");
+    steps.forEach((s, k) => s.addEventListener("click", () => { paused = true; show(oneLine.matches ? at + 1 : k); }));
+    slider.querySelector("[data-prev]")!.addEventListener("click", () => { paused = true; show(at - 1); });
+    slider.querySelector("[data-next]")!.addEventListener("click", () => { paused = true; show(at + 1); });
+    slider.addEventListener("pointerenter", () => (paused = true));
+    slider.addEventListener("pointerleave", () => (paused = false));
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInterval(() => { if (!paused && !document.hidden) show(at + 1); }, 3200);
+    }
+  }
+
+  // 3) Launch video: plays muted while on screen; the button turns sound on.
+  const box = document.querySelector<HTMLElement>("[data-video]");
+  if (box) {
+    const video = box.querySelector("video")!;
+    const sound = box.querySelector<HTMLButtonElement>("[data-sound]")!;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) video.controls = true;
+    else new IntersectionObserver(([e]) => { if (e.isIntersecting) video.play().catch(() => {}); else video.pause(); }, { threshold: 0.4 }).observe(video);
+    sound.addEventListener("click", () => {
+      video.muted = !video.muted;
+      sound.setAttribute("aria-pressed", String(!video.muted));
+      sound.textContent = video.muted ? "Turn sound on" : "Sound on";
+      if (!video.muted) video.play().catch(() => {});
+    });
+  }
+</script>

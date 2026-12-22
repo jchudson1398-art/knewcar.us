@@ -1,0 +1,598 @@
+---
+// One page per model. The photo is a slideshow of the model's configurations, newest model year first: each slide
+// is one configuration, with its trim, drivetrain, MSRP and fuel economy line set large under the photo (Jacob,
+// 2026-12-15: under the car, not small beside it). The right side is about the model as a whole. A link ending in #<first 8 characters of the configuration id>
+// opens the page on that slide. Below: every configuration, grouped by model year. MSRP only; no payments or offers.
+import Base from "../../layouts/Base.astro";
+import CarTile from "../../components/CarTile.astro";
+import { CATALOG, CONFIGS, brandUrl, carImage, carName, configPrice, configsLabel, id8, modelPrice, money, type Car, type Config } from "../../lib/catalog";
+import { STATE_NAMES } from "../../lib/estimate";
+import { APP_STORE_URL } from "../../site";
+import { EPA_CREDIT, KIND_LABEL, epaVersions, extraFor, mpgFront, stickerColumns } from "../../lib/mpg";
+import { aboutModel } from "../../lib/about";
+import crLinks from "../../data/cr-links.json";
+import cardBuilds from "../../data/card-builds.json";
+// For a card that folds several builds (a truck trim): each build's own words and verified MSRP, cheapest first.
+const buildsOf = (c: Config) => (cardBuilds as Record<string, [string, number, number, number][]>)[c.id] ?? [];
+
+export function getStaticPaths() {
+  return CATALOG.map((car) => ({ params: { key: car.key }, props: { car } }));
+}
+interface Props { car: Car }
+const { car } = Astro.props;
+const name = carName(car);
+// Every configuration of this model, newest model year first.
+const mine = CONFIGS.filter((c) => c.car.key === car.key).map((c) => c.config);
+const years = [...new Set(mine.map((c) => c.year))].sort((a, b) => b - a);
+const hybridOnly = (trim: string) => /hybrid|phev|plug-in|i-force max/i.test(trim);
+const related = CATALOG.filter((c) => c.key !== car.key && c.make === car.make && c.type === car.type).slice(0, 4);
+const more = related.length >= 2 ? related : CATALOG.filter((c) => c.key !== car.key && c.make === car.make).slice(0, 4);
+const about = aboutModel(car);
+// Each EPA version on its own line, grouped as gas, hybrid, plug-in hybrid, electric. No ranges.
+const versions = epaVersions(car.key);
+const extra = extraFor(car.key);
+const groups = (["gas", "hybrid", "plugIn", "electric"] as const).map((k) => ({ k, rows: versions.filter((s) => s.kind === k) })).filter((g) => g.rows.length);
+// One table: Version, then the numbers, with the unit (MPG, miles, MPGe) named once above its columns.
+const columns = stickerColumns(versions);
+const units = columns.reduce<{ unit: string; span: number }[]>((u, c) => (u.at(-1)?.unit === c.unit ? (u.at(-1)!.span++, u) : [...u, { unit: c.unit, span: 1 }]), []);
+// Owner-reported estimates come as words ("13-15 MPG"): the same table, with only the columns some line has.
+const estColumns = ["City", "Highway", "Combined"].filter((k) => extra?.estimate?.some((l) => l.parts.some(([p]) => p === k)));
+// The slides, in the order of the lists below: newest model year first. The right side starts on the first slide.
+const slides = years.flatMap((y) => mine.filter((c) => c.year === y));
+const first = slides[0];
+const price = modelPrice(car);
+// The states the estimator covers, for the back of each configuration card.
+const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1]));
+// A neutral link to this model's page on Consumer Reports (Jacob, 2026-12-19: "yes add the consumer reports links").
+// Their policy allows a plain link in neutral words; no rating, score, mark or logo of theirs is shown. Only models
+// whose address was confirmed are in the file (docs/consumer-reports/README.md); the rest show no line.
+const crLink = (crLinks as { links: Record<string, string> }).links[car.key] ?? null;
+const slideSub = (c: Config) => [c.drive, c.body, c.note].filter(Boolean).join(" · ");
+---
+
+<Base title={`${name} trims`} description={`Every ${name} trim in one place: ${car.trims.slice(0, 5).map((t) => t.name).join(", ")}${car.trims.length > 5 ? " and more" : ""}. ${configsLabel(mine.length)}.`}>
+  <section class="crumb-band">
+    <div class="wrap wide">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/explore">Explore</a> / <a href={brandUrl(car.make)}>{car.make}</a> / {car.model}</nav>
+    </div>
+  </section>
+
+  <section class="wrap wide top">
+    {slides.length === 0 && <div class="photo"><img src={carImage(car)} alt={name} width="560" height="420" /></div>}
+    {slides.length > 0 && (
+      <div class="photo show" data-show>
+        <div class={slides.length > 1 ? "track" : "track one"} data-track tabindex="0" role="group" aria-roledescription="slideshow" aria-label={`${name} configurations`}>
+          {slides.map((c, i) => (
+            <figure class="slide" id={id8(c)} data-slide aria-label={`${i + 1} of ${slides.length}`}>
+              <img src={`/img/cfg/${c.img}.webp`} srcset={`/img/cfg/${c.img}.webp 560w, /img/cfg/${c.img}-lg.webp 1040w`} sizes="(max-width: 900px) 100vw, 640px" alt={`${c.year} ${car.make} ${car.model} ${c.trim}${slideSub(c) ? `, ${slideSub(c).replaceAll(" · ", ", ")}` : ""}`} width="560" height="420" loading={i === 0 ? "eager" : "lazy"} />
+              <figcaption>
+                <span class="s-head">
+                  <span class="s-name"><span class="s-year">{c.year}</span> <strong>{c.trim}</strong></span>
+                  <button type="button" class="s-save" data-save={id8(c)} aria-pressed="false" aria-label={`Save the ${c.year} ${car.make} ${car.model} ${c.trim}${slideSub(c) ? `, ${slideSub(c).replaceAll(" · ", ", ")}` : ""}`}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span data-save-text>Save</span></button>
+                </span>
+                {slideSub(c) && <span class="s-sub">{slideSub(c)}</span>}
+                <span class={configPrice(c).amount ? "s-price" : "s-price none"}>{configPrice(c).amount && <b>{configPrice(c).amount}</b>} {configPrice(c).unit}</span>
+                <span class="s-mpg">{mpgFront(car.key, c)}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        {slides.length > 1 && (
+          <div class="show-bar">
+            <button type="button" data-prev aria-label="Previous configuration"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+            <div class="show-mid">
+              <p class="show-count" aria-live="polite"><span data-count>1</span> of {slides.length} configurations</p>
+              <div class="show-line" aria-hidden="true"><i data-line style={`width:${100 / slides.length}%`}></i></div>
+            </div>
+            <button type="button" data-next aria-label="Next configuration"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+          </div>
+        )}
+      </div>
+    )}
+    <div class="facts">
+      <p class="eyebrow">{car.make} · {car.year}</p>
+      <h1>{car.model}</h1>
+      <div class="tags">
+        {car.type && <span class="tag">{car.type}</span>}
+        {car.fuel && <span class="tag">{car.fuel}</span>}
+        <span class="tag">{car.trims.length} {car.trims.length === 1 ? "trim" : "trims"}</span>
+      </div>
+      <p class={price.amount ? "msrp" : "msrp none"}>{price.amount} <span>{price.unit}</span></p>
+      <p class="lead">{about.join(" ")}</p>
+      {/* A button, high on the page (Jacob, 2026-12-19: "make it a good button... a little bit higher up"). Still neutral words and no mark of theirs. */}
+      {crLink && (
+        <div class="cr">
+          <a class="cr-btn" href={crLink} target="_blank" rel="noopener nofollow">
+            <span class="cr-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8" /><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" /></svg></span>
+            <span class="cr-text"><b>See what Consumer Reports says</b><small>about the {car.make} {car.model}</small></span>
+            <span class="cr-go" aria-hidden="true">↗</span>
+          </a>
+          <small class="cr-fine">Opens consumerreports.org. KnewCar is not affiliated with Consumer Reports.</small>
+        </div>
+      )}
+      {/* The fuel economy table is gone (Jacob, 2026-12-16): each configuration carries its own line below. */}
+      {(versions.length > 0 || extra?.estimate) && <p class="credit">Fuel economy is shown with each configuration. {versions.length > 0 && !extra?.source ? EPA_CREDIT : ""}{extra?.estimate ? " \"Est.\" figures are owner-reported, not EPA ratings." : ""}</p>}
+      <p class="count"><strong>{mine.length}</strong> {mine.length === 1 ? "configuration" : "configurations"} in the app</p>
+      <p class="sub">
+        A configuration is one exact build: a trim with its drivetrain and body. Save the exact one you want from its card.
+        {years.length > 1 && ` Model years ${[...years].reverse().join(" and ")} are both listed below.`}
+      </p>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" data-compare={car.key} aria-pressed="false">Add to compare</button>
+      </div>
+      <p class="links"><a href={`/estimate?car=${car.key}`}>Estimate tax, fees and payment</a> · <a href={APP_STORE_URL}>In Texas? Offers are in the app</a></p>
+      <p class="fine">MSRP excludes destination, taxes and fees. Saving, comparing and payment estimates are part of Premium. Offers in the app are for Texas shoppers.</p>
+    </div>
+  </section>
+
+  {years.map((year) => (
+    <section class="wrap wide trims">
+      <h2>{year} {car.model} <span class="mint">configurations</span></h2>
+      <ul data-type={car.type ?? ""} data-fuel={car.fuel ?? ""}>
+        {mine.filter((c) => c.year === year).map((c) => (
+          <li class="cfg" data-cfg data-msrp={c.msrp ?? ""} data-dest={c.dest ?? ""} data-from={c.to ? "1" : undefined}>
+            <div class="cface cfront">
+            <img src={`/img/cfg/${c.img}.webp`} srcset={`/img/cfg/${c.img}.webp 560w, /img/cfg/${c.img}-lg.webp 1040w`} sizes="(max-width: 420px) 100vw, (max-width: 720px) 50vw, 390px" alt={`${year} ${car.make} ${car.model} ${c.trim}${c.drive ? `, ${c.drive}` : ""}${c.body ? `, ${c.body}` : ""}${c.note ? `, ${c.note}` : ""}`} width="560" height="420" loading="lazy" />
+            <div class="tn"><strong><a href={`#${id8(c)}`} data-goto>{c.trim}</a></strong><span class={configPrice(c).amount ? "tp" : "tp none"}>{configPrice(c).amount && <b>{configPrice(c).amount}</b>} {configPrice(c).unit}</span></div>
+            <span class="drive">
+              {c.drive && <i class="tag">{c.drive}</i>}
+              {c.body && <i class="tag">{c.body}</i>}
+              {c.note && <i class="tag">{c.note}</i>}
+              {car.fuel === "Hybrid available" && hybridOnly(c.trim) && <i class="tag">Hybrid</i>}
+            </span>
+            <span class="rowmpg">{mpgFront(car.key, c)}</span>
+            <button type="button" class="rowsave" data-save={id8(c)} aria-pressed="false" aria-label={`Save the ${year} ${car.make} ${car.model} ${c.trim}${c.drive ? `, ${c.drive}` : ""}${c.note ? `, ${c.note}` : ""}`}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span data-save-text>Save</span></button>
+            <button type="button" class="seenum" data-turn aria-expanded="false" aria-label={`See the numbers for the ${year} ${car.make} ${car.model} ${c.trim}${slideSub(c) ? `, ${slideSub(c).replaceAll(" · ", ", ")}` : ""}`}><span data-turn-text>See the numbers</span> <span aria-hidden="true" class="chev">→</span></button>
+            </div>
+            <div class="cface cback">
+              <label class="cb-state">Your state
+                <select data-state aria-label="Your state">{STATES.map(([code, name]) => <option value={code}>{name}</option>)}</select>
+              </label>
+              <dl>
+                <div><dt>{c.to ? "MSRP, lowest-priced build" : "MSRP"}</dt><dd>{c.msrp ? money(c.msrp) : "Not yet verified"}</dd></div>
+                <div><dt>Destination charge</dt><dd>{c.dest ? money(c.dest) : "Not recorded"}</dd></div>
+                <div data-line="tax"><dt>Sales tax</dt><dd></dd></div>
+                <div data-line="fees"><dt>Title, registration and dealer fees</dt><dd></dd></div>
+                <div class="total" data-line="total"><dt>Estimated out the door</dt><dd></dd></div>
+                <div data-line="trade" hidden><dt>Your trade-in, less what you owe</dt><dd></dd></div>
+                <div data-line="down" hidden><dt>Down payment</dt><dd></dd></div>
+                <div class="total" data-line="financed" hidden><dt>Left to finance</dt><dd></dd></div>
+                <div data-line="pay"><dt>Est. monthly payment</dt><dd></dd></div>
+                {[1, 2, 3, 4].map(() => <div data-line-more hidden><dt></dt><dd></dd></div>)}
+                <div data-line="gas" hidden><dt>Gas, estimated</dt><dd></dd></div>
+                <div class="total" data-line="lease" hidden><dt>Est. lease payment</dt><dd></dd></div>
+                <div data-line="leasedue" hidden><dt>Lease: due at signing</dt><dd></dd></div>
+              </dl>
+              <p class="cb-goal" data-goal hidden></p>
+              <p class="cb-note" data-note></p>
+              <div class="cb-bar" data-lease-bar role="img" hidden><i></i></div>
+              <p class="cb-bar-say" data-lease-say hidden></p>
+              <p class="cb-note" data-lease-note hidden></p>
+              {buildsOf(c).length > 1 && (
+                <details class="cb-builds">
+                  <summary>{c.builds} builds of this trim, {money(c.msrp!)} to {money(c.to ?? c.msrp!)} MSRP</summary>
+                  <dl>
+                    {buildsOf(c).map(([label, low, high, n]) => (
+                      <div><dt>{label}{n > 1 && <small> ({n} builds)</small>}</dt><dd>{low === high ? money(low) : `${money(low)} to ${money(high)}`}</dd></div>
+                    ))}
+                  </dl>
+                </details>
+              )}
+              <div class="cb-acts">
+                <a class="cb-link" href={`/estimate?car=${car.key}`} data-more>Add your county or your own rate <span aria-hidden="true">→</span></a>
+                <button type="button" class="cb-back" data-turn-back aria-label={`Close the numbers for the ${year} ${car.make} ${car.model} ${c.trim}`}>Close</button>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  {more.length > 0 && (
+    <section class="wrap wide moregrid">
+      <h2>More from <span class="mint">{car.make}</span></h2>
+      <div class="car-grid">{more.map((c) => <CarTile car={c} />)}</div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .crumb-band { padding-top: calc(var(--header-h) + var(--sp-32)); }
+  .crumbs { color: var(--faint); font-size: var(--fs-14); }
+  /* The photo and the facts start on the same line; the photo stays in view beside a long column. */
+  .top { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: var(--sp-48); align-items: start; padding-top: var(--sp-16); }
+  .photo { position: sticky; top: 96px; border-radius: var(--r-18); overflow: hidden; background: var(--card); box-shadow: var(--shadow); }
+  .photo img { width: 100%; height: auto; }
+  /* The slideshow is a deck of cards: one configuration per card, in a row that snaps. The card in view sits in
+     the middle at full size; the cards before and after show at the edges, smaller and dimmed. Swipe on a phone;
+     arrows, the arrow keys or a trackpad on a computer. The details under each photo are part of the card. */
+  .photo.show { min-width: 0; border-radius: 0; overflow: visible; background: none; box-shadow: none; }
+  .track { position: relative; display: flex; gap: var(--sp-16); padding: var(--sp-8) 8% var(--sp-32); scroll-padding-inline: 8%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .track.one { padding-inline: 0; }
+  .track:not(.one) .slide { flex-basis: 100%; }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
+  .slide { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: center; scroll-snap-stop: always; scroll-margin-top: 96px; border-radius: var(--r-18); overflow: hidden; background: var(--card); box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4); transition: transform .3s ease, opacity .3s ease; }
+  .track.live .slide:not(.on) { transform: scale(.92); opacity: .45; }
+  @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+  .slide img { display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+  /* Under the photo, one thing per line and large: the trim, what sets it apart, its MSRP, its fuel economy. */
+  .slide figcaption { display: grid; gap: var(--sp-4); padding: var(--sp-16) var(--sp-24) var(--sp-24); }
+  .s-name { min-width: 0; font-size: var(--fs-24); line-height: 1.25; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .s-sub { font-size: var(--fs-16); line-height: 1.4; }
+  /* The trim name with Save beside it: the button saves this exact configuration. */
+  .s-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-12); }
+  .s-save, .rowsave { flex: none; display: inline-flex; align-items: center; gap: var(--sp-8); height: 44px; padding: 0 var(--sp-16); border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; color: var(--text); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; }
+  .s-save:hover, .rowsave:hover { border-color: var(--mint); color: var(--mint); }
+  .s-save[aria-pressed="true"], .rowsave[aria-pressed="true"] { border-color: var(--mint); background: var(--mint-soft); color: var(--mint); }
+  .s-save[aria-pressed="true"] svg, .rowsave[aria-pressed="true"] svg { fill: currentColor; }
+  .rowsave { margin: 0 var(--sp-4); }
+  .s-mpg { font-size: var(--fs-16); line-height: 1.4; color: var(--sub); }
+  .s-year, .s-sub { color: var(--sub); }
+  .s-name strong { font-weight: var(--fw-head); }
+  .s-price { margin-top: var(--sp-8); font-size: var(--fs-16); color: var(--faint); }
+  .s-price b { font-size: var(--fs-24); font-weight: var(--fw-head); letter-spacing: -0.02em; color: var(--text); }
+  .s-price.none { font-size: var(--fs-18); color: var(--sub); }
+  .show-bar { display: flex; align-items: center; justify-content: center; gap: var(--sp-16); margin-top: calc(var(--sp-12) * -1); padding: 0 8%; }
+  .show-bar button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
+  .show-bar button:hover { border-color: var(--mint); color: var(--mint); }
+  .show-bar button:disabled { border-color: var(--rule); color: var(--faint); opacity: .5; cursor: default; }
+  .show-mid { flex: 1; min-width: 0; display: grid; gap: var(--sp-8); }
+  .show-count { margin: 0; text-align: center; font-size: var(--fs-14); color: var(--sub); font-variant-numeric: tabular-nums; }
+  /* How far through the deck. */
+  .show-line { height: 3px; border-radius: var(--r-pill); background: var(--rule); overflow: hidden; }
+  .show-line i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--mint); transition: width .3s ease; }
+  /* The slideshow with its details is tall: it only stays in place while the page scrolls on a screen tall enough to show all of it. */
+  @media (max-height: 899px) { .photo.show { position: static; } }
+  .tn a { color: inherit; }
+  /* The heading pattern: label, name, then tags and price close under it; the description is the one sentence. */
+  h1 { overflow-wrap: anywhere; }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--sp-8); margin-top: var(--sp-12); }
+  .msrp { margin: var(--sp-12) 0 0; font-size: var(--fs-24); line-height: 1.25; font-weight: var(--fw-head); letter-spacing: -0.02em; }
+  .msrp b { font-weight: inherit; }
+  .msrp span { font-size: var(--fs-14); font-weight: var(--fw-body); letter-spacing: 0; color: var(--faint); }
+  .msrp.none span { font-size: var(--fs-18); }
+  .facts .lead { margin-top: var(--sp-24); }
+  /* Fuel economy is a tinted box with no outline: the version on the left, numbers lined up on the right, the unit
+     named once on top, and a light line between rows. */
+  .epa { margin: var(--sp-24) 0 0; padding: var(--sp-16); border-radius: var(--r-18); background: var(--card); max-width: var(--w-text); }
+  .epa-head { margin: 0 0 var(--sp-8); font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--text); }
+  .epa-head span { font-weight: var(--fw-body); color: var(--sub); }
+  .epa table { width: 100%; border-collapse: collapse; font-size: var(--fs-14); line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .epa th, .epa td { padding: var(--sp-8) 0 var(--sp-8) var(--sp-16); text-align: left; font-weight: var(--fw-body); vertical-align: baseline; }
+  .epa th:first-child, .epa td:first-child { padding-left: 0; }
+  .epa .num { text-align: right; white-space: nowrap; width: 1%; }
+  .epa thead th { padding-top: 0; padding-bottom: var(--sp-8); font-size: var(--fs-12); font-weight: var(--fw-label); color: var(--faint); }
+  .epa thead .units th { padding-bottom: var(--sp-4); color: var(--sub); }
+  .epa thead .units span { display: block; padding-bottom: var(--sp-4); text-align: center; border-bottom: 1px solid var(--line); }
+  .epa thead .units td { padding: 0; }
+  .epa tbody tr { border-top: 1px solid var(--rule); }
+  .epa tbody th[scope="row"] { color: var(--sub); overflow-wrap: anywhere; }
+  .epa tbody td { color: var(--text); font-weight: var(--fw-label); }
+  .epa .epa-kind th { padding-top: var(--sp-12); padding-bottom: var(--sp-4); font-size: var(--fs-12); font-weight: var(--fw-label); color: var(--text); }
+  .epa.est .num { width: auto; }
+  .credit { margin: var(--sp-8) 0 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
+  .count { margin: var(--sp-32) 0 0; font-size: var(--fs-20); line-height: 1.25; font-weight: var(--fw-label); }
+  .count strong { font-weight: var(--fw-head); }
+  .sub { color: var(--sub); margin: var(--sp-8) 0 var(--sp-24); max-width: var(--w-text); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--sp-12); }
+  .links { margin: var(--sp-16) 0 0; }
+  .facts .fine { margin: var(--sp-12) 0 0; max-width: var(--w-text); }
+  .trims, .moregrid { margin-top: var(--section-gap); }
+  .trims h2, .moregrid h2 { margin-bottom: var(--sp-24); }
+  /* Each configuration is a card: no outline, a lighter green. */
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--sp-16); }
+  /* "See the numbers" opens a card in place (Jacob, 2026-12-15: expand it and show it bigger with the breakdown
+     underneath, not a flip): the open card takes the full width of the list, its photo and name grow, and that
+     configuration's numbers sit under them (beside them on a wide screen). Other cards keep their size and close
+     ranks around it. One card is open at a time. */
+  ul { grid-auto-flow: dense; align-items: start; }
+  li { position: relative; border-radius: var(--r-18); background: var(--card); scroll-margin-top: calc(var(--header-h) + var(--sp-16)); }
+  .cfront { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-12); padding: var(--sp-12) var(--sp-12) var(--sp-16); }
+  .cback { display: none; flex-direction: column; gap: var(--sp-8); padding: 0 var(--sp-16) var(--sp-16); }
+  li.open { grid-column: 1 / -1; box-shadow: var(--shadow); }
+  li.open .cback { display: flex; animation: numbers-in .3s ease; }
+  li.open strong { font-size: var(--fs-24); }
+  li.open .tp { font-size: var(--fs-16); }
+  li.open .rowmpg { font-size: var(--fs-14); }
+  li.open .seenum .chev { display: inline-block; transform: rotate(-90deg); }
+  @keyframes numbers-in { from { opacity: 0; transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { li.open .cback { animation: none; } }
+  @media (min-width: 700px) {
+    li.open { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+    li.open .cfront { padding: var(--sp-16); }
+    li.open .cback { padding: var(--sp-24) var(--sp-24) var(--sp-24) var(--sp-8); }
+  }
+  .seenum { flex: 0 0 100%; height: 44px; margin-top: var(--sp-4); border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: none; color: var(--mint); font: var(--fw-label) var(--fs-14) var(--font); text-align: left; padding: 0 var(--sp-4); cursor: pointer; }
+  .seenum:hover { text-decoration: underline; }
+  .cb-state[hidden] { display: none; }
+  .cb-state { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); font-size: var(--fs-14); color: var(--sub); }
+  .cb-state select { height: 44px; padding: 0 var(--sp-12); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); color: var(--text); font: var(--fw-label) var(--fs-14) var(--font); }
+  .cback dl { margin: 0; display: grid; }
+  .cback dl div { display: flex; justify-content: space-between; gap: var(--sp-12); padding: var(--sp-8) 0; font-size: var(--fs-14); line-height: 1.4; border-top: 1px solid var(--rule); }
+  .cback dt { color: var(--sub); }
+  .cback dd { margin: 0; font-weight: var(--fw-label); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .cback dl .total dt, .cback dl .total dd { color: var(--text); font-weight: var(--fw-head); font-size: var(--fs-16); }
+  .cback dd.locked { color: var(--faint); font-weight: var(--fw-body); }
+  .cback dl div[hidden], .cb-goal[hidden] { display: none; }
+  .cb-goal { margin: 0; padding: var(--sp-8) var(--sp-12); border-radius: var(--r-8); font-size: var(--fs-14); line-height: 1.4; font-weight: var(--fw-label); background: var(--mint-soft); color: var(--mint); }
+  .cr { margin: var(--sp-24) 0 0; display: grid; gap: 6px; max-width: 460px; }
+  .cr-btn { display: flex; align-items: center; gap: var(--sp-12); padding: 12px 16px; min-height: 60px; border-radius: 16px; border: 1px solid var(--line); background: linear-gradient(135deg, var(--mint-soft), transparent 70%), var(--card); color: var(--text); text-decoration: none; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+  .cr-btn:hover { transform: translateY(-2px); border-color: var(--mint); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+  .cr-ico { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--mint-soft); color: var(--mint); }
+  .cr-text { display: grid; gap: 2px; min-width: 0; flex: 1; }
+  .cr-text b { font-size: var(--fs-16); line-height: 1.25; }
+  .cr-text small { color: var(--sub); font-size: var(--fs-14); line-height: 1.3; }
+  .cr-go { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); color: var(--mint); transition: background .15s ease, color .15s ease; }
+  .cr-btn:hover .cr-go { background: var(--mint); color: var(--mint-ink); border-color: var(--mint); }
+  .cr-fine { color: var(--faint, var(--sub)); font-size: var(--fs-12); }
+  .cb-goal.over { background: var(--warn-soft); color: var(--warn); }
+  .cb-bar { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .cb-bar i { display: block; height: 100%; width: var(--pct, 0%); border-radius: 99px; background: var(--mint); }
+  .cb-bar[hidden], .cb-bar-say[hidden] { display: none; }
+  .cb-bar-say { margin: 0; font-size: var(--fs-14); color: var(--sub); }
+  .cb-note :global(button) { padding: 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
+  .cb-builds summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--mint); }
+  .cb-builds dt small { color: var(--faint); font-size: var(--fs-12); }
+  .cb-note { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
+  .cb-acts { margin-top: var(--sp-8); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); padding-top: var(--sp-8); }
+  .cb-link { font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--mint); }
+  .cb-back { flex: none; height: 44px; padding: 0 var(--sp-16); border-radius: var(--r-12); border: 1px solid var(--line); background: transparent; color: var(--text); font: var(--fw-label) var(--fs-14) var(--font); cursor: pointer; }
+  li img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-8); background: var(--ground-2); }
+  li .tn, li .drive { padding: 0 var(--sp-4); }
+  .tn { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+  li strong { font-size: var(--fs-16); font-weight: var(--fw-label); line-height: 1.25; min-width: 0; overflow-wrap: anywhere; }
+  .tp { font-size: var(--fs-14); line-height: 1.4; color: var(--sub); }
+  .tp b { color: var(--text); font-weight: var(--fw-head); }
+  .tp.none { color: var(--faint); }
+  .drive { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-8); flex: none; }
+  /* Fuel economy for the row: fine print on its own line under the name and tags. */
+  .rowmpg { flex: 1 1 50%; min-width: 0; align-self: center; padding: 0 var(--sp-4); font-size: var(--fs-12); line-height: 1.4; color: var(--faint); }
+  .drive i { font-style: normal; }
+  @media (max-width: 900px) { .top { grid-template-columns: minmax(0, 1fr); gap: var(--sp-32); } .photo { position: static; } }
+  /* Phones: tighter table columns, and a wide table (plug-in hybrids have five numbers) scrolls inside its box. */
+  @media (max-width: 520px) { .epa { overflow-x: auto; padding: var(--sp-12); } .epa th, .epa td { padding-left: var(--sp-8); } }
+</style>
+
+<script>
+  // The slideshow. The row of slides scrolls by itself (swipe, trackpad, arrow keys); this keeps the count, the
+  // arrows and the address in step with the slide in view.
+  const track = document.querySelector<HTMLElement>("[data-track]");
+  if (track) {
+    const slides = [...track.querySelectorAll<HTMLElement>("[data-slide]")];
+    const q = <T extends HTMLElement>(s: string) => document.querySelector<T>(s);
+    const prev = q<HTMLButtonElement>("[data-prev]"), next = q<HTMLButtonElement>("[data-next]");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let at = -1;
+    const middle = (s: HTMLElement) => s.offsetLeft + s.offsetWidth / 2;
+    track.classList.add("live");
+    const show = (i: number) => {
+      if (i === at || !slides[i]) return;
+      at = i;
+      const set = (sel: string, text: string) => { const el = q(sel); if (el) el.textContent = text; };
+      set("[data-count]", String(i + 1));
+      slides.forEach((s, n) => s.classList.toggle("on", n === i));
+      const line = q("[data-line]");
+      if (line) line.style.width = `${((i + 1) / slides.length) * 100}%`;
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === slides.length - 1;
+    };
+    const go = (i: number, smooth = true) => {
+      const to = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: middle(slides[to]) - track.clientWidth / 2, behavior: smooth && !calm ? "smooth" : "instant" as ScrollBehavior });
+      show(to);
+    };
+    // The card in view while scrolling: the one whose middle is nearest the middle of the row.
+    let tick = 0;
+    track.addEventListener("scroll", () => {
+      cancelAnimationFrame(tick);
+      tick = requestAnimationFrame(() => {
+        const mid = track.scrollLeft + track.clientWidth / 2;
+        const i = slides.reduce((best, s, n) => (Math.abs(middle(s) - mid) < Math.abs(middle(slides[best]) - mid) ? n : best), 0);
+        if (i === at) return;
+        show(i);
+        history.replaceState(null, "", `#${slides[i].id}`);
+      });
+    }, { passive: true });
+    prev?.addEventListener("click", () => go(at - 1));
+    next?.addEventListener("click", () => go(at + 1));
+    // A link to one configuration (#455847e4): open on its slide. Rows in the lists below do the same and bring
+    // the slideshow back into view.
+    const open = (smooth: boolean) => {
+      const i = slides.findIndex((s) => s.id === location.hash.slice(1));
+      if (i < 0) return false;
+      go(i, smooth);
+      return true;
+    };
+    document.addEventListener("click", (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-goto]");
+      if (!a) return;
+      const i = slides.findIndex((s) => s.id === a.hash.slice(1));
+      if (i < 0) return;
+      e.preventDefault();
+      history.replaceState(null, "", a.hash);
+      go(i, false);
+      q("[data-show]")!.scrollIntoView({ behavior: calm ? "instant" as ScrollBehavior : "smooth", block: "start" });
+    });
+    addEventListener("hashchange", () => open(true));
+    if (!open(false)) show(0); else scrollTo({ top: 0 });
+  }
+
+  // The configuration cards under the slideshow open in place (not the slideshow's own cards). The open card adds that
+  // configuration's tax and fees for the shopper's state to its MSRP and destination charge, and a monthly payment
+  // at a standard rate. Those numbers are part of Premium: without it the rows say so. The sums are the
+  // estimator's (src/lib/estimate.ts), loaded the first time a card is opened. A member's My Numbers answers
+  // (src/lib/numbers.ts) go into the sums: the trade-in lowers the taxed amount where the state allows it, the
+  // trade-in and down payment come off what is financed, and the payment uses their credit range and loan length.
+  import { isPlus } from "../../lib/plus";
+  import { deals, getNumbers } from "../../lib/numbers";
+  const STATE_KEY = "kc_state";
+  const myState = () => { try { return localStorage.getItem(STATE_KEY) || "TX"; } catch { return "TX"; } };
+  const usd = (cents: number) => `$${Math.round(cents / 100).toLocaleString("en-US")}`;
+  let sums: Promise<[typeof import("../../lib/estimate"), any, any]> | undefined;
+  const loadSums = () => (sums ??= Promise.all([import("../../lib/estimate"), Promise.all([import("../../data/state-rates.json"), import("../../data/state-rules.json")]).then(([a, b]) => ({ ...a.default, rules: b.default })), import("../../data/rates.json").then((m) => m.default)]));
+
+  async function fill(li: HTMLElement) {
+    const put = (name: string, text: string, locked = false) => {
+      const dd = li.querySelector<HTMLElement>(`[data-line="${name}"] dd`)!;
+      dd.textContent = text; dd.classList.toggle("locked", locked);
+    };
+    const note = li.querySelector<HTMLElement>("[data-note]")!;
+    const more = li.querySelector<HTMLAnchorElement>("[data-more]")!;
+    const select = li.querySelector<HTMLSelectElement>("[data-state]")!;
+    select.value = myState();
+    // The state only matters to the Premium numbers.
+    (select.closest(".cb-state") as HTMLElement).hidden = !isPlus();
+    const msrp = Number(li.dataset.msrp), dest = Number(li.dataset.dest);
+    const line = (name: string) => li.querySelector<HTMLElement>(`[data-line="${name}"]`)!;
+    const goal = li.querySelector<HTMLElement>("[data-goal]")!;
+    for (const name of ["trade", "down", "financed", "lease", "leasedue", "gas"]) line(name).hidden = true;
+    for (const q of ["[data-lease-note]", "[data-lease-bar]", "[data-lease-say]"]) li.querySelector<HTMLElement>(q)!.hidden = true;
+    const moreRows = [...li.querySelectorAll<HTMLElement>("[data-line-more]")];
+    moreRows.forEach((r) => { r.hidden = true; });
+    line("pay").querySelector("dt")!.textContent = "Est. monthly payment";
+    line("pay").hidden = false;
+    goal.hidden = true;
+    if (!isPlus()) {
+      for (const name of ["tax", "fees", "total", "pay"]) put(name, "Premium", true);
+      note.textContent = "Tax, fees, the out-the-door total and a payment estimate for your state are part of Premium.";
+      more.firstChild!.textContent = "See what Premium adds ";
+      more.href = `/upgrade?for=estimate&back=${encodeURIComponent(location.pathname + location.hash)}`;
+      return;
+    }
+    // The lease estimate (Jacob, 2026-12-18): the manufacturer's own figure for this configuration, or a note that
+    // there is none. It does not depend on the MSRP sums below, or on the state chosen.
+    let gasCents = 0;   // counted in "fits your goal" below, as on the cards
+    {
+      // Gas in the budget (Jacob, 2026-12-18): shown as its own row, from this configuration's combined MPG.
+      {
+        const nums = await import("../../lib/numbers");
+        const mine0 = getNumbers(), mpg = li.closest<HTMLElement>("ul")!.dataset.fuel === "Electric" ? null : nums.combinedMpg(li.querySelector(".rowmpg")?.textContent);
+        const table = (await import("../../data/gas-prices.json")).default as { regular: Record<string, number> };
+        const est = await import("../../lib/estimate");
+        const st = select.value in est.STATE_NAMES ? select.value : "TX", avg = table.regular[st] ?? 0;
+        const g = nums.gasMonthly(mine0, mpg, avg);
+        line("gas").hidden = g === null;
+        gasCents = (g ?? 0) * 100;
+        if (g !== null) { line("gas").querySelector("dt")!.textContent = `Gas, estimated, ${mine0.gasPrice > 0 ? `based off your fuel price of $${mine0.gasPrice.toFixed(2)}` : `based off the average fuel price in ${(est.STATE_NAMES as Record<string, string>)[st]} of $${avg.toFixed(2)}`} (${mine0.miles.toLocaleString("en-US")}${mine0.miles >= 20000 ? "+" : ""} miles a year at ${mpg} MPG)`; put("gas", `$${g.toLocaleString("en-US")}/mo`); }
+      }
+      leases ??= await (await import("../../lib/lease")).leaser();
+      const lib = await import("../../lib/lease");
+      const mineL = getNumbers();
+      // Shown only to a member who chose Lease (Jacob, 2026-12-18), as on the back of a card.
+      if (mineL.pay !== "lease") { /* the lease rows stay hidden */ } else {
+      const lp = leases.of(li.querySelector<HTMLElement>("[data-save]")?.dataset.save, mineL);
+      const row = line("lease"), due = line("leasedue"), ln = li.querySelector<HTMLElement>("[data-lease-note]")!;
+      row.hidden = false;
+      row.querySelector("dt")!.textContent = lp ? `Est. lease payment, ${lp.term} months, ${lp.miles.toLocaleString("en-US")} miles a year` : "Lease";
+      put("lease", lp ? `$${lp.monthly.toLocaleString("en-US")}/mo` : lib.NO_LEASE, !lp);
+      due.hidden = !lp?.due;
+      if (lp?.due) put("leasedue", `$${lp.due.toLocaleString("en-US")}`);
+      const sh = lp ? lib.share(lp, msrp + dest) : null;
+      const bar = li.querySelector<HTMLElement>("[data-lease-bar]")!, say = li.querySelector<HTMLElement>("[data-lease-say]")!;
+      bar.hidden = say.hidden = !sh;
+      if (sh) { say.textContent = `You pay about $${sh.paid.toLocaleString("en-US")} over the lease: ${sh.pct}% of ${lp!.dealer ? "that car's" : "the car's"} $${sh.price.toLocaleString("en-US")} price.`; bar.style.setProperty("--pct", `${sh.pct}%`); bar.setAttribute("aria-label", say.textContent); }
+      ln.hidden = !lp;
+      ln.textContent = lp ? `${lp.dealer ? "The lease figure is an estimate read from one in-stock car at a Texas Lexus dealer, at the dealer's advertised price with that car's options." : "The lease figure is an estimate read from the manufacturer's lease calculator for Austin, Texas."} Tax is not included, and your down payment, trade-in and credit are not applied to it.${lp.exact ? "" : ` The nearest quote to the ${mineL.leaseTerm} months and ${mineL.miles.toLocaleString("en-US")} miles a year you chose is shown.`}` : "";
+      }
+    }
+    if (!msrp) {
+      for (const name of ["tax", "fees", "total", "pay"]) put(name, "No estimate", true);
+      note.textContent = "This configuration has no verified MSRP yet, so there is no price to add tax and fees to.";
+      return;
+    }
+    const [lib, stateRates, rates] = await loadSums();
+    const state = select.value as import("../../lib/estimate").StateCode;
+    const list = li.closest<HTMLElement>("ul")!.dataset;
+    const mine = getNumbers();
+    const input = {
+      state, price: msrp * 100, destination: dest * 100, tradeValue: mine.trade * 100, tradePayoff: mine.owed * 100, localCombinedRate: null, flSurtaxRate: null,
+      electric: list.fuel === "Electric", hasPlateToTransfer: false, nyMctd: false, weightLb: null, weightBasis: "approximate" as const,
+      truck: list.type === "Truck" || list.type === "Van", passengerCar: ["Sedan", "Hatchback", "Coupe", "Convertible"].includes(list.type ?? ""),
+    };
+    const e = lib.estimate(input, lib.feesFor(input, stateRates, null));
+    // Standard rates only (src/data/rates.json): the average for the member's credit range and loan length.
+    // With no answers that is prime credit, 60 months, nothing down. A member can choose more than one loan
+    // length (Jacob, 2026-12-15): each gets its own payment row, shortest first, at its own rate.
+    const all = deals(e.outTheDoor, mine, rates);
+    const d = all[0], many = all.length > 1;
+    const signed = (cents: number) => `${cents > 0 ? "−" : "+"}${usd(Math.abs(cents))}`;
+    put("tax", usd(e.taxTotal));
+    put("fees", usd(e.feesTotal));
+    put("total", usd(e.outTheDoor));
+    line("trade").hidden = d.equity === 0;
+    line("trade").querySelector("dt")!.textContent = d.equity < 0 ? "Owed beyond your trade-in's value" : mine.owed ? "Your trade-in, less what you owe" : "Your trade-in";
+    put("trade", signed(d.equity));
+    line("down").hidden = d.down === 0;
+    put("down", signed(d.down));
+    line("financed").hidden = d.equity === 0 && d.down === 0;
+    put("financed", usd(d.financed));
+    put("pay", `${usd(d.payment)}/mo`);
+    if (many) line("pay").querySelector("dt")!.textContent = `Est. payment, ${d.term} months`;
+    all.slice(1).forEach((x, i) => {
+      moreRows[i].hidden = false;
+      moreRows[i].querySelector("dt")!.textContent = `Est. payment, ${x.term} months`;
+      moreRows[i].querySelector("dd")!.textContent = `${usd(x.payment)}/mo`;
+    });
+    li.querySelector<HTMLElement>('[data-line="tax"] dt')!.textContent = lib.taxLabel(state, stateRates.rules);
+    if (d.overGoal !== null) {
+      const g = `$${mine.goal.toLocaleString("en-US")}`;
+      const over = (x: { overGoal: number | null }) => x.overGoal! + gasCents, gasWord = gasCents ? " with gas" : "";
+      const fits = all.filter((x) => over(x) <= 0), closest = all[all.length - 1];
+      const words = (ts: number[]) => (ts.length < 3 ? ts.join(" and ") : `${ts.slice(0, -1).join(", ")} and ${ts[ts.length - 1]}`);
+      goal.hidden = false;
+      goal.classList.toggle("over", fits.length === 0);
+      goal.textContent = !many
+        ? (fits.length ? `Fits your ${g} a month goal${gasWord}` : `${usd(over(d))} a month over your ${g} goal${gasWord}`)
+        : fits.length === all.length ? `Fits your ${g} a month goal${gasWord} at every length you chose`
+        : fits.length ? `Fits your ${g} a month goal${gasWord} at ${words(fits.map((x) => x.term))} months`
+        : `Over your ${g} a month goal${gasWord} at every length you chose. Closest: ${closest.term} months, ${usd(over(closest))} over`;
+    }
+    // How this state treats a trade-in, in the estimator's own words.
+    const tradeRule = mine.trade ? e.notes.filter((t: string) => /trade-in/.test(t)).join(" ") : "";
+    note.textContent = `Estimates. ${li.dataset.from ? "These numbers use this trim's lowest-priced build; other cabs, beds, engines and drives cost more. " : ""}${tradeRule ? `${tradeRule} ` : ""}${e.notIncluded.some((l: { label: string }) => l.label === "Local tax") || lib.isCore(state) ? "State tax only: county or city tax is not included" : "This state has no county or city tax on a vehicle"}${dest ? "" : ", and neither is a destination charge, because none is recorded for this car"}. ${many ? "Payments are" : "Payment is"} ${all.map((x) => `${x.term} months at ${x.apr.toFixed(2)}%`).join(", ")} (average for ${d.creditLabel.replace(/ \(.*/, "").toLowerCase()} credit)${d.down ? "" : ", nothing down"}. The dealer, the state and the lender set the final numbers. `;
+    // Paying cash (Jacob, 2026-12-18): the price out the door, and no monthly payment.
+    if (mine.pay === "cash") {
+      for (const name of ["pay", "down", "financed"]) line(name).hidden = true;
+      moreRows.forEach((r) => { r.hidden = true; });
+      goal.hidden = true;
+      note.textContent = `Estimates. You're paying cash, so no monthly payment is shown. ${li.dataset.from ? "These numbers use this trim's lowest-priced build. " : ""}The dealer and the state set the final numbers. `;
+    }
+    const change = document.createElement("button");
+    change.type = "button"; change.dataset.myNumbers = ""; change.textContent = "Change my numbers";
+    note.append(change);
+  }
+  let leases: Awaited<ReturnType<typeof import("../../lib/lease").leaser>> | undefined;
+  const LIST_SIZES = "(max-width: 420px) 100vw, (max-width: 720px) 50vw, 390px";
+  const turn = (li: HTMLElement, on: boolean) => {
+    // One card is open at a time.
+    if (on) document.querySelectorAll<HTMLElement>("[data-cfg].open").forEach((other) => { if (other !== li) turn(other, false); });
+    li.classList.toggle("open", on);
+    const button = li.querySelector<HTMLElement>("[data-turn]")!;
+    button.setAttribute("aria-expanded", String(on));
+    button.querySelector("[data-turn-text]")!.textContent = on ? "Hide the numbers" : "See the numbers";
+    // The open card's photo is bigger, so it asks for the larger picture.
+    li.querySelector("img")!.sizes = on ? "(max-width: 700px) 100vw, 640px" : LIST_SIZES;
+    if (on) fill(li).then(() => li.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+  };
+  document.addEventListener("click", (e) => {
+    const el = e.target as HTMLElement;
+    const li = el.closest<HTMLElement>("[data-cfg]");
+    if (!li) return;
+    if (el.closest("[data-turn]")) turn(li, !li.classList.contains("open"));
+    else if (el.closest("[data-turn-back]")) { turn(li, false); li.querySelector<HTMLElement>("[data-turn]")!.focus({ preventScroll: true }); li.scrollIntoView({ block: "nearest" }); }
+  });
+  document.addEventListener("change", (e) => {
+    const select = (e.target as HTMLElement).closest<HTMLSelectElement>("[data-state]");
+    if (!select) return;
+    try { localStorage.setItem(STATE_KEY, select.value); } catch { /* ignore */ }
+    document.querySelectorAll<HTMLElement>("[data-cfg].open").forEach(fill);
+  });
+  // My Numbers changed: redo the sums on the open card.
+  document.addEventListener("kc:numbers", () => document.querySelectorAll<HTMLElement>("[data-cfg].open").forEach(fill));
+  document.addEventListener("keydown", (e) => {
+    if (document.querySelector("dialog[open]")) return;   // Escape closes the My Numbers questions first
+    if (e.key === "Escape") document.querySelectorAll<HTMLElement>("[data-cfg].open").forEach((li) => turn(li, false));
+  });
+</script>

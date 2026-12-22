@@ -1,0 +1,328 @@
+# make|model|configurations in the app|model years|trims of the latest year (trim~drivetrains: a=AWD f=FWD r=RWD 4=4WD)
+Acura|ADX|6|2026|A-Spec~af;A-Spec with Advance~af;ADX~af
+Acura|Integra|5|2026|A-Spec~f;A-Spec with Technology~f;Integra~f;Type S~f
+Acura|MDX|8|2026|A-Spec~a;A-Spec Advance Packages~a;Advance~a;MDX~af;Technology~af;Type S Advance~a
+Acura|RDX|5|2026|A-Spec~a;A-Spec Advance~a;Advance~a;RDX~a;Technology~a
+Alfa Romeo|Giulia|2|2026|Base~a
+Alfa Romeo|Stelvio|1|2026|Base~a
+Alfa Romeo|Tonale|3|2026|Sport Speciale~a;Sprint~a;Veloce~a
+Audi|A3|2|2027,2026|TFSI quattro S tronic~
+Audi|A5|2|2027,2026|TFSI quattro S tronic~
+Audi|A6 Sedan|3|2027,2026|TFSI quattro Premium S tronic~
+Audi|A6 Sportback e-tron|1|2027|Premium~r
+Audi|A8|2|2027,2026|55 TFSI quattro tiptronic~
+Audi|Q3|2|2027,2026|TFSI quattro S tronic~
+Audi|Q5|2|2027,2026|TFSI quattro S tronic~
+Audi|Q5 Sportback|1|2027|TFSI quattro S tronic~
+Audi|Q6 Sportback e-tron|3|2027|quattro Premium~;quattro Premium Plus~;quattro Prestige~
+Audi|Q6 e-tron|3|2027|quattro Premium~;quattro Premium Plus~;quattro Prestige~
+Audi|Q7|5|2027,2026|TFSI quattro Premium Plus tiptronic~;TFSI quattro Premium tiptronic~;TFSI quattro Prestige tiptronic~
+Audi|Q8|4|2027,2026|TFSI quattro Premium Plus Tiptronic~;TFSI quattro Premium Tiptronic~;TFSI quattro Prestige Tiptronic~
+Audi|Q9|3|2027|TFSI quattro Premium Plus tiptronic~;TFSI quattro Premium tiptronic~;TFSI quattro Prestige tiptronic~
+Audi|RS 3|1|2027|Sedan S tronic~
+Audi|RS Q8 performance|1|2027|SUV performance Tiptronic~
+Audi|RS e-tron GT|2|2027,2026|RS e-tron GT performance~
+Audi|S e-tron GT|2|2026|S e-tron GT Premium Plus~;S e-tron GT Prestige~
+Audi|S3|2|2027,2026|TFSI S tronic~
+Audi|S5|2|2027,2026|TFSI S tronic~
+Audi|S6 Sportback e-tron|2|2027|e-tron Premium Plus~;e-tron Prestige~
+Audi|S8|1|2027|L TFSI tiptronic~
+Audi|SQ5|2|2027,2026|SUV TFSI S tronic~
+Audi|SQ5 Sportback|1|2027|TFSI S tronic~
+Audi|SQ6 Sportback e-tron|2|2027|e-tron Premium Plus~;e-tron Prestige~
+Audi|SQ6 e-tron|2|2027|SQ6 SUV e-tron Premium Plus~;SQ6 SUV e-tron Prestige~
+Audi|SQ7|1|2027|SUV TFSI tiptronic~
+Audi|SQ8|2|2027|SUV TFSI Premium Plus Tiptronic~;SUV TFSI Prestige Tiptronic~
+Audi|SQ9|1|2027|SQ9 SUV TFSI tiptronic~
+BMW|2 Series|12|2027,2026|228 Gran Coupe~;228 xDrive Gran Coupe~a;M235 xDrive Gran Coupe~a;M240i Coupe~r;M240i xDrive Coupe~a
+BMW|3 Series|7|2027,2026|330 Sedan~r;330 xDrive Sedan~;M350 xDrive Sedan~
+BMW|4 Series|16|2027,2026|430i Convertible~r;430i Coupe~r;430i Gran Coupe~r;430i xDrive Convertible~a;430i xDrive Coupe~a;430i xDrive Gran Coupe~a;M440i Convertible~r;M440i Coupe~r;M440i Gran Coupe~r;M440i xDrive Convertible~a;M440i xDrive Coupe~a;M440i xDrive Gran Coupe~a
+BMW|5 Series|4|2027|530i Sedan~r;530i xDrive Sedan~a;540i xDrive Sedan~a;550e xDrive Sedan~
+BMW|7 Series|4|2027,2026|740 Sedan~r;740 xDrive Sedan~a
+BMW|8 Series|3|2026|840i Gran Coupe~r;840i xDrive Gran Coupe~a;M850i xDrive Gran Coupe~a
+BMW|M2|2|2027|M2 Coupe~r;M2 M xDrive Coupe~a
+BMW|M3|3|2027|M3 Competition~r;M3 Competition xDrive Sedan~;M3 Sedan~r
+BMW|M4|4|2027|M4 Competition Coupe~r;M4 Competition xDrive Convertible~;M4 Competition xDrive Coupe~;M4 Coupe~r
+BMW|M5|2|2027|M5 Sedan~;M5 Touring~
+BMW|X1|4|2027,2026|X1 M35i~a;X1 xDrive28i~a
+BMW|X2|4|2027,2026|X2 M35i~a;X2 xDrive28i~a
+BMW|X3|2|2026|X3 30 xDrive~a;X3 M50 xDrive~a
+BMW|X5|5|2027,2026|X5 40 xDrive~a
+BMW|X6|2|2027|X6 M60i~a;X6 xDrive40i~a
+BMW|X6 M|1|2027|X6 M Competition~
+BMW|X7|2|2027|X7 M60i~a;X7 xDrive40i~a
+BMW|XM|1|2027|XM Label~
+BMW|i3|1|2027|i3 50 xDrive~
+BMW|i4|3|2026|i4 eDrive40~r;i4 M60~;i4 xDrive40~
+BMW|i5|4|2027,2026|i5 eDrive40~r;i5 M60~;i5 xDrive40~a
+BMW|i7|2|2027|i7 50 xDrive~a;i7 60 xDrive~a
+BMW|iX3|1|2027|iX3 50 xDrive~
+Buick|Enclave|12|2027,2026|Avenir~af;Preferred~af;Sport Touring~af
+Buick|Encore GX|7|2026|Avenir~af;Preferred~af;Sport Touring~af
+Buick|Encore GX Limited|6|2027|Avenir~af;Preferred~af;Sport Touring~af
+Buick|Envision|3|2026|Avenir~a;Preferred~a;Sport Touring~a
+Buick|Envista|3|2026|Avenir~f;Preferred~f;Sport Touring~f
+Cadillac|CT5|4|2026|PREMIUM LUXURY~ar;SPORT~ar
+Cadillac|CT5 V-SERIES|4|2026|V-SERIES~ar;V-SERIES BLACKWING~r
+Cadillac|ESCALADE|18|2027,2026|LUXURY~4;PLATINUM LUXURY~4;PLATINUM SPORT~4;SPORT~4;V-SERIES~a
+Cadillac|ESCALADE ESV|18|2027,2026|LUXURY~4;PLATINUM LUXURY~4;PLATINUM SPORT~4;SPORT~4;V-SERIES~a
+Cadillac|ESCALADE IQ|4|2026|LUXURY~a;PREMIUM LUXURY~a;PREMIUM SPORT~a;SPORT~a
+Cadillac|ESCALADE IQL|4|2026|LUXURY~a;PREMIUM LUXURY~a;PREMIUM SPORT~a;SPORT~a
+Cadillac|LYRIQ|28|2027,2026|LUXURY~ar;PREMIUM LUXURY~ar;PREMIUM SPORT~ar;SIGNATURE LUXURY~ar;SIGNATURE SPORT~ar;SPORT~ar;V-SERIES~a;V-SERIES PREMIUM~a
+Cadillac|OPTIQ|18|2027,2026|LUXURY~ar;PREMIUM LUXURY~ar;PREMIUM SPORT~ar;SPORT~ar;V-SERIES~a
+Cadillac|VISTIQ|4|2027|LUXURY~a;PLATINUM~a;PREMIUM LUXURY~a;SPORT~a
+Cadillac|XT5|7|2026|LUXURY~af;PREMIUM LUXURY~af;SPORT~a
+Chevrolet|Blazer|8|2026|2LT~af;3LT~af;RS~af
+Chevrolet|Blazer EV|10|2027,2026|LT~af;RS~af;SS~a
+Chevrolet|Bolt|2|2027|LT~f;RS~f
+Chevrolet|Colorado|9|2026|Custom~4;LT~4;Trail Boss~4;WT~4;Z71~4;ZR2~4
+Chevrolet|Corvette Grand Sport|2|2027|Convertible~;Coupe~
+Chevrolet|Corvette Stingray|4|2027,2026|Convertible~;Coupe~
+Chevrolet|Equinox|12|2027,2026|ACTIV~af;LT~af;RS~af
+Chevrolet|Equinox EV|12|2027,2026|LT 1~af;LT 2~af;RS~af
+Chevrolet|Express Cargo|1|2026|WT~
+Chevrolet|Express Passenger|2|2026|LS~;LT~
+Chevrolet|Silverado 1500|9|2026|Custom~;Custom Trail Boss~;High Country~;LT~;LT Trail Boss~;LTZ~;RST~;WT~;ZR2~
+Chevrolet|Silverado 2500 HD|6|2026|Custom~;High Country~;LT~;LTZ~;WT~;ZR2~
+Chevrolet|Silverado 3500 HD|4|2026|High Country~;LT~;LTZ~;WT~
+Chevrolet|Silverado EV|8|2026|Custom - Standard Range~4;LT - Extended Range~4;LT - Max Range~4;LT - Standard Range~4;RST Stars and Steel Edition - Extended Range~4;RST Stars and Steel Edition - Max Range~4;Trail Boss - Extended Range~4;Trail Boss - Max Range~4
+Chevrolet|Suburban|12|2027,2026|High Country~;LS~;LT~;Premier~;RST~;Z71~
+Chevrolet|Tahoe|12|2027,2026|High Country~;LS~;LT~;Premier~;RST~;Z71~
+Chevrolet|Trailblazer|8|2026|ACTIV~af;LS~a;LT~a;RS~af
+Chevrolet|Traverse|14|2027,2026|High Country~af;LT~af;RS~af;Z71~a
+Chevrolet|Trax|5|2026|1RS~f;2RS~f;ACTIV~f;LS~f;LT~f
+Chrysler|Pacifica|13|2027,2026|Limited~a;LX~;Pinnacle~a;Select~a
+Chrysler|Voyager|1|2026|LX~
+Dodge|Charger|22|2027,2026|Daytona Scat Pack Plus~a;R/T~a;R/T Plus~a;Scat Pack~a;Scat Pack Plus~a
+Dodge|Durango|21|2027,2026|GT AWD HEMI V8~a;GT Plus AWD HEMI V8~a;GT Premium AWD HEMI V8~a;R/T 392~a;R/T 392 Plus~a;R/T 392 Premium~a;SRT Hellcat~a;SRT Hellcat Jailbreak~a
+Ford|Bronco|9|2026|Badlands~;Base~;Big Bend~;Heritage Edition~;Outer Banks~;Raptor~;Stroppe Edition~
+Ford|Bronco Sport|4|2026|Badlands~;Big Bend~;Heritage~;Outer Banks~
+Ford|Expedition|8|2027,2026|Active~;King Ranch~;Platinum~;Tremor~
+Ford|Explorer|11|2027,2026|Active~;Platinum~;ST~;ST-Line~;Tremor~
+Ford|F-150|8|2026|King Ranch~;Lariat~;Platinum~;Raptor~;STX~;Tremor~;XL~;XLT~
+Ford|Maverick|8|2026|Lariat~;Lobo~;Tremor~;XL~;XLT~af
+Ford|Mustang|7|2026|Dark Horse~;Dark Horse Premium~;Dark Horse SC~;EcoBoost Fastback~;EcoBoost Premium Fastback~;GT Fastback~;GT Premium Fastback~
+Ford|Mustang Mach-E|4|2026|GT~;Premium~;Rally~;Select~
+Ford|Ranger|4|2026|Lariat~;Raptor~;XL~;XLT~
+Ford|Super Duty|30|2027,2026|F-250 King Ranch~;F-250 Lariat~;F-250 Platinum~;F-250 XL~;F-250 XLT~;F-350 King Ranch~;F-350 Lariat~;F-350 Platinum~;F-350 XL~;F-350 XLT~;F-450 King Ranch~;F-450 Lariat~;F-450 Platinum~;F-450 XL~;F-450 XLT~
+Ford|Transit|2|2027|Passenger Van XL~;Passenger Van XLT~
+GMC|Acadia|14|2027,2026|AT4~a;Denali~af;Denali Ultimate~af;Elevation~af
+GMC|Canyon|10|2027,2026|AT4~4;AT4X~4;Denali~4;Elevation~4
+GMC|Hummer EV Pickup|2|2026|2X~4;3X~4
+GMC|Hummer EV SUV|2|2026|2X~4;3X~4
+GMC|Savana Cargo|2|2027,2026|Work Van~
+GMC|Savana Passenger|4|2027,2026|LS~;LT~
+GMC|Sierra 1500|9|2027,2026|AT4~;AT4X~;Denali~;Denali Ultimate~;Elevation~;Pro~
+GMC|Sierra 2500 HD|7|2026|AT4~;AT4X~;Denali~;Denali Ultimate~;Pro~;SLE~;SLT~
+GMC|Sierra 3500 HD|6|2026|AT4~;Denali~;Denali Ultimate~;Pro~;SLE~;SLT~
+GMC|Sierra EV|13|2027,2026|AT4 Extended Range~4;AT4 Max Range~4;Denali Extended Range~4;Denali Max Range~4;Elevation Extended Range~4;Elevation Standard Range~4
+GMC|Terrain|8|2027,2026|AT4~a;Denali~a;Elevation~af
+GMC|Yukon|12|2027,2026|AT4~;AT4 Ultimate~;Denali~;Denali Ultimate~;Elevation~4
+GMC|Yukon XL|12|2027,2026|AT4~;AT4 Ultimate~;Denali~;Denali Ultimate~;Elevation~4
+Genesis|Electrified GV70|3|2027|ADVANCED AWD~a;AWD~a;PRESTIGE AWD~a
+Genesis|G70|15|2027,2026|2.5T AWD~a;2.5T PRESTIGE GRAPHITE AWD~a;2.5T RWD~r;2.5T SPORT ADVANCED AWD~a;2.5T SPORT ADVANCED RWD~r;2.5T SPORT PRESTIGE AWD~a;2.5T SPORT PRESTIGE RWD~r
+Genesis|G80|5|2027|2.5T ADVANCED AWD~a;2.5T AWD~a;2.5T SPORT PRESTIGE AWD~a;3.5T PRESTIGE BLACK AWD~a;3.5T SPORT PRESTIGE AWD~a
+Genesis|G90|3|2026|3.5T AWD~a;3.5T E-SC AWD~a;3.5T E-SC PRESTIGE BLACK AWD~a
+Genesis|GV60|3|2027|AWD~a;PRESTIGE AWD~a;RWD~r
+Genesis|GV60 Magma|1|2027|AWD~a
+Genesis|GV70|6|2027|2.5T ADVANCED AWD~a;2.5T AWD~a;2.5T SELECT AWD~a;2.5T SPORT PRESTIGE AWD~a;3.5T PRESTIGE GRAPHITE AWD~a;3.5T SPORT PRESTIGE AWD~a
+Genesis|GV80|16|2027,2026|2.5T ADVANCED AWD~a;2.5T AWD~a;2.5T PRESTIGE AWD~a;2.5T RWD~r;2.5T SELECT AWD~a;3.5T ADVANCED AWD~a;3.5T PRESTIGE AWD~a;3.5T PRESTIGE BLACK AWD~a
+Genesis|GV80 Coupe|6|2027,2026|3.5T ADVANCED AWD~a;3.5T E-SC PRESTIGE AWD~a;3.5T E-SC PRESTIGE BLACK AWD~a
+Honda|Accord|6|2026|EX-L Hybrid~f;LX~f;SE~f;Sport Hybrid~f;Sport-L Hybrid~f;Touring Hybrid~f
+Honda|CR-V|24|2027,2026|EX~af;EX-L~af;LX~af;Sport Hybrid~af;Sport Touring Hybrid~a;Sport-L Hybrid~af;TrailSport Hybrid~a
+Honda|Civic|9|2026|LX~f;Si~f;Sport~f;Sport Hybrid~f;Sport Touring Hybrid~f;Type R~f
+Honda|HR-V|12|2027,2026|EX-L~af;LX~af;Sport~af
+Honda|Odyssey|8|2027,2026|Elite~f;EX-L~f;Sport-L~f;Touring~f
+Honda|Passport|13|2027,2026|RTL~a;RTL Towing~a;TrailSport~a;TrailSport Blackout~a;TrailSport Elite~a;TrailSport Elite Blackout~a
+Honda|Pilot|9|2026|Black Edition~a;Elite~a;EX-L~af;Sport~af;Touring~a;Touring Blackout~a;TrailSport~a
+Honda|Prelude|4|2027,2026|Hybrid~f;Hybrid Two-Tone~f
+Honda|Prologue|5|2026|Elite~a;EX~af;Touring~af
+Honda|Ridgeline|6|2026|Black Edition~a;Black Edition Two-Tone~a;RTL~a;Sport~a;TrailSport~a;TrailSport+HPD Wheels~a
+Hyundai|ELANTRA|6|2026|Limited~f;N Line~f;SE~f;SEL Sport~f;SEL Sport Plus~f;SEL Sport Premium~f
+Hyundai|ELANTRA Hybrid|4|2026|Blue~f;Limited~f;SEL Sport~f;SEL Sport Plus~f
+Hyundai|ELANTRA N|3|2026,2025|N~f
+Hyundai|IONIQ 5|16|2027,2026|Limited~ar;SE~ar;SE Standard Range~r;SEL~ar;XRT~a
+Hyundai|IONIQ 5 N|1|2026|N~a
+Hyundai|IONIQ 9|6|2026|Calligraphy~a;Calligraphy Design~a;Limited~a;S~r;SE~a;SEL~a
+Hyundai|KONA|16|2027,2026|Limited~af;SE~af;SEL Premium~af;SEL Sport~af
+Hyundai|PALISADE|24|2027,2026|Calligraphy~af;Limited~af;SE~af;SEL~af;SEL Premium~af;XRT PRO~a
+Hyundai|PALISADE Hybrid|18|2027,2026|Calligraphy~af;Calligraphy Black Ink~af;Limited~af;SEL~af;SEL Premium~af
+Hyundai|SANTA CRUZ|9|2027,2026|XRT~a
+Hyundai|SANTA FE|18|2027,2026|Calligraphy~af;Limited~af;SE~af;SEL~af;XRT~a
+Hyundai|SANTA FE Hybrid|16|2027,2026|Calligraphy~af;Limited~af;SE~af;SEL~af
+Hyundai|SONATA|7|2026|Blue Hybrid~f;Limited Hybrid~f;N Line~f;SE~f;SEL Hybrid~f;SEL Sport~af
+Hyundai|TUCSON|12|2026|Limited~af;SE~af;SEL~af;SEL Plus~af;SEL Premium~af;XRT~af
+Hyundai|TUCSON Hybrid|7|2026|Limited~a;Night~a;SE~af;SEL~af;SEL Convenience~a
+Hyundai|TUCSON Plug-in Hybrid|2|2026|Limited~a;SEL~a
+Hyundai|VENUE|3|2026|SE~f;SEL~f;SEL w/ 2-Tone Roof~f
+Jeep|Cherokee|13|2027,2026|Cherokee 4x4~;Laredo 4x4~;Laredo Altitude 4x4~;Limited 4x4~;Limited Altitude 4x4~;Overland 4x4~;Trailhawk 4x4~
+Jeep|Compass|11|2027,2026|Latitude 4x4~;Latitude Altitude 4x4~;Limited 4x4~;Limited Altitude 4x4~;Trailhawk 4x4~
+Jeep|Gladiator|21|2027,2026|Mojave 4x4~;Mojave X 4x4~;Rewind 4x4~;Rubicon 4x4~;Rubicon X 4x4~;Sahara 4x4~;Sport S 4x4~;Willys 4x4~
+Jeep|Grand Cherokee|43|2027,2026|L Laredo 4x2~;L Laredo 4x4~;L Laredo Altitude 4x2~;L Laredo Altitude 4x4~;L Laredo X 4x2~;L Laredo X 4x4~;L Limited 4x2~;L Limited 4x4~;L Limited Reserve 4x4~;L Summit 4x4~;Laredo 4x2~;Laredo 4x4~;Laredo Altitude 4x2~;Laredo Altitude 4x4~;Laredo X 4x2~;Laredo X 4x4~;Limited 4x2~;Limited 4x4~;Limited Reserve 4x4~;Summit 4x4~;Trailhawk 4x4~
+Jeep|Grand Wagoneer|36|2027,2026|Grand Wagoneer 4x2~;Grand Wagoneer 4x4~;Limited 4x4~;Limited Altitude 4x4~;Long Wheelbase 4x2~;Long Wheelbase 4x4~;Long Wheelbase Limited 4x4~;Long Wheelbase Limited Altitude 4x4~;Long Wheelbase Overland 4x4~;Long Wheelbase Summit 4x4~;Long Wheelbase Summit Obsidian 4x4~;Long Wheelbase Summit Reserve 4x4~;Overland 4x4~;Summit 4x4~;Summit Obsidian 4x4~;Summit Reserve 4x4~;Upland 4x4~
+Jeep|Jeep Recon|1|2026|Moab~
+Jeep|Wrangler|34|2027,2026|2-Door California Edition~;2-Door Rubicon~;2-Door Rubicon X~;2-Door Sport~;2-Door Sport S~;2-Door Willys~;4-Door California Edition~;4-Door Moab 392~;4-Door Rewind~;4-Door Rubicon~;4-Door Rubicon X~;4-Door Sahara~;4-Door Smoky Mountain~;4-Door Sport~;4-Door Sport S~;4-Door Willys~;4-Door Willys 392~
+Kia|Carnival MPV|10|2027,2026|EX~f;LX~f;LXS~f;SX~f;SX Prestige~f
+Kia|Carnival MPV Hybrid|8|2027,2026|EX~f;LXS~f;SX~f;SX Prestige~f
+Kia|EV3|7|2027|GT~a;GT-Line~a;Land~af;Light~f;Wind~af
+Kia|EV6|7|2026|GT-Line~ar;Light~r;Light Long Range~ar;Wind~ar
+Kia|EV9|5|2026|GT-Line AWD~a;Land AWD~a;Light Long Range RWD~r;Light RWD~r;Wind AWD~a
+Kia|K4|10|2027,2026|EX~f;GT-Line~f;GT-Line Turbo~f;LX~f;LXS~f
+Kia|K4 Hatchback|6|2027,2026|EX~f;GT-Line~f;GT-Line Turbo~f
+Kia|K5|9|2027,2026|GT~f;GT-Line~af;LXS~f
+Kia|Niro|9|2027,2026|EX~f;LX~f;S~f;SX~f;SX Touring~f
+Kia|Niro EV|2|2026|Wave~f;Wind~f
+Kia|Seltos|8|2027|EX~af;LX~af;S~af;X-Line S~a;X-Line SX~a
+Kia|Sorento|20|2027,2026|EX~af;LX~f;S~af;SX~f;X-Line EX AWD~a;X-Line SX AWD~a;X-Line SX Prestige AWD~a;X-Pro SX Prestige AWD~a
+Kia|Sorento Hybrid|7|2027,2026|EX~af;X-Line EX AWD~a;X-Line SX Prestige AWD~a
+Kia|Sorento Plug-in Hybrid|2|2026|EX AWD~a;X-Line SX Prestige AWD~a
+Kia|Sportage|18|2027,2026|EX~af;LX~af;SX~f;SX Prestige~af;X-Line~a;X-Pro Prestige~a
+Kia|Sportage Hybrid|12|2027,2026|EX~af;LX~f;S~af;SX Prestige~a;X-Line~a
+Kia|Sportage Plug-in Hybrid|4|2027,2026|X-Line~a;X-Line Prestige~a
+Kia|Telluride|12|2027|EX~af;LX~f;S~af;SX~f;SX Prestige~a;X-Line EX~a;X-Line SX~a;X-Line SX Prestige~a;X-Pro SX~a;X-Pro SX Prestige~a
+Kia|Telluride Hybrid|6|2027|EX~af;SX~f;SX Prestige~a;X-Line SX~a;X-Line SX Prestige~a
+Land Rover|Defender 110|16|2027,2026|S~a;Trophy Edition in Deep Sandglow Yellow~a;Trophy Edition in Santorini Black~a;Vertex~a;X~a;X-Dynamic HSE~a;X-Dynamic SE~a
+Land Rover|Defender 130|11|2027,2026|Outbound~a;S~a;Vertex~a;X~a;X-Dynamic HSE~a;X-Dynamic SE~a
+Land Rover|Defender 90|8|2027,2026|S~a;Vertex~a;X~a;X-Dynamic HSE~a;X-Dynamic SE~a
+Land Rover|Defender OCTA|4|2027,2026|OCTA~a;OCTA Black~a
+Land Rover|Discovery|10|2027,2026|Landmark~a;S~a;Tempest~a
+Land Rover|Discovery Sport|1|2026|Landmark~a
+Land Rover|Range Rover|60|2027,2026|Autobiography~a;Autobiography LWB~a;Autobiography LWB Seven Seats~a;Base~a;Base LWB Seven Seats~a;First Edition~a;First Edition LWB~a;SE~a;SE LWB~a;SE LWB Seven Seats~a;SV~a;SV Black~a;SV Black LWB~a;SV LWB~a;SV Ultra~a;SV Ultra LWB~a;Westminster Edition~a;Westminster Edition LWB~a;Westminster Edition LWB Seven Seats~a
+Land Rover|Range Rover Evoque|2|2026|Hoxton Edition~a;S~a
+Land Rover|Range Rover Sport|29|2027,2026|Autobiography~a;Battersea Edition~a;Dynamic SE~a;S~a;SE~a;SV~a;SV Black~a;SV Carbon~a;Twenty Edition~a
+Land Rover|Range Rover Velar|5|2026|Autobiography~a;Belgravia Edition~a;Belgravia Edition Satin~a;S~a
+Lexus|ES|16|2027,2026|ES 350e LUXURY~f;ES 350e PREMIUM~f;ES 350h PREMIUM~f;ES 350h PREMIUM AWD~a;ES 350h PREMIUM+~f;ES 350h PREMIUM+ AWD~a;ES 500e LUXURY AWD~a;ES 500e PREMIUM AWD~a
+Lexus|GX|12|2027,2026|GX 550 LUXURY~4;GX 550 LUXURY+~4;GX 550 OVERTRAIL~4;GX 550 OVERTRAIL+~4;GX 550 PREMIUM~4;GX 550 PREMIUM+~4
+Lexus|IS|12|2027,2026|IS 350 F SPORT~r;IS 350 F SPORT AWD~a;IS 350 F SPORT DESIGN~r;IS 350 F SPORT DESIGN AWD~a;IS 350 F SPORT SPECIAL APPEARANCE PACKAGE~r;IS 350 F SPORT SPECIAL APPEARANCE PACKAGE AWD~a
+Lexus|LX|14|2027,2026|LX 600 F SPORT HANDLING~4;LX 600 LUXURY~4;LX 600 PREMIUM~4;LX 700h F SPORT HANDLING~4;LX 700h LUXURY~4;LX 700h OVERTRAIL~4;LX 700h ULTRA LUXURY~4
+Lexus|NX|15|2026|NX 350 AWD~a;NX 350 F SPORT HANDLING AWD~a;NX 350 LUXURY AWD~a;NX 350 PREMIUM AWD~a;NX 350h AWD~a;NX 350h F SPORT HANDLING AWD~a;NX 350h F SPORT HANDLING FWD~f;NX 350h FWD~f;NX 350h LUXURY AWD~a;NX 350h LUXURY FWD~f;NX 350h PREMIUM AWD~a;NX 350h PREMIUM FWD~f;NX 450h+ F SPORT HANDLING AWD~a;NX 450h+ LUXURY AWD~a;NX 450h+ PREMIUM AWD~a
+Lexus|RX|35|2027,2026|RX 350 F SPORT DESIGN~f;RX 350 F SPORT DESIGN AWD~a;RX 350 F SPORT HANDLING AWD~a;RX 350 LUXURY~f;RX 350 LUXURY AWD~a;RX 350 PREMIUM~f;RX 350 PREMIUM AWD~a;RX 350 PREMIUM+~f;RX 350 PREMIUM+ AWD~a;RX 350h F SPORT DESIGN AWD~a;RX 350h LUXURY AWD~a;RX 350h PREMIUM AWD~a;RX 350h PREMIUM+ AWD~a;RX 450h+ LUXURY AWD~a;RX 450h+ PREMIUM AWD~a;RX 500h F SPORT PERFORMANCE AWD~a
+Lexus|RZ|6|2026|RZ 350e~f;RZ 350e PREMIUM~f;RZ 450e AWD~a;RZ 450e LUXURY AWD~a;RZ 450e PREMIUM AWD~a;RZ 550e F SPORT AWD~a
+Lexus|TX|18|2027,2026|TX 350~f;TX 350 AWD~a;TX 350 F SPORT HANDLING AWD~a;TX 350 LUXURY~f;TX 350 LUXURY AWD~a;TX 350 PREMIUM~f;TX 350 PREMIUM AWD~a;TX 500h F SPORT PERFORMANCE LUXURY AWD~a;TX 500h F SPORT PERFORMANCE PREMIUM AWD~a
+Lexus|TZ|3|2027|TZ 450e Luxury AWD (Arriving early 2027)~a;TZ 450e Premium AWD (Available late 2026)~a;TZ 450e Premium Touring AWD (Arriving early 2027)~a
+Lexus|UX|8|2026|UX 300h~f;UX 300h AWD~a;UX 300h F SPORT DESIGN~f;UX 300h F SPORT DESIGN AWD~a;UX 300h F SPORT HANDLING~f;UX 300h F SPORT HANDLING AWD~a;UX 300h PREMIUM~f;UX 300h PREMIUM AWD~a
+Lincoln|Aviator|6|2027,2026|Black Label~;Premiere~;Reserve~
+Lincoln|Corsair|2|2027|Premiere~;Reserve~
+Lincoln|Nautilus|6|2027,2026|Black Label~;Premiere~;Reserve~
+Lincoln|Navigator|3|2026|Black Label~;Premiere~;Reserve~
+Mazda|CX-30|8|2026|2.5 S~;2.5 S Aire Edition~;2.5 S Carbon Edition~;2.5 S Preferred~;2.5 S Premium~;2.5 S Select Sport~;2.5 Turbo Aire Edition~;2.5 Turbo Premium Plus~
+Mazda|CX-5|10|2027,2026|2.5 S~;2.5 S Preferred~;2.5 S Premium~;2.5 S Premium Plus~;2.5 S Select~
+Mazda|CX-50|10|2026|2.5 S Meridian Edition~;2.5 S Preferred~;2.5 S Premium~;2.5 S Select~;2.5 Turbo~;2.5 Turbo Meridian Edition~;2.5 Turbo Premium Plus~;Hybrid Preferred~;Hybrid Premium~;Hybrid Premium Plus~
+Mazda|CX-70|7|2026|3.3 Turbo Preferred~;3.3 Turbo Premium~;3.3 Turbo Premium Plus~;3.3 Turbo S Premium~a;3.3 Turbo S Premium Plus~;PHEV SC~a;PHEV SC Plus~
+Mazda|CX-90|15|2027,2026|3.3 Turbo Preferred~;3.3 Turbo Premium Plus~;3.3 Turbo Premium Sport~;3.3 Turbo S Premium Plus~;3.3 Turbo S Premium Sport~;3.3 Turbo Select~
+Mazda|MX-5 Miata|5|2026|Club~;Grand Touring~;Sport~
+Mazda|Mazda3|20|2027,2026|2.5 S~;2.5 S Preferred~;2.5 S Premium~;2.5 S Premium Plus~;2.5 S Select Sport~;2.5 Turbo Premium Plus~
+Mercedes-Benz|C-Class Sedan|6|2027,2026|C 300 4MATIC Sedan~;C 300 Sedan~
+Mercedes-Benz|CLA Coupe|3|2026|AMG CLA 35 Coupe~;CLA 250 4MATIC Coupe~;CLA 250 Coupe~
+Mercedes-Benz|CLA Sedan|5|2027,2026|CLA 220 Hybrid Sedan~;CLA 250+ ELECTRIC Sedan~;CLA 350 4MATIC ELECTRIC Sedan~
+Mercedes-Benz|CLE Cabriolet|6|2027,2026|AMG CLE 53 Cabriolet~;CLE 300 4MATIC Cabriolet~;CLE 450 4MATIC Cabriolet~
+Mercedes-Benz|CLE Coupe|6|2027,2026|AMG CLE 53 Coupe~;CLE 300 4MATIC Coupe~;CLE 450 4MATIC Coupe~
+Mercedes-Benz|E-Class Sedan|8|2027,2026|AMG E 53 HYBRID Sedan~;E 350 4MATIC Sedan~;E 350 Sedan~;E 450 4MATIC Sedan~
+Mercedes-Benz|E-Class Wagon|4|2027,2026|AMG E 53 HYBRID Wagon~;E 450 4MATIC All-Terrain~
+Mercedes-Benz|EQE SUV|4|2027,2026|EQE 320 4MATIC SUV~;EQE 320+ SUV~
+Mercedes-Benz|EQE Sedan|3|2026|AMG EQE Sedan~;EQE 320 4MATIC Sedan~;EQE 320+ Sedan~
+Mercedes-Benz|EQS SUV|4|2027,2026|EQS 400 4MATIC SUV~;EQS 550 4MATIC SUV~
+Mercedes-Benz|EQS Sedan|5|2027,2026|EQS 450+ Sedan~;EQS 500 4MATIC Sedan~;EQS 580 4MATIC Sedan~
+Mercedes-Benz|G-Class SUV|3|2027,2026|AMG G 63 SUV~;G 580 Electric SUV~
+Mercedes-Benz|GLA SUV|6|2027,2026|AMG GLA 35 SUV~;GLA 250 4MATIC SUV~;GLA 250 SUV~
+Mercedes-Benz|GLB SUV|3|2026|AMG GLB 35 SUV~;GLB 250 4MATIC SUV~;GLB 250 SUV~
+Mercedes-Benz|GLC Coupe|3|2027,2026|AMG GLC 53 4MATIC+ Coupe~;GLC 300 4MATIC Coupe~
+Mercedes-Benz|GLC Electric SUV|1|2027|GLC 400 4MATIC Electric SUV~
+Mercedes-Benz|GLC SUV|7|2027,2026|AMG GLC 53 4MATIC+ SUV~;GLC 300 4MATIC SUV~;GLC 300 SUV~;GLC 350e 4MATIC SUV~
+Mercedes-Benz|GLE Coupe|4|2027,2026|AMG GLE 53 HYBRID Coupe~;AMG GLE 63 S 4MATIC+ Coupe~;GLE 450 4MATIC Coupe~
+Mercedes-Benz|GLE SUV|10|2027,2026|AMG GLE 53 HYBRID SUV~;AMG GLE 63 S 4MATIC+ SUV~;GLE 350 4MATIC SUV~;GLE 450 4MATIC SUV~;GLE 500e 4MATIC SUV~;GLE 580 4MATIC SUV~
+Mercedes-Benz|GLS SUV|6|2027,2026|AMG GLS 63 SUV~;GLS 450 4MATIC SUV~;GLS 580 4MATIC SUV~
+Mercedes-Benz|Mercedes-AMG GT|5|2027|AMG GT 43 Coupe~;AMG GT 55 Coupe~;AMG GT 63 Coupe~;AMG GT 63 PRO 4MATIC+ Coupe~;AMG GT 63 S E PERFORMANCE Coupe~
+Mercedes-Benz|Mercedes-AMG GT 4-door Coupe|4|2026|AMG GT 43 4-door Coupe~;AMG GT 53 4-door Coupe~;AMG GT 63 4-door Coupe~;AMG GT 63 S E PERFORMANCE 4-door Coupe~
+Mercedes-Benz|Mercedes-AMG GT Electric 4-door Coupe|1|2027|AMG GT 55 4-door Coupe~
+Mercedes-Benz|Mercedes-AMG SL Roadster|5|2027,2026|AMG SL 43 Roadster~;AMG SL 55 Roadster~;AMG SL 63 Roadster~
+Mercedes-Benz|Mercedes-Maybach EQS SUV|1|2026|Mercedes-Maybach EQS 680 SUV~
+Mercedes-Benz|Mercedes-Maybach GLS SUV|1|2027|Mercedes-Maybach GLS 680 SUV~
+Mercedes-Benz|Mercedes-Maybach S-Class Sedan|2|2027|Mercedes-Maybach S 580 4MATIC~;Mercedes-Maybach S 680 4MATIC~
+Mercedes-Benz|Mercedes-Maybach SL Roadster|1|2027|Mercedes-Maybach SL 680 Monogram Series~
+Mercedes-Benz|S-Class Sedan|6|2027,2026|S 500 4MATIC Sedan~;S 580 4MATIC Sedan~;S 580e 4MATIC Sedan~
+Mitsubishi|Eclipse Cross|6|2026|BLACK EDITION 1.5T S-AWC~;ES 1.5T S-AWC~;LE 1.5T S-AWC~;RALLIART 1.5T S-AWC~;SE 1.5T S-AWC~;SEL 1.5T S-AWC~
+Mitsubishi|Eclipse Sportback|1|2027|EV~
+Mitsubishi|Outlander|13|2027,2026|ES 1.5T 2WD~
+Mitsubishi|Outlander PHEV|4|2026|BLACK EDITION S-AWC~;ES S-AWC~;SE S-AWC~;SEL S-AWC~
+Mitsubishi|Outlander Sport|17|2027,2026|2.0 ES 2WD~;2.0 ES AWC~;2.0 LE 2WD~;2.0 LE AWC~;2.0 RALLIART AWC~;2.0 S 2WD~;2.0 SE 2WD~;2.0 SE AWC~;2.0 TRAIL AWC~;2.4 SEL AWC~
+Nissan|Altima|12|2027,2026|SR FWD~f;SR Intelligent AWD~a;SV FWD~f;SV Premium FWD~f
+Nissan|Armada|15|2027,2026|NISMO Intelligent 4WD~4;Platinum Intelligent 4WD~4;Platinum Reserve Intelligent 4WD~4;PRO-4X Premium Intelligent 4WD~4;SL 4x2~;SL Intelligent 4WD~4
+Nissan|Frontier|32|2027,2026|Crew Cab Dark Armor 4x2~;Crew Cab Dark Armor 4x4~;Crew Cab Dark Armor Long Bed 4x2~;Crew Cab Dark Armor Long Bed 4x4~;Crew Cab PRO-4X 4x4~;Crew Cab PRO-4X Long Bed 4x4~;Crew Cab PRO-X 4x2~;Crew Cab S 4x2~;Crew Cab S 4x4~;Crew Cab Sport Edition 4x2~;Crew Cab Sport Edition 4x4~;Crew Cab SV 4x2~;Crew Cab SV 4x4~;Crew Cab SV Long Bed 4x2~;Crew Cab SV Long Bed 4x4~;King Cab S 4x2~;King Cab S 4x4~
+Nissan|Kicks|12|2027,2026|Rock Creek Intelligent AWD~a;S FWD~f;SR FWD~f;SR Intelligent AWD~a;SV FWD~f;SV Intelligent AWD~a
+Nissan|Murano|6|2027,2026|Dark Armor Intelligent AWD~a;Platinum Intelligent AWD~a;SL Intelligent AWD~a
+Nissan|Nissan LEAF|3|2026|Platinum+ 75 kWh lithium-ion battery~f;S+ 75 kWh lithium-ion battery~f;SV+ 75 kWh lithium-ion battery~f
+Nissan|Nissan Z|13|2027,2026|NISMO Automatic Transmission~r;NISMO Manual Transmission~r;Performance Automatic Transmission~r;Performance Manual Transmission~r;Sport Automatic Transmission~r;Sport Manual Transmission~r
+Nissan|Pathfinder|16|2027,2026|Platinum 2WD~;Platinum 4WD~4;Rock Creek 4WD~4;SL 2WD~;SL 4WD~4;Special Edition 2WD~;Special Edition 4WD~4;SV 2WD~;SV 4WD~4
+Nissan|Rogue|16|2027,2026|Dark Armor FWD~f;Dark Armor Intelligent AWD~a;Platinum Intelligent AWD~a;Rock Creek Intelligent AWD~a;S FWD~f;S Intelligent AWD~a;SV FWD~f;SV Intelligent AWD~a
+Nissan|Rogue Hybrid|3|2027|Platinum Dual Motor AWD~a;SR Dual Motor AWD~a;SV Dual Motor AWD~a
+Nissan|Rogue Plug-in Hybrid|2|2026|Platinum Intelligent AWD~a;SL Intelligent AWD~a
+Nissan|Sentra|9|2027,2026|S Xtronic CVT~f;SL Xtronic CVT~f;SR Midnight Edition Xtronic CVT~f;SR Xtronic CVT~f;SV Xtronic CVT~f
+Porsche|911|22|2027,2026|911 Carrera~r;911 Carrera 4 GTS~a;911 Carrera 4 GTS Cabriolet~a;911 Carrera 4S~a;911 Carrera 4S Cabriolet~a;911 Carrera Cabriolet~r;911 Carrera GTS~r;911 Carrera GTS Cabriolet~r;911 Carrera S~r;911 Carrera S Cabriolet~r;911 Carrera S Cabriolet with MT Package~r;911 Carrera S with MT Package~r;911 Carrera T~r;911 Carrera T Cabriolet~r;911 GT3~r;911 GT3 S/C~r;911 GT3 with Touring Package~r;911 Targa 4 GTS~a;911 Targa 4S~a;911 Turbo S~a;911 Turbo S Cabriolet~a
+Porsche|Cayenne|13|2027|Cayenne~a;Cayenne Coupe~a;Cayenne E-Hybrid~a;Cayenne E-Hybrid Coupe~a;Cayenne GTS~a;Cayenne GTS Coupe~a;Cayenne S~a;Cayenne S Coupe~a;Cayenne S E-Hybrid~a;Cayenne S E-Hybrid Coupe~a;Cayenne Turbo E-Hybrid~a;Cayenne Turbo E-Hybrid Coupe~a;Cayenne Turbo GT~a
+Porsche|Cayenne Electric|6|2027|Cayenne Coupe Electric~a;Cayenne Electric~a;Cayenne S Coupe Electric~a;Cayenne S Electric~a;Cayenne Turbo Coupe Electric~a;Cayenne Turbo Electric~a
+Porsche|Macan|4|2026|Macan~a;Macan GTS~a;Macan S~a;Macan T~a
+Porsche|Macan Electric|5|2027|Macan 4 Electric~a;Macan 4S Electric~a;Macan Electric~r;Macan GTS Electric~a;Macan Turbo Electric~a
+Porsche|Panamera|7|2027|Panamera~r;Panamera 4~a;Panamera 4 E-Hybrid~a;Panamera 4S E-Hybrid~a;Panamera GTS~a;Panamera Turbo E-Hybrid~a;Panamera Turbo S E-Hybrid~a
+Porsche|Taycan|8|2027|Taycan~r;Taycan 4~a;Taycan 4S~a;Taycan GTS~a;Taycan Turbo~a;Taycan Turbo GT~a;Taycan Turbo GT with Weissach Package~a;Taycan Turbo S~a
+Ram|Ram 1500|24|2027,2026|Big Horn~;Express~;Laramie~;Limited~;Lone Star~;Longhorn~;Rebel~;RHO~;Rumble Bee~;Tradesman~;TRX SRT~;Tungsten~;Warlock~
+Ram|Ram 2500|20|2027,2026|Big Horn~;Black Express~;Laramie~;Limited~;Lone Star~;Longhorn~;Power Wagon~;Rebel~;Tradesman~;Warlock~
+Ram|Ram 3500|12|2027,2026|Big Horn~;Laramie~;Limited~;Lone Star~;Longhorn~;Tradesman~
+Subaru|Ascent|14|2027,2026|Limited 7-Passenger~;Limited 8-Passenger~;Limited Bronze Edition 7-Passenger~;Onyx Edition Touring 7-Passenger~;Premium 7-Passenger~;Premium 8-Passenger~;Touring 7-Passenger~
+Subaru|BRZ|6|2027,2026|Limited~;tS~
+Subaru|Crosstrek|13|2027,2026|Base~a;Limited~a;Limited Hybrid~a;Premium~a;Sport Hybrid~a;Wilderness~a
+Subaru|Forester|19|2027,2026|Base~a;Limited~a;Limited Hybrid~a;Premium~a;Premium Hybrid~a;Sport Hybrid~a;Touring Hybrid~a;Wilderness~a;Wilderness Hybrid~a
+Subaru|Impreza|2|2026|RS~a;Sport~a
+Subaru|Outback|13|2027,2026|Base~;Limited~;Limited XT~;Premium~;Touring~;Touring XT~;Wilderness~
+Subaru|Solterra|9|2027,2026|Limited~;Limited XT~;Premium~;Touring XT~
+Subaru|Trailseeker|8|2027,2026|Limited~;Premium~;Touring~;Touring Leather~
+Subaru|Uncharted|6|2027,2026|GT~;Premium FWD~f;Sport~
+Subaru|WRX|6|2026|Base~;GT~;Limited~;Premium~;tS~
+Tesla|Cybertruck|3|2026|Base~a;Cyberbeast~a;Dual Motor~a
+Tesla|Model 3|8|2027,2026|Base~r;Performance~a;Premium AWD~a;Premium RWD~r
+Tesla|Model Y|11|2027,2026|Base AWD~a;Base RWD~r;Performance~a;Premium AWD~a;Premium RWD~r
+Toyota|4Runner|32|2027,2026|Limited~4r;Limited i-FORCE MAX~4;Platinum~4;SR5~4r;Trailhunter~4;TRD Off-Road~4;TRD Off-Road i-FORCE MAX~4;TRD Off-Road Premium~4;TRD Off-Road Premium i-FORCE MAX~4;TRD Pro~4;TRD Sport~4r;TRD Sport Premium~4r
+Toyota|C-HR|4|2027,2026|SE~a;XSE~a
+Toyota|Camry|20|2027,2026|LE~af;Nightshade~af;SE~af;XLE~af;XSE~af
+Toyota|Corolla|16|2027,2026|Hybrid LE~af;Hybrid SE~af;Hybrid XLE~f;LE~f;SE~f;XSE~f
+Toyota|Corolla Cross|16|2027,2026|Hybrid SE~a;Hybrid XSE~a;L~af;LE~af;XLE~af
+Toyota|Corolla Cross Hybrid|1|2026|Hybrid S~a
+Toyota|Corolla Hatchback|5|2027,2026|SE~f;XSE~f
+Toyota|GR Corolla|5|2026|GR Corolla~a;GR Corolla Premium Plus~a;GRMN Corolla~a
+Toyota|GR Supra|6|2026|3.0~r;3.0 Premium~r;MkV Final Edition~r
+Toyota|GR86|10|2027,2026|GR86~r;GR86 Premium~r
+Toyota|Grand Highlander|14|2026|Hybrid LE~a;Hybrid Limited~a;Hybrid MAX Limited~a;Hybrid MAX Platinum~a;Hybrid Nightshade~a;Hybrid XLE~af;LE~af;Limited~af;Platinum~a;XLE~af
+Toyota|Highlander|7|2026|Hybrid Limited~a;Hybrid Platinum~a;Hybrid XLE~a;Limited~a;Platinum~a;XLE~a;XSE~a
+Toyota|Land Cruiser|2|2027|Land Cruiser~4;Land Cruiser 1958~4
+Toyota|Mirai|1|2026|Mirai~
+Toyota|Prius|16|2027,2026|LE~f;LE AWD~a;Limited~f;Limited AWD~a;Nightshade~f;Nightshade AWD~a;XLE~f;XLE AWD~a
+Toyota|Prius Plug-in Hybrid|8|2027,2026|Nightshade~f;SE~f;XSE~f;XSE Premium~f
+Toyota|RAV4|9|2026|LE~af;Limited~a;SE~af;Woodland~a;XLE Premium~af;XSE~a
+Toyota|RAV4 Plug-in Hybrid|4|2026|GR SPORT~a;SE~a;Woodland~a;XSE~a
+Toyota|Sequoia|14|2027,2026|1794 Edition~4;Capstone~4;Limited~4;Platinum~4;SR5~4;TRD Pro~4
+Toyota|Sienna|11|2026|LE~af;Limited~af;Platinum~a;Woodland Edition~a;XLE~af;XSE~af
+Toyota|Tacoma|26|2026|Limited~4;Limited i-FORCE MAX~4;SR~4r;SR5~4r;Trailhunter~4;TRD Off-Road~4;TRD PreRunner~r;TRD Pro~4;TRD Sport~4r;TRD Sport i-FORCE MAX~4
+Toyota|Tacoma i-Force MAX|1|2026|TRD Off-Road i-FORCE MAX~4
+Toyota|Toyota Crown|8|2027,2026|Limited~a;Nightshade~a;Platinum~a;XLE~a
+Toyota|Toyota Crown Signia|2|2026|Limited~a;XLE~a
+Toyota|Tundra|53|2027,2026|1794 Edition~4r;1794 Edition i-FORCE MAX~4;Capstone~4;Limited~4r;Limited i-FORCE MAX~4;Platinum~4r;Platinum i-FORCE MAX~4;SR~4r;SR5~4r;TRD Pro~4
+Toyota|Tundra i-FORCE MAX|9|2026|1794 Edition i-FORCE MAX~4;Capstone~4;Limited i-FORCE MAX~4r;Platinum i-FORCE MAX~4
+Toyota|bZ|10|2027,2026|Limited~af;XLE~af
+Toyota|bZ Woodland|4|2027,2026|bZ Woodland~a;bZ Woodland Premium~a
+Volkswagen|Atlas|13|2027,2026|SE~af;SE with Technology~af;SEL Premium R-Line~a;SEL R-Line~a
+Volkswagen|Atlas Cross Sport|7|2026|SE~af;SE with Technology~af;SEL~a;SEL Premium R-Line~a;SEL R-Line Black~a
+Volkswagen|Golf GTI|3|2026|Autobahn~f;S~f;SE~f
+Volkswagen|Golf R|1|2026|Golf R~a
+Volkswagen|ID.4|5|2026|AWD Pro~a;AWD Pro S~a;AWD Pro S Plus~a;Pro~r;Pro S~r
+Volkswagen|Jetta|4|2027|S~f;SE~f;SEL~f;Sport~f
+Volkswagen|Jetta GLI|1|2027|Autobahn~f
+Volkswagen|Taos|9|2027|S~af;SE~af;SE Black~af;SEL~a;Sport~af
+Volkswagen|Tiguan|14|2027,2026|S~af;SE~af;SE R-Line Black~af;SEL R-Line Turbo~a
+Volvo|EX30|4|2026|Single Motor Extended Range Plus~r;Twin Motor Performance Plus~a;Twin Motor Performance Ultra~a;Twin Motor Performance Ultra Cross Country~a
+Volvo|EX40|3|2026|Single Motor Plus~r;Twin Motor Plus~a;Twin Motor Ultra Black Edition~a
+Volvo|EX60|4|2027|P10 AWD Plus~a;P10 AWD Ultra~a;P6 Plus~r;P6 Ultra~r
+Volvo|EX90|9|2026|Single Motor Plus~;Twin Motor Performance Plus~a;Twin Motor Performance Ultra~a;Twin Motor Plus~a;Twin Motor Ultra~a
+Volvo|V60 Cross Country|2|2026|B5 AWD Plus~a;B5 AWD Ultra~a
+Volvo|XC40|6|2026|B4 FWD Core~f;B4 FWD Plus~f;B5 AWD Core~a;B5 AWD Plus~a;B5 AWD Ultra~a;B5 AWD Ultra Black Edition~a
+Volvo|XC60|15|2027,2026|B5 AWD Core~a;B5 AWD Plus~a;B5 AWD Ultra~a;T8 AWD Plus~a;T8 AWD Ultra~a;T8 AWD Ultra Black Edition~a
+Volvo|XC90|19|2026|B5 AWD Core~a;B5 AWD Plus~a;B5 AWD Ultra~a;B6 AWD Core~a;B6 AWD Plus~a;B6 AWD Ultra~a;T8 AWD Core~a;T8 AWD Plus~a;T8 AWD Ultra~a

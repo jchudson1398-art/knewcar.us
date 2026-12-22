@@ -20,14 +20,15 @@ const included = [
 
 <Base title="Pricing" description="Try KnewCar free, then choose monthly, a 3-month Shopper Pass, or yearly access.">
   <section class="page-head">
-    <div class="wrap center">
-      <p class="eyebrow">Pricing</p>
-      <h1>Simple, upfront pricing.</h1>
+    <div class="wrap">
+      <p class="eyebrow">KnewCar app pricing · iPhone · Texas</p>
+      <h1>Simple, <span class="mint">upfront pricing.</span></h1>
       <p class="lead">Start with a free preview. Then choose the option that fits how long you're shopping.</p>
+      <p class="also">These are plans for the iPhone app. Browsing on this website is free. <a href="/upgrade">See Premium</a>.</p>
     </div>
   </section>
 
-  <section class="section tight">
+  <section class="section">
     <div class="wrap">
       <div class="grid grid-3 plans">
         {plans.map((p) => (
@@ -54,26 +55,27 @@ const included = [
           {included.map((i) => <li><Icon name="check" size={20} /> {i}</li>)}
         </ul>
       </div>
-      <p class="center fine">Prices in USD. Sales tax may apply.</p>
+      <p class="center fine foot">Prices in USD. Sales tax may apply.</p>
       <p class="center"><a class="btn btn-primary" href={APP_STORE_URL}>Download now</a></p>
     </div>
   </section>
 </Base>
 
 <style>
-  .plans { align-items: stretch; }
+  .also { color: var(--sub); margin: var(--sp-16) 0 0; max-width: var(--w-text); }
+  .plans { align-items: stretch; margin-top: var(--sp-12); }
   .plan { position: relative; display: flex; flex-direction: column; }
-  .plan.featured { border-color: var(--mint); box-shadow: 0 0 40px rgba(92, 235, 196, 0.16); }
-  .badge { position: absolute; top: -13px; left: 28px; background: var(--mint); color: var(--mint-ink); font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; letter-spacing: .02em; }
-  .price { color: var(--sub) !important; margin-top: 18px !important; font-size: 18px; }
-  .price span { color: var(--text); font-size: 46px; font-weight: 800; letter-spacing: -0.02em; margin-right: 4px; }
-  .billing { color: var(--text) !important; font-weight: 600; font-size: 15px; }
-  .plan-note { font-size: 15px; }
-  .pass-callout { margin-top: 24px; border-color: rgba(92, 235, 196, 0.45); background: linear-gradient(135deg, rgba(92, 235, 196, 0.12), rgba(14, 40, 33, 0.72)); }
-  .included { margin-top: 24px; }
-  .included ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 28px; color: var(--sub); }
-  .included li { display: flex; gap: 10px; align-items: center; }
-  .included :global(svg) { color: var(--mint); flex: none; }
-  .fine { color: var(--faint); font-size: 14px; margin: 28px 0; }
+  /* The featured plan is marked by an outline and a plain label, not a glow. */
+  .plan.featured { box-shadow: inset 0 0 0 1px var(--sub); }
+  .badge { position: absolute; top: -12px; left: var(--sp-24); background: var(--text); color: var(--ground); font-size: var(--fs-12); font-weight: var(--fw-label); line-height: 1.4; padding: var(--sp-4) var(--sp-12); border-radius: var(--r-pill); }
+  .price { color: var(--sub) !important; margin-top: var(--sp-16) !important; font-size: var(--fs-18); }
+  .price span { color: var(--text); font-size: var(--fs-44); line-height: 1.12; font-weight: var(--fw-head); letter-spacing: -0.02em; margin-right: var(--sp-4); }
+  .billing { color: var(--text) !important; font-weight: var(--fw-label); font-size: var(--fs-14); }
+  .plan-note { font-size: var(--fs-14); }
+  .pass-callout, .included { margin-top: var(--sp-24); }
+  .included ul { list-style: none; padding: 0; margin: var(--sp-16) 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-12) var(--sp-24); color: var(--sub); }
+  .included li { display: flex; gap: var(--sp-12); align-items: center; }
+  .included :global(svg) { color: var(--sub); flex: none; }
+  .foot { margin: var(--sp-24) 0; }
   @media (max-width: 720px) { .included ul { grid-template-columns: 1fr; } }
 </style>

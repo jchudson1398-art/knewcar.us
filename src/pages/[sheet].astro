@@ -1,0 +1,192 @@
+---
+// Jacob's worksheet for the lifestyle lists (2026-12-19: "I was considering going through and like, I don't know, I
+// couldn't drag and drop though"). Tap a car to put it in a list or take it out. Nothing here changes the website:
+// the choices stay in this browser, and "Copy my changes" makes a note Jacob sends back so the lists can be changed
+// with his say-so. The page is only filled in on a preview build.
+import Base from "../layouts/Base.astro";
+import { COLLECTIONS, GROUPS } from "../lib/collections";
+import { CATALOG, carName } from "../lib/catalog";
+import { PREVIEW_BUILD } from "../site";
+// Built on preview builds only: the live site has no /list-editor page at all.
+export const getStaticPaths = () => (PREVIEW_BUILD ? [{ params: { sheet: "list-editor" } }] : []);
+import ideas from "../data/collection-ideas.json";
+
+const IDEAS = ideas as Record<string, { rule?: string; add: string[] }>;
+const cars = PREVIEW_BUILD ? CATALOG.map((c) => ({ k: c.key, n: carName(c), t: c.type ?? "Car", p: c.msrpFrom ?? 0 })) : [];
+const lists = PREVIEW_BUILD ? COLLECTIONS.map((c) => ({
+  s: c.slug, n: c.name, g: c.group, how: c.how, in: c.keys,
+  ruled: c.cap != null || c.floor != null || c.mpg != null || !!c.awd || !!c.plug || !!c.hybrid,
+  note: IDEAS[c.slug]?.rule ?? "", ideas: (IDEAS[c.slug]?.add ?? []).filter((k) => !c.keys.includes(k)),
+})) : [];
+const types = [...new Set(cars.map((c) => c.t))].sort();
+---
+<Base title="List worksheet | KnewCar" description="Jacob's worksheet for the lifestyle lists.">
+  <section class="wrap wide page">
+    <p class="eyebrow">Worksheet</p>
+    <h1>Lifestyle <span class="mint">lists.</span></h1>
+    {!PREVIEW_BUILD ? <p class="lead">This page is not available.</p> : (
+      <>
+        <p class="lead">Pick a list. Tap a car to put it in or take it out. Nothing changes on the website until you send your changes back.</p>
+        <label class="pickrow">
+          <span>List</span>
+          <select data-le-list>
+            {GROUPS.map((g) => <optgroup label={g.name}>{g.list.map((c) => <option value={c.slug}>{c.name} ({c.count})</option>)}</optgroup>)}
+          </select>
+        </label>
+        <p class="how" data-le-how></p>
+        <p class="rule" data-le-rule hidden></p>
+
+        <div class="sec" data-le-ideas-sec hidden>
+          <h2>Suggested to add <small data-le-ideas-n></small></h2>
+          <p class="hint">My ideas for this list. Tap the ones you want. <button type="button" class="link" data-le-all>Add them all</button></p>
+          <div class="grid" data-le-ideas></div>
+        </div>
+        <div class="sec">
+          <h2>In this list <small data-le-in-n></small></h2>
+          <p class="hint">Tap a car to take it out.</p>
+          <div class="grid" data-le-in></div>
+        </div>
+        <div class="sec">
+          <h2>Everything else <small data-le-out-n></small></h2>
+          <div class="tools">
+            <input type="search" placeholder="Search by name" data-le-q aria-label="Search cars by name" />
+            <select data-le-type aria-label="Kind of car"><option value="">Every kind</option>{types.map((t) => <option>{t}</option>)}</select>
+          </div>
+          <div class="grid" data-le-out></div>
+        </div>
+      </>
+    )}
+  </section>
+  {PREVIEW_BUILD && (
+    <div class="tray" data-le-tray hidden>
+      <span data-le-count></span>
+      <span class="acts"><button type="button" data-le-undo>Undo all</button><button type="button" class="btn btn-primary" data-le-copy>Copy my changes</button></span>
+    </div>
+    <dialog class="out" data-le-dialog>
+      <h2>Your changes</h2>
+      <p class="hint" data-le-copied>Copied. Paste this into our chat.</p>
+      <textarea readonly rows="10" data-le-text></textarea>
+      <form method="dialog"><button class="btn btn-primary">Done</button></form>
+    </dialog>
+    <script type="application/json" id="le-data" set:html={JSON.stringify({ cars, lists })} />
+  )}
+</Base>
+<style is:global>
+  /* The Premium bar would sit on the worksheet's own bar. */
+  body:has([data-le-list]) [data-nudge] { display: none !important; }
+</style>
+<style>
+  .page { padding-top: var(--sp-32); padding-bottom: 140px; }
+  .pickrow { display: flex; align-items: center; gap: var(--sp-12); margin-top: var(--sp-24); font-weight: var(--fw-label); }
+  select, input[type="search"] { background: var(--card); color: inherit; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; min-height: 48px; max-width: 100%; }
+  .pickrow select { flex: 1; min-width: 0; max-width: 460px; }
+  .how { color: var(--sub); margin: var(--sp-12) 0 0; max-width: 720px; }
+  .rule { margin: var(--sp-12) 0 0; padding: 12px 14px; border-radius: 12px; background: var(--mint-soft); max-width: 720px; }
+  .sec { margin-top: var(--sp-32); }
+  .sec h2 { display: flex; align-items: center; gap: var(--sp-12); font-size: 22px; margin: 0 0 6px; }
+  .sec h2 small { font-size: var(--fs-12); font-weight: var(--fw-label); color: var(--sub); padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; }
+  .hint { color: var(--sub); font-size: var(--fs-14); margin: 0 0 var(--sp-12); }
+  .link { background: none; border: 0; padding: 0; color: var(--mint); font: inherit; cursor: pointer; text-decoration: underline; }
+  .tools { display: flex; gap: var(--sp-12); flex-wrap: wrap; margin-bottom: var(--sp-16); }
+  .tools input { flex: 1; min-width: 180px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .grid :global(.car) { position: relative; display: flex; flex-direction: column; text-align: left; background: var(--card); color: inherit; border: 2px solid transparent; border-radius: 14px; padding: 0 0 10px; overflow: hidden; font: inherit; cursor: pointer; }
+  .grid :global(.car img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #0a1f1a; display: block; }
+  .grid :global(.car b) { font-size: 14px; line-height: 1.25; padding: 8px 10px 0; }
+  .grid :global(.car span) { font-size: 12px; color: var(--sub); padding: 2px 10px 0; }
+  .grid :global(.car i) { position: absolute; top: 6px; right: 6px; font-style: normal; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(6, 42, 32, 0.85); }
+  .grid :global(.car.idea) { border-style: dashed; border-color: var(--line); }
+  .grid :global(.car.added) { border-color: var(--mint); }
+  .grid :global(.car.added i) { background: var(--mint); color: var(--mint-ink); }
+  .grid :global(.car.gone) { border-color: #ff8a7a; opacity: 0.6; }
+  .grid :global(.car.gone i) { background: #ff8a7a; color: #2a0a06; }
+  .grid :global(.empty) { color: var(--sub); grid-column: 1 / -1; margin: 0; }
+  .tray { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-16); width: min(560px, calc(100vw - 24px)); padding: 12px 14px 12px 18px; border-radius: 18px; background: #123a30; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
+  .tray .acts { display: flex; align-items: center; gap: var(--sp-12); }
+  .tray .acts > button:first-child { background: none; border: 0; color: var(--sub); font: inherit; cursor: pointer; text-decoration: underline; }
+  .out { width: min(560px, calc(100vw - 24px)); border: 0; border-radius: 18px; background: var(--card); color: inherit; padding: 20px; }
+  .out::backdrop { background: rgba(0, 0, 0, 0.6); }
+  .out h2 { margin: 0 0 8px; font-size: 22px; }
+  .out textarea { width: 100%; background: #0a1f1a; color: inherit; border: 1px solid var(--line); border-radius: 12px; padding: 12px; font: inherit; font-size: 14px; margin-bottom: 12px; }
+</style>
+<script>
+  const el = document.getElementById("le-data");
+  if (el) {
+    type Car = { k: string; n: string; t: string; p: number };
+    type List = { s: string; n: string; g: string; how: string; in: string[]; ruled: boolean; note: string; ideas: string[] };
+    type Edit = { add: string[]; cut: string[] };
+    const { cars, lists } = JSON.parse(el.textContent!) as { cars: Car[]; lists: List[] };
+    const byKey = new Map(cars.map((c) => [c.k, c]));
+    const KEY = "kc_list_edits";
+    let edits: Record<string, Edit> = {};
+    try { edits = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { edits = {}; }
+    const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+    const pick = $<HTMLSelectElement>("[data-le-list]"), q = $<HTMLInputElement>("[data-le-q]"), kind = $<HTMLSelectElement>("[data-le-type]");
+    const want = new URLSearchParams(location.search).get("list");
+    if (want && lists.some((l) => l.s === want)) pick.value = want;
+    const list = () => lists.find((l) => l.s === pick.value)!;
+    const edit = (s: string) => (edits[s] ??= { add: [], cut: [] });
+    const save = () => {
+      for (const s of Object.keys(edits)) if (!edits[s].add.length && !edits[s].cut.length) delete edits[s];
+      localStorage.setItem(KEY, JSON.stringify(edits));
+    };
+    const money = (n: number) => (n ? `from $${n.toLocaleString("en-US")}` : "MSRP not yet verified");
+    const card = (c: Car, cls: string, tag: string) =>
+      `<button type="button" class="car ${cls}" data-k="${c.k}"><img src="/img/cars/${c.k}.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'" />${tag ? `<i>${tag}</i>` : ""}<b>${c.n}</b><span>${c.t} · ${money(c.p)}</span></button>`;
+    const fill = (sel: string, html: string, none: string) => { $(sel).innerHTML = html || `<p class="empty">${none}</p>`; };
+
+    function draw() {
+      const l = list(), e = edit(l.s), inSet = new Set(l.in), added = new Set(e.add), cut = new Set(e.cut);
+      $("[data-le-how]").textContent = l.how;
+      const rule = $("[data-le-rule]");
+      const ruleText = l.note || (l.ruled ? "This list follows a rule. A car you add only shows its versions that meet the rule." : "");
+      rule.hidden = !ruleText; rule.textContent = ruleText;
+      const ideas = l.ideas.map((k) => byKey.get(k)!).filter(Boolean);
+      $("[data-le-ideas-sec]").hidden = !ideas.length;
+      $("[data-le-ideas-n]").textContent = String(ideas.length);
+      fill("[data-le-ideas]", ideas.map((c) => card(c, added.has(c.k) ? "idea added" : "idea", added.has(c.k) ? "Added" : "+ Add")).join(""), "");
+      const inside = cars.filter((c) => inSet.has(c.k));
+      $("[data-le-in-n]").textContent = String(inside.length - cut.size + added.size);
+      fill("[data-le-in]", inside.map((c) => card(c, cut.has(c.k) ? "gone" : "", cut.has(c.k) ? "Taken out" : "")).join(""), "No cars yet.");
+      const text = q.value.trim().toLowerCase(), ideaSet = new Set(l.ideas);
+      const rest = cars.filter((c) => !inSet.has(c.k) && !ideaSet.has(c.k) && (!kind.value || c.t === kind.value) && (!text || c.n.toLowerCase().includes(text)))
+        .sort((a, b) => Number(added.has(b.k)) - Number(added.has(a.k)));
+      $("[data-le-out-n]").textContent = String(rest.length);
+      fill("[data-le-out]", rest.map((c) => card(c, added.has(c.k) ? "added" : "", added.has(c.k) ? "Added" : "")).join(""), "No cars match.");
+      const n = Object.values(edits).reduce((t, x) => t + x.add.length + x.cut.length, 0);
+      $("[data-le-tray]").hidden = !n;
+      $("[data-le-count]").textContent = `${n} ${n === 1 ? "change" : "changes"}`;
+    }
+    const flip = (arr: string[], k: string) => { const i = arr.indexOf(k); if (i < 0) arr.push(k); else arr.splice(i, 1); };
+    document.addEventListener("click", (ev) => {
+      const b = (ev.target as HTMLElement).closest<HTMLElement>(".car[data-k]");
+      if (!b) return;
+      const l = list(), e = edit(l.s), k = b.dataset.k!;
+      flip(l.in.includes(k) ? e.cut : e.add, k);
+      save(); draw();
+    });
+    $("[data-le-all]").addEventListener("click", () => { const l = list(), e = edit(l.s); for (const k of l.ideas) if (!e.add.includes(k)) e.add.push(k); save(); draw(); });
+    $("[data-le-undo]").addEventListener("click", () => { if (confirm("Undo every change on every list?")) { edits = {}; save(); draw(); } });
+    $("[data-le-copy]").addEventListener("click", async () => {
+      const names = (ks: string[]) => ks.map((k) => byKey.get(k)?.n ?? k).join("; ");
+      const lines = ["Lifestyle list changes:"];
+      for (const l of lists) {
+        const e = edits[l.s];
+        if (!e) continue;
+        lines.push("", l.n);
+        if (e.add.length) lines.push(`  Add: ${names(e.add)}`);
+        if (e.cut.length) lines.push(`  Take out: ${names(e.cut)}`);
+      }
+      const text = lines.join("\n");
+      $<HTMLTextAreaElement>("[data-le-text]").value = text;
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch { ok = false; }
+      $("[data-le-copied]").textContent = ok ? "Copied. Paste this into our chat." : "Press and hold the text to copy it, then paste it into our chat.";
+      $<HTMLDialogElement>("[data-le-dialog]").showModal();
+    });
+    pick.addEventListener("change", () => { q.value = ""; kind.value = ""; draw(); });
+    q.addEventListener("input", draw);
+    kind.addEventListener("change", draw);
+    draw();
+  }
+</script>

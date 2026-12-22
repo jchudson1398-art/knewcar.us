@@ -1,0 +1,19 @@
+---
+// On every page where accounts are offered: the header's Account button goes to the account page once signed in,
+// and Premium is checked with RevenueCat now and then (src/lib/member.ts), so a plan bought on another device or in
+// the app shows up here, and a cancelled one ends.
+---
+<script>
+  import { who } from "../lib/account";
+  import { promoCode, refresh } from "../lib/member";
+  const paint = () => {
+    const me = who();
+    document.querySelectorAll<HTMLAnchorElement>("[data-account-link]").forEach((a) => { a.href = me ? "/account" : "/sign-in"; a.title = me ? `Signed in as ${me.email}` : ""; });
+  };
+  paint();
+  document.addEventListener("kc:account", () => { paint(); refresh(true); });
+  // Signing in or out in another tab.
+  addEventListener("storage", (e) => { if (e.key && e.key.startsWith("sb-")) { paint(); refresh(true); } });
+  promoCode();   // keep a ?code= from the link the person arrived on, for checkout later
+  refresh();
+</script>

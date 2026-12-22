@@ -1,0 +1,316 @@
+---
+// Tax, fee and payment estimator (part of Premium) for a purchase in any state or DC. Texas, California, Virginia,
+// New York and Florida have their own rules in src/lib/estimate.ts with county tables in src/data/state-rates.json;
+// every other state runs from its record in src/data/state-rules.json (researched 2026-12-16, docs/state-taxes/).
+// State tax is included; local tax comes from the shopper's county, or the rate they type, and is labeled; anything
+// not confirmed is listed as not included instead of being guessed.
+import Base from "../layouts/Base.astro";
+import { APP_STORE_URL } from "../site";
+import rates from "../data/rates.json";
+import { STATE_NAMES } from "../lib/estimate";
+const states = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1]));
+---
+
+<Base title="Tax, fee and payment estimator" description="Estimate sales tax, government fees, the dealer documentary fee and a monthly payment for a new car in any state.">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Premium</p>
+      <h1>Estimate tax, fees <span class="mint">and your payment.</span></h1>
+      <p class="lead">Every state's tax is included. Local tax is assumed from your county or the rate you enter, not verified. These are estimates; the dealer, the state and the lender set the final numbers.</p>
+    </div>
+  </section>
+
+  <section class="wrap est" data-est hidden>
+    <form class="card" data-form novalidate>
+      <h2 data-car hidden></h2>
+      <div class="grid2">
+        <label>State
+          <select name="state">
+            {states.map(([code, name]) => <option value={code} selected={code === "TX"}>{name}</option>)}
+          </select>
+        </label>
+        <label data-county-wrap hidden>County <select name="county"><option value="">Choose your county</option></select></label>
+        <label data-local-wrap hidden>Your local tax rate (%) <input name="local" inputmode="decimal" placeholder="County and city add-on" /></label>
+        <label>Trim <select name="trim" disabled><option value="">Enter a price below</option></select></label>
+        <label>Vehicle price (MSRP or agreed price) <input name="price" inputmode="decimal" placeholder="35,000" /></label>
+        <label>Destination charge (on the window sticker) <input name="destination" inputmode="decimal" placeholder="1,395" /></label>
+        <label>Trade-in value <input name="trade" inputmode="decimal" placeholder="0" /></label>
+        <label>Still owed on the trade-in <input name="payoff" inputmode="decimal" placeholder="0" /></label>
+        <label>Down payment <input name="down" inputmode="decimal" placeholder="0" /></label>
+        <label>Credit range
+          <select name="credit">
+            <option value="">I'll enter my own rate</option>
+            {rates.bands.map((b) => <option value={b.id}>{b.label}</option>)}
+          </select>
+        </label>
+        <label>Interest rate (APR %) <input name="apr" inputmode="decimal" placeholder="Your rate" /></label>
+        <label>Loan length
+          <select name="term"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option><option value="84">84 months</option></select>
+        </label>
+        <label>Vehicle weight in pounds (for registration) <input name="weight" inputmode="numeric" placeholder="Filled in from the trim when we have it" /></label>
+      </div>
+      <label class="check" data-electric-wrap><input type="checkbox" name="electric" /> This is an electric vehicle</label>
+      <label class="check" data-plate-wrap hidden><input type="checkbox" name="plate" /> I have a Florida plate to transfer</label>
+    </form>
+
+    <div class="card out" aria-live="polite">
+      <p class="hold" data-hold>Enter a price and the destination charge to see the estimate.</p>
+      <p class="hold" data-soon hidden>This state isn't available yet.</p>
+      <div data-result hidden>
+        <dl data-lines></dl>
+        <p class="pay" data-pay></p>
+        <div data-skipped-wrap hidden>
+          <h3>Not included in this estimate</h3>
+          <ul class="skipped" data-skipped></ul>
+        </div>
+      </div>
+      <ul class="fine" data-notes></ul>
+      <ul class="fine">
+        <li>Tax rules and government fees for Texas, California, Virginia, New York and Florida were read from each state's official pages in November 2026. The other states were researched in December 2026 and every figure for them is marked "Estimate". Fees change, usually on January 1 or July 1.</li>
+        <li>The dealer documentary fee is a planning estimate. Your dealer's fee may differ.</li>
+        <li>Dealer discounts, rebates, add-ons and offers aren't included. <a href={APP_STORE_URL}>Offers are in the app</a> for Texas shoppers.</li>
+        <li>If you pick a credit range, the rate is an estimate: Experian's average new-car rate for that credit range, adjusted for loan length using rates advertised by {rates.lenders.length} lenders on {rates.collected}. You can type your own rate at any time. It is not an offer of credit.</li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .est { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-24); align-items: start; }
+  .est[hidden], [hidden] { display: none !important; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-16); }
+  h2 { font-size: var(--fs-24); margin-bottom: var(--sp-16); }
+  h3 { font-size: var(--fs-16); margin: var(--sp-24) 0 var(--sp-8); }
+  label { display: grid; gap: var(--sp-8); font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--sub); align-content: end; }
+  input, select { height: 48px; padding: 0 var(--sp-12); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); color: var(--text); font: var(--fw-body) var(--fs-16) var(--font); min-width: 0; width: 100%; }
+  .check { display: flex; align-items: center; gap: var(--sp-12); min-height: 44px; margin-top: var(--sp-12); font-size: var(--fs-16); font-weight: var(--fw-body); color: var(--text); cursor: pointer; }
+  .check input { width: 24px; height: 24px; flex: none; padding: 0; accent-color: var(--mint); }
+  dl { margin: 0; display: grid; }
+  dl :global(div) { display: flex; justify-content: space-between; gap: var(--sp-16); padding: var(--sp-12) 0; border-bottom: 1px solid var(--rule); font-size: var(--fs-16); }
+  dl :global(dt) { color: var(--sub); min-width: 0; }
+  dl :global(dt small) { display: block; margin-top: var(--sp-4); font-size: var(--fs-14); color: var(--faint); }
+  dl :global(dd) { margin: 0; font-weight: var(--fw-label); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  dl :global(.total dt), dl :global(.total dd) { color: var(--text); font-weight: var(--fw-head); font-size: var(--fs-18); }
+  /* "Verified" is a plain pill; "Assumed", "Estimate" and "Not included" are amber, so a guess never looks checked. */
+  dl :global(.tag) { margin-left: var(--sp-8); padding: 0 var(--sp-8); border-color: var(--warn); color: var(--warn); }
+  dl :global(.tag.ok) { border-color: var(--line); color: var(--sub); }
+  .pay { margin: var(--sp-16) 0 0 !important; font-size: var(--fs-32); line-height: 1.25; font-weight: var(--fw-head); color: var(--text) !important; }
+  .pay :global(small) { display: block; margin-top: var(--sp-4); font-size: var(--fs-14); line-height: 1.5; font-weight: var(--fw-body); color: var(--sub); }
+  .hold { margin: 0 !important; }
+  .skipped { margin: 0; padding-left: var(--sp-16); color: var(--sub); font-size: var(--fs-14); display: grid; gap: var(--sp-8); }
+  .skipped :global(strong) { color: var(--text); }
+  .out .fine { margin: var(--sp-16) 0 0; padding-left: var(--sp-16); display: grid; gap: var(--sp-8); }
+  .fine:empty { display: none; }
+  @media (max-width: 900px) { .est { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  import { requirePlus } from "../lib/plus";
+  import { getNumbers, hasAny } from "../lib/numbers";
+  import type { Car } from "../lib/catalog";
+  import rates from "../data/rates.json";
+  import stateRates from "../data/state-rates.json";
+  import stateRules from "../data/state-rules.json";
+  import { estimate, feesFor, isCore, STATE_NAMES, type Line, type RatesFile, type Rules, type StateCode } from "../lib/estimate";
+  const RULES = stateRules as unknown as Rules;
+  const DATA = { ...(stateRates as unknown as RatesFile), rules: RULES };
+  const STATE_KEY = "kc_state";
+
+  // Whole cents throughout, so the arithmetic is exact.
+  const cents = (s: string): number | null => {
+    const t = s.replace(/[$,\s]/g, "");
+    if (t === "") return null;
+    const n = Number(t);
+    return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) : null;
+  };
+  const usd = (c: number) => `${c < 0 ? "-" : ""}$${(Math.abs(c) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
+  const TAGS: Record<Line["tag"], [string, string]> = {
+    verified: ["ok", "Verified"],
+    researched: ["ok", "Researched"],
+    assumed: ["", "Assumed"],
+    estimate: ["", "Estimate"],
+    not_included: ["", "Not included"],
+  };
+
+  // County lists for the three states with a local tax on vehicles. New York lists Yonkers apart from Westchester.
+  type Place = { name: string; rate: number; county: string; mctd?: boolean };
+  const PLACES: Partial<Record<StateCode, Place[]>> = {
+    CA: stateRates.CA.counties.map((c) => ({ name: c.name, rate: c.combinedRate, county: c.name })),
+    NY: stateRates.NY.counties.flatMap((c) => [
+      { name: c.name, rate: c.combinedRate, county: c.name, mctd: c.mctd },
+      ...((c as { cities?: { name: string; combinedRate: number }[] }).cities ?? []).map((x) => ({ name: `${x.name} (city, ${c.name} County)`, rate: x.combinedRate, county: c.name, mctd: c.mctd })),
+    ]),
+    FL: stateRates.FL.counties.map((c) => ({ name: c.name, rate: c.surtaxRate, county: c.name })),
+  };
+  const LOCAL_NOTE: Partial<Record<StateCode, string>> = {
+    CA: `County rates are from the state's table in effect ${stateRates.CA.localTable.effective}, for areas outside city limits. Many cities charge more; the highest combined rate in California is ${stateRates.CA.maxCombinedRate}%.`,
+    NY: `County rates are from New York's Publication 718, in effect ${stateRates.NY.localTable.effective}. The highest combined rate in New York is ${stateRates.NY.maxCombinedRate}%.`,
+    FL: "County surtax rates are from Florida's 2026 table and apply only to the first $5,000. They change each January 1.",
+  };
+
+  async function start() {
+    const root = document.querySelector<HTMLElement>("[data-est]")!;
+    root.hidden = false;
+    const form = root.querySelector<HTMLFormElement>("[data-form]")!;
+    const f = (n: string) => form.elements.namedItem(n) as HTMLInputElement & HTMLSelectElement;
+    const q = (s: string) => root.querySelector<HTMLElement>(s)!;
+    const hold = q("[data-hold]");
+    const result = q("[data-result]");
+    const soon = q("[data-soon]");
+    const pay = q("[data-pay]");
+    const lines = q("[data-lines]");
+    const skipped = q("[data-skipped]");
+    const notes = q("[data-notes]");
+
+    let truck = false;
+    let passengerCar = false;
+    let weightBasis: "manufacturer" | "approximate" | "shopper" = "shopper";
+    f("weight").addEventListener("input", () => { weightBasis = "shopper"; });
+
+    const key = new URLSearchParams(location.search).get("car");
+    if (key) {
+      const cars: Car[] = await (await fetch("/catalog.json")).json();
+      const car = cars.find((c) => c.key === key);
+      if (car) {
+        const h = q("[data-car]");
+        h.textContent = `${car.year} ${car.make} ${car.model}`;
+        h.hidden = false;
+        if (car.fuel === "Electric") f("electric").checked = true;
+        const sel = f("trim");
+        const priced = car.trims.filter((t) => t.msrp);
+        truck = car.type === "Truck" || car.type === "Van";
+        passengerCar = ["Sedan", "Hatchback", "Coupe", "Convertible"].includes(car.type ?? "");
+        if (priced.length) {
+          sel.disabled = false;
+          sel.replaceChildren(...priced.map((t, i) => new Option(`${t.name} · $${t.msrp!.toLocaleString("en-US")} MSRP`, String(i))));
+          // Price and curb weight follow the trim. The heaviest published weight is used, so a fee is never understated.
+          const pick = () => {
+            const t = priced[Number(sel.value)];
+            f("price").value = String(t.msrp);
+            f("weight").value = t.lbMax ? String(t.lbMax) : "";
+            weightBasis = t.lbMax && !t.lbThird && t.lbMin === t.lbMax ? "manufacturer" : "approximate";
+          };
+          pick();
+          sel.addEventListener("change", () => { pick(); calc(); });
+        }
+      }
+    }
+
+    // The county list follows the state.
+    function fillCounties() {
+      const places = PLACES[f("state").value as StateCode];
+      q("[data-county-wrap]").hidden = !places;
+      q("[data-plate-wrap]").hidden = f("state").value !== "FL";
+      // A state that runs from its record: the shopper types their own county and city add-on, where there is one.
+      const local = RULES[f("state").value]?.tax.local;
+      q("[data-local-wrap]").hidden = isCore(f("state").value) || !local?.applies;
+      f("local").value = "";
+      f("local").placeholder = local?.typicalPercent != null ? `Typical: ${local.typicalPercent}` : "County and city add-on";
+      f("county").replaceChildren(new Option("Choose your county", ""), ...(places ?? []).map((p, i) => new Option(p.name, String(i))));
+    }
+    f("state").addEventListener("change", () => { try { localStorage.setItem(STATE_KEY, f("state").value); } catch { /* ignore */ } fillCounties(); calc(); });
+    // Start on the state the shopper last chose anywhere on the site.
+    try { const s = localStorage.getItem(STATE_KEY); if (s && s in STATE_NAMES) f("state").value = s; } catch { /* ignore */ }
+    // A link from the taxes-and-fees page names the state: /estimate?state=GA.
+    const asked = (new URLSearchParams(location.search).get("state") || "").toUpperCase();
+    if (asked in STATE_NAMES) f("state").value = asked;
+    fillCounties();
+
+    // Fill the rate from the credit range: Experian's average for the range, adjusted for loan length.
+    let rateNote = "";
+    function fillRate() {
+      const band = rates.bands.find((b) => b.id === f("credit").value);
+      rateNote = "";
+      if (!band) return;
+      const adjust = (rates.termAdjust as Record<string, number>)[f("term").value] ?? 0;
+      f("apr").value = (band.rate + adjust).toFixed(2);
+      rateNote = "estimated rate for your credit range";
+    }
+    f("credit").addEventListener("change", () => { fillRate(); calc(); });
+    f("term").addEventListener("change", () => { fillRate(); calc(); });
+    f("apr").addEventListener("input", () => { f("credit").value = ""; rateNote = ""; });
+
+    const row = (l: Line) => `<div><dt>${esc(l.label)} <span class="tag ${TAGS[l.tag][0]}">${TAGS[l.tag][1]}</span>${l.note ? `<small>${esc(l.note)}</small>` : ""}</dt><dd>${usd(l.amount ?? 0)}</dd></div>`;
+    const plain = (label: string, amount: number, total = false) => `<div${total ? ' class="total"' : ""}><dt>${label}</dt><dd>${usd(amount)}</dd></div>`;
+
+    function calc() {
+      const state = f("state").value;
+      const known = isCore(state) || state in RULES;
+      soon.hidden = known;
+      const price = cents(f("price").value);
+      const dest = cents(f("destination").value);
+      if (!known || price === null || dest === null) {
+        result.hidden = true;
+        hold.hidden = !known;
+        notes.replaceChildren();
+        return;
+      }
+      const code = state as StateCode;
+      const place = f("county").value === "" ? null : PLACES[code]?.[Number(f("county").value)] ?? null;
+      const trade = cents(f("trade").value) ?? 0;
+      const payoff = cents(f("payoff").value) ?? 0;
+      const down = cents(f("down").value) ?? 0;
+      const weight = Math.round(Number(f("weight").value.replace(/[,\s]/g, "")));
+      const input = {
+        state: code,
+        price,
+        destination: dest,
+        tradeValue: trade,
+        tradePayoff: payoff,
+        localCombinedRate: code === "CA" || code === "NY" ? place?.rate ?? null : null,
+        flSurtaxRate: code === "FL" ? place?.rate ?? null : null,
+        localRate: (() => { const n = Number(f("local").value.replace(/[%\s]/g, "")); return f("local").value.trim() !== "" && Number.isFinite(n) && n > 0 && n <= 15 ? n : null; })(),
+        electric: f("electric").checked,
+        hasPlateToTransfer: f("plate").checked,
+        nyMctd: !!place?.mctd,
+        weightLb: weight && weight >= 1000 && weight <= 15000 ? weight : null,
+        weightBasis,
+        truck,
+        passengerCar,
+      };
+      const e = estimate(input, feesFor(input, DATA, place?.county ?? null));
+      const equity = trade - payoff;
+      const financed = Math.max(0, e.outTheDoor - down - equity);
+
+      lines.innerHTML =
+        plain("Vehicle price with destination", e.gross) +
+        e.tax.map(row).join("") +
+        e.fees.map(row).join("") +
+        plain("Estimated out the door", e.outTheDoor, true) +
+        plain("Down payment", -down) +
+        plain("Trade-in equity (value less what's owed)", -equity) +
+        plain("Estimated amount to finance", financed, true);
+
+      skipped.innerHTML = e.notIncluded.map((l) => `<li><strong>${esc(l.label)}.</strong> ${esc(l.note ?? "")}</li>`).join("");
+      q("[data-skipped-wrap]").hidden = e.notIncluded.length === 0;
+      const local = place ? LOCAL_NOTE[code] : undefined;
+      notes.innerHTML = [...e.notes, ...(local ? [local] : [])].map((n) => `<li>${esc(n)}</li>`).join("");
+
+      const apr = Number(f("apr").value.replace(/[%\s]/g, ""));
+      const n = Number(f("term").value);
+      if (f("apr").value.trim() === "" || !Number.isFinite(apr) || apr < 0 || apr > 100) {
+        pay.innerHTML = `<small>${rateNote || "Enter an interest rate, or pick a credit range, to see a monthly payment."}</small>`;
+      } else {
+        const r = apr / 100 / 12;
+        const m = r === 0 ? financed / n : (financed * r) / (1 - Math.pow(1 + r, -n));
+        pay.innerHTML = `${usd(Math.round(m))}<small> a month, estimated · ${n} months at ${apr}% APR${rateNote ? `, ${rateNote}` : ""}</small>`;
+      }
+      hold.hidden = true;
+      result.hidden = false;
+    }
+    // Start from the member's My Numbers answers (trade-in, down payment, credit range, loan length). Anything
+    // typed here afterwards stays on this page and does not change those answers.
+    const mine = getNumbers();
+    if (mine.trade) f("trade").value = String(mine.trade);
+    if (mine.owed) f("payoff").value = String(mine.owed);
+    if (mine.down) f("down").value = String(mine.down);
+    // This page works one loan length at a time: it starts on the shortest one chosen.
+    if (hasAny(mine)) { f("credit").value = mine.credit; f("term").value = String(mine.terms[0]); fillRate(); }
+    form.addEventListener("input", calc);
+    form.addEventListener("submit", (ev) => ev.preventDefault());
+    calc();
+  }
+  if (requirePlus("estimate")) start();
+</script>

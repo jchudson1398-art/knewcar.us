@@ -1,0 +1,86 @@
+---
+// Jacob's check sheet for body types (2026-12-20: "give me the list of the body types and the different brands, and
+// make sure that that list includes pictures of each model so that I can compare for myself"). Every model, by brand,
+// with its photo, the body type the site gives it and where that came from. Preview builds only.
+import fs from "node:fs";
+import Base from "../../layouts/Base.astro";
+import { CATALOG, carImage } from "../../lib/catalog";
+import { PREVIEW_BUILD } from "../../site";
+export const getStaticPaths = () => (PREVIEW_BUILD ? [{ params: { page: "body-types" } }] : []);
+
+const SRC: Record<string, { label: string; cls: string; note: string }> = {
+  app: { label: "App's own list", cls: "app", note: "From the app's body-type list." },
+  catalog: { label: "Catalog", cls: "cat", note: "From the body style the catalog records." },
+  epa: { label: "EPA", cls: "cat", note: "From the EPA's own name for it." },
+  reviewed: { label: "My guess", cls: "guess", note: "From general knowledge. Please check." },
+  none: { label: "No type", cls: "none", note: "Nothing settled it, so it has no type and the body-style filter leaves it out." },
+};
+const source = new Map<string, string>();
+for (const line of fs.readFileSync("scripts/body-type-sources.txt", "utf8").split("\n")) {
+  if (!line || line.startsWith("#")) continue;
+  const [make, model, , from] = line.split("|");
+  source.set(`${make}|${model}`, from);
+}
+const NEW = new Set(["Mitsubishi", "Land Rover", "Porsche", "Alfa Romeo", "Volvo"]);
+const makes = [...new Set(CATALOG.map((c) => c.make))].sort((a, b) => Number(NEW.has(b)) - Number(NEW.has(a)) || a.localeCompare(b));
+const groups = makes.map((mk) => ({ make: mk, isNew: NEW.has(mk), cars: CATALOG.filter((c) => c.make === mk).sort((a, b) => a.model.localeCompare(b.model)).map((c) => ({ c, from: source.get(`${c.make}|${c.model}`) ?? "none" })) }));
+const counts = Object.fromEntries(Object.keys(SRC).map((k) => [k, groups.flatMap((g) => g.cars).filter((x) => x.from === k).length]));
+---
+<Base title="Body types check" description="Body types by brand, with pictures, for checking.">
+  <section class="wrap wide page">
+    <p class="eyebrow">Check sheet</p>
+    <h1>Body types, <span class="mint">by brand.</span></h1>
+    {!PREVIEW_BUILD ? <p class="lead">This page is not available.</p> : (<>
+      <p class="lead">Every model with its photo and the body type the website gives it. The five new brands come first. Tags in yellow are my guesses; red means no type. Tell me any that are wrong, for example "Porsche Panamera should be Hatchback".</p>
+      <div class="keys">
+        {Object.entries(SRC).map(([k, s]) => <span class={`tag ${s.cls}`}>{s.label} · {counts[k]}</span>)}
+        <label class="only"><input type="checkbox" data-only /> Only my guesses and no type</label>
+      </div>
+      {groups.map((g) => (
+        <section class="brand" data-brand>
+          <h2>{g.make}{g.isNew && <small>New</small>}</h2>
+          <div class="grid">
+            {g.cars.map(({ c, from }) => (
+              <article class={`car ${SRC[from]?.cls ?? "none"}`} data-from={from}>
+                <img src={carImage(c)} alt={`${c.year} ${c.make} ${c.model}`} loading="lazy" width="280" height="210" />
+                <div class="txt">
+                  <b>{c.model}</b>
+                  <span class="type">{c.type ?? "No type"}</span>
+                  <span class={`tag ${SRC[from]?.cls ?? "none"}`} title={SRC[from]?.note}>{SRC[from]?.label ?? from}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </>)}
+  </section>
+</Base>
+<style is:global>
+  body:has([data-only]) [data-nudge] { display: none !important; }
+</style>
+<style>
+  .page { padding-top: var(--sp-32); padding-bottom: 96px; }
+  .keys { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: var(--sp-24) 0 var(--sp-8); }
+  .only { display: inline-flex; gap: 8px; align-items: center; margin-left: var(--sp-16); color: var(--sub); cursor: pointer; }
+  .brand { margin-top: var(--sp-32); }
+  .brand h2 { display: flex; align-items: center; gap: 10px; font-size: 24px; margin: 0 0 var(--sp-12); }
+  .brand h2 small { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--mint-soft); color: var(--mint); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .car { background: var(--card); border-radius: 14px; overflow: hidden; border: 2px solid transparent; }
+  .car.guess { border-color: rgba(255, 216, 77, 0.6); }
+  .car.none { border-color: rgba(255, 138, 122, 0.6); }
+  .car img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .txt { display: grid; gap: 4px; padding: 10px 12px 12px; }
+  .txt b { font-size: 15px; line-height: 1.25; }
+  .type { font-size: 18px; font-weight: 700; color: var(--mint); }
+  .car.none .type { color: #ff8a7a; }
+  .tag { justify-self: start; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: var(--sub); }
+  .tag.guess { background: rgba(255, 216, 77, 0.15); color: #ffd84d; }
+  .tag.none { background: rgba(255, 138, 122, 0.15); color: #ff8a7a; }
+  :global(body.only-check) .car.app, :global(body.only-check) .car.cat { display: none; }
+  :global(body.only-check) .brand:not(:has(.car.guess, .car.none)) { display: none; }
+</style>
+<script>
+  document.querySelector<HTMLInputElement>("[data-only]")?.addEventListener("change", (e) => document.body.classList.toggle("only-check", (e.target as HTMLInputElement).checked));
+</script>

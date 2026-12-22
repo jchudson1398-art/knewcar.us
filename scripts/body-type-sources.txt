@@ -1,0 +1,328 @@
+# make|model|body type|where it came from (app, catalog, epa, reviewed, none). Written by scripts/body-categories.py.
+Acura|ADX|SUV|reviewed
+Acura|Integra||none
+Acura|MDX|SUV|reviewed
+Acura|RDX|SUV|reviewed
+Alfa Romeo|Giulia|Sedan|reviewed
+Alfa Romeo|Stelvio|SUV|reviewed
+Alfa Romeo|Tonale|SUV|reviewed
+Audi|A3|Sedan|reviewed
+Audi|A5|Sedan|reviewed
+Audi|A6 Sedan|Sedan|catalog
+Audi|A6 Sportback e-tron||none
+Audi|A8|Sedan|reviewed
+Audi|Q3|SUV|reviewed
+Audi|Q5|SUV|reviewed
+Audi|Q5 Sportback|SUV|reviewed
+Audi|Q6 Sportback e-tron|SUV|reviewed
+Audi|Q6 e-tron|SUV|reviewed
+Audi|Q7|SUV|reviewed
+Audi|Q8|SUV|reviewed
+Audi|Q9|SUV|reviewed
+Audi|RS 3|Sedan|reviewed
+Audi|RS Q8 performance|SUV|reviewed
+Audi|RS e-tron GT||none
+Audi|S e-tron GT||none
+Audi|S3|Sedan|reviewed
+Audi|S5|Sedan|epa
+Audi|S6 Sportback e-tron||none
+Audi|S8|Sedan|reviewed
+Audi|SQ5|SUV|reviewed
+Audi|SQ5 Sportback|SUV|reviewed
+Audi|SQ6 Sportback e-tron|SUV|reviewed
+Audi|SQ6 e-tron|SUV|reviewed
+Audi|SQ7|SUV|reviewed
+Audi|SQ8|SUV|reviewed
+Audi|SQ9|SUV|reviewed
+BMW|2 Series||none
+BMW|3 Series|Sedan|catalog
+BMW|4 Series|Convertible|catalog
+BMW|5 Series|Sedan|catalog
+BMW|7 Series|Sedan|catalog
+BMW|8 Series||none
+BMW|M2|Coupe|catalog
+BMW|M3|Sedan|catalog
+BMW|M4|Coupe|catalog
+BMW|M5|Sedan|catalog
+BMW|X1|SUV|catalog
+BMW|X2|SUV|catalog
+BMW|X3|SUV|catalog
+BMW|X5|SUV|catalog
+BMW|X6|SUV|catalog
+BMW|X6 M|SUV|catalog
+BMW|X7|SUV|catalog
+BMW|XM|SUV|catalog
+BMW|i3|Sedan|catalog
+BMW|i4||none
+BMW|i5|Sedan|catalog
+BMW|i7|Sedan|catalog
+BMW|iX3|SUV|catalog
+Buick|Enclave|SUV|reviewed
+Buick|Encore GX|SUV|reviewed
+Buick|Encore GX Limited|SUV|reviewed
+Buick|Envision|SUV|reviewed
+Buick|Envista|SUV|reviewed
+Cadillac|CT5|Sedan|reviewed
+Cadillac|CT5 V-SERIES|Sedan|reviewed
+Cadillac|ESCALADE|SUV|reviewed
+Cadillac|ESCALADE ESV|SUV|reviewed
+Cadillac|ESCALADE IQ|SUV|reviewed
+Cadillac|ESCALADE IQL|SUV|reviewed
+Cadillac|LYRIQ|SUV|reviewed
+Cadillac|OPTIQ|SUV|reviewed
+Cadillac|VISTIQ|SUV|reviewed
+Cadillac|XT5|SUV|reviewed
+Chevrolet|Blazer|SUV|app
+Chevrolet|Blazer EV|SUV|app
+Chevrolet|Bolt|SUV|app
+Chevrolet|Colorado|Truck|app
+Chevrolet|Corvette Grand Sport|Convertible|app
+Chevrolet|Corvette Stingray|Convertible|app
+Chevrolet|Equinox|SUV|app
+Chevrolet|Equinox EV|SUV|app
+Chevrolet|Express Cargo|Van|app
+Chevrolet|Express Passenger|Van|app
+Chevrolet|Silverado 1500|Truck|app
+Chevrolet|Silverado 2500 HD|Truck|app
+Chevrolet|Silverado 3500 HD|Truck|app
+Chevrolet|Silverado EV|Truck|app
+Chevrolet|Suburban|SUV|app
+Chevrolet|Tahoe|SUV|app
+Chevrolet|Trailblazer|SUV|app
+Chevrolet|Traverse|SUV|app
+Chevrolet|Trax|SUV|app
+Chrysler|Pacifica|Minivan|reviewed
+Chrysler|Voyager|Minivan|reviewed
+Dodge|Charger||none
+Dodge|Durango|SUV|reviewed
+Ford|Bronco|SUV|app
+Ford|Bronco Sport|SUV|app
+Ford|Expedition|SUV|app
+Ford|Explorer|SUV|app
+Ford|F-150|Truck|app
+Ford|Maverick|Truck|app
+Ford|Mustang|Coupe|app
+Ford|Mustang Mach-E|SUV|app
+Ford|Ranger|Truck|app
+Ford|Super Duty|Truck|app
+Ford|Transit|Van|app
+GMC|Acadia|SUV|app
+GMC|Canyon|Truck|app
+GMC|Hummer EV Pickup|Truck|app
+GMC|Hummer EV SUV|SUV|app
+GMC|Savana Cargo|Van|app
+GMC|Savana Passenger|Van|app
+GMC|Sierra 1500|Truck|app
+GMC|Sierra 2500 HD|Truck|app
+GMC|Sierra 3500 HD|Truck|app
+GMC|Sierra EV|Truck|app
+GMC|Terrain|SUV|app
+GMC|Yukon|SUV|app
+GMC|Yukon XL|SUV|app
+Genesis|Electrified GV70|SUV|reviewed
+Genesis|G70|Sedan|reviewed
+Genesis|G80|Sedan|reviewed
+Genesis|G90|Sedan|reviewed
+Genesis|GV60|SUV|reviewed
+Genesis|GV60 Magma|SUV|reviewed
+Genesis|GV70|SUV|reviewed
+Genesis|GV80|SUV|reviewed
+Genesis|GV80 Coupe|Coupe|catalog
+Honda|Accord|Sedan|app
+Honda|CR-V|SUV|app
+Honda|Civic|Sedan|app
+Honda|HR-V|SUV|app
+Honda|Odyssey|Minivan|app
+Honda|Passport|SUV|app
+Honda|Pilot|SUV|app
+Honda|Prelude|Coupe|app
+Honda|Prologue|SUV|app
+Honda|Ridgeline|Truck|app
+Hyundai|ELANTRA|Sedan|app
+Hyundai|ELANTRA Hybrid|Sedan|app
+Hyundai|ELANTRA N|Sedan|app
+Hyundai|IONIQ 5|SUV|app
+Hyundai|IONIQ 5 N|SUV|app
+Hyundai|IONIQ 9|SUV|app
+Hyundai|KONA|SUV|app
+Hyundai|PALISADE|SUV|app
+Hyundai|PALISADE Hybrid|SUV|app
+Hyundai|SANTA CRUZ|SUV|app
+Hyundai|SANTA FE|SUV|app
+Hyundai|SANTA FE Hybrid|SUV|app
+Hyundai|SONATA|Sedan|app
+Hyundai|TUCSON|SUV|app
+Hyundai|TUCSON Hybrid|SUV|app
+Hyundai|TUCSON Plug-in Hybrid|SUV|app
+Hyundai|VENUE|SUV|app
+Jeep|Cherokee|SUV|app
+Jeep|Compass|SUV|app
+Jeep|Gladiator|Truck|app
+Jeep|Grand Cherokee|SUV|app
+Jeep|Grand Wagoneer|SUV|app
+Jeep|Jeep Recon|SUV|app
+Jeep|Wrangler|SUV|app
+Kia|Carnival MPV|Minivan|app
+Kia|Carnival MPV Hybrid|Minivan|app
+Kia|EV3|SUV|app
+Kia|EV6|SUV|app
+Kia|EV9|SUV|app
+Kia|K4|Sedan|app
+Kia|K4 Hatchback|Hatchback|app
+Kia|K5|Sedan|app
+Kia|Niro|SUV|app
+Kia|Niro EV|SUV|app
+Kia|Seltos|SUV|app
+Kia|Sorento|SUV|app
+Kia|Sorento Hybrid|SUV|app
+Kia|Sorento Plug-in Hybrid|SUV|app
+Kia|Sportage|SUV|app
+Kia|Sportage Hybrid|SUV|app
+Kia|Sportage Plug-in Hybrid|SUV|app
+Kia|Telluride|SUV|app
+Kia|Telluride Hybrid|SUV|app
+Land Rover|Defender 110|SUV|reviewed
+Land Rover|Defender 130|SUV|reviewed
+Land Rover|Defender 90|SUV|reviewed
+Land Rover|Defender OCTA|SUV|reviewed
+Land Rover|Discovery|SUV|reviewed
+Land Rover|Discovery Sport|SUV|reviewed
+Land Rover|Range Rover|SUV|reviewed
+Land Rover|Range Rover Evoque|SUV|reviewed
+Land Rover|Range Rover Sport|SUV|reviewed
+Land Rover|Range Rover Velar|SUV|reviewed
+Lexus|ES|Sedan|catalog
+Lexus|GX|SUV|catalog
+Lexus|IS|Sedan|catalog
+Lexus|LX|SUV|catalog
+Lexus|NX|SUV|catalog
+Lexus|RX|SUV|catalog
+Lexus|RZ|SUV|catalog
+Lexus|TX|SUV|catalog
+Lexus|TZ|SUV|catalog
+Lexus|UX|SUV|catalog
+Lincoln|Aviator|SUV|reviewed
+Lincoln|Corsair|SUV|reviewed
+Lincoln|Nautilus|SUV|reviewed
+Lincoln|Navigator|SUV|reviewed
+Mazda|CX-30|SUV|app
+Mazda|CX-5|SUV|app
+Mazda|CX-50|SUV|app
+Mazda|CX-70|SUV|app
+Mazda|CX-90|SUV|app
+Mazda|MX-5 Miata|Convertible|app
+Mazda|Mazda3|Sedan|app
+Mercedes-Benz|C-Class Sedan|Sedan|catalog
+Mercedes-Benz|CLA Coupe|Coupe|catalog
+Mercedes-Benz|CLA Sedan|Sedan|catalog
+Mercedes-Benz|CLE Cabriolet|Convertible|catalog
+Mercedes-Benz|CLE Coupe|Coupe|catalog
+Mercedes-Benz|E-Class Sedan|Sedan|catalog
+Mercedes-Benz|E-Class Wagon||none
+Mercedes-Benz|EQE SUV|SUV|catalog
+Mercedes-Benz|EQE Sedan|Sedan|catalog
+Mercedes-Benz|EQS SUV|SUV|catalog
+Mercedes-Benz|EQS Sedan|Sedan|catalog
+Mercedes-Benz|G-Class SUV|SUV|catalog
+Mercedes-Benz|GLA SUV|SUV|catalog
+Mercedes-Benz|GLB SUV|SUV|catalog
+Mercedes-Benz|GLC Coupe|Coupe|catalog
+Mercedes-Benz|GLC Electric SUV|SUV|catalog
+Mercedes-Benz|GLC SUV|SUV|catalog
+Mercedes-Benz|GLE Coupe|Coupe|catalog
+Mercedes-Benz|GLE SUV|SUV|catalog
+Mercedes-Benz|GLS SUV|SUV|catalog
+Mercedes-Benz|Mercedes-AMG GT|Coupe|catalog
+Mercedes-Benz|Mercedes-AMG GT 4-door Coupe|Coupe|catalog
+Mercedes-Benz|Mercedes-AMG GT Electric 4-door Coupe|Coupe|catalog
+Mercedes-Benz|Mercedes-AMG SL Roadster|Convertible|catalog
+Mercedes-Benz|Mercedes-Maybach EQS SUV|SUV|catalog
+Mercedes-Benz|Mercedes-Maybach GLS SUV|SUV|catalog
+Mercedes-Benz|Mercedes-Maybach S-Class Sedan|Sedan|catalog
+Mercedes-Benz|Mercedes-Maybach SL Roadster|Convertible|catalog
+Mercedes-Benz|S-Class Sedan|Sedan|catalog
+Mitsubishi|Eclipse Cross|SUV|reviewed
+Mitsubishi|Eclipse Sportback||none
+Mitsubishi|Outlander|SUV|reviewed
+Mitsubishi|Outlander PHEV|SUV|reviewed
+Mitsubishi|Outlander Sport|SUV|reviewed
+Nissan|Altima|Sedan|app
+Nissan|Armada|SUV|app
+Nissan|Frontier|Truck|app
+Nissan|Kicks|SUV|app
+Nissan|Murano|SUV|app
+Nissan|Nissan LEAF|SUV|app
+Nissan|Nissan Z|Coupe|app
+Nissan|Pathfinder|SUV|app
+Nissan|Rogue|SUV|app
+Nissan|Rogue Hybrid|SUV|reviewed
+Nissan|Rogue Plug-in Hybrid|SUV|app
+Nissan|Sentra|Sedan|app
+Porsche|911|Coupe|reviewed
+Porsche|Cayenne|SUV|reviewed
+Porsche|Cayenne Electric|SUV|reviewed
+Porsche|Macan|SUV|reviewed
+Porsche|Macan Electric|SUV|reviewed
+Porsche|Panamera|Sedan|reviewed
+Porsche|Taycan|Sedan|reviewed
+Ram|Ram 1500|Truck|reviewed
+Ram|Ram 2500|Truck|reviewed
+Ram|Ram 3500|Truck|reviewed
+Subaru|Ascent|SUV|app
+Subaru|BRZ|Coupe|app
+Subaru|Crosstrek|SUV|app
+Subaru|Forester|SUV|app
+Subaru|Impreza|Hatchback|app
+Subaru|Outback|SUV|app
+Subaru|Solterra|SUV|app
+Subaru|Trailseeker|SUV|app
+Subaru|Uncharted|SUV|app
+Subaru|WRX|Sedan|app
+Tesla|Cybertruck|Truck|reviewed
+Tesla|Model 3|Sedan|reviewed
+Tesla|Model Y|SUV|reviewed
+Toyota|4Runner|SUV|app
+Toyota|C-HR|SUV|app
+Toyota|Camry|Sedan|app
+Toyota|Corolla|Sedan|app
+Toyota|Corolla Cross|SUV|app
+Toyota|Corolla Cross Hybrid|SUV|app
+Toyota|Corolla Hatchback|Hatchback|app
+Toyota|GR Corolla|Hatchback|app
+Toyota|GR Supra|Coupe|app
+Toyota|GR86|Coupe|app
+Toyota|Grand Highlander|SUV|app
+Toyota|Highlander|SUV|app
+Toyota|Land Cruiser|SUV|app
+Toyota|Mirai||none
+Toyota|Prius|Hatchback|app
+Toyota|Prius Plug-in Hybrid|Hatchback|app
+Toyota|RAV4|SUV|app
+Toyota|RAV4 Plug-in Hybrid|SUV|app
+Toyota|Sequoia|SUV|app
+Toyota|Sienna|Minivan|app
+Toyota|Tacoma|Truck|app
+Toyota|Tacoma i-Force MAX|Truck|app
+Toyota|Toyota Crown|Sedan|app
+Toyota|Toyota Crown Signia|SUV|app
+Toyota|Tundra|Truck|app
+Toyota|Tundra i-FORCE MAX|Truck|app
+Toyota|bZ|SUV|app
+Toyota|bZ Woodland|SUV|app
+Volkswagen|Atlas|SUV|app
+Volkswagen|Atlas Cross Sport|SUV|app
+Volkswagen|Golf GTI|Hatchback|app
+Volkswagen|Golf R|Hatchback|app
+Volkswagen|ID.4|SUV|app
+Volkswagen|Jetta|Sedan|app
+Volkswagen|Jetta GLI|Sedan|app
+Volkswagen|Taos|SUV|app
+Volkswagen|Tiguan|SUV|app
+Volvo|EX30|SUV|reviewed
+Volvo|EX40|SUV|reviewed
+Volvo|EX60|SUV|reviewed
+Volvo|EX90|SUV|reviewed
+Volvo|V60 Cross Country||none
+Volvo|XC40|SUV|reviewed
+Volvo|XC60|SUV|reviewed
+Volvo|XC90|SUV|reviewed

@@ -1,0 +1,307 @@
+---
+// The call to Premium for a visitor who is not a member (Jacob, 2026-12-17): a full card once the first three rows of
+// cars on the home page or Explore are scrolled past, and once more about five minutes later. Both use one real car and its
+// real sums (lib/card-pay.ts) as the example. Built only where Premium can be had (see Base.astro), so the live site
+// shows nothing until checkout is open. Nothing here is an offer: estimates at standard rates.
+import { CONFIGS, carName } from "../lib/catalog";
+import { WEB_PLAN } from "../site";
+const pick = CONFIGS.filter(({ config }) => config.key === "toyota-rav4" && config.msrp && config.dest).sort((a, b) => a.config.msrp! - b.config.msrp!)[0];
+const { car, config } = pick;
+const img = `/img/cfg/${config.img}.webp`;
+const name = carName(car);
+const msrp = `$${config.msrp!.toLocaleString("en-US")}`;
+const perMonth = `$${(Number(WEB_PLAN.yearly.replace("$", "")) / 12).toFixed(2)}`;
+---
+
+<div data-nudge data-price={config.msrp} data-dest={config.dest} data-type={car.type ?? ""}>
+  <!-- There the whole time, in the bottom right corner: on desktop (Jacob, 2026-12-17) and, smaller, on a phone
+       (Jacob, 2026-12-19: "the same premium ... bar on the bottom right on the phone like the website"). -->
+  <aside class="nb" data-nudge-bar hidden aria-label="KnewCar Premium">
+    <a class="nb-th" href="/upgrade" tabindex="-1" aria-hidden="true"><img src={img} alt="" loading="lazy" /><span data-nudge-pay></span></a>
+    <div>
+      <p>What's <span class="mint">your payment</span> on this one?</p>
+      <small>Premium shows it on every car.</small>
+      <a class="nb-go" href="/upgrade">Unlock my numbers →</a>
+    </div>
+  </aside>
+
+  <dialog class="nc" data-nudge-card aria-labelledby="nc-title">
+    <div class="nc-in" tabindex="-1" autofocus>
+      <span class="nc-badge">★ PREMIUM</span>
+      <button type="button" class="nc-x" data-nudge-x aria-label="Close">×</button>
+      <div class="nc-cmp">
+        <div class="nc-car free">
+          <p class="nc-lbl">FREE</p>
+          <img src={img} alt="" loading="lazy" />
+          <div class="nc-rows"><b>{name}</b>
+            <div><span>MSRP</span><span>{msrp}</span></div>
+            <div><span>Payment</span><span class="nc-lock" aria-hidden="true">$000</span></div>
+            <div><span>Out the door</span><span class="nc-lock" aria-hidden="true">$00,000</span></div>
+          </div>
+        </div>
+        <div class="nc-car pro">
+          <p class="nc-lbl">★ PREMIUM</p>
+          <img src={img} alt={name} loading="lazy" />
+          <div class="nc-rows"><b>{name}</b>
+            <span class="nc-pay" data-nudge-pay-long></span>
+            <div><span>Out the door</span><span data-nudge-otd></span></div>
+            <div><span>Tax and fees</span><span data-nudge-tax></span></div>
+            <span class="nc-fit">✓ Budget check</span>
+          </div>
+        </div>
+      </div>
+      <div class="nc-body">
+        <h2 id="nc-title">The sticker isn't<br /><span>what you'll pay.</span></h2>
+        <ul>
+          <li><b>Your payment</b>on every car</li>
+          <li><b>Out-the-door price</b>tax and fees in</li>
+          <li><b>Sorted to fit</b>closest to your budget</li>
+          <li><b>Save and compare</b>up to four cars</li>
+        </ul>
+        <a class="nc-btn" href="/upgrade">Get Premium · {WEB_PLAN.yearly} a year</a>
+        <p class="nc-or">About {perMonth} a month, or {WEB_PLAN.monthly} monthly<br /><button type="button" data-nudge-x>Not now</button></p>
+        <p class="nc-fine" data-nudge-fine></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Joining without leaving the page (Jacob, 2026-12-17): the account, then checkout, then the My Numbers questions.
+       Real since 2026-12-19 wherever checkout is connected (src/lib/member.ts). On a preview without a checkout key it
+       is still the stand-in: nothing is sent or kept. -->
+  <dialog class="nc na" data-nudge-acct aria-labelledby="na-title">
+    <form class="nc-body" data-nudge-form novalidate>
+      <span class="nc-badge">★ PREMIUM</span>
+      <button type="button" class="nc-x" data-nudge-x aria-label="Close">×</button>
+      <h2 id="na-title">Create your<br /><span>account.</span></h2>
+      <p class="na-lead">One account for the website and the KnewCar app. Your numbers come next.</p>
+      <label><span>Email</span><input class="input" name="email" type="email" autocomplete="email" required /></label>
+      <label><span>Password</span><input class="input" name="password" type="password" autocomplete="new-password" minlength="8" required /></label>
+      <p class="na-hint" data-na-new>At least 8 characters.</p>
+      <!-- Typed twice so a slip is caught here, not at the next sign-in (Jacob, 2026-12-19). -->
+      <label data-na-new><span>Password again</span><input class="input" name="password2" type="password" autocomplete="new-password" required /></label>
+      <div class="na-plans" role="radiogroup" aria-label="Plan">
+        <label><input type="radio" name="plan" value="yearly" checked /><span><small>Yearly</small><b>{WEB_PLAN.yearly}</b><small>About {perMonth} a month</small></span></label>
+        <label><input type="radio" name="plan" value="monthly" /><span><small>Monthly</small><b>{WEB_PLAN.monthly}</b><small>Month to month</small></span></label>
+      </div>
+      <p class="na-msg" data-nudge-msg role="status" aria-live="polite"></p>
+      <button type="submit" class="nc-btn">Continue</button>
+      <p class="na-have" data-na-have>Already have a KnewCar account? <a href="/sign-in?back=/upgrade">Sign in</a></p>
+      <p class="nc-fine" data-na-fine>Preview: checkout and accounts are not connected yet. No account is created, nothing is charged, and what you type here is not kept.</p>
+    </form>
+  </dialog>
+</div>
+
+<script>
+  import { isPlus, setPlus, testAccessAllowed } from "../lib/plus";
+  import { MIN_PASSWORD, signUp, who } from "../lib/account";
+  import { buy, checkoutReady, type Plan } from "../lib/member";
+  import { payer } from "../lib/card-pay";
+
+  const root = document.querySelector<HTMLElement>("[data-nudge]");
+  const quiet = /^\/(upgrade|sign-in|account|reset-password|privacy|terms)\/?$/.test(location.pathname);
+  if (root && !quiet) {
+    const card = root.querySelector<HTMLDialogElement>("[data-nudge-card]")!;
+    const get = (k: string) => { try { return sessionStorage.getItem(k); } catch { return "1"; } };
+    const put = (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch { /* ignore */ } };
+    const set = (sel: string, text: string) => { const el = root.querySelector(sel); if (el) el.textContent = text; };
+
+    // The example car's own sums, with whatever state this browser has (Texas when none) and no other answers.
+    let ready: Promise<boolean> | undefined;
+    const fill = () => (ready ??= payer().then((pay) => {
+      const price = Number(root.dataset.price), dest = Number(root.dataset.dest);
+      const line = pay.line({ price, dest, type: root.dataset.type ?? "", electric: false }, false);
+      if (!line) return false;
+      const otd = Number(line.otd.replace(/\D/g, ""));
+      set("[data-nudge-pay]", line.text.match(/\$[\d,]+\/mo/)?.[0] ?? "");
+      set("[data-nudge-pay-long]", line.text.split(" · ")[0]);
+      set("[data-nudge-otd]", line.otd);
+      set("[data-nudge-tax]", `$${(otd - price - dest).toLocaleString("en-US")}`);
+      set("[data-nudge-fine]", `Example: nothing down, ${line.text.split(" · ")[1]}, ${pay.stateName()} state tax and fees, the average rate for good credit. An estimate, not a quote from a lender.`);
+      return true;
+    }).catch(() => false));
+
+    // The small bar (desktop only, by its styles): there from the start for anyone who is not a member.
+    const bar = root.querySelector<HTMLElement>("[data-nudge-bar]")!;
+    const paintBar = async () => { bar.hidden = isPlus() || !(await fill()); };
+    paintBar();
+    document.addEventListener("kc:plus", paintBar);
+
+    const open = () => { if (card.open || isPlus() || document.querySelector("dialog[open]")) return false; card.showModal(); return true; };
+
+    // 1. Once a visit, when the first three rows of cars on the home page or Explore have been scrolled past
+    //    (Jacob, 2026-12-17). The five minutes below then start again from here.
+    const past3 = () => {
+      const tiles = [...document.querySelectorAll<HTMLElement>("[data-home-grid] [data-tile]:not([hidden]), [data-grid] [data-tile]:not([hidden])")];
+      const tops = [...new Set(tiles.map((t) => Math.round(t.getBoundingClientRect().top + scrollY)))].sort((a, b) => a - b);
+      return tops.length > 3 && scrollY + innerHeight * 0.2 >= tops[3];
+    };
+    const onScroll = async () => {
+      if (get("kc_nudge_first") || get("kc_nudge_card")) return removeEventListener("scroll", onScroll);
+      if (isPlus() || !past3() || !(await fill()) || get("kc_nudge_first")) return;
+      if (open()) { put("kc_nudge_first", "1"); put("kc_nudge_t", "0"); removeEventListener("scroll", onScroll); }
+    };
+    if (document.querySelector("[data-home-grid], [data-grid]")) addEventListener("scroll", onScroll, { passive: true });
+
+    // 2. Once more, about five minutes of the site being on screen later (counted across pages).
+    const WAIT = 300, STEP = 5;
+    const tick = setInterval(async () => {
+      if (get("kc_nudge_card")) return clearInterval(tick);
+      if (document.hidden || isPlus() || card.open) return;
+      const t = Number(get("kc_nudge_t") ?? 0) + STEP;
+      put("kc_nudge_t", String(t));
+      if (t < WAIT || !(await fill()) || !open()) return;
+      put("kc_nudge_card", "1"); clearInterval(tick);
+    }, STEP * 1000);
+
+    // The buttons: where test access is allowed (the preview), joining happens right here: the account, then Premium
+    // goes on and the My Numbers questions open by themselves (MyNumbers.astro listens for "kc:plus"). Anywhere else
+    // the buttons stay plain links to the Premium page.
+    const acct = root.querySelector<HTMLDialogElement>("[data-nudge-acct]")!;
+    const form = root.querySelector<HTMLFormElement>("[data-nudge-form]")!;
+    const real = checkoutReady();
+    if (real) {
+      root.querySelector<HTMLElement>("[data-na-fine]")!.textContent = "Renews automatically until you cancel. Cancel any time from your account. Checkout opens next.";
+    }
+    root.querySelectorAll<HTMLAnchorElement>('a[href="/upgrade"]').forEach((a) => a.addEventListener("click", (e) => {
+      if (!real && !testAccessAllowed()) return;
+      e.preventDefault();
+      if (card.open) card.close();
+      put("kc_nudge_first", "1"); put("kc_nudge_card", "1");
+      // Signed in already: only the plan is left to choose, so the account boxes step aside.
+      const me = real ? who() : null;
+      form.querySelectorAll<HTMLElement>("label:has([name=email]), label:has([name=password]), [data-na-new], [data-na-have]").forEach((el) => (el.hidden = !!me));
+      root.querySelector("#na-title")!.innerHTML = me ? "Choose your<br /><span>plan.</span>" : "Create your<br /><span>account.</span>";
+      acct.showModal();
+      (me ? form.querySelector<HTMLInputElement>("[name=plan]:checked") : form.querySelector<HTMLInputElement>("[name=email]"))!.focus();
+    }));
+    form.addEventListener("input", () => set("[data-nudge-msg]", ""));
+    const go = form.querySelector<HTMLButtonElement>(".nc-btn")!;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const plan = (form.querySelector<HTMLInputElement>("[name=plan]:checked")?.value ?? "yearly") as Plan;
+      if (!(real && who())) {
+        const email = form.querySelector<HTMLInputElement>("[name=email]")!, pass = form.querySelector<HTMLInputElement>("[name=password]")!, again = form.querySelector<HTMLInputElement>("[name=password2]")!;
+        const bad = !email.validity.valid || !email.value.trim() ? "Enter your email address." : pass.value.length < MIN_PASSWORD ? `Choose a password of at least ${MIN_PASSWORD} characters.` : again.value !== pass.value ? "The two passwords don't match. Type it again." : "";
+        set("[data-nudge-msg]", bad);
+        if (bad) return void (!email.validity.valid || !email.value.trim() ? email : pass.value.length < MIN_PASSWORD ? pass : again).focus();
+        if (!real) {   // the preview's stand-in
+          form.reset(); acct.close();
+          setPlus(true);
+          document.dispatchEvent(new CustomEvent("kc:plus"));
+          return;
+        }
+        go.disabled = true; set("[data-nudge-msg]", "Creating your account…");
+        const { error, confirm } = await signUp(email.value.trim(), pass.value);
+        go.disabled = false;
+        if (error) return void set("[data-nudge-msg]", error);
+        if (confirm) return void set("[data-nudge-msg]", `Almost done. Open the link we sent to ${email.value.trim()} to confirm your email, then sign in and choose Premium.`);
+      }
+      go.disabled = true; set("[data-nudge-msg]", "Opening checkout…");
+      acct.close();
+      const r = await buy(plan);
+      go.disabled = false; set("[data-nudge-msg]", "");
+      if (r.result === "error") { acct.showModal(); set("[data-nudge-msg]", r.message ?? ""); }
+      else if (r.result === "cancelled") acct.showModal();
+      else form.reset();   // Premium is on: buy() told the page, and My Numbers opens its questions
+    });
+
+    // For looking at it without the wait: /?popup opens the full card straight away.
+    if (new URLSearchParams(location.search).has("popup") && !isPlus()) fill().then((ok) => { if (ok && !card.open) card.showModal(); });
+
+    root.addEventListener("click", (e) => {
+      const el = e.target as HTMLElement;
+      if (el === card || el === acct || el.closest("[data-nudge-x]")) { if (card.open) card.close(); if (acct.open) acct.close(); }
+    });
+    document.addEventListener("kc:plus", () => { if (isPlus() && card.open) card.close(); });
+  }
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .mint { color: var(--mint); }
+  /* ---- The small bar: always in the bottom right corner. A member has the My Numbers button there instead. ---- */
+  .nb { position: fixed; z-index: 54; right: var(--sp-24); bottom: var(--sp-24); width: 420px; display: flex; gap: var(--sp-12); align-items: center; padding: var(--sp-12); border-radius: 22px;
+    background: linear-gradient(135deg, #0f3329, #082019); box-shadow: 0 0 0 1px rgba(92, 235, 196, 0.5), 0 0 40px rgba(92, 235, 196, 0.3), 0 20px 50px #000; }
+  .nb[hidden] { display: none; }
+  .nb-th { position: relative; flex: none; width: 96px; height: 76px; }
+  .nb-th img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; }
+  .nb-th span { position: absolute; left: -6px; bottom: -6px; padding: 4px 8px; border-radius: 99px; background: var(--mint); color: var(--mint-ink); font-size: 12px; font-weight: 800; transform: rotate(-4deg); }
+  .nb p { margin: 0; font-size: var(--fs-16); font-weight: 800; line-height: 1.2; }
+  .nb small { display: block; margin: 2px 0 8px; color: var(--faint); font-size: var(--fs-12); }
+  .nb-go { display: inline-block; padding: 8px 14px; border-radius: 99px; background: linear-gradient(135deg, #7bf5d4, #3fd6ac); color: var(--mint-ink); font-size: var(--fs-14); font-weight: 800; text-decoration: none; }
+  /* On a phone and a tablet it is as small as it can be and still say what it is for. */
+  @media (max-width: 899px) {
+    .nb { right: var(--sp-12); bottom: calc(var(--sp-12) + env(safe-area-inset-bottom, 0px)); width: min(250px, calc(100vw - var(--sp-24))); gap: var(--sp-8); padding: var(--sp-8); border-radius: 18px;
+      box-shadow: 0 0 0 1px rgba(92, 235, 196, 0.5), 0 0 20px rgba(92, 235, 196, 0.25), 0 10px 30px #000; }
+    .nb .nb-th { width: 60px; height: 48px; }
+    .nb .nb-th img { border-radius: 10px; }
+    .nb .nb-th span { font-size: 10px; padding: 2px 6px; left: -4px; bottom: -5px; }
+    .nb p { font-size: var(--fs-14); line-height: 1.15; }
+    .nb small { display: none; }
+    .nb .nb-go { margin-top: 4px; padding: 6px 10px; font-size: var(--fs-12); }
+  }
+  /* ---- The full card ---- */
+  .nc { width: min(400px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 28px; overflow-y: auto; color: var(--text);
+    background: radial-gradient(60% 40% at 70% 0%, rgba(92, 235, 196, 0.28), transparent 70%), linear-gradient(180deg, #0b241d, #061712);
+    box-shadow: 0 0 0 1px rgba(92, 235, 196, 0.35), 0 0 60px rgba(92, 235, 196, 0.25), 0 30px 80px #000; }
+  .nc::backdrop { background: rgba(1, 6, 5, 0.78); backdrop-filter: blur(3px); }
+  .nc[open] { animation: nc-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
+  @keyframes nc-in { from { opacity: 0; transform: translateY(24px) scale(0.96); } }
+  @media (prefers-reduced-motion: reduce) { .nc[open] { animation: none; } }
+  .nc-in { position: relative; display: grid; outline: none; }
+  .nc-badge { position: absolute; top: 16px; left: 16px; padding: 7px 12px; border-radius: 99px; background: linear-gradient(135deg, #5cebc4, #2bb894); color: var(--mint-ink); font-size: 12px; font-weight: 800; letter-spacing: 0.12em; }
+  .nc-x { position: absolute; z-index: 2; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.45); color: #fff; font-size: 20px; cursor: pointer; }
+  .nc-cmp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; padding: 58px 18px 0; }
+  .nc-car { border-radius: 18px; overflow: hidden; background: #0a1f19; border: 1px solid rgba(200, 221, 212, 0.18); }
+  .nc-car img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .nc-car.free img { filter: grayscale(0.7) brightness(0.7); }
+  .nc-rows div span:first-child { white-space: nowrap; }
+  .nc-car.pro { border: 1.5px solid var(--mint); background: linear-gradient(180deg, #0e2e25, #0a211b); box-shadow: 0 0 34px rgba(92, 235, 196, 0.35); transform: scale(1.04) rotate(1.5deg); }
+  .nc-lbl { margin: 0; padding: 8px 12px 6px; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: var(--faint); }
+  .pro .nc-lbl { color: var(--mint); }
+  .nc-rows { display: grid; gap: 4px; padding: 10px 12px 12px; font-size: 12px; color: var(--faint); }
+  .nc-rows b { color: var(--text); font-size: 13px; }
+  .nc-rows div { display: flex; justify-content: space-between; gap: 6px; }
+  .nc-rows div span:last-child { color: var(--text); }
+  .nc-rows .nc-lock { filter: blur(5px); font-weight: 800; }
+  .nc-pay { color: var(--mint); font-size: 17px; font-weight: 800; }
+  .nc-fit { width: max-content; max-width: 100%; margin-top: 2px; padding: 3px 8px; border-radius: 99px; background: var(--mint-soft); color: var(--mint); font-size: 11px; font-weight: 700; }
+  .nc-body { display: grid; gap: 12px; padding: 22px 22px 16px; }
+  .nc h2 { margin: 0; font-size: 29px; line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; }
+  .nc h2 span { background: linear-gradient(90deg, #5cebc4, #a8ffe6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nc ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .nc li { padding: 9px 10px; border-radius: 12px; background: var(--ground-2); border: 1px solid rgba(200, 221, 212, 0.14); color: var(--sub); font-size: 12.5px; line-height: 1.3; }
+  .nc li b { display: block; color: var(--text); font-size: 13px; }
+  .nc-btn { display: grid; place-items: center; height: 56px; border-radius: 99px; background: linear-gradient(135deg, #7bf5d4, #3fd6ac); color: var(--mint-ink); font-size: 17px; font-weight: 800; text-decoration: none; box-shadow: 0 10px 30px rgba(92, 235, 196, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+  .nc-or { margin: 0; text-align: center; color: var(--faint); font-size: var(--fs-14); }
+  .nc-or button { padding: 8px 0; border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
+  .nc-fine { margin: 0; text-align: center; color: var(--faint); font-size: 12px; line-height: 1.4; }
+  .na { width: min(420px, calc(100vw - 24px)); }
+  .na .nc-body { position: relative; padding-top: 64px; }
+  .na-lead { margin: 0; color: var(--sub); }
+  .na-hint { margin: -4px 0 0; color: var(--sub); font-size: 12px; }
+  .na-have { margin: 0; text-align: center; color: var(--sub); font-size: var(--fs-14); }
+  [data-nudge-acct] [hidden] { display: none !important; }
+  .na label { display: grid; gap: 6px; font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--sub); }
+  .na-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .na-plans label { position: relative; display: block; }
+  .na-plans input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .na-plans label > span { display: grid; gap: 2px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(200, 221, 212, 0.25); background: var(--ground-2); }
+  .na-plans b { font-size: 22px; font-weight: 800; color: var(--text); }
+  .na-plans small { font-size: 12px; font-weight: var(--fw-body); color: var(--faint); }
+  .na-plans input:checked + span { border: 1.5px solid var(--mint); background: linear-gradient(160deg, rgba(92, 235, 196, 0.2), rgba(92, 235, 196, 0.04)); }
+  .na-plans input:focus-visible + span { box-shadow: 0 0 0 2px var(--mint); }
+  .na-msg { margin: 0; min-height: 1.2em; color: var(--warn); font-size: var(--fs-14); }
+  .na .nc-btn { width: 100%; border: 0; cursor: pointer; font-family: inherit; }
+  /* Desktop: the two cars on the left, the words on the right. */
+  @media (min-width: 900px) {
+    .nc:not(.na) { width: min(920px, calc(100vw - 48px)); border-radius: 32px; }
+    .nc-in { grid-template-columns: 1.05fr 1fr; align-items: center; }
+    .nc-cmp { padding: 72px 12px 40px 36px; gap: 14px; }
+    .nc-rows { font-size: 14px; padding: 12px 14px 16px; gap: 6px; }
+    .nc-rows b { font-size: 15px; } .nc-pay { font-size: 21px; } .nc-fit { font-size: 12px; }
+    .nc:not(.na) .nc-body { padding: 48px 40px 36px 32px; gap: 18px; }
+    .nc:not(.na) h2 { font-size: 42px; }
+    .nc li { font-size: 14px; padding: 12px 14px; } .nc li b { font-size: 15px; }
+  }
+</style>

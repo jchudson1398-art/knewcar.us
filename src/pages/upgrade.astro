@@ -1,0 +1,134 @@
+---
+import Base from "../layouts/Base.astro";
+import { APP_STORE_URL, CHECKOUT_KEY, PREVIEW_BUILD, WEB_PLAN } from "../site";
+const free = ["Browse and search every model", "Every trim, with MSRP", "Search and sort by MSRP"];
+const plus = ["Save cars to your list", "Compare up to four cars side by side", "Tax, title and fee estimate for your state", "Your trade-in and payment goal on every car's numbers", "Monthly payment estimate"];
+const app = ["Manufacturer offers and incentives", "Special rates and rebates", "Cars matched to your budget and credit", "Texas only for now"];
+---
+
+<Base title="Premium" description={`KnewCar Premium: save cars, compare, and estimate tax, fees and payments for ${WEB_PLAN.monthly} a month or ${WEB_PLAN.yearly} a year.`}>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Premium</p>
+      <h1>Keep your shortlist. <span class="mint">Know the numbers.</span></h1>
+      <p class="lead" data-why>Save cars, compare them side by side, and estimate tax, fees and your payment.</p>
+    </div>
+  </section>
+
+  <section class="wrap plans">
+    <div class="card plan">
+      <h2>Free</h2>
+      <p class="price">$0</p>
+      <ul>{free.map((f) => <li>{f}</li>)}</ul>
+      <a class="btn btn-ghost" href="/explore">Keep browsing</a>
+    </div>
+    <div class="card plan best">
+      <h2>Premium</h2>
+      <p class="price">{WEB_PLAN.yearly}<span>/year</span> <em>or {WEB_PLAN.monthly}/month</em></p>
+      <ul>{plus.map((f) => <li>{f}</li>)}</ul>
+      {CHECKOUT_KEY && (
+        <div class="buy" data-buybox>
+          <button type="button" class="btn btn-primary" data-buy="yearly">Get it for <span data-price="yearly">{WEB_PLAN.yearly}</span> a year</button>
+          <button type="button" class="btn btn-ghost" data-buy="monthly"><span data-price="monthly">{WEB_PLAN.monthly}</span> a month</button>
+          <p class="terms">Renews automatically each month or year at the price shown until you cancel. Cancel any time from your account; Premium stays on until the end of the period you paid for. You need a KnewCar account; you'll sign in or make one first. <a href="/terms">Terms</a></p>
+          <p class="note" data-signed-out hidden>Already have Premium with the KnewCar app? <a href="/sign-in?back=/upgrade">Sign in</a> with the same account.</p>
+        </div>
+      )}
+      {CHECKOUT_KEY ? (PREVIEW_BUILD && (
+        <div class="buy">
+          <p class="note">{CHECKOUT_KEY.startsWith("rcb_sb_") ? "Preview: checkout uses test cards (4242 4242 4242 4242, any future date, any code). Nothing is charged." : "Preview: checkout uses the live key. A purchase charges a real card; refund it in Stripe after testing."}</p>
+          <button type="button" class="btn btn-ghost" data-test-unlock>Turn on test access without paying</button>
+          <button type="button" class="btn btn-ghost" data-test-lock hidden>Turn off test access</button>
+        </div>
+      )) : !PREVIEW_BUILD ? (
+        <div class="buy">
+          <p class="note">Premium isn't open yet.</p>
+        </div>
+      ) : (
+        <div class="buy">
+          <p class="note">Checkout isn't connected yet. This button turns Premium on in this browser for testing. Nothing is charged.</p>
+          <button type="button" class="btn btn-primary" data-test-unlock>Turn on test access</button>
+          <button type="button" class="btn btn-ghost" data-test-lock hidden>Turn off test access</button>
+        </div>
+      )}
+      <p class="status" data-status aria-live="polite"></p>
+    </div>
+    <div class="card plan">
+      <h2>KnewCar app</h2>
+      <p class="price">iPhone</p>
+      <ul>{app.map((f) => <li>{f}</li>)}</ul>
+      <a class="btn btn-ghost" href={APP_STORE_URL}>Download on the App Store</a>
+    </div>
+  </section>
+  <p class="wrap fine foot">Estimates are not offers of credit. KnewCar is not a dealer or a lender. Offers and incentives are in the app, for Texas shoppers.</p>
+</Base>
+
+<style>
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-24); align-items: start; }
+  .plan { display: flex; flex-direction: column; gap: var(--sp-16); }
+  .plan h2 { font-size: var(--fs-24); }
+  /* The paid plan is marked by an outline, not a glow. */
+  .best { box-shadow: inset 0 0 0 1px var(--sub); }
+  .price { margin: 0; font-size: var(--fs-32); line-height: 1.25; font-weight: var(--fw-head); color: var(--text) !important; }
+  .price span { font-size: var(--fs-16); font-weight: var(--fw-label); color: var(--sub); }
+  .price em { display: block; font-style: normal; font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--sub); }
+  ul { margin: 0; padding-left: var(--sp-24); display: grid; gap: var(--sp-8); color: var(--sub); }
+  .buy { display: flex; flex-direction: column; gap: var(--sp-12); }
+  .buy [hidden] { display: none; }
+  .note { margin: 0 !important; color: var(--warn) !important; }
+  .terms { margin: 0 !important; font-size: var(--fs-12); line-height: 1.5; color: var(--sub) !important; }
+  .status { margin: 0 !important; color: var(--text) !important; font-weight: var(--fw-label); min-height: 1.5em; }
+  .status:empty { display: none; }
+  .foot { margin-top: var(--sp-24); }
+  @media (max-width: 900px) { .plans { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  import { isPlus, setPlus, testAccessAllowed } from "../lib/plus";
+  import { who } from "../lib/account";
+  import { buy, prices, type Plan } from "../lib/member";
+  const q = new URLSearchParams(location.search);
+  const why = document.querySelector<HTMLElement>("[data-why]")!;
+  const reasons: Record<string, string> = {
+    save: "Saving cars is part of Premium.",
+    compare: "Comparing cars is part of Premium.",
+    estimate: "The tax, fee and payment estimator is part of Premium.",
+  };
+  const reason = reasons[q.get("for") ?? ""];
+  if (reason) why.textContent = reason;
+  const back = (q.get("back") ?? "").startsWith("/") && !(q.get("back") ?? "").startsWith("//") ? q.get("back")! : "";
+  const status = document.querySelector<HTMLElement>("[data-status]")!;
+  const on = document.querySelector<HTMLButtonElement>("[data-test-unlock]");
+  const off = document.querySelector<HTMLButtonElement>("[data-test-lock]");
+  // The second lock: even on a preview build, the test buttons stay hidden on an address that is not a preview address.
+  if (!testAccessAllowed()) document.querySelectorAll<HTMLElement>("[data-test-unlock], [data-test-lock]").forEach((b) => b.closest(".buy")!.remove());
+  const paint = () => {
+    const plus = isPlus();
+    if (on) on.hidden = plus;
+    if (off) off.hidden = !plus;
+    status.textContent = plus ? "Premium is on." : "";
+  };
+  // "kc:plus" tells the My Numbers button and its two questions (in the Base layout) that Premium changed.
+  const tell = () => document.dispatchEvent(new CustomEvent("kc:plus"));
+  on?.addEventListener("click", () => { setPlus(true); if (back) location.href = back; else { paint(); tell(); } });
+  // Real checkout: sign in or make an account first, then RevenueCat's checkout opens over the page.
+  const buyBox = document.querySelector<HTMLElement>("[data-buybox]");
+  if (buyBox) {
+    const me = who();
+    buyBox.querySelector<HTMLElement>("[data-signed-out]")!.hidden = !!me;
+    if (me) prices().then((p) => { if (p) (["monthly", "yearly"] as Plan[]).forEach((k) => buyBox.querySelectorAll(`[data-price="${k}"]`).forEach((el) => (el.textContent = p[k]))); });
+    const start = async (plan: Plan) => {
+      if (!who()) { location.href = `/sign-in?new&back=${encodeURIComponent(`/upgrade?buy=${plan}${back ? `&back=${encodeURIComponent(back)}` : ""}`)}`; return; }
+      status.textContent = "Opening checkout…";
+      const r = await buy(plan);
+      if (r.result === "done") { status.textContent = "Premium is on. Thank you!"; paint(); if (back) location.href = back; }
+      else status.textContent = r.result === "cancelled" ? "" : r.message ?? "";
+    };
+    buyBox.querySelectorAll<HTMLButtonElement>("[data-buy]").forEach((b) => b.addEventListener("click", () => start(b.dataset.buy as Plan)));
+    // Back from signing in with a plan already chosen: carry on to checkout.
+    const chosen = q.get("buy");
+    if (me && (chosen === "monthly" || chosen === "yearly") && !isPlus()) start(chosen);
+  }
+  off?.addEventListener("click", () => { setPlus(false); paint(); tell(); });
+  paint();
+</script>

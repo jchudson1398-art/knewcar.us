@@ -1,0 +1,251 @@
+---
+// One card in the grid. With a configuration it shows that exact build (trim, year, drivetrain, body) with its own
+// photo and MSRP; with a trim, that trim; with neither, the model and its low and high verified MSRP. A build with no
+// verified MSRP of its own shows the range of the model's other versions, worded as a range. No payments or offers.
+// Clicking a model card opens the model's page. Clicking a configuration card flips it over to show that build's
+// details, with a link on the back to the model's page (Jacob, 2026-11-29). Without JavaScript every card is a link.
+import { mpgFront, mpgKind, mpgLine } from "../lib/mpg";
+import { shortMpg } from "../lib/numbers";
+import { CONFIGS, carImage, carName, carSearchText, carUrl, configPrice, id8, modelPrice, modelRange, money, othersWord, priceText, rangeText, trimImage, type Car, type Config } from "../lib/catalog";
+interface Props { car: Car; trim?: Car["trims"][number]; config?: Config; eager?: boolean; hide?: boolean }
+const { car, trim, config, eager = false, hide = false } = Astro.props;
+const year = config?.year ?? car.year;
+const detail = config ? [config.drive, config.body, config.note].filter(Boolean).join(" · ") : "";
+const title = `${year} ${car.make} ${car.model}`;
+// The line under the name: the trim and build for one configuration, or how many trims for a model.
+const sub = config ? [config.trim, detail].filter(Boolean).join(" · ") : trim ? trim.name : `${car.trims.length} ${car.trims.length === 1 ? "trim" : "trims"}`;
+const full = config || trim ? `${title} ${sub}` : title;
+const price = config ? config.msrp : trim ? trim.msrp : car.msrpFrom;
+// A model marked "Hybrid available" has hybrid and non-hybrid builds: a single build says which it is by its trim name.
+const oneName = config?.trim ?? trim?.name;
+const fuel = oneName && car.fuel === "Hybrid available" ? (/hybrid|phev|plug-in|i-force max/i.test(oneName) ? "Hybrid" : null) : car.fuel;
+// The drivetrains a card can match in the drivetrain filter: the build's own, or for a model every one it comes in.
+const drives = config ? config.drive ?? "" : trim ? trim.drive.join(" ") : [...new Set([...car.trims.flatMap((t) => t.drive), ...CONFIGS.filter((c) => c.car.key === car.key).map((c) => c.config.drive).filter(Boolean)])].join(" ");
+const label = config ? configPrice(config) : trim ? (trim.msrp ? priceText({ low: trim.msrp, high: trim.msrp }, true) : priceText(modelRange(car), false)) : modelPrice(car);
+// A configuration without a verified MSRP says so; it does not show other versions' prices (Jacob, 2026-12-15).
+const others = null as { low: number; high: number; year?: number } | null;
+const text = config ? `${carSearchText(car)} ${config.year} ${config.trim} ${config.drive ?? ""} ${config.body ?? ""}`.toLowerCase() : trim ? `${carSearchText(car)} ${trim.name.toLowerCase()} ${trim.drive.join(" ").toLowerCase()}` : carSearchText(car);
+// Configuration photos come in two sizes; sharp screens and phones pick the larger one.
+const srcset = config ? `/img/cfg/${config.img}.webp 560w, /img/cfg/${config.img}-lg.webp 1040w` : undefined;
+const image = config ? `/img/cfg/${config.img}.webp` : trim ? trimImage(car, trim) : carImage(car);
+// The back of a configuration card: only facts the site already holds for that build and its model.
+const range = car.msrpFrom && car.msrpTo ? rangeText(car.msrpFrom, car.msrpTo) : null;
+const facts: [string, string][] = config
+  ? ([
+      config.msrp ? ["MSRP", config.to ? `${money(config.msrp)} to ${money(config.to)}` : money(config.msrp)] : others ? [`${othersWord(others)}${others.year ? ` (${others.year})` : ""}`, rangeText(others.low, others.high)] : ["MSRP", "Not yet verified"],
+      ["Drivetrain", config.drive ?? ""],
+      // Body when the build has one that says more than the type (a "Sedan" type with a "Sedan" body says it once).
+      [config.body && config.body !== car.type ? "Body" : "Type", config.body && config.body !== car.type ? config.body : car.type ?? ""],
+      ["Fuel", fuel ?? ""],
+      [`All ${car.model}`, range ? `${range} MSRP` : ""],
+      // Fuel economy: the exact EPA sticker for this build, or a figure labelled "Est." (lib/mpg.ts mpgLine).
+      [config ? mpgLine(car.key, config)?.label ?? "MPG" : "MPG", config ? mpgLine(car.key, config)?.text ?? "" : ""],
+    ] as [string, string][]).filter(([, v]) => v)
+  : [];
+---
+
+<article class={config ? "tile flips" : "tile"} data-tile hidden={hide} data-kind={config ? "config" : trim ? "trim" : "model"} data-make={car.make} data-text={text} data-type={car.type ?? ""} data-fuel={fuel ?? ""} data-drive={drives} data-price={price ?? ""} data-dest={config ? config.dest ?? 0 : undefined} data-from={config?.to ? "1" : undefined} data-name-sort={`${car.make} ${car.model} ${9999 - year} ${sub}`}>
+  <div class="faces">
+  <div class="face front">
+  <a class="frame" href={carUrl(car)} data-flip={config ? "" : undefined} aria-label={config ? `${full}: show details` : `${full}: see every configuration`}>
+    <img src={image} srcset={srcset} sizes={srcset ? "(max-width: 420px) 100vw, (max-width: 720px) 50vw, 390px" : undefined} alt={full} width="560" height="420" loading={eager ? "eager" : "lazy"} decoding="async" />
+    {fuel && <span class="fuel">{fuel}</span>}
+  </a>
+  <div class="info">
+    <div class="row">
+      <h3><a href={carUrl(car)} data-flip={config ? "" : undefined}>{title}</a></h3>
+      <button type="button" class="save" data-save={config ? id8(config) : ""} hidden={!config} aria-pressed="false" aria-label={`Save ${[carName(car), config?.trim, config?.drive, config?.note].filter(Boolean).join(" ")}`}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg></button>
+    </div>
+    <p class="sub">{sub}</p>
+    <p class="mpg" hidden={!config}>{config ? shortMpg(mpgFront(car.key, config)) : ""}</p>
+    <div class="row">
+      <p class={label.amount ? "price" : "price none"}><span class="amt">{label.amount}</span> <span class="unit">{label.unit}</span></p>
+      <button type="button" class="cmp" data-compare={car.key} data-compare-short aria-pressed="false">Compare</button>
+    </div>
+    <p class="pay" data-pay hidden></p>
+  </div>
+  </div>
+  {config && (
+    <div class="face back" data-unflip aria-hidden="true" inert>
+      <div class="back-head">
+        <p class="b-title">{title}</p>
+        <p class="b-sub">{sub}</p>
+      </div>
+      <dl>{facts.map(([k, v]) => <div class={k.startsWith("All ") ? "all" : undefined}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <dl class="b-rows" data-otd-rows hidden></dl>
+      <div class="b-lease" data-lease hidden>
+        <p class="b-lease-top"><span>Lease est.</span><b data-lease-amt></b><small data-lease-label></small></p>
+        <div class="b-bar" data-lease-bar role="img" hidden><i></i></div>
+        <p class="b-bar-say" data-lease-say hidden></p>
+      </div>
+      <p class="b-lease-none" data-lease-none hidden>Lease info not available</p>
+      <p class="b-gas" data-gas hidden></p>
+      <p class="b-otd" data-otd hidden><span>Out the door</span><b data-otd-amt></b><small data-otd-label></small></p>
+      <p class="b-note">MSRP excludes destination.{config && (mpgKind(car.key, config) === 1 ? " EPA fuel economy for this build." : mpgKind(car.key, config) === 2 ? " Est. = estimated: the least efficient EPA version of this model, or owner figures where the EPA does not rate it." : "")}</p>
+      <div class="b-actions">
+        <a class="b-link b-this" href={`${carUrl(car)}#${id8(config)}`} aria-label={`See more of the ${full}`}>See more <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  )}
+  </div>
+</article>
+
+<script>
+  // Configuration cards turn over when the photo or the name is clicked, and turn back when the back is clicked
+  // anywhere but its one link, or with Escape (Jacob, 2026-12-15: no Back button, one "See more").
+  // Only one card is turned over at a time.
+  const turn = (tile: HTMLElement, on: boolean) => {
+    tile.classList.toggle("flipped", on);
+    const front = tile.querySelector<HTMLElement>(".front")!, back = tile.querySelector<HTMLElement>(".back")!;
+    front.toggleAttribute("inert", on); front.setAttribute("aria-hidden", String(on));
+    back.toggleAttribute("inert", !on); back.setAttribute("aria-hidden", String(!on));
+    // The bottom line of the back is never cut off: on a card too short for every fact, the lesser facts step
+    // aside (the model's range first, then from the bottom up), never the MSRP, the fuel economy or the price out the door.
+    if (on) {
+      const rows = [...back.querySelectorAll<HTMLElement>("dl:not(.b-rows) > div")];
+      rows.forEach((r) => (r.style.display = ""));
+      const lesser = rows.slice(1, -1).reverse().sort((x, y) => Number(y.classList.contains("all")) - Number(x.classList.contains("all")));
+      const fine = back.querySelector<HTMLElement>(".b-otd small");
+      if (fine) fine.style.display = "";
+      for (const r of [...lesser, fine]) { if (back.scrollHeight <= back.clientHeight + 1) break; if (r) r.style.display = "none"; }
+      // The breakdown (Jacob, 2026-12-17): every fee when it fits. On a card too short, the smallest state fees fold
+      // into one "Other state fees" row, so the total still adds up; the model page lists every one.
+      const bd = back.querySelector<HTMLElement>(".b-rows");
+      if (bd) {
+        bd.querySelector("[data-other]")?.remove();
+        const fees = [...bd.querySelectorAll<HTMLElement>("[data-fee]")];
+        fees.forEach((f) => (f.style.display = ""));
+        const small = [...fees].sort((x, y) => Number(x.dataset.fee) - Number(y.dataset.fee));
+        let sum = 0, n = 0, other: HTMLElement | null = null;
+        while (back.scrollHeight > back.clientHeight + 1 && small.length > 1) {
+          const f = small.shift()!; f.style.display = "none"; sum += Number(f.dataset.fee); n++;
+          if (!other) { other = document.createElement("div"); other.dataset.other = ""; other.append(document.createElement("dt"), document.createElement("dd")); (fees[fees.length - 1] ?? bd.lastElementChild!).after(other); }
+          other.firstElementChild!.textContent = `Other state fees (${n})`;
+          other.lastElementChild!.textContent = `$${Math.round(sum / 100).toLocaleString("en-US")}`;
+        }
+      }
+      // With the lease block on the card (Jacob, 2026-12-18: the lease payment and its bar are what a member looks
+      // for), whatever still does not fit steps aside in this order: the fine print, the fee breakdown (the model
+      // page lists every fee), the bar's sentence. The lease payment, the bar and the out-the-door price stay.
+      const aside = [".b-note", ".b-rows", ".b-bar-say"].map((q) => back.querySelector<HTMLElement>(q));
+      aside.forEach((el) => { if (el) el.style.display = ""; });
+      for (const el of aside) { if (back.scrollHeight <= back.clientHeight + 1) break; if (el) el.style.display = "none"; }
+    }
+    (on ? back.querySelector<HTMLElement>(".b-this") : front.querySelector<HTMLElement>("[data-flip]"))?.focus({ preventScroll: true });
+  };
+  document.addEventListener("click", (e) => {
+    const el = e.target as HTMLElement;
+    const flip = el.closest<HTMLElement>("[data-flip]");
+    if (flip && !(e as MouseEvent).metaKey && !(e as MouseEvent).ctrlKey) {
+      e.preventDefault();
+      document.querySelectorAll<HTMLElement>(".tile.flipped").forEach((t) => turn(t, false));
+      turn(flip.closest<HTMLElement>(".tile")!, true);
+      return;
+    }
+    const back = el.closest<HTMLElement>("[data-unflip]");
+    if (back && !el.closest("a")) turn(back.closest<HTMLElement>(".tile")!, false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    document.querySelectorAll<HTMLElement>(".tile.flipped").forEach((t) => turn(t, false));
+  });
+</script>
+
+<style>
+  .tile { min-width: 0; }
+  .faces { position: relative; perspective: 1400px; }
+  .face { min-width: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .55s cubic-bezier(.4, 0, .2, 1); }
+  .front { display: flex; flex-direction: column; gap: var(--sp-8); }
+  /* The back sits exactly over the front, so a card never changes size. No outline: a lighter green and a shadow. */
+  .back { cursor: pointer; position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-12) var(--sp-16) 0; border-radius: var(--r-18); background: var(--card); box-shadow: var(--shadow); overflow-y: auto; scrollbar-width: none; }
+  .back::-webkit-scrollbar { display: none; }
+  .tile.flipped .front { transform: rotateY(-180deg); }
+  .tile.flipped .back { transform: rotateY(0deg); }
+  .b-title { margin: 0; font-size: var(--fs-16); font-weight: var(--fw-head); line-height: 1.25; letter-spacing: -0.01em; }
+  .b-sub { margin: 0; font-size: var(--fs-14); line-height: 1.4; color: var(--sub); }
+  .back dl { margin: 0; display: grid; }
+  .back dl div { display: flex; justify-content: space-between; gap: var(--sp-12); font-size: var(--fs-14); line-height: 1.5; border-top: 1px solid var(--rule); }
+  .back dt { color: var(--sub); }
+  .back dd { margin: 0; font-weight: var(--fw-label); text-align: right; }
+  /* A Premium member's estimated out-the-door price: the bottom line of the back, the largest figure on it. */
+  .b-otd { margin: 0; padding-top: var(--sp-4); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-8); border-top: 1px solid var(--line); font-size: var(--fs-14); line-height: 1.4; color: var(--sub); }
+  .b-otd[hidden] { display: none; }
+  .b-rows { margin: 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); display: grid; gap: 1px; font-size: var(--fs-12); color: var(--sub); }
+  .b-rows[hidden] { display: none; }
+  .b-rows :global(div) { display: flex; justify-content: space-between; gap: var(--sp-8); }
+  .b-rows :global(dt) { min-width: 0; }
+  .b-rows :global(dd) { margin: 0; white-space: nowrap; color: var(--text); }
+  .b-otd span { white-space: nowrap; }
+  .b-otd small { flex-basis: 100%; font-size: var(--fs-12); color: var(--faint); text-align: right; }
+  .b-otd b { font-size: var(--fs-18); font-weight: var(--fw-head); color: var(--mint); white-space: nowrap; }
+  .b-note { margin: 0; font-size: var(--fs-12); line-height: 1.4; color: var(--faint); }
+  /* The link and Back stay in view at the bottom; on a very small card the facts scroll under them. */
+  .b-actions { position: sticky; bottom: 0; margin-top: auto; padding: var(--sp-8) 0 var(--sp-12); background: var(--card); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); }
+  .b-link { font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--mint); }
+  /* The price is the line that matters on the back: a step larger than the other facts. */
+  .back dl div:first-child dd { font-size: var(--fs-16); font-weight: var(--fw-head); }
+  .tile[hidden] { display: none; }
+  /* The photo has no outline: the picture is its own edge. */
+  .frame { position: relative; display: block; border-radius: var(--r-18); overflow: hidden; background: var(--card); transition: box-shadow .2s ease; }
+  .frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 58%; transition: transform .5s ease; }
+  .frame:hover, .frame:focus-visible { box-shadow: var(--shadow); text-decoration: none; }
+  .frame:hover img { transform: scale(1.04); }
+  .fuel { position: absolute; left: var(--sp-8); top: var(--sp-8); font-size: var(--fs-12); font-weight: var(--fw-label); line-height: 1.4; padding: var(--sp-4) var(--sp-8); border-radius: var(--r-pill); background: rgba(4, 20, 15, 0.82); color: var(--text); }
+  .info { padding: 0 var(--sp-4); display: grid; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8); min-width: 0; }
+  /* The price is the boldest line on a card; the name is a step lighter. */
+  h3 { font-size: var(--fs-16); font-weight: var(--fw-label); line-height: 1.25; letter-spacing: -0.01em; min-width: 0; overflow-wrap: anywhere; }
+  h3 a { color: var(--text); }
+  .sub { margin: 0 0 var(--sp-4); font-size: var(--fs-14); line-height: 1.4; color: var(--sub); overflow-wrap: anywhere; }
+  /* Fuel economy on the front of a configuration card: fine print, free to wrap, never cut short. */
+  .mpg { margin: 0 0 var(--sp-4); font-size: var(--fs-12); line-height: 1.4; color: var(--faint); }
+  .mpg[hidden] { display: none; }
+  /* A Premium member's estimated monthly payment (lib/card-pay.ts). Mint when it fits their goal, amber when over. */
+  .pay { margin: var(--sp-4) 0 0; font-size: var(--fs-14); line-height: 1.4; font-weight: var(--fw-label); color: var(--sub); }
+  .pay[hidden] { display: none; }
+  .pay.fits { color: var(--mint); }
+  .pay.over { color: var(--warn); }
+  /* A little over the payment goal, up to $50 (Jacob, 2026-12-18: "have them in yellow"). */
+  .pay.stretch { color: #ffd84d; }
+  /* The photo of a car that fits the payment has a mint outline; a car a little over keeps only its yellow payment line (Jacob, 2026-12-20). */
+  /* Drawn as its own layer above the photo: an outline on .frame could be painted under the photo while scrolling on
+     iPad Safari, so it came and went (Jacob, 2026-12-21). */
+  .tile.fits .frame::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 2px solid var(--mint); border-radius: inherit; pointer-events: none; }
+  /* "Lease info not available" (Jacob, 2026-12-18): small and quiet. */
+  .pay.none { font-size: var(--fs-12); font-weight: var(--fw-body); color: var(--faint); }
+  /* The lease on the back (Jacob, 2026-12-18): as large as the out-the-door price and straight above it, with a bar
+     showing how much of the car's price the lease costs. */
+  .b-lease { display: grid; gap: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .b-lease[hidden], .b-lease-none[hidden], .b-bar[hidden], .b-bar-say[hidden] { display: none; }
+  .b-lease-top { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--sp-8); font-size: var(--fs-14); line-height: 1.25; }
+  .b-lease-top span { white-space: nowrap; }
+  .b-lease-top b { font-size: var(--fs-18); font-weight: var(--fw-head); color: var(--mint); white-space: nowrap; }
+  .b-lease-top small { flex-basis: 100%; font-size: var(--fs-12); color: var(--faint); text-align: right; }
+  .b-bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .b-bar i { display: block; height: 100%; width: var(--pct, 0%); border-radius: 99px; background: var(--mint); }
+  .b-bar-say { margin: 0; font-size: var(--fs-12); line-height: 1.35; color: var(--sub); }
+  .b-gas { margin: 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-12); line-height: 1.35; color: var(--sub); }
+  .b-gas[hidden] { display: none; }
+  .b-lease-none { margin: 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-12); color: var(--faint); }
+  .price { margin: 0; min-width: 0; font-size: var(--fs-18); line-height: 1.25; font-weight: var(--fw-head); letter-spacing: -0.01em; }
+  .price .amt { white-space: nowrap; }
+  .price .unit { font-size: var(--fs-12); font-weight: var(--fw-body); letter-spacing: 0; color: var(--faint); white-space: nowrap; }
+  .price.none .unit { font-size: var(--fs-14); }
+  .save, .cmp { flex: none; border: 0; background: none; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .save { width: 44px; height: 44px; margin: calc(var(--sp-8) * -1) calc(var(--sp-12) * -1) calc(var(--sp-8) * -1) 0; }
+  /* Only an exact configuration can be saved, so a card for a whole model has no heart. */
+  .save[hidden] { display: none; }
+  .save:hover, .cmp:hover { color: var(--mint); }
+  .save[aria-pressed="true"] { color: var(--mint); }
+  .save[aria-pressed="true"] svg { fill: currentColor; }
+  /* Compare is a small outlined pill. Its tap area reaches past the outline to 44px. */
+  .cmp { position: relative; height: 32px; padding: 0 var(--sp-12); border: 1px solid var(--line); border-radius: var(--r-pill); font: var(--fw-label) var(--fs-14) var(--font); color: var(--text); white-space: nowrap; transition: border-color .15s ease, color .15s ease; }
+  .cmp::after { content: ""; position: absolute; inset: -6px -4px; }
+  .cmp:hover { border-color: var(--mint); }
+  .cmp[aria-pressed="true"] { background: var(--mint-soft); border-color: var(--mint); color: var(--mint); }
+  @media (prefers-reduced-motion: reduce) { .frame, .frame img, .face { transition: none; } }
+  /* Narrow cards (two across on a large phone, or a small phone): the back uses the smallest size and drops its footnote to fit. */
+  @media (max-width: 720px) { .back { padding: var(--sp-12) var(--sp-12) 0; } .b-sub, .back dl div { font-size: var(--fs-12); } }
+  /* They also drop the whole model's price range (it is on the page "See more" opens), so the last fact is never cut off. */
+  @media (min-width: 421px) and (max-width: 720px), (max-width: 380px) { .b-note, .back dl .all { display: none; } }
+</style>
