@@ -56,9 +56,9 @@ const steps = [
                   opens on what the clip starts with (Jacob, 2026-12-21: the pink Jeep, the clip's last frame, flashed up
                   first); with reduced motion, where the clip does not play, its last frame. */}
               <picture><source media="(prefers-reduced-motion: reduce)" srcset={`/video/${s.clip}-end.jpg`} /><img class="end wide" src={`/video/${s.clip}-start.jpg`} alt={s.alt} width="1920" height="1080" loading={i < 2 ? "eager" : "lazy"} /></picture>
-              <video class="wide" data-clip muted playsinline preload={i === 0 ? "metadata" : "none"} poster={`/video/${s.clip}-start.jpg`} aria-hidden="true"><source src={`/video/${s.clip}.mp4`} type="video/mp4" /></video>
+              <video class="wide" data-clip muted playsinline preload={i === 0 ? "auto" : "none"} poster={`/video/${s.clip}-start.jpg`} aria-hidden="true"><source src={`/video/${s.clip}.mp4`} type="video/mp4" /></video>
               <picture><source media="(prefers-reduced-motion: reduce)" srcset={`/video/${s.clip}-phone-end.jpg`} /><img class="end phone" src={`/video/${s.clip}-phone-start.jpg`} alt={s.alt} width="1080" height="1890" loading={i < 2 ? "eager" : "lazy"} /></picture>
-              <video class="phone" data-clip muted playsinline preload={i === 0 ? "metadata" : "none"} poster={`/video/${s.clip}-phone-start.jpg`} aria-hidden="true"><source src={`/video/${s.clip}-phone.mp4`} type="video/mp4" /></video>
+              <video class="phone" data-clip muted playsinline preload={i === 0 ? "auto" : "none"} poster={`/video/${s.clip}-phone-start.jpg`} aria-hidden="true"><source src={`/video/${s.clip}-phone.mp4`} type="video/mp4" /></video>
             </div>
           : <img class="bg" src={`/img/hero/${s.img}.webp`} alt={s.car} width="1448" height="1086" loading="lazy" />}
         <div class="shade" aria-hidden="true"></div>
@@ -381,7 +381,9 @@ const steps = [
         shown += TICK;
         const v = clipOf(i);
         const clipRunning = !!v && !v.ended && !v.error && !v.paused;
-        if (shown < SLIDE_MS || clipRunning) return;
+        // A clip that stalls (a slow phone connection) still lets the slideshow move on after a while
+        // (Jacob, 2026-12-22: "the video just freezes here").
+        if (shown < SLIDE_MS || (clipRunning && shown < Math.max(SLIDE_MS, (v!.duration || 0) * 1000) + 6000)) return;
         go(i + 1);
       }, TICK);
     }
