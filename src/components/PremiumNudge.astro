@@ -4,7 +4,7 @@
 // real sums (lib/card-pay.ts) as the example. Built only where Premium can be had (see Base.astro), so the live site
 // shows nothing until checkout is open. Nothing here is an offer: estimates at standard rates.
 import { CONFIGS, carName } from "../lib/catalog";
-import { WEB_PLAN } from "../site";
+import { CHECKOUT_KEY, WEB_PLAN } from "../site";
 const pick = CONFIGS.filter(({ config }) => config.key === "toyota-rav4" && config.msrp && config.dest).sort((a, b) => a.config.msrp! - b.config.msrp!)[0];
 const { car, config } = pick;
 const img = `/img/cfg/${config.img}.webp`;
@@ -86,7 +86,7 @@ const perMonth = `$${(Number(WEB_PLAN.yearly.replace("$", "")) / 12).toFixed(2)}
       <p class="na-msg" data-nudge-msg role="status" aria-live="polite"></p>
       <button type="submit" class="nc-btn">Continue</button>
       <p class="na-have" data-na-have>Already have a KnewCar account? <a href="/sign-in?back=/upgrade">Sign in</a></p>
-      <p class="nc-fine" data-na-fine>Preview: checkout and accounts are not connected yet. No account is created, nothing is charged, and what you type here is not kept.</p>
+      <p class="nc-fine" data-na-fine>{CHECKOUT_KEY ? "Renews automatically until you cancel. Cancel any time from your account. Checkout opens next." : "Preview: checkout and accounts are not connected yet. No account is created, nothing is charged, and what you type here is not kept."}</p>
     </form>
   </dialog>
 </div>
