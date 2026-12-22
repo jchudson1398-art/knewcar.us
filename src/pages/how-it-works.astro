@@ -5,7 +5,7 @@
 // Texas shoppers. This page may talk about the app's offers (it is on the offer-word check's list of app pages).
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
-import { APP_STORE_URL, PRICES, WEB_PLAN } from "../site";
+import { APP_STORE_URL, BRANDS, PRICES, WEB_PLAN } from "../site";
 
 const why = [
   { t: "Starts with your budget", d: "Tell it what you want to spend each month. Every car it shows you already fits, so you never fall for a car and then try to make the numbers work." },
@@ -55,7 +55,7 @@ const faqs = [
   { q: "Where do the offers come from?", a: "From manufacturers' own published cash, lease, and finance programs for your area. We check them regularly and show when an offer may not apply to you." },
   { q: "Will the dealer give me the exact payment KnewCar shows?", a: "Not necessarily. The app shows an estimate based on what you entered and the manufacturer offers published at the time. The final price, rate, fees, taxes, and eligibility are set by the dealer and lender. Every estimate lists what still needs to be confirmed." },
   { q: "Is the app only for Texas?", a: "For now, yes: the manufacturer offers in the app are for Texas shoppers. Anywhere in the U.S., you can browse every model and trim on this website for free." },
-  { q: "Which brands are included?", a: "We're starting with a set of major brands and adding more as we confirm their programs. You'll see which brands are covered inside the app." },
+  { q: "Which brands are included?", a: `The app covers ${BRANDS.length} brands today: ${BRANDS.join(", ")}. We add more as we confirm their programs.` },
   { q: "What does KnewCar cost?", a: "You can try KnewCar free first. After that, you can choose a paid option: monthly, yearly, or a one-time 3-Month Shopper Pass that never renews." },
   { q: "Can I delete my account?", a: "Yes. You can delete your account and saved data at any time from the Profile screen in the app." },
 ];
