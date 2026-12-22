@@ -26,8 +26,8 @@ export const PRICES = {
 
 /** Premium, the website's paid plan, once called the website upgrade (owner, 2026-11-16; yearly price changed to $19.99 on 2026-11-18). Separate from the app's plans in PRICES. */
 export const WEB_PLAN = { monthly: "$2.99", yearly: "$19.99" } as const;
-/** False until RevenueCat web checkout is connected: the Premium page (/upgrade) then offers a test unlock, no charge. */
-export const PAYMENTS_LIVE = false;
+/** On since launch (Jacob 2026-12-22). Real card checkout through RevenueCat Web Billing and Stripe; when false the Premium page has no checkout. */
+export const PAYMENTS_LIVE = true;
 
 /**
  * RevenueCat web checkout (Jacob, 2026-12-19: "go ahead and build those now"). The website sells its own plan under
@@ -53,8 +53,8 @@ const RC_SANDBOX_KEY = (typeof process !== "undefined" ? process.env.RC_SANDBOX_
 // testAccessAllowed() in src/lib/plus.ts, which reads what the build wrote into the page.
 const buildEnv: Record<string, string | undefined> = typeof process !== "undefined" ? process.env : {};
 export const PREVIEW_BUILD = buildEnv.VERCEL_ENV === "preview" || buildEnv.KC_PREVIEW === "1" || import.meta.env.DEV === true;
-/** False until the Privacy page covers website accounts (launch flag F-04): on a production build the sign-in links and form are then left out. */
-export const ACCOUNTS_LIVE = false;
+/** On since launch (Jacob 2026-12-22: "go ahead and launch", with the draft website Terms and Privacy, attorney to review after). */
+export const ACCOUNTS_LIVE = true;
 /** Sign-in is offered on preview builds, and on production once ACCOUNTS_LIVE is true. */
 export const SHOW_ACCOUNTS = ACCOUNTS_LIVE || PREVIEW_BUILD;
 /** The key the checkout uses on this build: on a preview the sandbox key if set, else the live key; on production the live key once payments are live, else none. */

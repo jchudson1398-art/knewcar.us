@@ -1,6 +1,6 @@
 # Draft for attorney review: website accounts and website Premium
 
-Status: DRAFT, written 2026-12-19. Not on the website. Launch flag F-04: Jacob agreed (2026-11-18) that his attorney
+Status: DRAFT, written 2026-12-19. ON THE WEBSITE since 2026-12-22 (Jacob chose to launch before attorney review), with two changes: website Premium and the app plans are separate (T-2), and My Numbers and saved cars are stored only in the browser (P-2). Still needs attorney review. Launch flag F-04: Jacob agreed (2026-11-18) that his attorney
 reviews this wording before real payments are switched on. Nothing here is legal advice; it is proposed wording for
 the attorney to correct.
 
