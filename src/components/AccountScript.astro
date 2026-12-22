@@ -5,7 +5,7 @@
 ---
 <script>
   import { who } from "../lib/account";
-  import { refresh } from "../lib/member";
+  import { promoCode, refresh } from "../lib/member";
   const paint = () => {
     const me = who();
     document.querySelectorAll<HTMLAnchorElement>("[data-account-link]").forEach((a) => { a.href = me ? "/account" : "/sign-in"; a.title = me ? `Signed in as ${me.email}` : ""; });
@@ -14,5 +14,6 @@
   document.addEventListener("kc:account", () => { paint(); refresh(true); });
   // Signing in or out in another tab.
   addEventListener("storage", (e) => { if (e.key && e.key.startsWith("sb-")) { paint(); refresh(true); } });
+  promoCode();   // keep a ?code= from the link the person arrived on, for checkout later
   refresh();
 </script>

@@ -79,6 +79,20 @@ export async function prices(): Promise<Record<Plan, string> | null> {
   } catch { return null; }
 }
 
+/**
+ * Promo codes (Jacob 2026-12-22: 100% off for friends, codes for launch and creators). A link with ?code=NAME on
+ * any page keeps the code on this device; the checkout opens with it applied, and always has a box to type one.
+ * The codes themselves are made in RevenueCat (Product catalog, Web discounts); the website never lists them.
+ */
+const CODE = "kc_code";
+export function promoCode(): string | undefined {
+  try {
+    const fromUrl = new URLSearchParams(location.search).get("code")?.trim();
+    if (fromUrl && /^[A-Za-z0-9_-]{2,40}$/.test(fromUrl)) localStorage.setItem(CODE, fromUrl.toUpperCase());
+    return localStorage.getItem(CODE) ?? undefined;
+  } catch { return undefined; }
+}
+
 /** RevenueCat's own checkout, over the page. "done": Premium is on; "cancelled": the person closed it. */
 export async function buy(plan: Plan): Promise<{ result: "done" | "cancelled" | "error"; message?: string }> {
   const me = who();
@@ -90,7 +104,11 @@ export async function buy(plan: Plan): Promise<{ result: "done" | "cancelled" | 
     const off = o.all[OFFERING] ?? o.current;
     const pkg = plan === "yearly" ? off?.annual : off?.monthly;
     if (!pkg) return { result: "error", message: "That plan isn't available right now. Try again later." };
-    const { customerInfo } = await p.purchase({ rcPackage: pkg, customerEmail: me.email || undefined });
+    const { customerInfo } = await p.purchase({
+      rcPackage: pkg, customerEmail: me.email || undefined,
+      showDiscountCodeField: true, discountCode: promoCode(),
+      onDiscountCodeChanged: (c) => { try { c ? localStorage.setItem(CODE, c) : localStorage.removeItem(CODE); } catch { /* ignore */ } },
+    });
     const m = fromInfo(me.id, customerInfo);
     keep(m); tell();
     return m.active ? { result: "done" } : { result: "error", message: "The payment went through, but Premium didn't switch on. Email us and we'll fix it." };
