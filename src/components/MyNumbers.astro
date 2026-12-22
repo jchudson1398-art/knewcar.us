@@ -121,8 +121,8 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
       <li><b>Change anything, any time.</b> The My Numbers button stays at the bottom of the screen.</li>
     </ul>
     <div class="mn-acts">
-      <a class="btn btn-ghost" href="/explore" data-mn-tour-explore>Go to Explore</a>
-      <button type="submit" class="btn btn-primary">Got it</button>
+      <button type="submit" class="btn btn-primary" data-mn-tour-ok hidden>Got it</button>
+      <a class="btn btn-primary" href="/explore" data-mn-tour-explore>Go to Explore</a>
     </div>
   </form>
 </dialog>
@@ -415,7 +415,10 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
     tour.querySelector<HTMLElement>("[data-mn-tour-nogoal]")!.hidden = !!n.goal || cash;
     tour.querySelector<HTMLElement>("[data-mn-tour-lease]")!.hidden = n.pay !== "lease";
     tour.querySelector("[data-mn-tour-goal-text]")!.textContent = n.goalMin ? `Cars from ${goalWords(n)} a month come first, then the ones nearest that range.` : `Cars nearest ${goalWords(n)} a month come first.`;
-    tour.querySelector<HTMLElement>("[data-mn-tour-explore]")!.hidden = location.pathname.replace(/\/$/, "") === "/explore";
+    const onExplore = location.pathname.replace(/\/$/, "") === "/explore";
+    tour.querySelector<HTMLElement>("[data-mn-tour-explore]")!.hidden = onExplore;
+    // One button (Jacob 2026-12-22): "Go to Explore", or "Got it" when already on Explore.
+    tour.querySelector<HTMLElement>("[data-mn-tour-ok]")!.hidden = !onExplore;
     try { localStorage.setItem(TOUR, "1"); } catch { /* ignore */ }
     tour.showModal();
   };
