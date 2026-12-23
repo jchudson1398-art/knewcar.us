@@ -24,7 +24,7 @@ const makes = [...new Set(CATALOG.map((c) => c.make))].sort();
 // A slide with `clip` is a short video with its headline drawn into the picture (a wide file and a phone file in
 // public/video); `alt` describes its last frame. The other slides are a photo with the headline beside it.
 const slides = [
-  { clip: "intro", alt: "A sedan, a pickup truck and an SUV parked side by side under the words: Looking for a new car? truck? SUV? All your options. One easy place.", img: "rav4", car: "2026 Toyota RAV4 Limited", h: ["All your new car options,", "One easy place."], lead: `${CONFIGS.length.toLocaleString("en-US")} configurations from ${new Set(CATALOG.map((c) => c.make)).size} brands. Free to browse.`, cta: "Explore your options", href: "/explore" },
+  { clip: "intro", moving: true, alt: "A sedan, a pickup truck and an SUV parked side by side under the words: Looking for a new car? truck? SUV? All your options. One easy place.", img: "rav4", car: "2026 Toyota RAV4 Limited", h: ["All your new car options,", "One easy place."], lead: `${CONFIGS.length.toLocaleString("en-US")} configurations from ${new Set(CATALOG.map((c) => c.make)).size} brands. Free to browse.`, cta: "Explore your options", href: "/explore" },
   { clip: "trims", alt: "A Jeep Wrangler on a display stage under the words Every model, every trim, changing through four trims with each one's MSRP. Real MSRP.", img: "telluride", car: "2027 Kia Telluride SX Prestige", h: ["Every model, every trim.", "Real MSRP."], lead: "Every trim of every model, with its manufacturer price.", cta: "Search by price", href: "/explore?sort=low" },
   { clip: "cost", alt: "A Toyota RAV4 in a studio under the words Know the real cost in your state, with an example estimate of price, sales tax, fees and total that changes for Texas, Florida and California.", img: "cx-50", car: "2026 Mazda CX-50 2.5 Turbo", h: ["Know the real cost", "in your state."], lead: `Estimate your tax, fees and payment. From ${WEB_PLAN.monthly} a month.`, cta: "See Premium", href: "/upgrade" },
   { clip: "app", alt: "A phone standing in a warm amber studio under the words Live in Texas? Get the app, showing the KnewCar app: setting a budget, browsing cars with current offers, the numbers behind a payment, swiping through matches and saved cars.", img: "rav4", car: "2026 Toyota RAV4 Limited", h: ["Live in Texas?", "Get the app."], lead: "This month's manufacturer offers are in the KnewCar app.", cta: "Download on the App Store", href: APP_STORE_URL },
@@ -56,9 +56,13 @@ const steps = [
                   opens on what the clip starts with (Jacob, 2026-12-21: the pink Jeep, the clip's last frame, flashed up
                   first); with reduced motion, where the clip does not play, its last frame. */}
               <picture><source media="(prefers-reduced-motion: reduce)" srcset={`/video/${s.clip}-end.jpg`} /><img class="end wide" src={`/video/${s.clip}-start.jpg`} alt={s.alt} width="1920" height="1080" loading={i < 2 ? "eager" : "lazy"} /></picture>
-              <video class="wide" data-clip muted playsinline preload={i === 0 ? "auto" : "none"} poster={`/video/${s.clip}-start.jpg`} aria-hidden="true"><source src={`/video/${s.clip}.mp4`} type="video/mp4" /></video>
+              {s.moving
+                ? <img class="wide moving" data-moving={`/video/${s.clip}.webp`} alt="" aria-hidden="true" />
+                : <video class="wide" data-clip muted playsinline preload={i === 0 ? "auto" : "none"} poster={`/video/${s.clip}-start.jpg`} aria-hidden="true"><source src={`/video/${s.clip}.mp4`} type="video/mp4" /></video>}
               <picture><source media="(prefers-reduced-motion: reduce)" srcset={`/video/${s.clip}-phone-end.jpg`} /><img class="end phone" src={`/video/${s.clip}-phone-start.jpg`} alt={s.alt} width="1080" height="1890" loading={i < 2 ? "eager" : "lazy"} /></picture>
-              <video class="phone" data-clip muted playsinline preload={i === 0 ? "auto" : "none"} poster={`/video/${s.clip}-phone-start.jpg`} aria-hidden="true"><source src={`/video/${s.clip}-phone.mp4`} type="video/mp4" /></video>
+              {s.moving
+                ? <img class="phone moving" data-moving={`/video/${s.clip}-phone.webp`} alt="" aria-hidden="true" />
+                : <video class="phone" data-clip muted playsinline preload={i === 0 ? "auto" : "none"} poster={`/video/${s.clip}-phone-start.jpg`} aria-hidden="true"><source src={`/video/${s.clip}-phone.mp4`} type="video/mp4" /></video>}
             </div>
           : <img class="bg" src={`/img/hero/${s.img}.webp`} alt={s.car} width="1448" height="1086" loading="lazy" />}
         <div class="shade" aria-hidden="true"></div>
@@ -207,6 +211,9 @@ const steps = [
   /* First slide: the video fills the slide, with a strip under it for the one-line pitch and the button. It is
      cropped a little at the top and bottom on wide screens; the lettering in the video is placed inside that. */
   .intro-stage { position: absolute; top: 0; left: 50%; transform: translateX(-50%); height: calc(100% - 92px); aspect-ratio: 2.16; max-width: 100%; overflow: hidden; background: #000; }
+  /* The opening clip as a moving picture: see-through until it has loaded, over its first frame. */
+  .intro-stage .moving { opacity: 0; }
+  .intro-stage .moving.on { opacity: 1; }
   .intro-stage img, .intro-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .intro-stage .phone { display: none; }
   .slide.clip .shade { display: none; }
@@ -375,7 +382,42 @@ const steps = [
       v.style.transition = on ? "" : "opacity .5s ease";
       v.style.opacity = on ? "0" : "";      // see-through, not hidden: Safari will not start a hidden video
     };
+    // The opening clip is a moving picture (animated WebP), not a video. On Jacob's iPad, Safari said the video was
+    // playing while the screen stayed on its first frame (2026-12-23, two recordings), so no amount of asking could
+    // help. A moving picture has no player to get stuck and plays in Low Power Mode too. It plays once and holds its
+    // last frame; a fresh address for the same file starts it from the beginning each time the slide comes up.
+    const MOVING_MS = 5100;
+    const files = new Map<string, Promise<Blob>>();
+    const movingOf = (n: number) => [...slides[n].querySelectorAll<HTMLImageElement>("[data-moving]")].find((m) => m.offsetParent !== null) ?? null;
+    const fileOf = (src: string) => {
+      if (!files.has(src)) files.set(src, fetch(src).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.blob(); }).catch((e) => { files.delete(src); throw e; }));
+      return files.get(src)!;
+    };
+    let movingUntil = 0, turn = 0;
+    const playMoving = async () => {
+      const m = movingOf(i);
+      if (still || !m) return;
+      if (document.hidden) { fileOf(m.dataset.moving!).catch(() => {}); return; }     // ready for when it is shown
+      const mine = ++turn, first = m.previousElementSibling?.querySelector("img");
+      m.classList.remove("on");
+      if (first) first.src = first.src.replace("-end.jpg", "-start.jpg");
+      movingUntil = Infinity;
+      // Slow to arrive: its finished picture, not an empty first frame, until it does.
+      const slow = setTimeout(() => { if (mine === turn && first) first.src = first.src.replace("-start.jpg", "-end.jpg"); movingUntil = 0; }, 2500);
+      try {
+        const url = URL.createObjectURL(await fileOf(m.dataset.moving!));
+        if (mine !== turn) return URL.revokeObjectURL(url);
+        const old = m.src;
+        m.onload = () => { clearTimeout(slow); if (mine !== turn) return; m.classList.add("on"); movingUntil = performance.now() + MOVING_MS; };
+        m.src = url;
+        if (old.startsWith("blob:")) URL.revokeObjectURL(old);
+      } catch { movingUntil = 0; }
+    };
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && !movingOf(i)?.classList.contains("on")) playMoving(); });
+    addEventListener("pageshow", (e) => { if (e.persisted) playMoving(); });
     const playClip = () => {
+      movingUntil = 0; turn++;
+      if (movingOf(i)) return void playMoving();
       const v = clipOf(i);
       if (still || !v) return;
       idle = 0; at = -1; reloads = 0; standing = false; v.style.transition = v.style.opacity = "";
@@ -413,10 +455,10 @@ const steps = [
         shown += TICK;
         const v = clipOf(i);
         if (v) watch(v, TICK);
-        const clipRunning = !!v && !v.ended && !v.error && !v.paused;
+        const clipRunning = (!!v && !v.ended && !v.error && !v.paused) || performance.now() < movingUntil;
         // A clip that stalls (a slow phone connection) still lets the slideshow move on after a while
         // (Jacob, 2026-12-22: "the video just freezes here").
-        if (shown < SLIDE_MS || (clipRunning && shown < Math.max(SLIDE_MS, (v!.duration || 0) * 1000) + 6000)) return;
+        if (shown < SLIDE_MS || (clipRunning && shown < Math.max(SLIDE_MS, (v?.duration || 0) * 1000) + 6000)) return;
         go(i + 1);
       }, TICK);
     }
