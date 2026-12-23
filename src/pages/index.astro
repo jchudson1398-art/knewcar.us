@@ -362,12 +362,44 @@ const steps = [
     // Two clips are in each such slide (wide and phone); only the one the screen shows is played.
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const clipOf = (n: number) => [...slides[n].querySelectorAll<HTMLVideoElement>("[data-clip]")].find((v) => v.offsetParent !== null) ?? null;
+    // Safari loads a typed address in the background before the visitor presses Go, and refuses to play a video on a
+    // page nobody can see yet. So the site keeps asking, four times a second and whenever the page is shown or
+    // touched, for as long as the slide is up; a clip that stays stuck is loaded afresh (Jacob, 2026-12-23: "that video
+    // just pauses there", "calls it like multiple times"). While it is still trying after two seconds, the clip's
+    // finished picture stands behind it instead of the empty first frame; the clip fades in from its start once it plays.
+    let idle = 0, at = -1, standing = false, reloads = 0;
+    const stand = (v: HTMLVideoElement, on: boolean) => {
+      standing = on;
+      const img = v.previousElementSibling?.querySelector("img");
+      if (on && img) img.src = img.src.replace("-start.jpg", "-end.jpg");
+      v.style.transition = on ? "" : "opacity .5s ease";
+      v.style.opacity = on ? "0" : "";      // see-through, not hidden: Safari will not start a hidden video
+    };
     const playClip = () => {
       const v = clipOf(i);
       if (still || !v) return;
-      v.currentTime = 0;
+      idle = 0; at = -1; reloads = 0; standing = false; v.style.transition = v.style.opacity = "";
+      if (v.currentTime > 0) v.currentTime = 0;
       v.play().catch(() => {});
     };
+    const nudge = () => { const v = clipOf(i); if (!still && !document.hidden && v && v.paused && !v.ended) v.play().catch(() => {}); };
+    const watch = (v: HTMLVideoElement, ms: number) => {
+      if (v.ended) return;
+      const moved = at >= 0 && v.currentTime > at;
+      at = v.currentTime;
+      if (moved) {
+        idle = 0;
+        if (standing) { if (v.currentTime > 0.6) { v.currentTime = 0; at = 0; } stand(v, false); }
+        return;
+      }
+      idle += ms;
+      if (idle >= 2000 && !standing) stand(v, true);
+      if (idle >= 2500 * (reloads + 1) && reloads < 3 && (v.paused || v.readyState < 3)) { reloads++; at = -1; v.load(); }
+      nudge();
+    };
+    document.addEventListener("visibilitychange", nudge);
+    ["pageshow", "focus", "touchstart", "pointerdown", "scroll"].forEach((e) => addEventListener(e, nudge, { passive: true }));
+    heroEl.querySelectorAll<HTMLVideoElement>("[data-clip]").forEach((v) => v.addEventListener("canplay", nudge));
     const pause = heroEl.querySelector<HTMLButtonElement>("[data-hpause]")!;
     const setStopped = (v: boolean) => { stopped = v; pause.setAttribute("aria-pressed", String(v)); pause.setAttribute("aria-label", v ? "Play the slideshow" : "Pause the slideshow"); };
     pause.addEventListener("click", () => setStopped(!stopped));
@@ -380,6 +412,7 @@ const steps = [
         if (stopped || document.hidden) return;
         shown += TICK;
         const v = clipOf(i);
+        if (v) watch(v, TICK);
         const clipRunning = !!v && !v.ended && !v.error && !v.paused;
         // A clip that stalls (a slow phone connection) still lets the slideshow move on after a while
         // (Jacob, 2026-12-22: "the video just freezes here").
