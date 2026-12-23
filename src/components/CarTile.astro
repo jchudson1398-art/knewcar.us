@@ -246,6 +246,9 @@ const facts: [string, string][] = config
   @media (prefers-reduced-motion: reduce) { .frame, .frame img, .face { transition: none; } }
   /* Narrow cards (two across on a large phone, or a small phone): the back uses the smallest size and drops its footnote to fit. */
   @media (max-width: 720px) { .back { padding: var(--sp-12) var(--sp-12) 0; } .b-sub, .back dl div { font-size: var(--fs-12); } }
+  /* Phones: a taller photo, so the car itself is much larger (Jacob, 2026-12-22). */
+  @media (max-width: 720px) { .frame { border-radius: 14px; } .frame img { aspect-ratio: 8 / 7; object-position: 64% 50%; } .price .amt { white-space: normal; } .fuel { left: 6px; top: 6px; } }
+  @media (max-width: 420px) { .frame img { aspect-ratio: 4 / 3; } }
   /* They also drop the whole model's price range (it is on the page "See more" opens), so the last fact is never cut off. */
   @media (min-width: 421px) and (max-width: 720px), (max-width: 380px) { .b-note, .back dl .all { display: none; } }
 </style>

@@ -154,6 +154,9 @@ h3 { font-size: var(--fs-20); line-height: 1.25; letter-spacing: -0.01em; }
 .car-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: var(--sp-24) var(--sp-16); }
 @media (max-width: 720px) { .car-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .car-grid { grid-template-columns: 1fr; } }
+/* Phones: the photos run almost to the edges of the screen, with a slim gap between two (Jacob, 2026-12-22: "make the
+   pictures take up as much space without touching each other"). */
+@media (max-width: 720px) { .wrap.wide .car-grid { margin-inline: calc(6px - var(--sp-16)); gap: var(--sp-24) 6px; } }
 
 /* Form fields: the one place besides chips that keeps an outline. */
 .field-label { display: grid; gap: var(--sp-8); font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--sub); }
