@@ -219,6 +219,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
 
 <script>
   import { isPlus } from "../lib/plus";
+  import { numbersReady } from "../lib/numbers-sync";
   import gasTable from "../data/gas-prices.json";
   import { DEFAULTS, cleanTerms, dollars, getNumbers, goalWords, hasAny, markAsked, setNumbers, wasAsked, type Numbers } from "../lib/numbers";
 
@@ -397,7 +398,11 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   });
   document.addEventListener("kc:numbers", paint);
   // The Premium page says when Premium is switched on or off without leaving the page.
-  document.addEventListener("kc:plus", () => { paint(); if (isPlus() && !wasAsked()) open("steps"); });
+  document.addEventListener("kc:plus", () => { paint(); ask(); });
+  // Never on the sign-in pages: they move on at once, and the questions would count as asked without being seen.
+  const passing = /^\/(sign-in|reset-password)/.test(location.pathname);
+  // Only after the account's own answers have had a chance to arrive.
+  const ask = async () => { if (passing || !isPlus() || wasAsked()) return; await numbersReady(); if (isPlus() && !wasAsked()) open("steps"); };
   // Other parts of a page can open the questions (a "Change my numbers" link).
   document.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("[data-my-numbers]")) { e.preventDefault(); open("all"); } });
   // What the answers changed, shown once: straight after the questions, or on the next page if they were closed early.
@@ -423,5 +428,5 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
   tour.addEventListener("click", (e) => { if (e.target === tour) tour.close(); });
   box.addEventListener("close", () => { if (mode === "steps") showTour(); });
   paint();
-  if (isPlus() && !wasAsked()) open("steps"); else showTour();
+  if (isPlus() && !wasAsked()) ask(); else if (!passing) showTour();
 </script>

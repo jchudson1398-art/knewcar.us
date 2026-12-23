@@ -25,6 +25,14 @@ export function who(): Who | null {
   } catch { return null; }
 }
 
+/**
+ * The demo account, for recording walk-throughs (Jacob, 2026-12-22: "every time I log in it asks me the onboarding ...
+ * just for like a test account", "I don't want it to charge me either"). One exact address, made by Jacob before this
+ * went live, so nobody else can register it (new accounts are not asked to confirm their email). Premium is on without RevenueCat or Stripe, checkout never opens,
+ * and nothing it enters is kept with the account, so each sign-in starts from the first question.
+ */
+export const isDemo = (): boolean => who()?.email.toLowerCase() === "jake+demo@knewcar.us";
+
 let client: Promise<SupabaseClient> | undefined;
 export const supabase = () => (client ??= import("@supabase/supabase-js").then(({ createClient }) => createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)));
 
