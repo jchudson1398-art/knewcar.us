@@ -6,7 +6,7 @@
 // technical person could change what is kept here; what that would unlock is the payment maths on public prices.
 // Jacob accepted that for launch. RevenueCat's library is large, so it is loaded only when it is needed.
 import type { CustomerInfo, Purchases } from "@revenuecat/purchases-js";
-import { who } from "./account";
+import { isDemo, who } from "./account";
 
 const ENTITLEMENT = "knewcar_web";
 const OFFERING = "web";
@@ -56,6 +56,11 @@ export async function refresh(force = false): Promise<Member | null> {
   const me = who();
   if (!me) { if (localStorage.getItem(CACHE)) { keep(null); tell(); } return null; }
   const old = cached();
+  if (isDemo()) {   // the demo account: Premium is simply on, and RevenueCat is never asked
+    const m: Member = { uid: me.id, active: true, until: null, renews: false, plan: "demo", store: "demo", manage: null, sandbox: false, checked: Date.now() };
+    keep(m); if (!old?.active) tell();
+    return m;
+  }
   if (!checkoutReady()) return old;
   if (!force && old && Date.now() - old.checked < FRESH) return old;
   try {
@@ -70,7 +75,7 @@ export type Plan = "monthly" | "yearly";
 /** The two plans' prices as RevenueCat has them, e.g. { monthly: "$2.99", yearly: "$19.99" }; null when they cannot be read. */
 export async function prices(): Promise<Record<Plan, string> | null> {
   const me = who();
-  if (!me || !checkoutReady()) return null;
+  if (!me || isDemo() || !checkoutReady()) return null;
   try {
     const o = await (await purchases(me.id)).getOfferings({ offeringIdentifier: OFFERING });
     const off = o.all[OFFERING] ?? o.current;
@@ -97,6 +102,7 @@ export function promoCode(): string | undefined {
 export async function buy(plan: Plan): Promise<{ result: "done" | "cancelled" | "error"; message?: string }> {
   const me = who();
   if (!me) return { result: "error", message: "Sign in first." };
+  if (isDemo()) { await refresh(true); return { result: "done" }; }   // no checkout, no charge
   if (!checkoutReady()) return { result: "error", message: "Checkout isn't connected yet." };
   try {
     const p = await purchases(me.id);
