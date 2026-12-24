@@ -409,19 +409,27 @@ const steps = [
       for (let w = 0; w < 6; w++) worker();
       return got;
     };
+    // In-app browsers (Jacob, 2026-12-24: it froze inside Instagram but played in Safari) can leave a decode request
+    // unanswered for good, so each way of decoding a frame gets a short time to answer before the next is tried.
+    const within = <T,>(job: Promise<T>, ms: number) => new Promise<T>((res, rej) => { const t = setTimeout(() => rej(new Error("slow")), ms); job.then((v) => { clearTimeout(t); res(v); }, (e) => { clearTimeout(t); rej(e); }); });
+    let bitmaps = "createImageBitmap" in window;
+    const dbg = { how: "", hidden: 0 };
     const decode = async (blob: Blob): Promise<Frame> => {
-      if ("createImageBitmap" in window) { try { return await createImageBitmap(blob); } catch { /* fall through */ } }
+      if (bitmaps) { try { const f = await within(createImageBitmap(blob), 900); dbg.how = "bitmap"; return f; } catch { bitmaps = false; } }
       const im = new Image(), url = URL.createObjectURL(blob);
-      im.src = url;
-      try { await im.decode(); } finally { URL.revokeObjectURL(url); }
-      return im;
+      try {
+        await within(new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = () => rej(new Error("image")); im.src = url; }), 3000);
+        dbg.how = "image"; return im;
+      } finally { setTimeout(() => URL.revokeObjectURL(url), 4000); }
     };
+    // A real background tab is hidden and without focus. An in-app browser that wrongly reports "hidden" still has focus.
+    const away = () => document.hidden && !document.hasFocus();
     let movingUntil = 0, turn = 0;
     const playMoving = () => {
       const m = movingOf(i);
       if (still || !m) return;
       const count = Number(m.dataset.count), got = loadPack(m.dataset.moving!, count);
-      if (document.hidden) return;                                 // loading; it starts when the page is shown
+      if (away()) return;                                          // loading; it starts when the page is shown
       const mine = ++turn, first = m.previousElementSibling?.querySelector("img"), ctx = m.getContext("2d");
       if (!ctx) return;
       m.classList.remove("on");
@@ -440,7 +448,7 @@ const steps = [
       const tick = () => {
         if (mine !== turn) return stop(false);
         const now = performance.now(), dt = Math.min(now - last, 250); last = now;
-        if (document.hidden) return;
+        if (away()) { dbg.hidden++; return; }
         if (!started) started = !!got[Math.min(8, count - 1)];      // a third of a second in hand before it starts
         const want = started ? Math.min(count - 1, Math.floor(clock / 1000 * FPS)) : -1;
         // Get the next few frames ready to draw.
@@ -464,8 +472,18 @@ const steps = [
       // Asked for many times a second on a plain timer, which Safari runs even when it holds back animation frames.
       timer = window.setInterval(tick, 1000 / 60);
       tick();
+      // knewcar.us/?kcdebug=1 shows what this player is doing, for a browser that cannot be tested from a computer.
+      if (/[?&]kcdebug=1/.test(location.search)) {
+        const box = document.getElementById("kc-debug") ?? Object.assign(document.body.appendChild(document.createElement("pre")), { id: "kc-debug" });
+        box.setAttribute("style", "position:fixed;left:8px;bottom:8px;z-index:99999;margin:0;padding:8px 10px;background:#000c;color:#5cebc4;font:12px/1.4 monospace;border-radius:8px;white-space:pre-wrap;max-width:92vw");
+        const show = setInterval(() => {
+          box.textContent = `frames loaded ${got.filter(Boolean).length}/${count}\ndrawn ${drawn + 1}  started ${started}  decode ${dbg.how || "none yet"}\nhidden ${document.hidden} focus ${document.hasFocus()} skipped ${dbg.hidden}\nwaited ${Math.round(waited)}ms  size ${m.clientWidth}x${m.clientHeight}\n${navigator.userAgent.slice(-70)}`;
+          if (mine !== turn) clearInterval(show);
+        }, 250);
+      }
     };
     document.addEventListener("visibilitychange", () => { if (!document.hidden && !movingOf(i)?.classList.contains("on")) playMoving(); });
+    addEventListener("focus", () => { if (!movingOf(i)?.classList.contains("on") && movingUntil !== Infinity) playMoving(); });
     addEventListener("pageshow", (e) => { if (e.persisted) playMoving(); });
     const playClip = () => {
       movingUntil = 0; turn++;
