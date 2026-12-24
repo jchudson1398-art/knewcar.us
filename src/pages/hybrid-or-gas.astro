@@ -1,0 +1,162 @@
+---
+// Hybrid or gas? (Jacob, 2026-12-24): for a Premium member, how long they would need to keep a hybrid before the gas
+// it saves covers what it costs over the gas version, worked out from the miles a year and the state they gave in
+// My Numbers. "A fun section in the lifestyle portion"; Premium only. Estimates; neither car is called the best.
+import Base from "../layouts/Base.astro";
+import { HYBRID_PAIRS } from "../lib/hybrid";
+import { EPA_CREDIT } from "../lib/mpg";
+---
+<Base title="Hybrid or gas? | KnewCar" description="How long would you need to keep a hybrid before it beats the gas version? Worked out from your own driving.">
+  <section class="page-head"><div class="wrap">
+    <p class="eyebrow">Premium</p>
+    <h1>Hybrid or gas? <span class="mint">How long to keep it.</span></h1>
+    <p class="lead">A hybrid costs more up front and gives it back at the pump. Here is how long that takes for the way you drive.</p>
+  </div></section>
+  <section class="wrap hg" data-hg data-pairs={JSON.stringify(HYBRID_PAIRS)} hidden>
+    <p class="mine"><span data-hg-mine></span> <button type="button" data-hg-change>Change my numbers</button></p>
+
+    <label class="pick"><span>Pick a car</span>
+      <select data-hg-pick>{HYBRID_PAIRS.map((p) => <option value={p.key}>{p.name}</option>)}</select>
+    </label>
+
+    <article class="answer" data-hg-card>
+      <img data-hg-img alt="" width="560" height="420" />
+      <div class="say">
+        <p class="car" data-hg-name></p>
+        <h2 data-hg-head></h2>
+        <div class="line" aria-hidden="true"><i data-hg-fill></i><b data-hg-mark><em data-hg-marktext></em></b></div>
+        <p class="ends" aria-hidden="true"><span>Today</span><span>5 years</span><span>10 years</span></p>
+        <dl>
+          <div><dt>Hybrid</dt><dd data-hg-h></dd></div>
+          <div><dt>Gas</dt><dd data-hg-g></dd></div>
+          <div><dt>Hybrid costs</dt><dd data-hg-extra></dd></div>
+          <div><dt>Gas it saves you</dt><dd data-hg-saved></dd></div>
+        </dl>
+        <p class="which" data-hg-which></p>
+        <a class="btn btn-primary" data-hg-go>See this car <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+    <h2 class="rank-h">Quickest to pay you back</h2>
+    <ol class="rank" data-hg-rank></ol>
+    <p class="fine" data-hg-fine data-epa={EPA_CREDIT}></p>
+  </section>
+</Base>
+
+<style>
+  [hidden] { display: none !important; }
+  .hg { padding-bottom: 96px; }
+  .mine { color: var(--sub); font-size: var(--fs-16); margin: 0 0 var(--sp-24); }
+  .mine :global(b) { color: var(--text); }
+  .mine button, .rank :global(button) { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; }
+  .mine button { color: var(--mint); text-decoration: underline; margin-left: var(--sp-8); min-height: 44px; }
+  .pick { display: grid; gap: var(--sp-8); max-width: 420px; margin-bottom: var(--sp-24); }
+  .pick span { color: var(--sub); font-size: var(--fs-14); font-weight: var(--fw-label); }
+  .pick select { min-height: 52px; padding: 0 var(--sp-16); border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); color: var(--text); font: var(--fw-label) var(--fs-18) var(--font); }
+  .answer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-32); align-items: center; padding: var(--sp-24); border-radius: 22px; border: 1px solid rgba(92, 235, 196, 0.35); background: linear-gradient(180deg, #0c241d, var(--ground-2)); }
+  .answer img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-12); }
+  .car { color: var(--mint); font-weight: var(--fw-label); font-size: var(--fs-14); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 var(--sp-8); }
+  .say h2 { font-size: clamp(24px, 3.2vw, 38px); line-height: 1.15; margin: 0 0 var(--sp-24); }
+  /* The timeline: grey until the hybrid is ahead, mint from there on. */
+  .line { position: relative; height: 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); margin-top: 44px; }
+  .line i { position: absolute; top: 0; right: 0; bottom: 0; border-radius: 0 999px 999px 0; background: var(--mint); transition: left .5s ease; }
+  .line b { position: absolute; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(92, 235, 196, 0.45); transition: left .5s ease; }
+  .line em { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--text); }
+  .line b.edge-l em { left: 0; transform: none; } .line b.edge-r em { left: auto; right: 0; transform: none; }
+  .ends { display: flex; justify-content: space-between; color: var(--faint); font-size: var(--fs-12); margin: var(--sp-8) 0 var(--sp-24); }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-12) var(--sp-24); margin: 0 0 var(--sp-16); }
+  dt { color: var(--sub); font-size: var(--fs-12); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: 0.06em; }
+  dd { margin: 2px 0 0; font-size: var(--fs-16); }
+  dd :global(small) { display: block; color: var(--sub); font-size: var(--fs-14); }
+  .which { color: var(--sub); font-size: var(--fs-14); margin: 0 0 var(--sp-16); }
+  .rank-h { font-size: var(--fs-24, 24px); margin: var(--sp-48, 48px) 0 var(--sp-16); }
+  .rank { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-8); counter-reset: r; }
+  .rank :global(li) { counter-increment: r; }
+  .rank :global(button) { width: 100%; display: grid; grid-template-columns: 28px 64px minmax(0, 1fr) auto; gap: var(--sp-12); align-items: center; text-align: left; padding: var(--sp-12) var(--sp-16); min-height: 64px; border-radius: var(--r-12); border: 1px solid var(--line); background: var(--ground-2); color: var(--text); }
+  .rank :global(button::before) { content: counter(r); color: var(--faint); font-weight: var(--fw-label); }
+  .rank :global(button[aria-current="true"]) { border-color: var(--mint); }
+  .rank :global(img) { width: 64px; height: 48px; object-fit: cover; border-radius: 8px; }
+  .rank :global(strong) { display: block; font-size: var(--fs-16); }
+  .rank :global(small) { color: var(--sub); font-size: var(--fs-14); }
+  .rank :global(span.t) { font-weight: var(--fw-label); color: var(--mint); white-space: nowrap; }
+  .rank :global(span.t.no) { color: var(--sub); }
+  .fine { margin-top: var(--sp-32); color: var(--faint); font-size: var(--fs-12); line-height: 1.5; max-width: 820px; }
+  @media (max-width: 800px) {
+    .answer { grid-template-columns: 1fr; gap: var(--sp-16); padding: var(--sp-16); }
+    .rank :global(button) { grid-template-columns: 22px 56px minmax(0, 1fr); }
+    .rank :global(span.t) { grid-column: 3; }
+    .rank :global(img) { width: 56px; height: 42px; }
+  }
+</style>
+
+<script>
+  import { requirePlus } from "../lib/plus";
+  import { getNumbers } from "../lib/numbers";
+  import { STATE_NAMES } from "../lib/estimate";
+  import { breakEven, span, verdict } from "../lib/hybrid-math";
+  import gasTable from "../data/gas-prices.json";
+  import type { Pair, Side } from "../lib/hybrid";
+
+  const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
+
+  function start() {
+    const root = document.querySelector<HTMLElement>("[data-hg]")!;
+    const pairs: Pair[] = JSON.parse(root.dataset.pairs!);
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const pick = $<HTMLSelectElement>("[data-hg-pick]");
+    root.hidden = false;
+    const fromLink = new URLSearchParams(location.search).get("car");
+    if (fromLink && pairs.some((p) => p.key === fromLink)) pick.value = fromLink;
+
+    /** The member's own driving: miles a year, and their own gas price or their state's average. */
+    const basis = () => {
+      const n = getNumbers();
+      let st = "TX"; try { st = localStorage.getItem("kc_state") || "TX"; } catch { /* ignore */ }
+      if (!(st in STATE_NAMES)) st = "TX";
+      const avg = (gasTable.regular as Record<string, number>)[st] ?? 0;
+      const own = n.gasPrice > 0;
+      return { miles: n.miles, price: own ? n.gasPrice : avg, own, state: STATE_NAMES[st as keyof typeof STATE_NAMES] };
+    };
+    const sum = (p: Pair, b: ReturnType<typeof basis>) => breakEven(p.hybrid.msrp + p.hybrid.dest - p.gas.msrp - p.gas.dest, b.miles, b.price, p.gas.mpg, p.hybrid.mpg);
+    const side = (s: Side) => `${esc([s.year, s.trim, s.drive].filter(Boolean).join(" "))}<small>${usd(s.msrp)} MSRP · ${s.mpg} MPG combined</small>`;
+
+    const draw = () => {
+      const b = basis(), p = pairs.find((x) => x.key === pick.value) ?? pairs[0], r = sum(p, b), v = verdict(r);
+      $("[data-hg-mine]").innerHTML = `Based on your <b>${b.miles.toLocaleString("en-US")}${b.miles >= 20000 ? "+" : ""} miles a year</b> and ${b.own ? `your gas price of <b>$${b.price.toFixed(2)}</b>` : `gas in ${esc(b.state)} at <b>$${b.price.toFixed(2)}</b> a gallon`}.`;
+      $<HTMLImageElement>("[data-hg-img]").src = p.img;
+      $("[data-hg-name]").textContent = p.name;
+      $("[data-hg-head]").textContent = v.head;
+      // The timeline runs to 10 years; a longer wait sits at the far end.
+      const at = Math.min(1, r.years / 10) * 100, mark = $("[data-hg-mark]");
+      mark.style.left = `${at}%`; $("[data-hg-fill]").style.left = `${at}%`;
+      mark.classList.toggle("edge-l", at < 14); mark.classList.toggle("edge-r", at > 86);
+      $("[data-hg-marktext]").textContent = r.years === 0 ? "Ahead from day one" : !Number.isFinite(r.years) ? "Never" : r.years > 10 ? `About ${span(r.years)}` : `Hybrid ahead after ${span(r.years)}`;
+      $("[data-hg-h]").innerHTML = side(p.hybrid); $("[data-hg-g]").innerHTML = side(p.gas);
+      $("[data-hg-extra]").textContent = r.extra > 0 ? `${usd(r.extra)} more` : r.extra < 0 ? `${usd(-r.extra)} less` : "The same";
+      $("[data-hg-saved]").textContent = r.savedYear > 0 ? `About ${usd(r.savedYear)} a year` : "Nothing: same EPA rating";
+      $("[data-hg-which]").textContent = p.sameTrim ? "Same trim and drivetrain, gas against hybrid." : "These two are not the same trim: it is the lowest-priced hybrid against the lowest-priced gas version with the same drivetrain, so some of the difference is equipment.";
+      $<HTMLAnchorElement>("[data-hg-go]").href = p.url;
+
+      const rows = pairs.map((x) => ({ x, r: sum(x, b) })).sort((m, n) => m.r.years - n.r.years || m.x.name.localeCompare(n.x.name));
+      $("[data-hg-rank]").innerHTML = rows.map(({ x, r: y }) => {
+        const t = y.years === 0 ? "Day one" : !Number.isFinite(y.years) ? "Never" : `About ${span(y.years)}`;
+        const cost = y.extra > 0 ? `Hybrid ${usd(y.extra)} more` : y.extra < 0 ? `Hybrid ${usd(-y.extra)} less` : "Same price";
+        return `<li><button type="button" data-hg-row="${esc(x.key)}" aria-current="${x.key === p.key}"><img src="${esc(x.img)}" alt="" loading="lazy" width="128" height="96"><span><strong>${esc(x.name)}</strong><small>${cost} · ${x.gas.mpg} against ${x.hybrid.mpg} MPG</small></span><span class="t${Number.isFinite(y.years) && y.years <= 15 ? "" : " no"}">${t}</span></button></li>`;
+      }).join("");
+      const asOf = new Date(gasTable.asOf + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      $("[data-hg-fine]").textContent = `Estimates, not a quote. Each side is MSRP plus destination. Fuel economy is the EPA combined rating. ${$("[data-hg-fine]").dataset.epa} Gas is ${b.own ? "the price you gave in My Numbers" : `the AAA average for regular in ${b.state} on ${asOf}`}; a model that asks for premium fuel will cost more to fill than this shows. Left out: sales tax and loan interest on the difference, resale value, maintenance and insurance. Your own mileage will differ from the EPA rating.`;
+    };
+    pick.addEventListener("change", draw);
+    root.addEventListener("click", (e) => {
+      const el = e.target as HTMLElement, row = el.closest<HTMLElement>("[data-hg-row]");
+      if (row) { pick.value = row.dataset.hgRow!; draw(); $("[data-hg-card]").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+      if (el.closest("[data-hg-change]")) document.querySelector<HTMLElement>("[data-mn-open]")?.click();
+    });
+    document.addEventListener("kc:numbers", draw);
+    // Opens on the car that pays back soonest for this member's driving, unless a link named one.
+    if (!(fromLink && pairs.some((p) => p.key === fromLink))) { const b = basis(); pick.value = [...pairs].sort((m, n) => sum(m, b).years - sum(n, b).years)[0].key; }
+    draw();
+  }
+  if (requirePlus("hybrid")) start();
+</script>

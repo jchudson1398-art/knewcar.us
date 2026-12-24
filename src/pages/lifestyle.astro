@@ -10,14 +10,35 @@ import { COLLECTIONS, GROUPS } from "../lib/collections";
     <p class="eyebrow">Lifestyle</p>
     <h1>Find your <span class="mint">kind of car.</span></h1>
     <p class="lead">Cars grouped around the way you live. Tap one to see its cars, or tap + on a few to see them together.</p>
-    {GROUPS.map((g) => (
-      <div class="group">
-        <h2>{g.name} <small>{g.list.length}</small></h2>
-        <div class="cgrid">{g.list.map((c) => <CollectionCard c={c} pick />)}</div>
-      </div>
+    {GROUPS.map((g, n) => (
+      <>
+        <div class="group">
+          <h2>{g.name} <small>{g.list.length}</small></h2>
+          <div class="cgrid">{g.list.map((c) => <CollectionCard c={c} pick />)}</div>
+        </div>
+        {/* Hybrid or gas? (Jacob, 2026-12-24): "a fun section in the lifestyle portion", Premium only. A visitor
+            without Premium gets a pop-up saying so, not the page. */}
+        {n === 0 && (
+          <a class="hg-banner" href="/hybrid-or-gas" data-hg-link>
+            <span class="tag">★ Premium</span>
+            <span class="txt"><strong>Hybrid or gas?</strong><em>See how long you'd need to keep a hybrid before it beats the gas version, for the way you drive.</em></span>
+            <span class="go">Try it <span aria-hidden="true">→</span></span>
+          </a>
+        )}
+      </>
     ))}
     <p class="fine">A car can be in more than one lifestyle. Some follow a rule, such as MSRP or EPA fuel economy, and some are our own picks. We are still checking a few of the picks.</p>
   </section>
+  <dialog class="hg-lock" data-hg-lock aria-labelledby="hg-lock-title">
+    <div>
+      <button type="button" class="x" data-hg-lock-x aria-label="Close">×</button>
+      <p class="tag">★ Premium</p>
+      <h2 id="hg-lock-title">Hybrid or gas? is <span class="mint">part of Premium.</span></h2>
+      <p>Premium works out how long you'd need to keep a hybrid before it beats the gas version, using your own miles a year and the gas price in your state.</p>
+      <a class="btn btn-primary" href="/upgrade?for=hybrid&back=%2Fhybrid-or-gas">See Premium <span aria-hidden="true">→</span></a>
+      <button type="button" class="later" data-hg-lock-x>Not now</button>
+    </div>
+  </dialog>
   <div class="tray" data-ctray hidden>
     <span data-ctray-n></span>
     <span class="acts"><button type="button" data-ctray-clear>Clear</button><a class="btn btn-primary" data-ctray-go href="/explore">See the cars <span aria-hidden="true">→</span></a></span>
@@ -32,6 +53,21 @@ import { COLLECTIONS, GROUPS } from "../lib/collections";
   .cgrid { gap: var(--sp-24) !important; }
   .cgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-16); }
   .cgrid :global(.over strong) { font-size: clamp(20px, 1.8vw, 26px); }
+  .hg-banner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-24); margin-top: var(--sp-32); padding: var(--sp-24); border-radius: 22px; color: var(--text); text-decoration: none;
+    border: 1px solid rgba(92, 235, 196, 0.45); background: radial-gradient(120% 160% at 0% 0%, rgba(92, 235, 196, 0.16), transparent 60%), linear-gradient(180deg, #0c241d, var(--ground-2)); transition: transform .25s ease, box-shadow .25s ease; }
+  .hg-banner:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), 0 0 36px rgba(92, 235, 196, 0.14); }
+  .hg-banner .tag, .hg-lock .tag { justify-self: start; padding: 6px 12px; border-radius: 999px; background: var(--mint); color: #06261d; font-size: var(--fs-12); font-weight: var(--fw-head); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+  .hg-banner strong { display: block; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; }
+  .hg-banner em { display: block; font-style: normal; color: var(--sub); margin-top: 4px; }
+  .hg-banner .go { color: var(--mint); font-weight: var(--fw-label); white-space: nowrap; }
+  .hg-lock { border: 1px solid rgba(92, 235, 196, 0.45); border-radius: 22px; padding: 0; width: min(440px, calc(100vw - 32px)); background: linear-gradient(180deg, #0c241d, var(--ground-2)); color: var(--text); }
+  .hg-lock::backdrop { background: rgba(2, 10, 8, 0.72); }
+  .hg-lock > div { position: relative; display: grid; gap: var(--sp-16); padding: var(--sp-32) var(--sp-24) var(--sp-24); }
+  .hg-lock h2 { font-size: var(--fs-24, 24px); line-height: 1.2; margin: 0; }
+  .hg-lock p { margin: 0; color: var(--sub); }
+  .hg-lock .tag { color: #06261d; margin: 0; width: max-content; }
+  .hg-lock .x { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; background: none; color: var(--sub); font-size: 26px; cursor: pointer; }
+  .hg-lock .later { border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; min-height: 44px; }
   .fine { margin-top: var(--sp-32); color: var(--faint); font-size: var(--fs-12); }
   .tray { position: fixed; left: 50%; bottom: var(--sp-16); transform: translateX(-50%); z-index: 30; width: min(560px, calc(100vw - 24px)); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); padding: var(--sp-12) var(--sp-16); border-radius: var(--r-12); border: 1px solid var(--mint); background: var(--card); box-shadow: 0 12px 40px rgba(0, 0, 0, .5); }
   .tray[hidden] { display: none; }
@@ -40,9 +76,14 @@ import { COLLECTIONS, GROUPS } from "../lib/collections";
   .tray .acts { display: flex; align-items: center; gap: var(--sp-12); }
   .tray button { border: 0; background: none; color: var(--sub); font: inherit; text-decoration: underline; cursor: pointer; }
   @media (max-width: 1000px) { .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 700px) { .cgrid { grid-template-columns: 1fr; gap: var(--sp-16); } }
+  @media (max-width: 700px) { .cgrid { grid-template-columns: 1fr; gap: var(--sp-16); } .hg-banner { grid-template-columns: 1fr; gap: var(--sp-12); padding: var(--sp-16); } }
 </style>
 <script>
+  import { isPlus } from "../lib/plus";
+  // Hybrid or gas?: a member goes to the page; anyone else gets the pop-up that says it is part of Premium.
+  const lock = document.querySelector<HTMLDialogElement>("[data-hg-lock]")!;
+  document.querySelector("[data-hg-link]")?.addEventListener("click", (e) => { if (!isPlus()) { e.preventDefault(); lock.showModal(); } });
+  lock.addEventListener("click", (e) => { const el = e.target as HTMLElement; if (el === lock || el.closest("[data-hg-lock-x]")) lock.close(); });
   const picks = new Set<string>();
   const tray = document.querySelector<HTMLElement>("[data-ctray]")!;
   const paint = () => {
