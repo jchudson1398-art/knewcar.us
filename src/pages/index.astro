@@ -57,11 +57,11 @@ const steps = [
                   first); with reduced motion, where the clip does not play, its last frame. */}
               <picture><source media="(prefers-reduced-motion: reduce)" srcset={`/video/${s.clip}-end.jpg`} /><img class="end wide" src={`/video/${s.clip}-start.jpg`} alt={s.alt} width="1920" height="1080" loading={i < 2 ? "eager" : "lazy"} /></picture>
               {s.moving
-                ? <img class="wide moving" data-moving={`/video/${s.clip}.webp`} alt="" aria-hidden="true" />
+                ? <canvas class="wide moving" data-moving={`/video/${s.clip}-frames/w/`} data-count="121" width="1920" height="1080" aria-hidden="true"></canvas>
                 : <video class="wide" data-clip muted playsinline preload={i === 0 ? "auto" : "none"} poster={`/video/${s.clip}-start.jpg`} aria-hidden="true"><source src={`/video/${s.clip}.mp4`} type="video/mp4" /></video>}
               <picture><source media="(prefers-reduced-motion: reduce)" srcset={`/video/${s.clip}-phone-end.jpg`} /><img class="end phone" src={`/video/${s.clip}-phone-start.jpg`} alt={s.alt} width="1080" height="1890" loading={i < 2 ? "eager" : "lazy"} /></picture>
               {s.moving
-                ? <img class="phone moving" data-moving={`/video/${s.clip}-phone.webp`} alt="" aria-hidden="true" />
+                ? <canvas class="phone moving" data-moving={`/video/${s.clip}-frames/p/`} data-count="121" width="1080" height="1890" aria-hidden="true"></canvas>
                 : <video class="phone" data-clip muted playsinline preload={i === 0 ? "auto" : "none"} poster={`/video/${s.clip}-phone-start.jpg`} aria-hidden="true"><source src={`/video/${s.clip}-phone.mp4`} type="video/mp4" /></video>}
             </div>
           : <img class="bg" src={`/img/hero/${s.img}.webp`} alt={s.car} width="1448" height="1086" loading="lazy" />}
@@ -211,10 +211,10 @@ const steps = [
   /* First slide: the video fills the slide, with a strip under it for the one-line pitch and the button. It is
      cropped a little at the top and bottom on wide screens; the lettering in the video is placed inside that. */
   .intro-stage { position: absolute; top: 0; left: 50%; transform: translateX(-50%); height: calc(100% - 92px); aspect-ratio: 2.16; max-width: 100%; overflow: hidden; background: #000; }
-  /* The opening clip as a moving picture: see-through until it has loaded, over its first frame. */
+  /* The opening clip, drawn frame by frame: see-through until its first frame is drawn, over its start picture. */
   .intro-stage .moving { opacity: 0; }
   .intro-stage .moving.on { opacity: 1; }
-  .intro-stage img, .intro-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .intro-stage img, .intro-stage video, .intro-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .intro-stage .phone { display: none; }
   .slide.clip .shade { display: none; }
   .slide.clip .copy { justify-content: flex-end; flex-direction: row; align-items: flex-end; gap: var(--sp-24); padding-bottom: var(--sp-24); height: 100%; }
@@ -382,36 +382,88 @@ const steps = [
       v.style.transition = on ? "" : "opacity .5s ease";
       v.style.opacity = on ? "0" : "";      // see-through, not hidden: Safari will not start a hidden video
     };
-    // The opening clip is a moving picture (animated WebP), not a video. On Jacob's iPad, Safari said the video was
-    // playing while the screen stayed on its first frame (2026-12-23, two recordings), so no amount of asking could
-    // help. A moving picture has no player to get stuck and plays in Low Power Mode too. It plays once and holds its
-    // last frame; a fresh address for the same file starts it from the beginning each time the slide comes up.
-    const MOVING_MS = 5100;
-    const files = new Map<string, Promise<Blob>>();
-    const movingOf = (n: number) => [...slides[n].querySelectorAll<HTMLImageElement>("[data-moving]")].find((m) => m.offsetParent !== null) ?? null;
-    const fileOf = (src: string) => {
-      if (!files.has(src)) files.set(src, fetch(src).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.blob(); }).catch((e) => { files.delete(src); throw e; }));
-      return files.get(src)!;
+    // The opening clip is a flipbook: 121 still pictures that this page draws itself, one after another, 24 a second.
+    // History (Jacob's iPad and iPhone, 2026-12-23): as a <video>, Safari said it was playing while the screen stayed on
+    // the first frame; as one animated picture, it froze on his phone again. Both leave the playing to the browser.
+    // Here every frame is drawn by this script, so there is nothing to stall: no player, no autoplay rule, and it
+    // plays in Low Power Mode. It plays once, holds its last frame and starts again when the slide comes back.
+    // The frames are in public/video/intro-frames (w = wide, p = phone), made from scripts/intro-video.
+    const FPS = 24, AHEAD = 5;
+    type Frame = ImageBitmap | HTMLImageElement;
+    const packs = new Map<string, (Blob | undefined)[]>();
+    const movingOf = (n: number) => [...slides[n].querySelectorAll<HTMLCanvasElement>("[data-moving]")].find((m) => m.offsetParent !== null) ?? null;
+    /** Fetches every frame, in order, six at a time; a frame that fails is asked for again. */
+    const loadPack = (dir: string, count: number) => {
+      if (packs.has(dir)) return packs.get(dir)!;
+      const got: (Blob | undefined)[] = new Array(count); packs.set(dir, got);
+      let next = 0;
+      const worker = async () => {
+        while (next < count) {
+          const k = next++;
+          for (let tries = 0; tries < 4 && !got[k]; tries++) {
+            try { const res = await fetch(`${dir}${String(k).padStart(3, "0")}.webp`); if (res.ok) got[k] = await res.blob(); } catch { /* try again */ }
+            if (!got[k]) await new Promise((r) => setTimeout(r, 400 * (tries + 1)));
+          }
+        }
+      };
+      for (let w = 0; w < 6; w++) worker();
+      return got;
+    };
+    const decode = async (blob: Blob): Promise<Frame> => {
+      if ("createImageBitmap" in window) { try { return await createImageBitmap(blob); } catch { /* fall through */ } }
+      const im = new Image(), url = URL.createObjectURL(blob);
+      im.src = url;
+      try { await im.decode(); } finally { URL.revokeObjectURL(url); }
+      return im;
     };
     let movingUntil = 0, turn = 0;
-    const playMoving = async () => {
+    const playMoving = () => {
       const m = movingOf(i);
       if (still || !m) return;
-      if (document.hidden) { fileOf(m.dataset.moving!).catch(() => {}); return; }     // ready for when it is shown
-      const mine = ++turn, first = m.previousElementSibling?.querySelector("img");
+      const count = Number(m.dataset.count), got = loadPack(m.dataset.moving!, count);
+      if (document.hidden) return;                                 // loading; it starts when the page is shown
+      const mine = ++turn, first = m.previousElementSibling?.querySelector("img"), ctx = m.getContext("2d");
+      if (!ctx) return;
       m.classList.remove("on");
       if (first) first.src = first.src.replace("-end.jpg", "-start.jpg");
       movingUntil = Infinity;
-      // Slow to arrive: its finished picture, not an empty first frame, until it does.
-      const slow = setTimeout(() => { if (mine === turn && first) first.src = first.src.replace("-start.jpg", "-end.jpg"); movingUntil = 0; }, 2500);
-      try {
-        const url = URL.createObjectURL(await fileOf(m.dataset.moving!));
-        if (mine !== turn) return URL.revokeObjectURL(url);
-        const old = m.src;
-        m.onload = () => { clearTimeout(slow); if (mine !== turn) return; m.classList.add("on"); movingUntil = performance.now() + MOVING_MS; };
-        m.src = url;
-        if (old.startsWith("blob:")) URL.revokeObjectURL(old);
-      } catch { movingUntil = 0; }
+      const ready = new Map<number, Frame>(), asked = new Set<number>();
+      let drawn = -1, clock = 0, last = performance.now(), waited = 0, started = false, timer = 0;
+      const stop = (gaveUp: boolean) => {
+        clearInterval(timer);
+        ready.forEach((f) => (f as ImageBitmap).close?.()); ready.clear();
+        if (mine !== turn) return;
+        // Too slow to arrive: its finished picture, with all the lettering, not a frame stuck half way.
+        if (gaveUp) { if (first) first.src = first.src.replace("-start.jpg", "-end.jpg"); m.classList.remove("on"); }
+        movingUntil = performance.now() + (gaveUp ? 0 : 400);
+      };
+      const tick = () => {
+        if (mine !== turn) return stop(false);
+        const now = performance.now(), dt = Math.min(now - last, 250); last = now;
+        if (document.hidden) return;
+        if (!started) started = !!got[Math.min(8, count - 1)];      // a third of a second in hand before it starts
+        const want = started ? Math.min(count - 1, Math.floor(clock / 1000 * FPS)) : -1;
+        // Get the next few frames ready to draw.
+        for (let k = Math.max(0, want); k <= Math.min(count - 1, Math.max(0, want) + AHEAD); k++) {
+          if (got[k] && !asked.has(k)) { asked.add(k); decode(got[k]!).then((f) => { if (mine === turn && k > drawn) ready.set(k, f); else (f as ImageBitmap).close?.(); }).catch(() => asked.delete(k)); }
+        }
+        if (!started) { waited += dt; if (waited > 4000) stop(true); return; }
+        // The newest frame that is ready and due; frames it is late for are skipped, never shown out of order.
+        let pick = -1;
+        ready.forEach((_, k) => { if (k <= want && k > pick) pick = k; });
+        if (pick > drawn) {
+          ctx.drawImage(ready.get(pick)!, 0, 0, m.width, m.height);
+          drawn = pick; waited = 0; m.classList.add("on");
+          ready.forEach((f, k) => { if (k <= pick) { (f as ImageBitmap).close?.(); ready.delete(k); } });
+        }
+        if (drawn >= count - 1) return stop(false);
+        // The clock only runs while the frame it is waiting for has arrived, so a slow connection slows it, not breaks it.
+        if (ready.has(Math.min(count - 1, drawn + 1)) || want <= drawn) clock += dt;
+        else { waited += dt; if (waited > 4000) stop(true); }
+      };
+      // Asked for many times a second on a plain timer, which Safari runs even when it holds back animation frames.
+      timer = window.setInterval(tick, 1000 / 60);
+      tick();
     };
     document.addEventListener("visibilitychange", () => { if (!document.hidden && !movingOf(i)?.classList.contains("on")) playMoving(); });
     addEventListener("pageshow", (e) => { if (e.persisted) playMoving(); });
