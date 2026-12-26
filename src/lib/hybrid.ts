@@ -1,5 +1,5 @@
 // The models that come as both a gas car and a hybrid, each with one pair of versions to set side by side.
-// Built from the catalog and the EPA ratings the site already holds. A pair is the same trim and drivetrain where the
+// Built from the catalog and the EPA ratings the site already holds. A pair is the same
 // trim and drivetrain as gas and as hybrid (Kia Sportage LX FWD), so the only thing the extra money buys is the hybrid
 // system. A model whose hybrid starts at a higher trim (Honda CR-V, Accord, Toyota Corolla Cross) is left out, and so is
 // one with no shared drivetrain. Nothing is guessed: a version with no MSRP or no EPA combined figure is left out.
