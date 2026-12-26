@@ -1,7 +1,8 @@
 // The models that come as both a gas car and a hybrid, each with one pair of versions to set side by side.
 // Built from the catalog and the EPA ratings the site already holds. A pair is the same trim and drivetrain where the
-// two share a trim name (Kia Sportage LX FWD); otherwise the lowest-priced version of each with the same drivetrain,
-// and the page says which. A model with no gas and hybrid version on the same drivetrain is left out. Nothing is guessed: a version with no MSRP or no EPA combined figure is left out.
+// trim and drivetrain as gas and as hybrid (Kia Sportage LX FWD), so the only thing the extra money buys is the hybrid
+// system. A model whose hybrid starts at a higher trim (Honda CR-V, Accord, Toyota Corolla Cross) is left out, and so is
+// one with no shared drivetrain. Nothing is guessed: a version with no MSRP or no EPA combined figure is left out.
 import { CATALOG, CONFIGS, carImage, carUrl } from "./catalog";
 import { epaFor } from "./mpg";
 
@@ -28,13 +29,12 @@ function build(): Pair[] {
     const cheap = (a: Side, b: Side) => a.msrp - b.msrp;
     const hybrids = [...s.hybrid].sort(cheap), gases = [...s.gas].sort(cheap);
     let gas: Side | undefined, hybrid: Side | undefined, sameTrim = false;
-    // Same trim and drivetrain first, the same model year before a mixed pair; then the lowest-priced of each with the
-    // same drivetrain. A model whose gas and hybrid versions share no drivetrain is left out: it would not be a fair pair.
+    // Same trim and drivetrain only (Jacob, 2026-12-26: "you could compare one trim vs another and it still be factored
+    // in"), so the hybrid system is the only difference. The same model year before a mixed pair. A model with no such
+    // pair is left out.
     const tries: [boolean, (h: Side, g: Side) => boolean][] = [
       [true, (h, g) => g.year === h.year && plain(g.trim) === plain(h.trim) && plain(h.trim) !== ""],
       [true, (h, g) => plain(g.trim) === plain(h.trim) && plain(h.trim) !== ""],
-      [false, (h, g) => g.year === h.year],
-      [false, () => true],
     ];
     for (const [same, ok] of tries) {
       for (const h of hybrids) { const g = gases.find((x) => x.drive === h.drive && ok(h, x)); if (g) { gas = g; hybrid = h; sameTrim = same; break; } }

@@ -135,7 +135,7 @@ import { EPA_CREDIT } from "../lib/mpg";
       $("[data-hg-h]").innerHTML = side(p.hybrid); $("[data-hg-g]").innerHTML = side(p.gas);
       $("[data-hg-extra]").textContent = r.extra > 0 ? `${usd(r.extra)} more` : r.extra < 0 ? `${usd(-r.extra)} less` : "The same";
       $("[data-hg-saved]").textContent = r.savedYear > 0 ? `About ${usd(r.savedYear)} a year` : "Nothing: same EPA rating";
-      $("[data-hg-which]").textContent = p.sameTrim ? "Same trim and drivetrain, gas against hybrid." : "These two are not the same trim: it is the lowest-priced hybrid against the lowest-priced gas version with the same drivetrain, so some of the difference is equipment.";
+      $("[data-hg-which]").textContent = "Same trim and drivetrain, gas against hybrid, so the hybrid system is the only difference.";
       $<HTMLAnchorElement>("[data-hg-go]").href = p.url;
 
       const rows = pairs.map((x) => ({ x, r: sum(x, b) })).sort((m, n) => m.r.years - n.r.years || m.x.name.localeCompare(n.x.name));
