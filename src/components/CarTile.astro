@@ -72,6 +72,17 @@ const facts: [string, string][] = config
         <p class="b-sub">{sub}</p>
       </div>
       <dl>{facts.map(([k, v]) => <div class={k.startsWith("All ") ? "all" : undefined}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      {/* Lease against finance (Jacob, 2026-12-28): the switch at the foot of the card swaps the price breakdown for this. */}
+      <div class="b-vs" data-vs>
+        <p class="b-vs-h"><span></span><b>Finance</b><b>Lease</b></p>
+        <p><span>Per month</span><b data-vs-fm></b><b data-vs-lm></b></p>
+        <p><span>Length</span><i data-vs-ft></i><i data-vs-lt></i></p>
+        <p><span>Up front</span><i data-vs-fu></i><i data-vs-lu></i></p>
+        <p><span>Total paid</span><i data-vs-fa></i><i data-vs-la></i></p>
+        <p class="b-vs-end"><span>At the end</span><i>You own it</i><i>You return it</i></p>
+        <small class="b-vs-long" data-vs-note></small>
+        <small class="b-vs-short" data-vs-short></small>
+      </div>
       <dl class="b-rows" data-otd-rows hidden></dl>
       <div class="b-lease" data-lease hidden>
         <p class="b-lease-top"><span>Lease est.</span><b data-lease-amt></b><small data-lease-label></small></p>
@@ -83,6 +94,7 @@ const facts: [string, string][] = config
       <p class="b-otd" data-otd hidden><span>Out the door</span><b data-otd-amt></b><small data-otd-label></small></p>
       <p class="b-note">MSRP excludes destination.{config && (mpgKind(car.key, config) === 1 ? " EPA fuel economy for this build." : mpgKind(car.key, config) === 2 ? " Est. = estimated: the least efficient EPA version of this model, or owner figures where the EPA does not rate it." : "")}</p>
       <div class="b-actions">
+        <button type="button" class="b-link b-vs-btn" data-vs-btn aria-pressed="false" hidden>Lease vs finance</button>
         <a class="b-link b-this" href={`${carUrl(car)}#${id8(config)}`} aria-label={`See more of the ${full}`}>See more <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -96,6 +108,10 @@ const facts: [string, string][] = config
   // Only one card is turned over at a time.
   const turn = (tile: HTMLElement, on: boolean) => {
     tile.classList.toggle("flipped", on);
+    // A card always opens on its price; the lease-against-finance view is one tap away.
+    tile.classList.toggle("vs", false);
+    const vsBtn = tile.querySelector<HTMLElement>("[data-vs-btn]");
+    if (vsBtn) { vsBtn.setAttribute("aria-pressed", "false"); vsBtn.textContent = "Lease vs finance"; }
     const front = tile.querySelector<HTMLElement>(".front")!, back = tile.querySelector<HTMLElement>(".back")!;
     front.toggleAttribute("inert", on); front.setAttribute("aria-hidden", String(on));
     back.toggleAttribute("inert", !on); back.setAttribute("aria-hidden", String(!on));
@@ -140,6 +156,14 @@ const facts: [string, string][] = config
       e.preventDefault();
       document.querySelectorAll<HTMLElement>(".tile.flipped").forEach((t) => turn(t, false));
       turn(flip.closest<HTMLElement>(".tile")!, true);
+      return;
+    }
+    // The lease-against-finance switch swaps what the back shows; it does not turn the card over.
+    const vs = el.closest<HTMLElement>("[data-vs-btn]");
+    if (vs) {
+      const on = vs.closest<HTMLElement>(".tile")!.classList.toggle("vs");
+      vs.setAttribute("aria-pressed", String(on)); vs.textContent = on ? "Back to price" : "Lease vs finance";
+      vs.closest<HTMLElement>(".back")!.scrollTop = 0;
       return;
     }
     const back = el.closest<HTMLElement>("[data-unflip]");
@@ -215,6 +239,34 @@ const facts: [string, string][] = config
   .pay.none { font-size: var(--fs-12); font-weight: var(--fw-body); color: var(--faint); }
   /* The lease on the back (Jacob, 2026-12-18): as large as the out-the-door price and straight above it, with a bar
      showing how much of the car's price the lease costs. */
+  /* Lease against finance: three columns, the two ways to pay side by side. Shown in place of the price breakdown. */
+  .b-vs { display: none; padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .tile.vs .b-vs { display: grid; gap: 2px; }
+  .tile.vs .back > dl, .tile.vs .b-lease, .tile.vs .b-lease-none, .tile.vs .b-gas, .tile.vs .b-otd, .tile.vs .b-note { display: none !important; }
+  .b-vs p { margin: 0; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); align-items: baseline; font-size: var(--fs-12); line-height: 1.5; border-top: 1px solid var(--rule); }
+  .b-vs p:first-child { border-top: 0; }
+  .b-vs span { color: var(--sub); }
+  .b-vs b, .b-vs i { font-style: normal; text-align: right; font-weight: var(--fw-label); }
+  .b-vs-h b { color: var(--mint); font-size: var(--fs-12); letter-spacing: 0.06em; text-transform: uppercase; }
+  .b-vs p:nth-child(2) b { font-size: var(--fs-16); font-weight: var(--fw-head); }
+  .b-vs small { display: block; margin-top: var(--sp-4); font-size: 11px; line-height: 1.35; color: var(--faint); }
+  .b-vs .b-vs-short { display: none; }
+  .b-vs-btn { border: 0; background: none; padding: 0; cursor: pointer; font-family: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .b-vs-btn[hidden] { display: none; }
+  .b-actions .b-link { white-space: nowrap; }
+  /* Narrow cards (two to a row on a phone): each row's name sits above its two figures, and the type steps down. */
+  @media (max-width: 720px) {
+    .b-vs p { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--sp-8); line-height: 1.35; padding-top: 2px; }
+    .b-vs p span { grid-column: 1 / -1; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint); }
+    .b-vs-h span { display: none; }
+    .b-vs b, .b-vs i { text-align: left; }
+    .b-vs p:nth-child(2) b { font-size: var(--fs-14); }
+    .b-vs small { font-size: 10px; line-height: 1.3; }
+    /* No room for everything: the fuller small print and the "at the end" row are on the model page's size of card. */
+    .b-vs .b-vs-long, .b-vs .b-vs-end { display: none; }
+    .b-vs .b-vs-short { display: block; }
+    .b-actions .b-link { font-size: var(--fs-12); }
+  }
   .b-lease { display: grid; gap: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
   .b-lease[hidden], .b-lease-none[hidden], .b-bar[hidden], .b-bar-say[hidden] { display: none; }
   .b-lease-top { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--sp-8); font-size: var(--fs-14); line-height: 1.25; }

@@ -12,7 +12,17 @@ export interface PayCar { price: number; dest: number; type: string; electric: b
 /** `otd` is the estimated out-the-door price shown on the back of the card (Jacob, 2026-12-15). */
 /** `rows` is what the out-the-door price is made of, line by line (Jacob, 2026-12-17: "a breakdown of each of those fees"). */
 /** `lease` is the line for the back of the card: the lease estimate in words, or "Lease info not available". `none` marks a front line that is only that note. */
-export interface PayLine { text: string; fits: boolean | null; otd: string; rows: PayRow[]; lease: string; none?: boolean; big: LeaseBig | null; /** The gas line for the back of the card, or "" when gas is not figured for this car. */ gas: string; /** A little over the payment goal: $1 to $50 a month over (Jacob, 2026-12-18: sprinkled in, in yellow). */ stretch?: boolean; /** The member chose Lease in My Numbers. */ leasing?: boolean }
+export interface PayLine { versus?: Versus | null; text: string; fits: boolean | null; otd: string; rows: PayRow[]; lease: string; none?: boolean; big: LeaseBig | null; /** The gas line for the back of the card, or "" when gas is not figured for this car. */ gas: string; /** A little over the payment goal: $1 to $50 a month over (Jacob, 2026-12-18: sprinkled in, in yellow). */ stretch?: boolean; /** The member chose Lease in My Numbers. */ leasing?: boolean }
+/**
+ * Lease against finance for one car, for the switch on the back of its card (Jacob, 2026-12-28: "a trigger on the back
+ * of the cards where you can toggle it and it shows lease vs finance costs"). Dollars. The finance side is the member's
+ * own loan sums; the lease side is the manufacturer's quote as read (lib/lease.ts), which leaves out tax and does not
+ * take their down payment, trade-in or credit. Only for a car that has both.
+ */
+export interface Versus {
+  fin: { monthly: number; term: number; down: number; total: number };
+  lease: { monthly: number; term: number; miles: number; due: number | null; total: number; dealer: boolean };
+}
 /** How far over the monthly goal still counts as "a little over", in dollars. */
 export const STRETCH = 50;
 /** " · $23 over" for a payment a little over the goal; "" otherwise. `total` and `goal` in dollars. */
@@ -30,12 +40,28 @@ export const paintLease = (tile: HTMLElement, line: PayLine | null | undefined) 
   box.hidden = !big; none.hidden = !line?.leasing || !!big;
   const gasEl = tile.querySelector<HTMLElement>("[data-gas]");
   if (gasEl) { gasEl.hidden = !line?.gas; gasEl.textContent = line?.gas ?? ""; }
+  paintVersus(tile, line?.versus ?? null);
   if (!big) return;
   box.querySelector("[data-lease-amt]")!.textContent = big.amt;
   box.querySelector("[data-lease-label]")!.textContent = big.label;
   const bar = box.querySelector<HTMLElement>("[data-lease-bar]")!, say = box.querySelector<HTMLElement>("[data-lease-say]")!;
   bar.hidden = say.hidden = big.pct === null;
   if (big.pct !== null) { bar.style.setProperty("--pct", `${big.pct}%`); bar.setAttribute("aria-label", big.say); say.textContent = big.say; }
+};
+/** Fills the lease-against-finance table on the back of a card and shows its switch; with nothing to compare, both go. */
+export const paintVersus = (tile: HTMLElement, v: Versus | null) => {
+  const btn = tile.querySelector<HTMLElement>("[data-vs-btn]"), box = tile.querySelector<HTMLElement>("[data-vs]");
+  if (!btn || !box) return;
+  btn.hidden = !v;
+  if (!v) { tile.classList.toggle("vs", false); btn.setAttribute("aria-pressed", "false"); return; }
+  const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+  const set = (k: string, text: string) => { const el = box.querySelector(`[data-vs-${k}]`); if (el) el.textContent = text; };
+  set("fm", `${usd(v.fin.monthly)}/mo`); set("lm", `${usd(v.lease.monthly)}/mo`);
+  set("ft", `${v.fin.term} months`); set("lt", `${v.lease.term} months`);
+  set("fu", v.fin.down ? `${usd(v.fin.down)} down` : "$0 down"); set("lu", v.lease.due ? `${usd(v.lease.due)} at signing` : "Not listed");
+  set("fa", usd(v.fin.total)); set("la", usd(v.lease.total));
+  set("note", `Estimates. Finance: your numbers, with tax and fees. Lease: the manufacturer's figure${v.lease.dealer ? " for one in-stock dealer car" : ""}, ${v.lease.miles.toLocaleString("en-US")} mi/yr, no tax; your down payment, trade-in and credit are not applied${v.lease.due ? "" : ", and the total leaves out what is due at signing"}.`);
+  set("short", `Estimates. Lease is the manufacturer's figure${v.lease.dealer ? " for one dealer car" : ""}: no tax, and your down payment, trade-in and credit are not applied.`);
 };
 /** A breakdown row: label, shown amount, and for a state fee its cents (so the smallest can be folded on a short card). */
 export type PayRow = [string, string, number?];
@@ -126,8 +152,14 @@ export async function payer() {
         truck: car.type === "Truck" || car.type === "Van", passengerCar: ["Sedan", "Hatchback", "Coupe", "Convertible"].includes(car.type),
       };
       const e = lib.estimate(input, lib.feesFor(input, data, null));
+      // Lease against finance, for a car with a lease figure: the loan length that fits the goal, as on the front.
+      const loans = deals(e.outTheDoor, mine, rates), loan = loans.find((x) => x.overGoal !== null && x.overGoal <= 0) ?? loans[0];
+      const versus: Versus | null = lp && loan ? {
+        fin: { monthly: Math.round(loan.payment / 100), term: loan.term, down: mine.down, total: Math.round((loan.payment * loan.term) / 100) + mine.down },
+        lease: { monthly: lp.monthly, term: lp.term, miles: lp.miles, due: lp.due, total: lp.monthly * lp.term + (lp.due ?? 0), dealer: lp.dealer },
+      } : null;
       // Paying cash: no monthly payment on the front; the back still has the out-the-door price, line by line.
-      if (mine.pay === "cash") return { text: "", fits: null, lease, big: null, gas: "", leasing: false, otd: `${from ? "From " : ""}${usd(e.outTheDoor)}`,
+      if (mine.pay === "cash") return { versus, text: "", fits: null, lease, big: null, gas: "", leasing: false, otd: `${from ? "From " : ""}${usd(e.outTheDoor)}`,
         rows: [["Destination", usd(car.dest * 100)],
           ...e.tax.filter((l) => l.amount).map((l): PayRow => [l.label, usd(l.amount!)]),
           ...e.fees.filter((l) => l.amount).map((l): PayRow => [l.label, usd(l.amount!), l.amount!])] };
@@ -137,7 +169,7 @@ export async function payer() {
       const front = mine.pay === "lease"
         ? { text: lp ? leaseFront(lp, g, withGas) + overWords(lp.monthly + g, mine.goal) : NO_LEASE, fits: lp && mine.goal ? lp.monthly + g <= mine.goal : null, none: !lp, stretch: !!lp && !!overWords(lp.monthly + g, mine.goal) }
         : { text: `Est. ${from ? "from " : ""}${usd(d.payment + g * 100)}/mo${withGas} · ${d.term} months${overWords(Math.round(d.payment / 100) + g, mine.goal)}`, fits: d.overGoal === null ? null : d.overGoal + g * 100 <= 0, stretch: !!overWords(Math.round(d.payment / 100) + g, mine.goal) };
-      return { ...front, lease, big, leasing: mine.pay === "lease", gas: mine.pay === "lease" && !lp ? "" : gas, otd: `${from ? "From " : ""}${usd(e.outTheDoor)}`,
+      return { ...front, versus, lease, big, leasing: mine.pay === "lease", gas: mine.pay === "lease" && !lp ? "" : gas, otd: `${from ? "From " : ""}${usd(e.outTheDoor)}`,
         rows: [["Destination", usd(car.dest * 100)],
           ...e.tax.filter((l) => l.amount).map((l): PayRow => [l.label, usd(l.amount!)]),
           ...e.fees.filter((l) => l.amount).map((l): PayRow => [l.label, usd(l.amount!), l.amount!])] };
